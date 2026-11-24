@@ -28,7 +28,7 @@ export const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
           </BaseNumberField.Decrement>
           <BaseNumberField.Input
             aria-label={ariaLabel ?? "Value"}
-            className="h-9 w-16 bg-transparent text-center text-sm font-semibold text-foreground focus:outline-none disabled:opacity-40"
+            className="h-9 w-16 bg-transparent text-center text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40"
           />
           <BaseNumberField.Increment
             className="flex h-9 w-9 items-center justify-center rounded-r-md border-l border-border text-foreground transition-colors hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed"

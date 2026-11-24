@@ -139,7 +139,7 @@ export function HeuristicFindingCard({
           <span className="min-w-0 flex-1 truncate text-foreground">
             {finding.selector}
           </span>
-          <CopyButton value={finding.selector} className="h-6 w-6 text-muted-foreground" />
+          <CopyButton value={finding.selector} className="h-8 w-8 text-muted-foreground" />
         </div>
 
         <div className="flex flex-col gap-1">

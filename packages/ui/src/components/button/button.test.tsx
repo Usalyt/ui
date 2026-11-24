@@ -176,8 +176,17 @@ describe("Button Primitive Component", () => {
         <a href="/target">Go Target</a>
       </Button>
     );
-    expect(
-      screen.getByRole("link", { name: /go target/i })
-    ).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: /go target/i });
+    expect(link).toBeInTheDocument();
+    expect(link).toHaveClass("inline-flex");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("renders custom element when render prop is provided", () => {
+    render(<Button render={<a href="/docs" />}>Docs</Button>);
+    const link = screen.getByRole("link", { name: /docs/i });
+    expect(link).toBeInTheDocument();
+    expect(link).toHaveClass("inline-flex");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

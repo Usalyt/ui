@@ -39,6 +39,7 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  render?: React.ComponentPropsWithoutRef<typeof BaseButton>["render"];
   loading?: boolean;
 }
 
@@ -49,6 +50,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       size,
       asChild = false,
+      render,
       loading = false,
       disabled,
       children,
@@ -59,13 +61,58 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const isDisabled = disabled || loading;
 
+    if (asChild && React.isValidElement(children)) {
+      const childElement = children as React.ReactElement<{
+        className?: string;
+        children?: React.ReactNode;
+      }>;
+      return React.cloneElement(childElement, {
+        ...props,
+        ...(childElement.props as Record<string, unknown>),
+        ref,
+        "aria-disabled": isDisabled || undefined,
+        "aria-busy": loading || undefined,
+        className: cn(
+          buttonVariants({ variant, size, className }),
+          childElement.props.className
+        ),
+      } as React.Attributes & Record<string, unknown>);
+    }
+
+    if (render && React.isValidElement(render) && render.type === "a") {
+      const anchorElement = render as React.ReactElement<{
+        className?: string;
+        children?: React.ReactNode;
+      }>;
+      return React.cloneElement(
+        anchorElement,
+        {
+          ...props,
+          ...(anchorElement.props as Record<string, unknown>),
+          ref,
+          "aria-disabled": isDisabled || undefined,
+          "aria-busy": loading || undefined,
+          className: cn(
+            buttonVariants({ variant, size, className }),
+            anchorElement.props.className
+          ),
+        } as React.Attributes & Record<string, unknown>,
+        anchorElement.props.children ?? children
+      );
+    }
+
+    const customRender = render ?? <button />;
+    const isNativeButton =
+      !render || (React.isValidElement(render) && render.type === "button");
+
     return (
       <BaseButton
         ref={ref}
-        type={type}
+        type={isNativeButton ? type : undefined}
+        nativeButton={isNativeButton}
         disabled={isDisabled}
         aria-busy={loading || undefined}
-        render={asChild ? undefined : <button />}
+        render={customRender}
         className={cn(buttonVariants({ variant, size, className }))}
         {...props}
       >

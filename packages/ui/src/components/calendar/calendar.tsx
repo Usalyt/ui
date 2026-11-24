@@ -81,7 +81,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         role="region"
         aria-label="Calendar"
         className={cn(
-          "w-64 p-3 bg-background border border-border rounded-xl text-foreground backdrop-blur-md",
+          "w-72 p-3 bg-background border border-border rounded-lg text-foreground backdrop-blur-md",
           className
         )}
         {...props}
@@ -97,7 +97,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
               size="sm"
               onClick={handlePrevMonth}
               aria-label="Previous month"
-              className="h-7 w-7 p-0 hover:bg-muted"
+              className="h-8 w-8 p-0 hover:bg-muted"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -106,7 +106,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
               size="sm"
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="h-7 w-7 p-0 hover:bg-muted"
+              className="h-8 w-8 p-0 hover:bg-muted"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -126,7 +126,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         <div className="grid grid-cols-7 gap-1 text-center" role="group" aria-label="Calendar days">
           {days.map((date, idx) => {
             if (!date) {
-              return <div key={`empty-${idx}`} className="h-7 w-7" />;
+              return <div key={`empty-${idx}`} className="h-8 w-8" />;
             }
 
             const isSelected = isSameDay(selected, date);
@@ -142,7 +142,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                 aria-pressed={isSelected}
                 aria-disabled={disabled}
                 className={cn(
-                  "h-7 w-7 rounded-md text-xs font-normal transition-colors focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-40 disabled:cursor-not-allowed",
+                  "h-8 w-8 rounded-md text-xs font-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40 disabled:cursor-not-allowed",
                   isSelected
                     ? "bg-primary text-primary-foreground font-semibold shadow-subtle-3"
                     : "hover:bg-accent hover:text-accent-foreground text-foreground"
