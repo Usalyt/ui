@@ -12,6 +12,13 @@ import {
 } from "../lib/install";
 import { printError } from "../lib/output";
 import { UnsafePathError } from "../lib/paths";
+import {
+  detectPackageManager,
+  formatInstallArgs,
+  formatInstallCommand,
+  readInstalledDependencies,
+  type PackageManager,
+} from "../lib/project";
 import { loadRegistry, RegistryLoadError, type Registry } from "../lib/registry";
 
 function normalizePositionals(values: unknown[]): string[] {
@@ -33,17 +40,21 @@ async function confirmInstall(command: string): Promise<boolean> {
   }
 }
 
-function runPnpmAdd(root: string, dependencies: string[]): void {
-  const result = spawnSync("pnpm", ["add", ...dependencies], {
+function runPackageInstall(
+  root: string,
+  pm: PackageManager,
+  dependencies: string[]
+): void {
+  const result = spawnSync(pm, formatInstallArgs(pm, dependencies), {
     cwd: root,
     stdio: "inherit",
   });
   if (result.error) {
-    printError(`could not run pnpm: ${result.error.message}`);
+    printError(`could not run ${pm}: ${result.error.message}`);
     return;
   }
   if (result.status !== 0) {
-    printError(`pnpm add exited with status ${String(result.status)}.`);
+    printError(`${pm} exited with status ${String(result.status)}.`);
   }
 }
 
@@ -75,7 +86,7 @@ export const addCommand = defineCommand({
     },
     install: {
       type: "boolean",
-      description: "Run the printed pnpm add command when consent is confirmed",
+      description: "Install missing npm dependencies using the detected package manager",
     },
   },
   async run({ args }) {
@@ -155,21 +166,40 @@ export const addCommand = defineCommand({
     }
 
     const installedItems = new Set(plan.writes.map((write) => write.item)).size;
-    const dependencyCount = installedItems - targets.length;
+    const requestedInstalled = targets.filter((t) =>
+      plan.writes.some((write) => write.item === t)
+    ).length;
+    const dependencyCount = Math.max(0, installedItems - requestedInstalled);
 
     console.log(
-      `Installed ${installedItems} item(s) (${targets.length} requested, ${dependencyCount} registry dependencies):`
+      `Installed ${installedItems} item(s) (${requestedInstalled} requested, ${dependencyCount} registry dependencies):`
     );
     for (const write of plan.writes) {
       console.log(`  + ${write.relativeDestination}`);
     }
+    if (plan.skipped.length > 0) {
+      console.log(`Skipped ${plan.skipped.length} existing dependency file(s):`);
+      for (const skipped of plan.skipped) {
+        console.log(`  = ${skipped.relativeDestination}`);
+      }
+    }
 
-    if (plan.dependencies.length === 0) {
-      console.log("No npm dependencies required.");
+    const installedPackages = readInstalledDependencies(root);
+    const missingDependencies = plan.dependencies.filter(
+      (dep) => !installedPackages.has(dep)
+    );
+
+    if (missingDependencies.length === 0) {
+      console.log(
+        plan.dependencies.length === 0
+          ? "No npm dependencies required."
+          : "All required npm dependencies are already installed."
+      );
       return;
     }
 
-    const installCommand = `pnpm add ${plan.dependencies.join(" ")}`;
+    const pm = detectPackageManager(root);
+    const installCommand = formatInstallCommand(pm, missingDependencies);
     console.log(`Dependencies: ${installCommand}`);
 
     if (!args.install) {
@@ -182,7 +212,7 @@ export const addCommand = defineCommand({
     if (!args.yes) {
       if (process.stdin.isTTY && process.stdout.isTTY) {
         if (await confirmInstall(installCommand)) {
-          runPnpmAdd(root, plan.dependencies);
+          runPackageInstall(root, pm, missingDependencies);
         } else {
           console.log("Dependencies were not installed.");
         }
@@ -194,6 +224,6 @@ export const addCommand = defineCommand({
       return;
     }
 
-    runPnpmAdd(root, plan.dependencies);
+    runPackageInstall(root, pm, missingDependencies);
   },
 });

@@ -1,5 +1,6 @@
 import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
+import type { TsconfigPathMapping } from "./project";
 
 export class UnsafePathError extends Error {
   readonly destination: string;
@@ -15,15 +16,24 @@ export class UnsafePathError extends Error {
 
 const WINDOWS_ABSOLUTE = /^[A-Za-z]:[\\/]/;
 
-/** Strip the `@/` or `~/` prefix and return the root-relative alias path. */
-export function aliasToRelativePath(alias: string, label: string): string {
+/** Strip the configured prefix (or `@/`/`~/`) and return the root-relative alias path. */
+export function aliasToRelativePath(
+  alias: string,
+  label: string,
+  tsconfigPaths?: TsconfigPathMapping | null
+): string {
   if (typeof alias !== "string" || alias.trim() === "") {
     throw new UnsafePathError(alias, "", `The ${label} alias must be a non-empty string.`);
   }
 
   const original = alias.trim();
   let value = original;
-  if (value.startsWith("@/") || value.startsWith("~/")) {
+  let matchedPrefix: string | null = null;
+  if (tsconfigPaths && value.startsWith(tsconfigPaths.prefix)) {
+    matchedPrefix = tsconfigPaths.prefix;
+    value = value.slice(tsconfigPaths.prefix.length);
+  } else if (value.startsWith("@/") || value.startsWith("~/")) {
+    matchedPrefix = value.slice(0, 2);
     value = value.slice(2);
   }
 
@@ -40,6 +50,17 @@ export function aliasToRelativePath(alias: string, label: string): string {
       value,
       `The ${label} alias "${original}" is absolute. Aliases must resolve inside the consumer root.`
     );
+  }
+
+  if (
+    matchedPrefix &&
+    tsconfigPaths &&
+    matchedPrefix === tsconfigPaths.prefix &&
+    tsconfigPaths.targetDir !== "" &&
+    value !== tsconfigPaths.targetDir &&
+    !value.startsWith(`${tsconfigPaths.targetDir}/`)
+  ) {
+    value = path.posix.join(tsconfigPaths.targetDir, value);
   }
 
   return value === "" ? "." : value;
@@ -91,8 +112,13 @@ export function assertWithinRoot(root: string, destination: string, label: strin
 }
 
 /** Resolve a configured alias against the consumer root and enforce containment. */
-export function resolveAliasWithinRoot(root: string, alias: string, label: string): string {
-  const relative = aliasToRelativePath(alias, label);
+export function resolveAliasWithinRoot(
+  root: string,
+  alias: string,
+  label: string,
+  tsconfigPaths?: TsconfigPathMapping | null
+): string {
+  const relative = aliasToRelativePath(alias, label, tsconfigPaths);
   const destination = path.resolve(root, relative);
   assertWithinRoot(root, destination, label);
   return destination;

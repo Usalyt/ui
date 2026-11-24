@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { defineCommand, runMain } from "citty";
 import { addCommand } from "./commands/add";
+import { diffCommand } from "./commands/diff";
 import { initCommand } from "./commands/init";
 import { listCommand } from "./commands/list";
 
@@ -13,6 +14,7 @@ const main = defineCommand({
   subCommands: {
     init: initCommand,
     add: addCommand,
+    diff: diffCommand,
     list: listCommand,
   },
 });

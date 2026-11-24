@@ -37,11 +37,15 @@ Both commands resolve the packaged registry through the installed
 ### `usalyt init`
 
 Creates `usalyt.json` in the current directory with component and utility
-aliases.
+aliases, writes `usalyt-theme.css` next to the detected Tailwind CSS entry, and
+adds `@import "./usalyt-theme.css";` so copied components have working design
+tokens without installing `@usalyt/ui`. When `tsconfig.json` defines wildcard
+path aliases (such as `"@/*": ["./src/*"]`), `init` aligns aliases to match.
 
 ```bash
-usalyt init           # prompt for aliases when the terminal is interactive
-usalyt init --yes     # accept the default aliases without prompting
+usalyt init             # prompt for aliases and CSS entry when interactive
+usalyt init --yes       # accept detected defaults without prompting
+usalyt init --no-theme  # create usalyt.json without writing theme CSS
 usalyt init --overwrite
 ```
 
@@ -85,9 +89,19 @@ Flags:
 | Flag              | Behavior                                                                 |
 | ----------------- | ------------------------------------------------------------------------ |
 | `--all`, `-a`     | Install every registry item.                                              |
-| `--overwrite`, `-o` | Replace existing destination files. Without it, any conflict aborts the whole command before writing. |
-| `--install`       | Run the printed `pnpm add ...` command after confirming consent.          |
+| `--overwrite`, `-o` | Replace existing destination files. Without it, existing transitive dependencies are skipped while conflicts on directly requested items abort before writing. |
+| `--install`       | Install missing npm dependencies using the detected package manager (`pnpm`, `npm`, `yarn`, or `bun`) after confirming consent. |
 | `--yes`, `-y`     | Confirm dependency installation without an interactive prompt.            |
+
+### `usalyt diff`
+
+Compares locally installed components against the packaged registry (including
+import rewriting and `rsc` settings) without overwriting local edits.
+
+```bash
+usalyt diff           # check all installed registry files
+usalyt diff button    # check a specific component
+```
 
 For every planned file the CLI:
 

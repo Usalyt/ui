@@ -1,4 +1,5 @@
 import path from "node:path";
+import type { TsconfigPathMapping } from "./project";
 
 const IMPORT_PATTERN = /(\bfrom\s*|\bimport\s*)(["'])([^"'\n]+)\2/g;
 
@@ -51,7 +52,29 @@ function pathPosixDirname(value: string): string {
   return index === -1 ? "" : value.slice(0, index);
 }
 
-function toImportSpecifier(fromFile: string, toFile: string): string {
+function toImportSpecifier(
+  fromFile: string,
+  toFile: string,
+  root?: string,
+  tsconfigPaths?: TsconfigPathMapping | null
+): string {
+  if (root && tsconfigPaths) {
+    const relToRoot = path.relative(root, toFile).split(path.sep).join("/");
+    const baseDir = tsconfigPaths.targetDir;
+    const withinTarget =
+      baseDir === ""
+        ? !relToRoot.startsWith("..")
+        : relToRoot.startsWith(`${baseDir}/`);
+
+    if (withinTarget) {
+      const subPath = baseDir === "" ? relToRoot : relToRoot.slice(baseDir.length + 1);
+      const stripped = subPath
+        .replace(/\.(tsx?|jsx?|mts?|cts?|mjs?|cjs?)$/, "")
+        .replace(/\/index$/, "");
+      return `${tsconfigPaths.prefix}${stripped}`;
+    }
+  }
+
   const relative = path.relative(path.dirname(fromFile), toFile).split(path.sep).join("/");
   let specifier = relative.replace(/\.(tsx?|jsx?|mts?|cts?|mjs?|cjs?)$/, "");
   specifier = specifier.replace(/\/index$/, "");
@@ -63,16 +86,19 @@ function toImportSpecifier(fromFile: string, toFile: string): string {
 
 /**
  * Rewrite registry-internal relative imports so references between installed
- * files keep resolving at their configured destinations. Bare package imports
- * are left untouched.
+ * files keep resolving at their configured destinations. Uses the consumer's
+ * tsconfig path alias when available, falling back to relative paths. Bare
+ * package imports are left untouched.
  */
 export function rewriteRelativeImports(options: {
   content: string;
   sourcePath: string;
   destPath: string;
   sourceToDest: ReadonlyMap<string, string>;
+  root?: string;
+  tsconfigPaths?: TsconfigPathMapping | null;
 }): string {
-  const { content, sourcePath, destPath, sourceToDest } = options;
+  const { content, sourcePath, destPath, sourceToDest, root, tsconfigPaths } = options;
   const knownSources = new Set(sourceToDest.keys());
 
   return content.replace(
@@ -86,7 +112,7 @@ export function rewriteRelativeImports(options: {
       if (!targetDest || targetDest === destPath) {
         return match;
       }
-      return `${prefix}${quote}${toImportSpecifier(destPath, targetDest)}${quote}`;
+      return `${prefix}${quote}${toImportSpecifier(destPath, targetDest, root, tsconfigPaths)}${quote}`;
     }
   );
 }

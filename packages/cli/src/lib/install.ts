@@ -3,6 +3,7 @@ import path from "node:path";
 import type { UsalytConfig } from "./config";
 import { rewriteRelativeImports } from "./imports";
 import { assertWithinRoot, isWithinRoot, resolveAliasWithinRoot, UnsafePathError } from "./paths";
+import { detectTsconfigPathMapping, type TsconfigPathMapping } from "./project";
 import type { Registry, RegistryItem } from "./registry";
 
 export class UnknownItemsError extends Error {
@@ -31,6 +32,7 @@ export interface PlannedWrite {
 
 export interface InstallPlan {
   writes: PlannedWrite[];
+  skipped: PlannedWrite[];
   dependencies: string[];
   conflicts: string[];
 }
@@ -38,6 +40,7 @@ export interface InstallPlan {
 const SAFE_ITEM_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SAFE_FILE_BASENAME = /^[A-Za-z0-9._-]+$/;
 const REWRITE_EXTENSIONS = /\.(tsx?|jsx?|mts?|cts?)$/;
+const USE_CLIENT_DIRECTIVE = /^\s*["']use client["'];?\r?\n\r?\n?/;
 
 function collectRegistryDependencies(
   targets: string[],
@@ -75,10 +78,35 @@ function extensionOf(alias: string): string {
   return path.extname(alias);
 }
 
+function transformSourceContent(options: {
+  content: string;
+  sourcePath: string;
+  destPath: string;
+  sourceToDest: ReadonlyMap<string, string>;
+  root: string;
+  rsc: boolean;
+  tsconfigPaths: TsconfigPathMapping | null;
+}): string {
+  let result = rewriteRelativeImports({
+    content: options.content,
+    sourcePath: options.sourcePath,
+    destPath: options.destPath,
+    sourceToDest: options.sourceToDest,
+    root: options.root,
+    tsconfigPaths: options.tsconfigPaths,
+  });
+  if (!options.rsc) {
+    result = result.replace(USE_CLIENT_DIRECTIVE, "");
+  }
+  return result;
+}
+
 /**
  * Build every destination and its rewritten content before touching the
  * filesystem. Unknown items, unsafe destinations, directory collisions, and
- * conflicts are all detected here so a rejected request writes nothing.
+ * conflicts on explicitly requested items are detected before any write.
+ * Existing transitive registry dependencies are skipped rather than failing
+ * subsequent installs.
  */
 export function buildInstallPlan(options: {
   registry: Registry;
@@ -86,8 +114,14 @@ export function buildInstallPlan(options: {
   root: string;
   targets: string[];
   overwrite: boolean;
+  tsconfigPaths?: TsconfigPathMapping | null;
 }): InstallPlan {
   const { registry, config, root, targets, overwrite } = options;
+  const tsconfigPaths =
+    options.tsconfigPaths !== undefined
+      ? options.tsconfigPaths
+      : detectTsconfigPathMapping(root);
+  const requestedSet = new Set(targets);
   const itemsByName = new Map(registry.items.map((item) => [item.name, item]));
   const unknown = targets.filter((target) => !itemsByName.has(target));
   if (unknown.length > 0) {
@@ -95,18 +129,34 @@ export function buildInstallPlan(options: {
   }
 
   const plannedNames = collectRegistryDependencies(targets, itemsByName);
-  const componentsDir = resolveAliasWithinRoot(root, config.aliases.components, "components");
+  const componentsDir = resolveAliasWithinRoot(
+    root,
+    config.aliases.components,
+    "components",
+    tsconfigPaths
+  );
+  const blocksDir = config.aliases.blocks
+    ? resolveAliasWithinRoot(root, config.aliases.blocks, "blocks", tsconfigPaths)
+    : componentsDir;
 
   const utilsAlias = config.aliases.utils;
-  let utilsDestination = resolveAliasWithinRoot(root, utilsAlias, "utils");
+  let utilsDestination = resolveAliasWithinRoot(root, utilsAlias, "utils", tsconfigPaths);
   const utilsExtension = extensionOf(utilsAlias);
   if (utilsExtension === "") {
     utilsDestination = `${utilsDestination}.ts`;
     assertWithinRoot(root, utilsDestination, "utils");
   }
 
+  const cssEntryRelative = (config.tailwind?.css || "src/styles/globals.css")
+    .replace(/\\/g, "/")
+    .replace(/^\.?\//, "");
+  const themeDestination = path.join(
+    path.dirname(path.resolve(root, cssEntryRelative)),
+    "usalyt-theme.css"
+  );
+
   const sourceToDest = new Map<string, string>();
-  const destinationOwner = new Map<string, string>();
+  const destinationOwner = new Map<string, { sourcePath: string; itemName: string }>();
 
   for (const name of plannedNames) {
     const item = itemsByName.get(name)!;
@@ -132,6 +182,10 @@ export function buildInstallPlan(options: {
           );
         }
         destination = utilsDestination;
+      } else if (file.path.startsWith("styles/")) {
+        destination = themeDestination;
+      } else if (item.type === "registry:block") {
+        destination = path.join(blocksDir, item.name, baseName);
       } else {
         destination = path.join(componentsDir, item.name, baseName);
       }
@@ -139,18 +193,20 @@ export function buildInstallPlan(options: {
       assertWithinRoot(root, destination, `"${item.name}"`);
 
       const owner = destinationOwner.get(destination);
-      if (owner !== undefined && owner !== file.path) {
+      if (owner !== undefined && owner.sourcePath !== file.path) {
         throw new UnsupportedItemError(
-          `Registry files "${owner}" and "${file.path}" resolve to the same destination: ${destination}`
+          `Registry files "${owner.sourcePath}" and "${file.path}" resolve to the same destination: ${destination}`
         );
       }
-      destinationOwner.set(destination, file.path);
+      destinationOwner.set(destination, { sourcePath: file.path, itemName: item.name });
       sourceToDest.set(file.path, destination);
     }
   }
 
   const conflicts: string[] = [];
-  for (const destination of destinationOwner.keys()) {
+  const skippedDestinations = new Set<string>();
+
+  for (const [destination, owner] of destinationOwner.entries()) {
     let entry;
     try {
       entry = lstatSync(destination);
@@ -170,7 +226,7 @@ export function buildInstallPlan(options: {
       const realRoot = realpathSync(root);
       if (!isWithinRoot(realRoot, realDestination)) {
         throw new UnsafePathError(
-          destinationOwner.get(destination) ?? "destination",
+          owner.sourcePath,
           destination,
           `The destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`
         );
@@ -183,29 +239,44 @@ export function buildInstallPlan(options: {
       );
     }
     if (!overwrite) {
-      conflicts.push(relativeDisplayPath(root, destination));
+      if (requestedSet.has(owner.itemName)) {
+        conflicts.push(relativeDisplayPath(root, destination));
+      } else {
+        skippedDestinations.add(destination);
+      }
     }
   }
 
+  const rsc = config.rsc !== false;
   const writes: PlannedWrite[] = [];
+  const skipped: PlannedWrite[] = [];
+
   for (const name of plannedNames) {
     const item = itemsByName.get(name)!;
     for (const file of item.files) {
       const destination = sourceToDest.get(file.path)!;
       const content = REWRITE_EXTENSIONS.test(file.path)
-        ? rewriteRelativeImports({
+        ? transformSourceContent({
             content: file.content,
             sourcePath: file.path,
             destPath: destination,
             sourceToDest,
+            root,
+            rsc,
+            tsconfigPaths,
           })
         : file.content;
-      writes.push({
+      const planned: PlannedWrite = {
         item: item.name,
         destination,
         relativeDestination: relativeDisplayPath(root, destination),
         content,
-      });
+      };
+      if (skippedDestinations.has(destination)) {
+        skipped.push(planned);
+      } else {
+        writes.push(planned);
+      }
     }
   }
 
@@ -219,6 +290,7 @@ export function buildInstallPlan(options: {
 
   return {
     writes,
+    skipped,
     dependencies: [...dependencies].sort(),
     conflicts: conflicts.sort(),
   };

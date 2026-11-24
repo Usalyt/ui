@@ -14,6 +14,7 @@ export interface UsalytConfig {
   };
   aliases: {
     components: string;
+    blocks?: string;
     utils: string;
   };
 }
@@ -101,6 +102,9 @@ export function readConfig(root: string): UsalytConfig | null {
       : defaults.tailwind,
     aliases: {
       components: requireAlias(parsed.aliases, "components"),
+      ...(typeof parsed.aliases.blocks === "string" && parsed.aliases.blocks.trim() !== ""
+        ? { blocks: parsed.aliases.blocks }
+        : {}),
       utils: requireAlias(parsed.aliases, "utils"),
     },
   };

@@ -9,16 +9,38 @@ import {
   type UsalytConfig,
 } from "../lib/config";
 import { printError } from "../lib/output";
+import { UnsafePathError } from "../lib/paths";
+import {
+  detectCssEntry,
+  detectTsconfigPathMapping,
+  injectThemeStylesheet,
+  type TsconfigPathMapping,
+} from "../lib/project";
+import { loadRegistry } from "../lib/registry";
 
-function aliasFromPath(value: string, stripExtension = false): string {
+function aliasFromPath(
+  value: string,
+  stripExtension = false,
+  tsconfigPaths?: TsconfigPathMapping | null
+): string {
   const normalized = value.trim().replace(/\\/g, "/").replace(/^\.?\//, "");
   const withoutExtension = stripExtension
     ? normalized.replace(/\.(tsx?|jsx?)$/, "")
     : normalized;
-  return `@/${withoutExtension}`;
+  if (tsconfigPaths && tsconfigPaths.targetDir !== "") {
+    if (withoutExtension.startsWith(`${tsconfigPaths.targetDir}/`)) {
+      return `${tsconfigPaths.prefix}${withoutExtension.slice(tsconfigPaths.targetDir.length + 1)}`;
+    }
+  }
+  const prefix = tsconfigPaths?.prefix ?? "@/";
+  return `${prefix}${withoutExtension}`;
 }
 
-async function promptForConfig(defaults: UsalytConfig): Promise<UsalytConfig> {
+async function promptForConfig(
+  defaults: UsalytConfig,
+  detectedCss: string,
+  tsconfigPaths: TsconfigPathMapping | null
+): Promise<UsalytConfig> {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const defaultComponents = defaults.aliases.components.replace(/^@\//, "");
@@ -30,15 +52,23 @@ async function promptForConfig(defaults: UsalytConfig): Promise<UsalytConfig> {
     const utilsAnswer = await rl.question(
       `Utils file (relative to the project root) [${defaultUtils}]: `
     );
+    const cssAnswer = await rl.question(
+      `Global Tailwind CSS file (relative to the project root) [${detectedCss}]: `
+    );
 
     const componentsPath = componentsAnswer.trim() || defaultComponents;
     const utilsPath = utilsAnswer.trim() || defaultUtils;
+    const cssPath = cssAnswer.trim() || detectedCss;
 
     return {
       ...defaults,
+      tailwind: {
+        ...defaults.tailwind,
+        css: cssPath,
+      },
       aliases: {
-        components: aliasFromPath(componentsPath),
-        utils: aliasFromPath(utilsPath, true),
+        components: aliasFromPath(componentsPath, false, tsconfigPaths),
+        utils: aliasFromPath(utilsPath, true, tsconfigPaths),
       },
     };
   } finally {
@@ -49,18 +79,22 @@ async function promptForConfig(defaults: UsalytConfig): Promise<UsalytConfig> {
 export const initCommand = defineCommand({
   meta: {
     name: "init",
-    description: "Create usalyt.json with the component and utility aliases",
+    description: "Create usalyt.json and set up the Usalyt Tailwind v4 theme tokens",
   },
   args: {
     yes: {
       type: "boolean",
-      description: "Use the default aliases without prompting",
+      description: "Use detected defaults without prompting",
       alias: "y",
     },
     overwrite: {
       type: "boolean",
-      description: "Replace an existing usalyt.json",
+      description: "Replace an existing usalyt.json and theme stylesheet",
       alias: "o",
+    },
+    "no-theme": {
+      type: "boolean",
+      description: "Skip writing usalyt-theme.css and updating the Tailwind CSS entry",
     },
   },
   async run({ args }) {
@@ -86,9 +120,28 @@ export const initCommand = defineCommand({
     }
 
     const defaults = defaultConfig();
+    const detectedCss = detectCssEntry(root);
+    const tsconfigPaths = detectTsconfigPathMapping(root);
     const interactive =
       !args.yes && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
-    const config = interactive ? await promptForConfig(defaults) : defaults;
+
+    const baseConfig: UsalytConfig = {
+      ...defaults,
+      tailwind: {
+        ...defaults.tailwind,
+        css: detectedCss,
+      },
+      aliases: tsconfigPaths
+        ? {
+            components: aliasFromPath("src/components/ui", false, tsconfigPaths),
+            utils: aliasFromPath("src/lib/utils", true, tsconfigPaths),
+          }
+        : defaults.aliases,
+    };
+
+    const config = interactive
+      ? await promptForConfig(defaults, detectedCss, tsconfigPaths)
+      : baseConfig;
 
     try {
       writeFileSync(configPath, serializeConfig(config), "utf8");
@@ -99,5 +152,36 @@ export const initCommand = defineCommand({
     console.log(`Created ${CONFIG_FILE} at ${configPath}`);
     console.log(`  components: ${config.aliases.components}`);
     console.log(`  utils: ${config.aliases.utils}`);
+    if (config.tailwind?.css) {
+      console.log(`  css: ${config.tailwind.css}`);
+    }
+
+    if (args["no-theme"]) {
+      return;
+    }
+
+    try {
+      const { registry } = loadRegistry();
+      const themeItem = registry.items.find((item) => item.name === "theme");
+      const themeContent = themeItem?.files[0]?.content;
+      if (themeContent && config.tailwind?.css) {
+        const result = injectThemeStylesheet({
+          root,
+          cssEntryRelative: config.tailwind.css,
+          themeCss: themeContent,
+          overwriteTheme: Boolean(args.overwrite),
+        });
+        console.log(`  theme: ${result.themeFile}`);
+        if (result.cssUpdated) {
+          console.log(`  updated: ${result.cssEntry}`);
+        }
+      }
+    } catch (error) {
+      if (error instanceof UnsafePathError) {
+        printError(error.message);
+        return;
+      }
+      printError(`could not set up theme stylesheet: ${(error as Error).message}`);
+    }
   },
 });

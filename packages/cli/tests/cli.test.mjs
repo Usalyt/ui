@@ -270,3 +270,101 @@ test("the built executable works from an isolated consumer with no sibling regis
   assert.equal(add.status, 0, `${add.stdout}\n${add.stderr}`);
   assert.ok(fs.existsSync(path.join(consumer, "src", "components", "ui", "button", "button.tsx")));
 });
+
+test("init writes usalyt-theme.css and imports it in the consumer Tailwind CSS entry", () => {
+  const { consumer } = makeConsumer("init-theme");
+  const cssPath = path.join(consumer, "src", "index.css");
+  fs.mkdirSync(path.dirname(cssPath), { recursive: true });
+  fs.writeFileSync(cssPath, '@import "tailwindcss";\n');
+
+  const init = runInit(consumer);
+  assert.match(init.stdout, /usalyt-theme\.css/);
+
+  const themePath = path.join(consumer, "src", "usalyt-theme.css");
+  assert.ok(fs.existsSync(themePath), "usalyt-theme.css was not written");
+  assert.match(fs.readFileSync(themePath, "utf8"), /--color-primary/);
+  assert.match(fs.readFileSync(cssPath, "utf8"), /@import "\.\/usalyt-theme\.css";/);
+});
+
+test("add skips already-installed transitive registry dependencies without overwriting user edits", () => {
+  const { consumer } = makeConsumer("skip-transitive");
+  runInit(consumer);
+
+  const first = runCli(["add", "button"], { cwd: consumer });
+  assert.equal(first.status, 0, `${first.stdout}\n${first.stderr}`);
+
+  const buttonPath = path.join(consumer, "src", "components", "ui", "button", "button.tsx");
+  const utilsPath = path.join(consumer, "src", "lib", "utils.ts");
+  fs.appendFileSync(buttonPath, "// custom user tweak\n");
+  fs.appendFileSync(utilsPath, "// custom utils tweak\n");
+  const buttonHash = sha256(buttonPath);
+  const utilsHash = sha256(utilsPath);
+
+  const second = runCli(["add", "auth-form", "--yes"], { cwd: consumer });
+  assert.equal(second.status, 0, `${second.stdout}\n${second.stderr}`);
+  assert.match(second.stdout, /Skipped/i);
+  assert.ok(
+    fs.existsSync(path.join(consumer, "src", "components", "ui", "auth-form", "auth-form.tsx"))
+  );
+  assert.equal(sha256(buttonPath), buttonHash, "existing transitive button was modified");
+  assert.equal(sha256(utilsPath), utilsHash, "existing transitive utils was modified");
+});
+
+test("add detects package manager, filters installed npm deps, uses tsconfig path aliases, and respects rsc: false", () => {
+  const { consumer } = makeConsumer("tsconfig-pm");
+  fs.writeFileSync(path.join(consumer, "package-lock.json"), "{}\n");
+  fs.writeFileSync(
+    path.join(consumer, "package.json"),
+    JSON.stringify({
+      name: "demo",
+      dependencies: { clsx: "^2.1.1", "tailwind-merge": "^3.0.2" },
+    })
+  );
+  fs.writeFileSync(
+    path.join(consumer, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        baseUrl: ".",
+        paths: { "@/*": ["./src/*"] },
+      },
+    })
+  );
+
+  runInit(consumer);
+  const configPath = path.join(consumer, "usalyt.json");
+  const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  assert.equal(config.aliases.components, "@/components/ui");
+  assert.equal(config.aliases.utils, "@/lib/utils");
+  config.rsc = false;
+  fs.writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`);
+
+  const add = runCli(["add", "auth-form"], { cwd: consumer });
+  assert.equal(add.status, 0, `${add.stdout}\n${add.stderr}`);
+  assert.match(add.stdout, /npm install /);
+  assert.doesNotMatch(add.stdout, /\bclsx\b/);
+  assert.doesNotMatch(add.stdout, /\btailwind-merge\b/);
+
+  const authFormPath = path.join(consumer, "src", "components", "ui", "auth-form", "auth-form.tsx");
+  const authForm = fs.readFileSync(authFormPath, "utf8");
+  assert.doesNotMatch(authForm, /^"use client";/);
+  assert.match(authForm, /from "@\/components\/ui\/button"/);
+  assert.match(authForm, /from "@\/lib\/utils"/);
+});
+
+test("diff reports up-to-date and modified local components", () => {
+  const { consumer } = makeConsumer("diff");
+  runInit(consumer);
+  runCli(["add", "button"], { cwd: consumer });
+
+  const clean = runCli(["diff", "button"], { cwd: consumer });
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.match(clean.stdout, /up to date/i);
+
+  const buttonPath = path.join(consumer, "src", "components", "ui", "button", "button.tsx");
+  fs.appendFileSync(buttonPath, "// local tweak\n");
+
+  const dirty = runCli(["diff", "button"], { cwd: consumer });
+  assert.equal(dirty.status, 0, dirty.stderr);
+  assert.match(dirty.stdout, /modified/i);
+  assert.match(dirty.stdout, /local tweak/);
+});
