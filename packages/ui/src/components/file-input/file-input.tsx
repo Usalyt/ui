@@ -42,7 +42,7 @@ const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>(
         <label
           data-focused={focused ? "true" : undefined}
           className={cn(
-            "relative flex min-h-[120px] w-full cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-4 text-center transition-colors hover:border-primary/50 hover:bg-accent/50",
+            "relative flex min-h-[120px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-border bg-background p-4 text-center transition-colors hover:border-primary/50 hover:bg-accent/50",
             "data-[focused=true]:border-ring data-[focused=true]:ring-2 data-[focused=true]:ring-ring",
             disabled && "cursor-not-allowed opacity-50 hover:border-border hover:bg-background",
             error && "border-destructive hover:border-destructive",

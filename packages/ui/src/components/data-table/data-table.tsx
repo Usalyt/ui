@@ -140,7 +140,7 @@ export function DataTable<TData, TValue>({
       </div>
 
       {/* Table grid */}
-      <div className="rounded-xl border border-border bg-background overflow-x-auto">
+      <div className="rounded-lg border border-border bg-background overflow-x-auto">
         <table className="w-full text-left text-xs text-foreground border-collapse">
           <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase tracking-wider">
             {table.getHeaderGroups().map((headerGroup) => (

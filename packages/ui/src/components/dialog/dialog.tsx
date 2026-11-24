@@ -25,12 +25,15 @@ DialogBackdrop.displayName = "DialogBackdrop";
 
 export const DialogContent = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseDialog.Popup>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof BaseDialog.Popup> & {
+    closeLabel?: string;
+  }
+>(({ className, children, closeLabel = "Close", ...props }, ref) => (
   <DialogPortal>
     <DialogBackdrop />
     <BaseDialog.Popup
       ref={ref}
+      data-slot="dialog-content"
       className={cn(
         "fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover text-popover-foreground p-6 shadow-(--shadow-xl) data-open:animate-overlay-in data-closed:animate-overlay-out",
         className
@@ -38,9 +41,9 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <BaseDialog.Close aria-label="Close" className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground opacity-80 ring-offset-background transition-[opacity,transform,color] duration-150 hover:opacity-100 hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
+      <BaseDialog.Close aria-label={closeLabel} className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground opacity-80 ring-offset-background transition-[opacity,transform,color] duration-150 hover:opacity-100 hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
         <X className="h-4 w-4" />
-        <span className="sr-only">Close</span>
+        <span className="sr-only">{closeLabel}</span>
       </BaseDialog.Close>
     </BaseDialog.Popup>
   </DialogPortal>

@@ -42,7 +42,7 @@ export const toastVariants = cva(
         success:
           "border-pulse-green/40 bg-pulse-green/10 text-pulse-green-foreground",
         warning:
-          "border-signal-teal/40 bg-signal-teal/10 text-signal-teal-foreground",
+          "border-amber-signal/40 bg-amber-signal/10 text-amber-signal-foreground",
         info: "border-iris-violet/40 bg-iris-violet/10 text-iris-violet-foreground",
       },
     },
@@ -115,10 +115,13 @@ export const ToastAction = BaseToast.Action;
 
 export const ToastClose = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof BaseToast.Close>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof BaseToast.Close> & {
+    closeLabel?: string;
+  }
+>(({ className, closeLabel = "Close", ...props }, ref) => (
   <BaseToast.Close
     ref={ref}
+    data-slot="toast-close"
     aria-hidden={false}
     className={cn(
       "absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-foreground/50 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -127,7 +130,7 @@ export const ToastClose = React.forwardRef<
     {...props}
   >
     <X className="h-4 w-4" aria-hidden="true" />
-    <span className="sr-only">Close</span>
+    <span className="sr-only">{closeLabel}</span>
   </BaseToast.Close>
 ));
 ToastClose.displayName = "ToastClose";

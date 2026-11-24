@@ -10,6 +10,7 @@ export const TabsList = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseTabs.List
     ref={ref}
+    data-slot="tabs-list"
     className={cn(
       // Single underline idiom: one hairline rail the triggers sit on.
       "flex flex-wrap items-center gap-1 border-b border-border",
@@ -26,6 +27,7 @@ export const TabsTrigger = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseTabs.Tab
     ref={ref}
+    data-slot="tabs-trigger"
     className={cn(
       // The selected idiom is only the 2px primary underline hanging over the
       // list rail (-mb-px); no pill fill, no shadow. The trigger carries a
@@ -45,6 +47,7 @@ export const TabsContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseTabs.Panel
     ref={ref}
+    data-slot="tabs-content"
     className={cn(
       "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
       className

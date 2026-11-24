@@ -43,6 +43,7 @@
   --color-bone: #e5e5e6;
   --color-paper: #ffffff;
   --color-acid-lime: #e4f222;
+  --color-amber-signal: #e5a00d;
   --color-pulse-green: #27a644;
   --color-coral-red: #eb5757;
   --color-signal-teal: #02b8cc;
@@ -56,6 +57,7 @@
    * floor on 10% tints); light-theme overrides mix the hue toward void.
    * Values calibrated by WCAG calculation in
    * packages/ui/src/test/palette-contract.test.ts. */
+  --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 85%, var(--color-paper));
   --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 94%, var(--color-paper));
   --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 89%, var(--color-paper));
   --color-signal-teal-foreground: var(--color-signal-teal);
@@ -256,6 +258,7 @@
     /* Light-theme chromatic inks: the hue mixed toward void so text holds
      * >= 4.5:1 on tinted surfaces (verified by calculation, see
      * src/test/palette-contract.test.ts). */
+    --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 46%, var(--color-void));
     --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 57%, var(--color-void));
     --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 60%, var(--color-void));
     --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 50%, var(--color-void));

@@ -41,6 +41,7 @@ export interface ButtonProps
   asChild?: boolean;
   render?: React.ComponentPropsWithoutRef<typeof BaseButton>["render"];
   loading?: boolean;
+  loadingLabel?: string;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -52,6 +53,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       asChild = false,
       render,
       loading = false,
+      loadingLabel = "Loading...",
       disabled,
       children,
       type = "button",
@@ -108,6 +110,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <BaseButton
         ref={ref}
+        data-slot="button"
         type={isNativeButton ? type : undefined}
         nativeButton={isNativeButton}
         disabled={isDisabled}
@@ -123,7 +126,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               className="h-4 w-4 animate-spin shrink-0"
               aria-hidden="true"
             />
-            <span className="sr-only">Loading...</span>
+            <span className="sr-only">{loadingLabel}</span>
             {children}
           </>
         ) : (

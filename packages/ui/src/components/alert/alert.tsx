@@ -2,13 +2,12 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
-// Variant palette (DESIGN.md chromatics): success = pulse-green,
-// destructive = coral-red, warning = signal-teal — signal-teal is the
-// palette's non-danger attention hue (no amber exists in DESIGN.md).
+// Variant palette: success = pulse-green, destructive = coral-red,
+// warning = amber-signal, info = signal-teal.
 // Ink pairs are theme-calibrated tokens: every text/icon pair holds
 // >= 4.5:1 in BOTH themes (see src/test/palette-contract.test.ts).
 export const alertVariants = cva(
-  "relative w-full rounded-xl border p-4 backdrop-blur-md transition-[border-color,background-color,color] duration-200 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
+  "relative w-full rounded-lg border p-4 backdrop-blur-md transition-[border-color,background-color,color] duration-200 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
   {
     variants: {
       variant: {
@@ -19,6 +18,8 @@ export const alertVariants = cva(
         success:
           "border-pulse-green/40 bg-pulse-green/10 text-pulse-green-foreground [&>svg]:text-pulse-green-foreground",
         warning:
+          "border-amber-signal/40 bg-amber-signal/10 text-amber-signal-foreground [&>svg]:text-amber-signal-foreground",
+        info:
           "border-signal-teal/40 bg-signal-teal/10 text-signal-teal-foreground [&>svg]:text-signal-teal-foreground",
       }
     },
@@ -34,6 +35,7 @@ const Alert = React.forwardRef<
 >(({ className, variant, ...props }, ref) => (
   <div
     ref={ref}
+    data-slot="alert"
     role="alert"
     className={cn(alertVariants({ variant }), className)}
     {...props}
@@ -42,11 +44,12 @@ const Alert = React.forwardRef<
 Alert.displayName = "Alert";
 
 const AlertTitle = React.forwardRef<
-  HTMLParagraphElement,
+  HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, ...props }, ref) => (
-  <p
+  <h5
     ref={ref}
+    data-slot="alert-title"
     className={cn("mb-1 font-semibold leading-none tracking-tight text-balance", className)}
     {...props}
   />
@@ -54,11 +57,12 @@ const AlertTitle = React.forwardRef<
 AlertTitle.displayName = "AlertTitle";
 
 const AlertDescription = React.forwardRef<
-  HTMLParagraphElement,
-  React.HTMLAttributes<HTMLParagraphElement>
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
+    data-slot="alert-description"
     className={cn("text-xs leading-relaxed opacity-90 text-pretty", className)}
     {...props}
   />

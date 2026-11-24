@@ -60,6 +60,20 @@ describe("Alert Component", () => {
     );
 
     const alert = screen.getByRole("alert");
+    expect(alert).toHaveClass("border-amber-signal/40");
+    expect(alert).toHaveClass("bg-amber-signal/10");
+  });
+
+  it("renders info variant with proper semantic styling", () => {
+    render(
+      <Alert variant="info">
+        <Info className="h-4 w-4" />
+        <AlertTitle>Info</AlertTitle>
+        <AlertDescription>Additional details available.</AlertDescription>
+      </Alert>
+    );
+
+    const alert = screen.getByRole("alert");
     expect(alert).toHaveClass("border-signal-teal/40");
     expect(alert).toHaveClass("bg-signal-teal/10");
   });
@@ -86,7 +100,7 @@ describe("Alert Component", () => {
     const alert = screen.getByRole("alert");
     expect(alert).toHaveClass("my-custom-class");
     expect(alert).toHaveClass("shadow-lg");
-    expect(alert).toHaveClass("rounded-xl");
+    expect(alert).toHaveClass("rounded-lg");
   });
 
   it("renders inline action elements seamlessly inside alert", () => {

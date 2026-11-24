@@ -27,7 +27,7 @@ export const indicatorVariants = cva(
         default: "bg-primary",
         neutral: "bg-muted-foreground",
         success: "bg-pulse-green-foreground",
-        warning: "bg-signal-teal-foreground",
+        warning: "bg-amber-signal-foreground",
         destructive: "bg-destructive",
       },
     },
@@ -48,12 +48,14 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
   ({ className, value = 0, size, variant = "default", ...props }, ref) => (
     <BaseProgress.Root
       ref={ref}
+      data-slot="progress"
       value={value}
       className={cn(progressVariants({ size }), className)}
       {...props}
     >
       <BaseProgress.Track className="h-full w-full">
         <BaseProgress.Indicator
+          data-slot="progress-indicator"
           className={cn(indicatorVariants({ variant }))}
           style={{ transform: `translateX(-${100 - Math.min(100, Math.max(0, value))})%` }}
         />

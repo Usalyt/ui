@@ -13,8 +13,9 @@ export const DrawerBackdrop = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDrawer.Backdrop
     ref={ref}
+    data-slot="drawer-backdrop"
     className={cn(
-      "fixed inset-0 z-50 bg-black/80 data-open:animate-fade-in data-closed:animate-fade-out",
+      "fixed inset-0 z-50 bg-void/80 backdrop-blur-md data-open:animate-fade-in data-closed:animate-fade-out",
       className
     )}
     {...props}
@@ -33,6 +34,7 @@ export const DrawerContent = React.forwardRef<
     <BaseDrawer.Viewport>
       <BaseDrawer.Popup
         ref={ref}
+        data-slot="drawer-content"
         className={cn(
           "fixed z-50 gap-4 overflow-y-auto overscroll-contain bg-background p-6 shadow-(--shadow-xl) transition-[translate] duration-enter ease-out-expo data-closed:duration-exit",
           side === "top" && "inset-x-0 top-0 max-h-[calc(100dvh-2rem)] border-b data-starting-style:-translate-y-full data-ending-style:-translate-y-full",

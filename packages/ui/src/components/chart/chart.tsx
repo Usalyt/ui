@@ -17,7 +17,7 @@ export const ChartContainer = React.forwardRef<
       role="img"
       aria-label={title}
       className={cn(
-        "w-full p-4 rounded-xl border border-border bg-background text-foreground space-y-3 backdrop-blur-md",
+        "w-full p-4 rounded-lg border border-border bg-background text-foreground space-y-3 backdrop-blur-md",
         className
       )}
       {...props}

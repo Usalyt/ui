@@ -26,6 +26,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type = "text", inputSize, ...props }, ref) => {
     return (
       <input
+        data-slot="input"
         type={type}
         className={cn(inputVariants({ inputSize, className }))}
         ref={ref}

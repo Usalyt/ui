@@ -18,9 +18,9 @@ export interface EmptyStateBlockProps
 
 export function EmptyStateBlock({
   icon,
-  title = "No evaluations recorded",
-  description = "Get started by selecting an element on the host page or importing an existing audit.",
-  actionLabel = "New Evaluation",
+  title = "No items yet",
+  description = "Get started by creating a new item or importing existing data.",
+  actionLabel = "Create item",
   secondaryActionLabel,
   onAction,
   onSecondaryAction,
@@ -32,10 +32,11 @@ export function EmptyStateBlock({
 
   return (
     <div
+      data-slot="empty-state-block"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/10 p-8 text-center max-w-lg mx-auto",
+        "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-muted/10 p-8 text-center max-w-lg mx-auto",
         className
       )}
       {...props}

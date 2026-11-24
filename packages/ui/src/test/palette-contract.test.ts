@@ -332,11 +332,12 @@ describe("Alert / Toast semantic palettes (task 11)", () => {
       name: "alert",
       get: (v) =>
         alertVariants({
-          variant: v as "default" | "destructive" | "success" | "warning",
+          variant: v as "default" | "destructive" | "success" | "warning" | "info",
         }) as string,
       variants: [
         ["success", "pulse-green"],
-        ["warning", "signal-teal"],
+        ["warning", "amber-signal"],
+        ["info", "signal-teal"],
         ["destructive", "coral-red"],
       ],
     },
@@ -349,7 +350,7 @@ describe("Alert / Toast semantic palettes (task 11)", () => {
         }) as string,
       variants: [
         ["success", "pulse-green"],
-        ["warning", "signal-teal"],
+        ["warning", "amber-signal"],
         ["destructive", "coral-red"],
         ["info", "iris-violet"],
       ],
@@ -432,7 +433,7 @@ describe("Progress / Rating / CopyButton chromatic ink (task 11)", () => {
   it("progress indicators hold >= 3:1 against their track in both themes", () => {
     const mapping: Array<[string, string]> = [
       ["success", "pulse-green-foreground"],
-      ["warning", "signal-teal-foreground"],
+      ["warning", "amber-signal-foreground"],
       ["destructive", "destructive"],
     ];
     for (const [variant, token] of mapping) {
