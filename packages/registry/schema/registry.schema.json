@@ -86,7 +86,7 @@
     },
     "sourcePath": {
       "type": "string",
-      "pattern": "^(components/[a-z0-9]+(?:-[a-z0-9]+)*/[A-Za-z0-9._-]+|blocks/[a-z0-9]+(?:-[a-z0-9]+)*/[A-Za-z0-9._-]+|lib/[A-Za-z0-9._-]+)$"
+      "pattern": "^(components/[a-z0-9]+(?:-[a-z0-9]+)*/[A-Za-z0-9._-]+|blocks/[a-z0-9]+(?:-[a-z0-9]+)*/[A-Za-z0-9._-]+|lib/[A-Za-z0-9._-]+|styles/[A-Za-z0-9._-]+)$"
     },
     "file": {
       "type": "object",
@@ -97,7 +97,7 @@
           "$ref": "#/$defs/sourcePath"
         },
         "type": {
-          "enum": ["registry:ui", "registry:block", "registry:lib"]
+          "enum": ["registry:ui", "registry:block", "registry:lib", "registry:style"]
         },
         "content": {
           "type": "string",
@@ -126,7 +126,7 @@
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "type": {
-          "enum": ["registry:ui", "registry:block", "registry:lib"]
+          "enum": ["registry:ui", "registry:block", "registry:lib", "registry:style"]
         },
         "title": {
           "type": "string",

@@ -164,9 +164,9 @@ async function main(): Promise<void> {
   }
 
   await fs.outputFile(options.outPath, result.json);
-  const { primitives, blocks, libraries, items } = result.stats;
+  const { primitives, blocks, libraries, styles, items } = result.stats;
   process.stdout.write(
-    `Registry written to ${options.outPath} (${primitives} primitives, ${blocks} blocks, ${libraries} shared library, ${items} items).\n`
+    `Registry written to ${options.outPath} (${primitives} primitives, ${blocks} blocks, ${libraries} shared library, ${styles} style, ${items} items).\n`
   );
 }
 

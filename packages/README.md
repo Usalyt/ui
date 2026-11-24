@@ -9,7 +9,7 @@ Este directorio contiene los paquetes y bibliotecas compartidas de **Usalyt**. L
 | **`ui`** (`@usalyt/ui`) | pública | Biblioteca core con 60 primitivas headless y 13 UI Blocks. | [`packages/ui/README.md`](./ui/README.md) |
 | **`cli`** (`@usalyt/cli`) | pública | CLI de distribución (`usalyt init`, `usalyt add`, `usalyt list`). | [`packages/cli/README.md`](./cli/README.md) |
 | **`mcp-server`** (`@usalyt/mcp-server`) | pública | Servidor Model Context Protocol (`usalyt-mcp`) para agentes de IA. | [`packages/mcp-server/README.md`](./mcp-server/README.md) |
-| **`registry`** (`@usalyt/registry`) | pública | Registry determinista de 74 ítems y su JSON Schema. | [`packages/registry/README.md`](./registry/README.md) |
+| **`registry`** (`@usalyt/registry`) | pública | Registry determinista de 75 ítems y su JSON Schema. | [`packages/registry/README.md`](./registry/README.md) |
 | **`tests`** (`@usalyt/tests`) | privada | Verificación de artefactos npm instalados y suite Playwright de interacción/accesibilidad. | [`packages/tests/README.md`](./tests/README.md) |
 | **`eslint-config`** (`@usalyt/eslint-config`) | pública | Configuración ESLint flat compartida (entradas ESM y CommonJS). | [`packages/eslint-config/README.md`](./eslint-config/README.md) |
 | **`tsconfig`** (`@usalyt/tsconfig`) | pública | Presets TypeScript compartidos (`base`, `react`, `next`). | [`packages/tsconfig/README.md`](./tsconfig/README.md) |

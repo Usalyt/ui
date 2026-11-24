@@ -44,6 +44,7 @@ export interface RegistryBuildStats {
   primitives: number;
   blocks: number;
   libraries: number;
+  styles: number;
   items: number;
 }
 
@@ -249,10 +250,25 @@ function buildDependencyLicenses(
   return sortedRecord(entries);
 }
 
+async function resolveThemeCssPath(sourceRoot: string): Promise<string> {
+  const candidates = [
+    path.resolve(sourceRoot, "..", "styles", "theme.css"),
+    path.resolve(sourceRoot, "styles", "theme.css"),
+  ];
+  for (const candidate of candidates) {
+    if (await fs.pathExists(candidate)) {
+      return candidate;
+    }
+  }
+  throw new Error(
+    `Shared theme stylesheet not found next to source root: ${sourceRoot}`
+  );
+}
+
 /**
  * Builds the registry data from an explicit UI source root. The function only
- * reads files below `sourceRoot` and the package-local notices file, and it
- * never records absolute paths or timestamps.
+ * reads files below `sourceRoot` (plus its sibling `styles/theme.css`) and the
+ * package-local notices file, and it never records absolute paths or timestamps.
  */
 export async function buildRegistry(
   options: RegistryBuildOptions
@@ -261,6 +277,7 @@ export async function buildRegistry(
   const componentsDir = path.join(sourceRoot, "components");
   const blocksDir = path.join(sourceRoot, "blocks");
   const utilsPath = path.join(sourceRoot, "lib", "utils.ts");
+  const themeCssPath = await resolveThemeCssPath(sourceRoot);
 
   if (!(await fs.pathExists(componentsDir))) {
     throw new Error(`UI source root not found or incomplete: ${sourceRoot}`);
@@ -371,12 +388,13 @@ export async function buildRegistry(
   for (const name of blockNames) {
     const files = await readItemFiles(sourceRoot, "blocks", name, "registry:block");
     const title = toTitle(name);
+    const blockTitle = title.endsWith(" Block") ? title : `${title} Block`;
     const { dependencies, dependencyVersions } = dependencyVersionsFor(name, files);
 
     items.push({
       name,
       type: "registry:block",
-      title: `${title} Block`,
+      title: blockTitle,
       description: `Composed ${title} block built from Usalyt primitives, Base UI and Tailwind v4.`,
       license: REGISTRY_LICENSE,
       dependencies,
@@ -409,6 +427,26 @@ export async function buildRegistry(
     files: utilsFiles,
   });
 
+  items.push({
+    name: "theme",
+    type: "registry:style",
+    title: "Theme",
+    description:
+      "Usalyt Tailwind CSS v4 @theme tokens, dark/light surfaces, and motion primitives.",
+    license: REGISTRY_LICENSE,
+    dependencies: [],
+    devDependencies: [],
+    registryDependencies: [],
+    dependencyVersions: {},
+    files: [
+      {
+        path: "styles/theme.css",
+        type: "registry:style",
+        content: await fs.readFile(themeCssPath, "utf-8"),
+      },
+    ],
+  });
+
   items.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
 
   const notices = await readNoticeLicenses(options.packageRoot);
@@ -436,6 +474,7 @@ export async function buildRegistry(
       primitives: primitiveNames.length,
       blocks: blockNames.length,
       libraries: 1,
+      styles: 1,
       items: items.length,
     },
   };

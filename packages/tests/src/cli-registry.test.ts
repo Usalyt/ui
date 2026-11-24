@@ -55,7 +55,9 @@ describe("Registry distribution data", () => {
       registry.items.map((item: any) => [item.name, item])
     );
 
-    expect(items.size).toBe(74);
+    expect(items.size).toBe(75);
+    expect(items.get("theme")).toBeDefined();
+    expect(items.get("theme").files[0].path).toBe("styles/theme.css");
     expect(items.get("utils")).toBeDefined();
     expect(items.get("utils").files[0].path).toBe("lib/utils.ts");
     expect(items.get("color-swatch")).toBeDefined();

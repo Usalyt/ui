@@ -47,7 +47,7 @@ interface Registry {
 }
 
 const SOURCE_PATH_PATTERN =
-  /^(?:components\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9._-]+|blocks\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9._-]+|lib\/[A-Za-z0-9._-]+)$/;
+  /^(?:components\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9._-]+|blocks\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9._-]+|lib\/[A-Za-z0-9._-]+|styles\/[A-Za-z0-9._-]+)$/;
 
 const AUDITED_LICENSES: Record<string, string> = {
   "@base-ui/react": "MIT",
@@ -117,14 +117,14 @@ test("registry declares local schema, version, license, and repository metadata"
   });
 });
 
-test("registry covers every primitive, block, and the shared utils item", () => {
+test("registry covers every primitive, block, the shared utils item, and theme style", () => {
   const primitives = listSourceItemNames(path.join(uiSourceRoot, "components"));
   const blocks = listSourceItemNames(path.join(uiSourceRoot, "blocks"));
 
   assert.equal(primitives.length, 60);
   assert.equal(blocks.length, 13);
 
-  const expectedNames = [...primitives, ...blocks, "utils"].sort();
+  const expectedNames = [...primitives, ...blocks, "theme", "utils"].sort();
   const itemNames = registry.items.map((item) => item.name);
 
   assert.deepEqual(itemNames, expectedNames);
@@ -135,6 +135,9 @@ test("registry covers every primitive, block, and the shared utils item", () => 
       assert.equal(item.type, "registry:ui");
     } else if (blocks.includes(item.name)) {
       assert.equal(item.type, "registry:block");
+      assert.ok(!item.title.endsWith("Block Block"), item.title);
+    } else if (item.name === "theme") {
+      assert.equal(item.type, "registry:style");
     } else {
       assert.equal(item.name, "utils");
       assert.equal(item.type, "registry:lib");
@@ -185,7 +188,9 @@ test("every file entry points at non-empty embedded source", () => {
       assert.ok(!file.path.split("/").includes(".."));
       assert.equal(file.type, item.type, file.path);
 
-      const absolute = path.join(uiSourceRoot, file.path);
+      const absolute = file.path.startsWith("styles/")
+        ? path.resolve(uiSourceRoot, "..", file.path)
+        : path.join(uiSourceRoot, file.path);
       assert.ok(fs.existsSync(absolute), `missing source file: ${absolute}`);
       assert.equal(
         file.content,
@@ -207,6 +212,11 @@ test("registry dependencies match source imports", () => {
   const knownPaths = new Set(sourceToItem.keys());
 
   for (const item of registry.items) {
+    if (item.type === "registry:style") {
+      assert.deepEqual(item.dependencies, []);
+      assert.deepEqual(item.dependencyVersions, {});
+      continue;
+    }
     const expected = new Set<string>();
 
     for (const file of item.files) {
@@ -245,6 +255,11 @@ test("npm dependencies and version ranges match UI package declarations", () => 
   };
 
   for (const item of registry.items) {
+    if (item.type === "registry:style") {
+      assert.deepEqual(item.dependencies, []);
+      assert.deepEqual(item.dependencyVersions, {});
+      continue;
+    }
     const expected = new Set<string>();
 
     for (const file of item.files) {
