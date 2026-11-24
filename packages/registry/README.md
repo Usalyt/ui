@@ -39,7 +39,7 @@ Root fields:
 | `$schema`            | `./schema/registry.schema.json` (local, packaged reference)  |
 | `name`               | `usalyt`                                                     |
 | `version`            | `0.0.1`                                                      |
-| `license`            | `GPL-3.0-only`                                               |
+| `license`            | `MIT`                                                        |
 | `repository`         | `{ type, url, directory }` for this package                  |
 | `dependencyLicenses` | audited license for every direct `@usalyt/ui` dependency     |
 | `items`              | sorted registry items                                        |
@@ -133,13 +133,12 @@ Third-party licenses and notices remain in `THIRD_PARTY_NOTICES.md`. The
 inventory is an audit of declared dependency licenses, not a legal
 certification.
 
-## License and source availability
+## License
 
-First-party code in this package is licensed `GPL-3.0-only`; the complete text
+First-party code in this package is licensed `MIT`; the complete text
 is in `LICENSE`. The package ships the registry data, the generator, and the
-schema, and the embedded item sources are part of `registry.json`, so the
-corresponding source needed to rebuild the package is distributed with it. The
-source repository is recorded in `package.json`, `NOTICE`, and
+schema, and the embedded item sources are part of `registry.json`. The
+source repository is recorded in `package.json`; `NOTICE` and
 `THIRD_PARTY_NOTICES.md` preserve the upstream licensing status.
 
 The commercial Berkeley Mono font is not bundled. Font-related dependencies keep

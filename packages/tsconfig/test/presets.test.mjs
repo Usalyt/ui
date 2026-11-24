@@ -89,7 +89,7 @@ test("README documents only real presets, the license, and provenance", () => {
     );
   }
 
-  assert.match(readme, /GPL-3\.0-only/);
+  assert.match(readme, /MIT/);
   assert.match(readme, /provenance/i);
 });
 

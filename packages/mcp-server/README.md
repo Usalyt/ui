@@ -4,7 +4,7 @@ Standalone [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) stdi
 
 - Package: `@usalyt/mcp-server`
 - Version: `0.0.1`
-- License: `GPL-3.0-only`
+- License: `MIT`
 - Node.js: `>=20`
 
 ## Install
@@ -100,9 +100,9 @@ Registry failures name the expected package export and tell you to reinstall `@u
 
 The server resolves `@usalyt/registry/registry.json` through the installed package (Node package resolution plus `fs.readFileSync`) and performs no network access. Component sources are read from that package at runtime; they are not inlined into the server bundle. In a monorepo checkout without linked workspace packages, a development-only fallback looks for `packages/registry/registry.json`.
 
-## License and source availability
+## License
 
-The first-party code in this package is licensed `GPL-3.0-only`. The complete license text is in `LICENSE`. The corresponding source needed to rebuild the package is distributed in the npm tarball (`src/`, `tsdown.config.ts`, and the TypeScript configuration), and the repository metadata in `package.json` identifies the upstream location. Third-party dependency licenses and notices are recorded in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+The first-party code in this package is licensed `MIT`. The complete license text is in `LICENSE`. Third-party dependency licenses and notices are recorded in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
 
 ## Changelog
 

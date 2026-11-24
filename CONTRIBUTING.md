@@ -80,8 +80,7 @@ This repository uses **Conventional Commits** (`<type>(<scope>): <summary>` in E
 
 ## Licensing and release rules
 
-- The workspace and five public packages (`@usalyt/ui`, `@usalyt/registry`, `@usalyt/cli`, `@usalyt/mcp-server`, `@usalyt/eslint-config`) are licensed **`GPL-3.0-only`**.
-- `@usalyt/tsconfig` is the explicitly retained **`MIT`** exception.
+- The workspace and all six public packages (`@usalyt/ui`, `@usalyt/registry`, `@usalyt/cli`, `@usalyt/mcp-server`, `@usalyt/eslint-config`, `@usalyt/tsconfig`) are licensed **`MIT`**.
 - Every public package must preserve `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`, and accurate `repository.directory` metadata (`packages/<name>`).
 - All six public packages share a fixed version group (currently `0.0.1`). Do not bump only a subset of public packages.
 - Do not publish manually on push. Releases are triggered via `.github/workflows/usalyt-release.yml` (`workflow_dispatch`) against the protected `npm-release` environment.

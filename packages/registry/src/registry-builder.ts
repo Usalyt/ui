@@ -3,7 +3,7 @@ import path from "node:path";
 
 export const REGISTRY_NAME = "usalyt";
 export const REGISTRY_VERSION = "0.0.1";
-export const REGISTRY_LICENSE = "GPL-3.0-only";
+export const REGISTRY_LICENSE = "MIT";
 export const REGISTRY_SCHEMA_REFERENCE = "./schema/registry.schema.json";
 export const REGISTRY_REPOSITORY = {
   type: "git",

@@ -806,7 +806,7 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.10"
   },
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Usalyt/ui.git",

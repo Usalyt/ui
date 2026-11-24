@@ -49,7 +49,7 @@ describe("Registry distribution data", () => {
     const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
     expect(registry.name).toBe("usalyt");
     expect(registry.version).toBe("0.0.1");
-    expect(registry.license).toBe("GPL-3.0-only");
+    expect(registry.license).toBe("MIT");
 
     const items = new Map<string, any>(
       registry.items.map((item: any) => [item.name, item])

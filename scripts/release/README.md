@@ -20,7 +20,7 @@ pnpm pack:public
 pnpm test:installed
 ```
 
-`pack:public` writes tarballs and `pack-report.json` under `odd/artifacts/usalyt-npm-release/`. Its package-specific license gate requires `MIT` for `@usalyt/tsconfig` and `GPL-3.0-only` for the other five; missing, unknown, or arbitrary licenses fail. `test:installed` writes consumers and `installed-evidence.json` there. Review both before publishing.
+`pack:public` writes tarballs and `pack-report.json` under `odd/artifacts/usalyt-npm-release/`. Its license gate requires `MIT` for all six public packages; missing, unknown, or arbitrary licenses fail. `test:installed` writes consumers and `installed-evidence.json` there. Review both before publishing.
 
 ## Workflow
 

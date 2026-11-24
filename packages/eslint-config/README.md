@@ -86,11 +86,11 @@ The smoke check runs the package-local ESLint binary against an isolated consume
 
 ## License
 
-This package is licensed under `GPL-3.0-only`. The complete license text is in `LICENSE`. There is no warranty, to the extent permitted by law.
+This package is licensed under `MIT`. The complete license text is in `LICENSE`. There is no warranty, to the extent permitted by law.
 
 ### Source availability
 
-The published tarball includes the config entries and the metadata needed to rebuild and modify the package. The repository metadata points to `https://github.com/Usalyt/ui` under `packages/eslint-config`. If the repository is not publicly accessible, the source included in the tarball remains the corresponding-source channel for GPL recipients.
+The published tarball includes the config entries and the metadata needed to rebuild and modify the package. The repository metadata points to `https://github.com/Usalyt/ui` under `packages/eslint-config`.
 
 ### Third-party notices
 

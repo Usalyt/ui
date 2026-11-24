@@ -76,9 +76,9 @@ The smoke check uses the package-local TypeScript binary and resolves every pres
 
 ## License
 
-`@usalyt/tsconfig` is licensed under the MIT License. The complete MIT text is in `LICENSE`. The rest of the `usalyt` workspace and the five other public Usalyt packages remain `GPL-3.0-only`; this is a package-scoped exception, not an ecosystem-wide license change.
+`@usalyt/tsconfig` and the rest of the Usalyt workspace are licensed under the MIT License. The complete MIT text is in `LICENSE`.
 
-The owner selected retaining the package's original MIT declaration. No upstream copyright notice or provenance record was found in the checked-in files, so this README does not identify an upstream author, claim new ownership, or assert permissions beyond the MIT text. It is not a legal certification. Third-party dependency licenses are recorded in `THIRD_PARTY_NOTICES.md`.
+No upstream copyright notice or provenance record was found in the preserved baseline files, so this README does not identify an upstream author, claim new ownership, or assert permissions beyond the MIT text. It is not a legal certification. Third-party dependency licenses are recorded in `THIRD_PARTY_NOTICES.md`.
 
 ### Source availability
 

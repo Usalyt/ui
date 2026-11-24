@@ -186,11 +186,11 @@ packaged registry cannot be found, the command exits non-zero with an
 actionable message instead of silently using an empty catalog. A
 monorepo-relative path exists only as a development fallback.
 
-## License and source availability
+## License
 
-`@usalyt/cli` is licensed `GPL-3.0-only`; the full text is in `LICENSE`. The
+`@usalyt/cli` is licensed `MIT`; the full text is in `LICENSE`. The
 package ships the TypeScript source and build configuration needed to rebuild
-the executable, so the corresponding source is distributed with the package.
+the executable.
 The source repository is recorded in `package.json`. Third-party dependency
 licenses are recorded in `THIRD_PARTY_NOTICES.md`; the inventory is an audit of
 declared licenses, not a legal certification. The commercial Berkeley Mono font

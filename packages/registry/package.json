@@ -14,7 +14,7 @@
     "tsx": "^4.23.1",
     "typescript": "^6.0.0"
   },
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Usalyt/ui.git",

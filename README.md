@@ -91,4 +91,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for workspace
 
 ## License
 
-Licensed under [GPL-3.0-only](LICENSE) (`MIT` for [`@usalyt/tsconfig`](packages/tsconfig/LICENSE)). See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+Licensed under the [MIT License](LICENSE). See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.

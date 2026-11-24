@@ -27,37 +27,33 @@ function readPackage(name) {
   return { manifest, licenseText };
 }
 
-test("all six package licenses match their package-specific contract", () => {
+test("all six package licenses match their MIT contract", () => {
   for (const name of Object.keys(PACKAGE_LICENSE_CONTRACTS)) {
     const { manifest, licenseText } = readPackage(name);
     assert.deepEqual(validatePackageLicense(name, manifest.license, licenseText), [], name);
   }
 });
 
-test("tsconfig requires MIT and the other five require GPL-3.0-only", () => {
-  assert.equal(PACKAGE_LICENSE_CONTRACTS["@usalyt/tsconfig"].license, "MIT");
+test("every public package requires MIT", () => {
   for (const name of Object.keys(PACKAGE_LICENSE_CONTRACTS)) {
-    if (name === "@usalyt/tsconfig") continue;
-    assert.equal(PACKAGE_LICENSE_CONTRACTS[name].license, "GPL-3.0-only", name);
+    assert.equal(PACKAGE_LICENSE_CONTRACTS[name].license, "MIT", name);
   }
 });
 
-test("tsconfig rejects the previous GPL declaration", () => {
-  const { licenseText } = readPackage("@usalyt/tsconfig");
-  assert.notDeepEqual(
-    validatePackageLicense("@usalyt/tsconfig", "GPL-3.0-only", licenseText),
-    [],
-  );
+test("packages reject the previous GPL-3.0-only declaration", () => {
+  for (const name of Object.keys(PACKAGE_LICENSE_CONTRACTS)) {
+    const { licenseText } = readPackage(name);
+    assert.notDeepEqual(
+      validatePackageLicense(name, "GPL-3.0-only", licenseText),
+      [],
+      name,
+    );
+  }
 });
 
-test("tsconfig rejects a missing license identifier", () => {
-  const { licenseText } = readPackage("@usalyt/tsconfig");
-  assert.notDeepEqual(validatePackageLicense("@usalyt/tsconfig", undefined, licenseText), []);
-});
-
-test("GPL packages reject MIT", () => {
-  const { licenseText } = readPackage("@usalyt/tsconfig");
-  assert.notDeepEqual(validatePackageLicense("@usalyt/ui", "MIT", licenseText), []);
+test("packages reject a missing license identifier", () => {
+  const { licenseText } = readPackage("@usalyt/ui");
+  assert.notDeepEqual(validatePackageLicense("@usalyt/ui", undefined, licenseText), []);
 });
 
 test("unknown package is rejected", () => {
@@ -68,7 +64,7 @@ test("missing license text is rejected", () => {
   assert.notDeepEqual(validatePackageLicense("@usalyt/tsconfig", "MIT", ""), []);
 });
 
-test("tsconfig rejects incomplete MIT legal text", () => {
+test("packages reject incomplete MIT legal text", () => {
   const { licenseText } = readPackage("@usalyt/tsconfig");
   const warrantyIndex = licenseText.indexOf("THE SOFTWARE IS PROVIDED");
   const incomplete = [
@@ -77,7 +73,7 @@ test("tsconfig rejects incomplete MIT legal text", () => {
   ];
   for (const text of incomplete) {
     assert.notDeepEqual(
-      validatePackageLicense("@usalyt/tsconfig", "MIT", text),
+      validatePackageLicense("@usalyt/ui", "MIT", text),
       [],
     );
   }
@@ -88,6 +84,5 @@ test("tsconfig rejects incomplete MIT legal text", () => {
       "Permission is hereby granted, free of charge",
       "Permission is hereby granted,   free of charge",
     );
-  assert.deepEqual(validatePackageLicense("@usalyt/tsconfig", "MIT", formatted), []);
+  assert.deepEqual(validatePackageLicense("@usalyt/ui", "MIT", formatted), []);
 });
-

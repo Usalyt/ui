@@ -443,4 +443,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Transitive dependencies
 
-The UI bundle may include code from transitive production dependencies of the direct packages listed above. Their licenses are recorded in the resolved production inventory in the release evidence. Any dependency whose license is incompatible with GPL-3.0-only distribution must be removed or replaced before publication.
+The UI bundle may include code from transitive production dependencies of the direct packages listed above. Their licenses are recorded in the resolved production inventory in the release evidence. Any dependency whose license is incompatible with MIT distribution must be removed or replaced before publication.

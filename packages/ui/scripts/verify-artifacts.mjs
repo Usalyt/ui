@@ -327,8 +327,8 @@ if (strictManifest) {
     fail("manifest: publishConfig.access must be public");
   }
 
-  if (manifest.license !== "GPL-3.0-only") {
-    fail("manifest: license must be GPL-3.0-only");
+  if (manifest.license !== "MIT") {
+    fail("manifest: license must be MIT");
   }
 
   pass("strict manifest contract checked");

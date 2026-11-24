@@ -109,7 +109,7 @@ test("registry declares local schema, version, license, and repository metadata"
   assert.equal(registry.$schema, "./schema/registry.schema.json");
   assert.equal(registry.name, "usalyt");
   assert.equal(registry.version, "0.0.1");
-  assert.equal(registry.license, "GPL-3.0-only");
+  assert.equal(registry.license, "MIT");
   assert.deepEqual(registry.repository, {
     type: "git",
     url: "git+https://github.com/Usalyt/ui.git",
@@ -142,9 +142,9 @@ test("registry covers every primitive, block, and the shared utils item", () => 
   }
 });
 
-test("every item carries the GPL license and sorted dependency metadata", () => {
+test("every item carries the MIT license and sorted dependency metadata", () => {
   for (const item of registry.items) {
-    assert.equal(item.license, "GPL-3.0-only", item.name);
+    assert.equal(item.license, "MIT", item.name);
     assert.ok(item.title.length > 0, item.name);
     assert.ok(item.description.length > 0, item.name);
     assert.deepEqual(item.devDependencies, [], item.name);

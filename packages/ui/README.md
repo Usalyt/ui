@@ -138,11 +138,11 @@ Every public entry declares the `"use client"` directive in its built output (ro
 
 `0.0.1` marks all entries as client modules for a conservative, predictable boundary. If you need a server-safe, purely presentational import later, keep the import local to a Client Component.
 
-## License and source availability
+## License
 
-`@usalyt/ui` is licensed **GPL-3.0-only**. The full license text ships as [`LICENSE`](./LICENSE).
+`@usalyt/ui` is licensed **MIT**. The full license text ships as [`LICENSE`](./LICENSE).
 
-Because the package is distributed under the GPL, the corresponding source is part of the published artifact: the tarball includes `src/`, `styles/`, `scripts/`, `tsdown.config.ts`, `tsconfig.json`, `dist/`, this README, and the changelog, which is everything needed to rebuild the package. Third-party dependencies and fonts keep their own licenses; see the workspace `THIRD_PARTY_NOTICES.md` for the inventory. Berkeley Mono is not distributed.
+The tarball includes `src/`, `styles/`, `scripts/`, `tsdown.config.ts`, `tsconfig.json`, `dist/`, this README, and the changelog. Third-party dependencies and fonts keep their own licenses; see `THIRD_PARTY_NOTICES.md` for the inventory. Berkeley Mono is not distributed.
 
 ## Versioning and changelog
 

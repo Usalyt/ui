@@ -60,7 +60,7 @@
   },
   "$defs": {
     "license": {
-      "const": "GPL-3.0-only"
+      "const": "MIT"
     },
     "auditedLicense": {
       "enum": ["Apache-2.0", "ISC", "MIT", "OFL-1.1"]
