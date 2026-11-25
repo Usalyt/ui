@@ -16,7 +16,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     >
       <BaseSwitch.Thumb
         className={cn(
-          "pointer-events-none block h-4 w-4 rounded-full bg-background dark:bg-mist shadow-md ring-0 transition-[transform,background-color] duration-200 ease-out data-[checked]:translate-x-4 data-[unchecked]:translate-x-0 data-[checked]:bg-primary-foreground"
+          "pointer-events-none block h-4 w-4 rounded-full bg-paper shadow-sm ring-0 transition-[transform,background-color] duration-200 ease-out data-[checked]:translate-x-4 data-[unchecked]:translate-x-0"
         )}
       />
     </BaseSwitch.Root>

@@ -7,7 +7,7 @@ import { cn } from "../../lib/utils";
 // Ink pairs are theme-calibrated tokens: every text/icon pair holds
 // >= 4.5:1 in BOTH themes (see src/test/palette-contract.test.ts).
 export const alertVariants = cva(
-  "relative w-full rounded-lg border p-4 backdrop-blur-md transition-[border-color,background-color,color] duration-200 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
+  "box-border relative w-full rounded-lg border p-4 backdrop-blur-md transition-[border-color,background-color,color] duration-200 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
   {
     variants: {
       variant: {
@@ -50,7 +50,7 @@ const AlertTitle = React.forwardRef<
   <h5
     ref={ref}
     data-slot="alert-title"
-    className={cn("mb-1 font-semibold leading-none tracking-tight text-balance", className)}
+    className={cn("m-0 mb-1 text-sm font-semibold leading-none tracking-tight text-balance", className)}
     {...props}
   />
 ));

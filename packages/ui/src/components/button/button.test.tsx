@@ -33,7 +33,7 @@ describe("Button Primitive Component", () => {
     render(<Button variant="outline">Outline</Button>);
     const button = screen.getByRole("button");
     expect(button).toHaveClass("border-border");
-    expect(button).toHaveClass("bg-background");
+    expect(button).toHaveClass("bg-card");
   });
 
   it("applies destructive variant classes", () => {
@@ -59,8 +59,8 @@ describe("Button Primitive Component", () => {
   it("applies pill variant classes", () => {
     render(<Button variant="pill">Pill CTA</Button>);
     const button = screen.getByRole("button");
-    expect(button).toHaveClass("bg-paper");
-    expect(button).toHaveClass("text-void");
+    expect(button).toHaveClass("bg-foreground");
+    expect(button).toHaveClass("text-background");
     expect(button).toHaveClass("rounded-full");
   });
 

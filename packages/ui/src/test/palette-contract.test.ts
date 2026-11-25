@@ -55,9 +55,10 @@ function readComponent(relativePath: string): string {
 type VarMap = Record<string, string>; // token name (without --) -> raw value
 
 const LIGHT_SELECTOR = 'html[data-theme="light"]:not(.dark)';
+const DARK_SELECTOR = '.dark,\n  html[data-theme="dark"]';
 
-function lightBlockSource(css: string): string {
-  const at = css.indexOf(LIGHT_SELECTOR);
+function blockSourceAfter(css: string, selector: string): string {
+  const at = css.indexOf(selector);
   if (at === -1) return "";
   const start = css.indexOf("{", at);
   const end = css.indexOf("}", start);
@@ -69,22 +70,20 @@ function collectVars(css: string): VarMap {
   const re = /--([a-z0-9-]+)\s*:\s*([^;]+);/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(css))) {
-    // First declaration wins per scope: when fed the whole file, @theme /
-    // :root / .dark values are captured (dark defaults); when fed only the
-    // light block, its overrides are captured.
     if (!(m[1] in vars)) vars[m[1]] = m[2].trim();
   }
   return vars;
 }
 
-const darkVars = collectVars(themeCss);
-const lightVars = collectVars(lightBlockSource(themeCss));
+const baseVars = collectVars(themeCss);
+const lightVars = { ...baseVars, ...collectVars(blockSourceAfter(themeCss, LIGHT_SELECTOR)) };
+const darkVars = { ...baseVars, ...collectVars(blockSourceAfter(themeCss, DARK_SELECTOR)) };
 
 /** Resolve a token value to a concrete sRGB triple for the given theme. */
 function resolveToken(name: string, theme: "light" | "dark"): RGB {
   const key = name.startsWith("color-") ? name : `color-${name}`;
   const scoped = theme === "light" ? lightVars : darkVars;
-  const value = scoped[key] ?? darkVars[key];
+  const value = scoped[key] ?? baseVars[key];
   if (!value) throw new Error(`Token --${key} not found in theme.css`);
 
   const hex = value.match(/^#([0-9a-fA-F]{3,8})$/);
@@ -175,6 +174,7 @@ const BODY_FLOOR = 4.5; // text-xs (12px) badge/alert/toast copy
 const NON_TEXT_FLOOR = 3.0; // icons, indicators, star fills
 
 type BadgeChromatic =
+  | "cobalt"
   | "pulse-green"
   | "coral-red"
   | "signal-teal"
@@ -182,6 +182,7 @@ type BadgeChromatic =
   | "lavender";
 
 const BADGE_CHROMATIC_VARIANTS: BadgeChromatic[] = [
+  "cobalt",
   "pulse-green",
   "coral-red",
   "signal-teal",
@@ -476,18 +477,19 @@ describe("Progress / Rating / CopyButton chromatic ink (task 11)", () => {
 });
 
 describe("Field fills (task 11)", () => {
-  it("theme.css declares --color-field with a light-theme override", () => {
-    expect(
-      darkVars["color-field"],
-      "--color-field must exist in @theme",
-    ).toBeTruthy();
+  it("theme.css declares --color-field with distinct light and dark alphas", () => {
     expect(
       lightVars["color-field"],
-      "--color-field must be overridden in the light theme block",
+      "--color-field must exist in light theme",
     ).toBeTruthy();
-    expect(tokenAlpha("color-field", "dark")).toBeCloseTo(0.02, 5);
+    expect(
+      darkVars["color-field"],
+      "--color-field must be overridden in the dark theme block",
+    ).toBeTruthy();
     expect(tokenAlpha("color-field", "light")).toBeGreaterThan(0);
     expect(tokenAlpha("color-field", "light")).toBeLessThan(0.06);
+    expect(tokenAlpha("color-field", "dark")).toBeGreaterThan(0);
+    expect(tokenAlpha("color-field", "dark")).toBeLessThan(0.06);
   });
 
   it("input/textarea/card-subtle fill from the semantic token, not theme-blind white", () => {
@@ -515,15 +517,15 @@ describe("Field fills (task 11)", () => {
 // ---------------------------------------------------------------------------
 
 describe("Light-theme overlay shadow (task 14)", () => {
-  it("overrides --shadow-xl with a softened stack in the light theme block", () => {
+  it("keeps --shadow-xl soft in light mode and distinct in dark mode", () => {
     expect(
       darkVars["shadow-xl"],
-      "--shadow-xl must stay declared in @theme with the dark default",
+      "--shadow-xl must be declared in the dark theme block",
     ).toBeTruthy();
     const light = lightVars["shadow-xl"];
     expect(
       light,
-      '--shadow-xl must be overridden in the light theme block (html[data-theme="light"]:not(.dark))',
+      '--shadow-xl must exist in the light theme',
     ).toBeTruthy();
     expect(light).not.toBe(darkVars["shadow-xl"]);
 

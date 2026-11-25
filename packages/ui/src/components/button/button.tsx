@@ -5,21 +5,21 @@ import { Loader2 } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,fill,stroke,opacity,box-shadow,transform] duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+  "box-border inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent text-sm font-medium transition-[background-color,border-color,color,fill,stroke,opacity,box-shadow,transform] duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
           "bg-primary text-primary-foreground shadow-subtle-3 hover:bg-primary/90 hover:shadow-subtle-4 tracking-[-0.011em]",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground shadow-subtle-2 hover:bg-destructive/90",
         outline:
-          "border border-border bg-background text-secondary-foreground hover:bg-accent hover:text-accent-foreground hover:border-ring",
+          "border border-border bg-card text-foreground shadow-subtle-2 hover:bg-accent hover:text-accent-foreground hover:border-input",
         secondary:
           "border border-border bg-secondary text-secondary-foreground hover:bg-accent hover:border-border",
-        ghost: "hover:bg-accent hover:text-accent-foreground text-secondary-foreground",
+        ghost: "hover:bg-accent hover:text-accent-foreground text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        pill: "bg-paper text-void rounded-full shadow-subtle-3 hover:bg-bone font-medium",
+        pill: "bg-foreground text-background rounded-full shadow-subtle-3 hover:bg-foreground/90 font-medium",
       },
       size: {
         sm: "h-8 px-3 text-xs",

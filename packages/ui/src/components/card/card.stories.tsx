@@ -59,7 +59,7 @@ export const Default: Story = {
 
 export const InteractiveCard: Story = {
   render: () => (
-    <Card className="w-[380px] hover:border-primary/50 cursor-pointer transition-all">
+    <Card className="w-[380px] hover:border-primary/50 cursor-pointer transition-[border-color,box-shadow] duration-150">
       <CardHeader>
         <div className="flex items-center space-x-3">
           <Bell className="h-5 w-5 text-primary" />

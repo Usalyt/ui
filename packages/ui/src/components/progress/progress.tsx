@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 export const progressVariants = cva(
-  "relative w-full overflow-hidden rounded-full bg-secondary transition-all duration-200",
+  "relative w-full overflow-hidden rounded-full bg-secondary transition-[background-color,opacity] duration-200",
   {
     variants: {
       size: {
@@ -20,7 +20,7 @@ export const progressVariants = cva(
 );
 
 export const indicatorVariants = cva(
-  "h-full w-full flex-1 transition-all duration-300 ease-in-out",
+  "h-full w-full flex-1 transition-[transform,background-color] duration-300 ease-out",
   {
     variants: {
       variant: {

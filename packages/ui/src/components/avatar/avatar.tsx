@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 export const avatarVariants = cva(
-  "relative flex shrink-0 overflow-hidden rounded-full transition-all duration-150 ring-2 ring-background",
+  "relative flex shrink-0 overflow-hidden rounded-full transition-[transform,opacity,box-shadow] duration-150 ring-2 ring-background",
   {
     variants: {
       size: {

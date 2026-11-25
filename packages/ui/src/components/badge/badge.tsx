@@ -17,6 +17,8 @@ export const badgeVariants = cva(
           "text-foreground border-border bg-background hover:bg-accent hover:text-accent-foreground",
         neutral:
           "border-border bg-foreground/5 text-muted-foreground",
+        cobalt:
+          "border-cobalt/35 bg-cobalt/10 text-cobalt-foreground",
         "pulse-green":
           "border-pulse-green/40 bg-pulse-green/10 text-pulse-green-foreground",
         "coral-red":

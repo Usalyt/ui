@@ -46,9 +46,10 @@ const sidebarStories = readComponent("sidebar/sidebar.stories.tsx");
 type VarMap = Record<string, string>; // token name (without --) -> raw value
 
 const LIGHT_SELECTOR = 'html[data-theme="light"]:not(.dark)';
+const DARK_SELECTOR = '.dark,\n  html[data-theme="dark"]';
 
-function lightBlockSource(css: string): string {
-  const at = css.indexOf(LIGHT_SELECTOR);
+function blockSourceAfter(css: string, selector: string): string {
+  const at = css.indexOf(selector);
   if (at === -1) return "";
   const start = css.indexOf("{", at);
   const end = css.indexOf("}", start);
@@ -65,16 +66,17 @@ function collectVars(css: string): VarMap {
   return vars;
 }
 
-const darkVars = collectVars(themeCss);
-const lightVars = collectVars(lightBlockSource(themeCss));
+const baseVars = collectVars(themeCss);
+const lightVars = { ...baseVars, ...collectVars(blockSourceAfter(themeCss, LIGHT_SELECTOR)) };
+const darkVars = { ...baseVars, ...collectVars(blockSourceAfter(themeCss, DARK_SELECTOR)) };
 
 /** Resolve a token through up to two `var(--x)` indirections. */
 function resolveVar(scoped: VarMap, name: string): string | undefined {
-  let value = scoped[name] ?? darkVars[name];
+  let value = scoped[name] ?? baseVars[name];
   for (let hop = 0; hop < 2 && value; hop++) {
     const ref = value.match(/^var\(--([a-z0-9-]+)\)$/);
     if (!ref) break;
-    value = scoped[ref[1]] ?? darkVars[ref[1]];
+    value = scoped[ref[1]] ?? baseVars[ref[1]];
   }
   return value;
 }

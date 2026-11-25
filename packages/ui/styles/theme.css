@@ -1,4 +1,4 @@
-/* Usalyt shared theme layer.
+/* Usalyt Design System — Crisp Architectural Light (with Deep Navy Dark mode).
  *
  * This file is the single source of truth for the design tokens. It is
  * imported by both public stylesheets:
@@ -12,7 +12,7 @@
  * scale, radii, elevations, and light/dark semantics.
  */
 
-/* Berkeley Mono — Substitution Contract (DESIGN.md "Tokens — Typography"):
+/* Berkeley Mono — Substitution Contract:
  * Berkeley Mono is a commercial typeface and is never bundled with the
  * library. The @font-face below declares it local()-only: consumers who own a
  * license get the real face; everyone else falls back to "JetBrains Mono"
@@ -31,42 +31,42 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Raw Linear Palette */
-  --color-void: #08090a;
-  --color-carbon: #0f1011;
-  --color-obsidian: #161718;
-  --color-graphite: #23252a;
-  --color-smoke: #383b3f;
-  --color-ash: #62666d;
-  --color-fog: #8a8f98;
-  --color-mist: #d0d6e0;
-  --color-bone: #e5e5e6;
+  /* Architectural Palette Primitives */
+  --color-void: #090d16;
+  --color-carbon: #0f1623;
+  --color-obsidian: #162032;
+  --color-graphite: #1e293b;
+  --color-smoke: #64748b;
+  --color-ash: #64748b;
+  --color-fog: #64748b;
+  --color-mist: #e2e8f0;
+  --color-bone: #f1f5f9;
   --color-paper: #ffffff;
+
+  /* Chromatic Accent & Semantic Hue Primitives */
+  --color-cobalt: #1d4ed8;
   --color-acid-lime: #e4f222;
-  --color-amber-signal: #e5a00d;
-  --color-pulse-green: #27a644;
-  --color-coral-red: #eb5757;
-  --color-signal-teal: #02b8cc;
-  --color-iris-violet: #6366f1;
-  --color-lavender: #8b5cf6;
+  --color-amber-signal: #d97706;
+  --color-pulse-green: #16a34a;
+  --color-coral-red: #dc2626;
+  --color-signal-teal: #0284c7;
+  --color-iris-violet: #4f46e5;
+  --color-lavender: #7c3aed;
 
-  /* Chromatic ink tokens — the accessible text/icon color that pairs with
-   * each hue's tinted surfaces (per craft-floor: tint secondary text from
-   * that hue or the foreground, never gray). Dark-theme inks are the hue
-   * (lightened toward paper only where the raw hue falls under the 4.5:1
-   * floor on 10% tints); light-theme overrides mix the hue toward void.
-   * Values calibrated by WCAG calculation in
-   * packages/ui/src/test/palette-contract.test.ts. */
-  --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 85%, var(--color-paper));
-  --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 94%, var(--color-paper));
-  --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 89%, var(--color-paper));
-  --color-signal-teal-foreground: var(--color-signal-teal);
-  --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 77%, var(--color-paper));
-  --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 79%, var(--color-paper));
+  /* Light-first Chromatic Ink Tokens — calibrated to hold >= 4.5:1 body text
+   * on 10% tinted surfaces in light mode (and overridden in `.dark` below).
+   * Verified by WCAG calculation in packages/ui/src/test/palette-contract.test.ts. */
+  --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 78%, var(--color-void));
+  --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 50%, var(--color-void));
+  --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 55%, var(--color-void));
+  --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 62%, var(--color-void));
+  --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 56%, var(--color-void));
+  --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 72%, var(--color-void));
+  --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 68%, var(--color-void));
 
-  /* Theme-aware form field fill: white 2% on the dark substrate, black 3%
-   * on the light canvas (theme-blind bg-white/[0.02] collapses on white). */
-  --color-field: rgb(255 255 255 / 0.02);
+  /* Theme-aware form field fill: subtle slate tint on gallery light, crisp
+   * white 3% wash on deep navy dark. */
+  --color-field: rgb(15 23 42 / 0.025);
 
   /* Typography Families */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -74,10 +74,7 @@
   --font-inter-variable: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-berkeley-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, monospace;
 
-  /* Font Weight Caps (Linear Precision Vocabulary: 300, 400, 510, 590).
-   * The canonical aliases generate font-light / font-regular / font-w510 /
-   * font-w590; the shadcn-style caps remap legacy weight utilities onto the
-   * same 300-590 band (the system never exceeds 590). */
+  /* Precision Font Weight Scale (300, 400, 510, 590) */
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-w510: 510;
@@ -87,9 +84,7 @@
   --font-weight-bold: 590;
   --font-weight-extrabold: 590;
 
-  /* Type Scale — granular tokens (DESIGN.md "Type Scale Detail"). Sizes and
-   * per-size leading/tracking from the DESIGN.md contract; caption, label and
-   * micro ship default tracking (no --tracking-<name> token by design). */
+  /* Type Scale — granular tokens */
   --leading-micro: 1.5;
   --leading-label: 1.4;
   --leading-caption: 1.2;
@@ -109,10 +104,7 @@
   --tracking-heading-lg: -1.408px;
   --tracking-display: -1.584px;
 
-  /* Type Scale — composed text utilities via Tailwind v4 text sub-keys: each
-   * `text-<name>` utility carries size + line-height (+ letter-spacing where
-   * the contract defines one). Verified against Tailwind 4.3.3 utility
-   * generation. */
+  /* Type Scale — composed text utilities */
   --text-micro: 10px;
   --text-micro--line-height: var(--leading-micro);
   --text-label: 12px;
@@ -141,149 +133,163 @@
   --text-display--line-height: var(--leading-display);
   --text-display--letter-spacing: var(--tracking-display);
 
-  /* Strict Canonical 5-Tier Radii Scale */
+  /* Architectural 5-Tier Radii Scale */
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 12px;
+  --radius-lg: 10px;
   --radius-full: 9999px;
 
-  /* Hairline Elevation & Shadow Stack */
-  --shadow-sm: rgba(0, 0, 0, 0.4) 0px 2px 4px 0px;
-  --shadow-md: rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset;
-  --shadow-subtle: rgb(35, 37, 42) 0px 0px 0px 1px inset;
-  --shadow-subtle-1: rgb(35, 37, 42) 0px 0px 0px 1px inset;
-  --shadow-subtle-2: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;
-  --shadow-subtle-3: rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px;
-  --shadow-subtle-4: rgba(255, 255, 255, 0.03) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 4px 0px;
-  --shadow-subtle-5: rgba(0, 0, 0, 0.1) 0px 0px 0px 2px;
-  --shadow-inset-hairline: rgb(35, 37, 42) 0px 0px 0px 1px inset;
-  --shadow-xl: rgba(8, 9, 10, 0.6) 0px 4px 32px 0px;
+  /* Crisp Architectural Elevation & Hairline Stack (Light Default) */
+  --shadow-sm: rgba(11, 18, 32, 0.06) 0px 1px 2px 0px;
+  --shadow-md: rgba(11, 18, 32, 0.07) 0px 2px 6px -1px, rgba(11, 18, 32, 0.04) 0px 1px 2px -1px;
+  --shadow-subtle: rgba(11, 18, 32, 0.08) 0px 0px 0px 1px inset;
+  --shadow-subtle-1: rgba(11, 18, 32, 0.08) 0px 0px 0px 1px inset;
+  --shadow-subtle-2: rgba(11, 18, 32, 0.05) 0px 1px 2px 0px, rgba(11, 18, 32, 0.04) 0px 0px 0px 1px;
+  --shadow-subtle-3: rgba(11, 18, 32, 0.06) 0px 1px 3px 0px, rgba(11, 18, 32, 0.04) 0px 1px 2px -1px;
+  --shadow-subtle-4: rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(11, 18, 32, 0.10) 0px 2px 6px -1px;
+  --shadow-subtle-5: rgba(11, 18, 32, 0.08) 0px 0px 0px 2px;
+  --shadow-inset-hairline: rgba(11, 18, 32, 0.08) 0px 0px 0px 1px inset;
+  --shadow-xl: rgba(11, 18, 32, 0.12) 0px 10px 28px -4px, rgba(11, 18, 32, 0.06) 0px 2px 8px -2px;
 
-  /* Semantic Default Color Layer (Dark-first Midnight Substrate) */
-  --color-background: var(--color-void);
-  --color-foreground: var(--color-mist);
-  --color-primary: var(--color-acid-lime);
-  --color-primary-foreground: var(--color-void);
-  --color-secondary: var(--color-obsidian);
-  --color-secondary-foreground: var(--color-mist);
-  --color-muted: var(--color-obsidian);
-  --color-muted-foreground: var(--color-fog);
-  --color-card: var(--color-carbon);
-  --color-card-foreground: var(--color-paper);
-  --color-popover: var(--color-obsidian);
-  --color-popover-foreground: var(--color-mist);
-  --color-accent: var(--color-graphite);
-  --color-accent-foreground: var(--color-paper);
-  --color-destructive: var(--color-coral-red);
-  --color-destructive-foreground: var(--color-void);
-  --color-border: var(--color-graphite);
-  --color-input: var(--color-graphite);
-  --color-ring: var(--color-mist);
+  /* Semantic Color Layer — Crisp Architectural Light Default */
+  --color-background: #fafbfc;
+  --color-foreground: #0b1220;
+  --color-primary: #1d4ed8;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0b1220;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #475569;
+  --color-card: #ffffff;
+  --color-card-foreground: #0b1220;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0b1220;
+  --color-accent: #e2e8f0;
+  --color-accent-foreground: #0b1220;
+  --color-destructive: #b91c1c;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #dce3ec;
+  --color-input: #cbd5e1;
+  --color-ring: #1d4ed8;
 
   /* Stepped Surfaces */
-  --color-surface-base: var(--color-void);
-  --color-surface-raised: var(--color-carbon);
-  --color-surface-overlay: var(--color-obsidian);
-  --color-surface-inset: var(--color-graphite);
+  --color-surface-base: #fafbfc;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-surface-inset: #f1f5f9;
 
-  /* Sidebar rail — a Carbon navigation container in the dark world
-   * (DESIGN.md surfaces: Void → Carbon → Obsidian → Slate). The light block
-   * below re-anchors the same six tokens on the light ladder so `bg-sidebar` /
-   * `text-sidebar-foreground` / `hover:bg-sidebar-accent` resolve in BOTH
-   * themes instead of rendering a transparent surface. */
-  --color-sidebar: var(--color-carbon);
-  --color-sidebar-foreground: var(--color-mist);
-  --color-sidebar-border: var(--color-graphite);
-  --color-sidebar-ring: var(--color-mist);
-  --color-sidebar-accent: var(--color-graphite);
-  --color-sidebar-accent-foreground: var(--color-paper);
+  /* Sidebar Rail — Cool Mineral Navigation Surface */
+  --color-sidebar: #f4f6f9;
+  --color-sidebar-foreground: #0b1220;
+  --color-sidebar-border: #dce3ec;
+  --color-sidebar-ring: #1d4ed8;
+  --color-sidebar-accent: #e6ecf4;
+  --color-sidebar-accent-foreground: #0b1220;
 }
 
 @layer base {
   :root,
-  .dark {
+  html[data-theme="light"]:not(.dark) {
+    --color-background: #fafbfc;
+    --color-foreground: #0b1220;
+    --color-primary: #1d4ed8;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #f1f5f9;
+    --color-secondary-foreground: #0b1220;
+    --color-muted: #f1f5f9;
+    --color-muted-foreground: #475569;
+    --color-card: #ffffff;
+    --color-card-foreground: #0b1220;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #0b1220;
+    --color-accent: #e2e8f0;
+    --color-accent-foreground: #0b1220;
+    --color-destructive: #b91c1c;
+    --color-destructive-foreground: #ffffff;
+    --color-border: #dce3ec;
+    --color-input: #cbd5e1;
+    --color-ring: #1d4ed8;
+
+    --color-surface-base: #fafbfc;
+    --color-surface-raised: #ffffff;
+    --color-surface-overlay: #ffffff;
+    --color-surface-inset: #f1f5f9;
+
+    --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 78%, var(--color-void));
+    --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 50%, var(--color-void));
+    --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 55%, var(--color-void));
+    --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 62%, var(--color-void));
+    --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 56%, var(--color-void));
+    --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 72%, var(--color-void));
+    --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 68%, var(--color-void));
+
+    --color-field: rgb(15 23 42 / 0.025);
+
+    --color-sidebar: #f4f6f9;
+    --color-sidebar-foreground: #0b1220;
+    --color-sidebar-border: #dce3ec;
+    --color-sidebar-ring: #1d4ed8;
+    --color-sidebar-accent: #e6ecf4;
+    --color-sidebar-accent-foreground: #0b1220;
+
+    --shadow-xl: rgba(11, 18, 32, 0.12) 0px 10px 28px -4px, rgba(11, 18, 32, 0.06) 0px 2px 8px -2px;
+  }
+
+  .dark,
+  html[data-theme="dark"] {
     --color-background: var(--color-void);
-    --color-foreground: var(--color-mist);
-    --color-primary: var(--color-acid-lime);
-    --color-primary-foreground: var(--color-void);
+    --color-foreground: #e8eef7;
+    --color-primary: #2563eb;
+    --color-primary-foreground: #ffffff;
     --color-secondary: var(--color-obsidian);
-    --color-secondary-foreground: var(--color-mist);
+    --color-secondary-foreground: #e8eef7;
     --color-muted: var(--color-obsidian);
-    --color-muted-foreground: var(--color-fog);
+    --color-muted-foreground: #94a3b8;
     --color-card: var(--color-carbon);
-    --color-card-foreground: var(--color-paper);
-    --color-popover: var(--color-obsidian);
-    --color-popover-foreground: var(--color-mist);
-    --color-accent: var(--color-graphite);
-    --color-accent-foreground: var(--color-paper);
-    --color-destructive: var(--color-coral-red);
-    --color-destructive-foreground: var(--color-void);
+    --color-card-foreground: #f8fafc;
+    --color-popover: #141d2e;
+    --color-popover-foreground: #e8eef7;
+    --color-accent: #1e2b42;
+    --color-accent-foreground: #f8fafc;
+    --color-destructive: #dc2626;
+    --color-destructive-foreground: #ffffff;
     --color-border: var(--color-graphite);
-    --color-input: var(--color-graphite);
-    --color-ring: var(--color-mist);
+    --color-input: #273549;
+    --color-ring: #60a5fa;
 
     --color-surface-base: var(--color-void);
     --color-surface-raised: var(--color-carbon);
-    --color-surface-overlay: var(--color-obsidian);
-    --color-surface-inset: var(--color-graphite);
-  }
+    --color-surface-overlay: #141d2e;
+    --color-surface-inset: var(--color-obsidian);
 
-  html[data-theme="light"]:not(.dark) {
-    --color-background: #ffffff;
-    --color-foreground: var(--color-void);
-    --color-primary: var(--color-void);
-    --color-primary-foreground: var(--color-paper);
-    --color-secondary: #f4f4f5;
-    --color-secondary-foreground: var(--color-void);
-    --color-muted: #f4f4f5;
-    --color-muted-foreground: var(--color-ash);
-    --color-card: #ffffff;
-    --color-card-foreground: var(--color-void);
-    --color-popover: #ffffff;
-    --color-popover-foreground: var(--color-void);
-    --color-accent: #e5e5e6;
-    --color-accent-foreground: var(--color-void);
-    --color-destructive: var(--color-coral-red);
-    --color-destructive-foreground: var(--color-void);
-    --color-border: #e4e4e7;
-    --color-input: #e4e4e7;
-    --color-ring: var(--color-void);
+    /* Dark-theme chromatic inks: hue lightened toward paper to hold >= 4.5:1
+     * on 10% tinted surfaces (including @90% alert/toast description opacity). */
+    --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 52%, var(--color-paper));
+    --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 76%, var(--color-paper));
+    --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 76%, var(--color-paper));
+    --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 62%, var(--color-paper));
+    --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 66%, var(--color-paper));
+    --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 54%, var(--color-paper));
+    --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 58%, var(--color-paper));
 
-    --color-surface-base: #ffffff;
-    --color-surface-raised: #f4f4f5;
-    --color-surface-overlay: #ffffff;
-    --color-surface-inset: #e5e5e6;
+    --color-field: rgb(255 255 255 / 0.03);
 
-    /* Light-theme chromatic inks: the hue mixed toward void so text holds
-     * >= 4.5:1 on tinted surfaces (verified by calculation, see
-     * src/test/palette-contract.test.ts). */
-    --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 46%, var(--color-void));
-    --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 57%, var(--color-void));
-    --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 60%, var(--color-void));
-    --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 50%, var(--color-void));
-    --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 67%, var(--color-void));
-    --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 66%, var(--color-void));
+    --color-sidebar: #0d131f;
+    --color-sidebar-foreground: #e8eef7;
+    --color-sidebar-border: var(--color-graphite);
+    --color-sidebar-ring: #60a5fa;
+    --color-sidebar-accent: #1e2b42;
+    --color-sidebar-accent-foreground: #f8fafc;
 
-    --color-field: rgb(0 0 0 / 0.03);
-
-    /* Sidebar rail on the light ladder: an off-white surface one step below
-     * the white canvas, with the same six tokens re-anchored so the rail is
-     * never transparent and its foreground holds >= 4.5:1 (verified by
-     * calculation in src/test/sidebar-contract.test.ts). */
-    --color-sidebar: #fafafa;
-    --color-sidebar-foreground: var(--color-void);
-    --color-sidebar-border: #e4e4e7;
-    --color-sidebar-ring: var(--color-void);
-    --color-sidebar-accent: #e5e5e6;
-    --color-sidebar-accent-foreground: var(--color-void);
-
-    /* Overlay elevation softens on the light canvas: the dark 60%-alpha
-     * halo reads as a black smear around popovers on white. Surfaces reach
-     * this token through `shadow-(--shadow-xl)` — Tailwind inlines the
-     * plain `shadow-xl` utility, so the override only applies where the
-     * utility keeps a runtime var() reference. */
-    --shadow-xl: rgba(8, 9, 10, 0.14) 0px 6px 24px 0px, rgba(8, 9, 10, 0.08) 0px 2px 6px 0px;
+    --shadow-sm: rgba(2, 6, 23, 0.45) 0px 2px 4px 0px;
+    --shadow-md: rgba(2, 6, 23, 0.35) 0px 4px 12px 0px;
+    --shadow-subtle: rgba(148, 163, 184, 0.14) 0px 0px 0px 1px inset;
+    --shadow-subtle-1: rgba(148, 163, 184, 0.14) 0px 0px 0px 1px inset;
+    --shadow-subtle-2: rgba(2, 6, 23, 0.35) 0px 0px 0px 1px;
+    --shadow-subtle-3: rgba(2, 6, 23, 0.28) 0px 2px 6px 0px;
+    --shadow-subtle-4: rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, rgba(2, 6, 23, 0.55) 0px 4px 12px 0px;
+    --shadow-xl: rgba(2, 6, 23, 0.65) 0px 8px 32px 0px;
   }
 }
 
@@ -297,37 +303,32 @@
 }
 
 /* ─── Motion Layer ─────────────────────────────────────────────────────────
- * One authored motion vocabulary for the overlay/panel state layer:
- * exponential ease-out, 170ms enter / 120ms exit (Linear-quiet).
- * Entrances/exits are wired to the attributes Base UI v1.6.0 actually emits:
- * data-open / data-closed (popup surfaces), data-starting-style /
- * data-ending-style (transitions on toast roots and collapsing panels).
+ * Smooth ease-out curve for overlays and interactive state transitions:
+ * 170ms enter / 120ms exit, wired to Base UI data-open / data-closed and
+ * data-starting-style / data-ending-style attributes.
  * ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-duration-enter: 170ms;
   --transition-duration-exit: 120ms;
 
-  /* Popup surfaces (dialog, alert-dialog, popover, menus, select, tooltip,
-   * drawer): enter plays on data-open, exit plays on data-closed. */
   --animate-overlay-in: overlay-in var(--transition-duration-enter) var(--ease-out-expo) both;
   --animate-overlay-out: overlay-out var(--transition-duration-exit) var(--ease-out-expo) both;
 
-  /* Scrim backdrops fade without spatial movement. */
   --animate-fade-in: fade-in var(--transition-duration-enter) var(--ease-out-expo) both;
   --animate-fade-out: fade-out var(--transition-duration-exit) var(--ease-out-expo) both;
 
   @keyframes overlay-in {
     from {
       opacity: 0;
-      transform: translateY(4px) scale(0.97);
+      transform: translateY(4px) scale(0.98);
     }
   }
 
   @keyframes overlay-out {
     to {
       opacity: 0;
-      transform: translateY(2px) scale(0.98);
+      transform: translateY(2px) scale(0.985);
     }
   }
 

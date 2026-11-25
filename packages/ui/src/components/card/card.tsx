@@ -3,14 +3,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 export const cardVariants = cva(
-  "border transition-[box-shadow,border-color] duration-200",
+  "box-border border transition-[box-shadow,border-color] duration-200",
   {
     variants: {
       variant: {
         default:
-          "rounded-lg border-border bg-card text-card-foreground",
+          "rounded-lg border-border bg-card text-card-foreground shadow-subtle-2",
         subtle:
-          "rounded-md border-border/60 bg-field text-card-foreground",
+          "rounded-md border-border/70 bg-field text-card-foreground",
       },
     },
     defaultVariants: {
@@ -53,7 +53,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-xl font-semibold leading-none tracking-tight text-card-foreground text-balance",
+      "m-0 text-xl font-semibold leading-none tracking-tight text-card-foreground text-balance",
       className
     )}
     {...props}
@@ -67,7 +67,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-muted-foreground leading-relaxed text-pretty font-normal", className)}
+    className={cn("m-0 text-sm text-muted-foreground leading-relaxed text-pretty font-normal", className)}
     {...props}
   />
 ));

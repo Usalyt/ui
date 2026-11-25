@@ -9,7 +9,7 @@ import "../../../packages/ui/styles/globals.css";
  * system's Tailwind v4 `@custom-variant dark (&:where(.dark, .dark *))`.
  */
 const withTheme: Decorator = (Story, context) => {
-  const theme = context.globals.theme || "dark";
+  const theme = context.globals.theme || "light";
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -51,7 +51,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    theme: "dark",
+    theme: "light",
   },
   decorators: [withTheme],
   parameters: {
