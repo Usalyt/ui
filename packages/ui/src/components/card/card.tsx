@@ -8,7 +8,7 @@ export const cardVariants = cva(
     variants: {
       variant: {
         default:
-          "rounded-lg border-border bg-card text-card-foreground shadow-subtle-2",
+          "rounded-lg border-border bg-card text-card-foreground",
         subtle:
           "rounded-md border-border/70 bg-field text-card-foreground",
       },

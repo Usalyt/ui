@@ -88,11 +88,10 @@ To keep your own Preflight policy while reusing only the tokens, import the shar
 
 ## Themes and dark mode
 
-The library is light-first (Crisp Architectural Light with Cobalt Blue accent and a deep-navy dark mode).
+The library is dark-first (near-black `#010102` canvas, four-step charcoal surface ladder `#0f1011` through `#191a1b`, hairline borders `#23252a`, and lavender-blue `#5e6ad2` accent) with a complementary light mode.
 
-- Default (no class): the Crisp Architectural Light palette applies from `:root`.
-- `html[data-theme="light"]:not(.dark)`: explicitly selects the light palette.
-- `.dark` or `html[data-theme="dark"]`: selects the deep-navy dark palette.
+- Default (no class), `.dark`, or `html[data-theme="dark"]`: the near-black dark palette applies from `:root`.
+- `html[data-theme="light"]:not(.dark)`: selects the complementary light palette.
 
 ```html
 <html class="dark">

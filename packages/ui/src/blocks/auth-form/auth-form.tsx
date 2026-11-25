@@ -60,7 +60,7 @@ export function AuthForm({
   };
 
   return (
-    <Card className={cn("w-full max-w-md shadow-xs", className)}>
+    <Card className={cn("w-full max-w-md", className)}>
       <CardHeader className="space-y-1.5 pb-4">
         <CardTitle className="text-subheading font-w590 leading-tight">
           {title}

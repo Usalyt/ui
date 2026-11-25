@@ -7,7 +7,7 @@ Usalyt provides **60 accessible UI primitives** and **13 composed blocks** that 
 ## Highlights
 
 - **Accessible by default** — Built on Base UI headless primitives with full keyboard navigation and WAI-ARIA semantics.
-- **Tailwind CSS v4, CSS-first** — Crisp architectural light theme with Cobalt Blue accent and a matching deep-navy dark mode. Ship with the precompiled stylesheet (`@usalyt/ui/styles.css`, no Tailwind Preflight resets) or compile from raw source tokens.
+- **Tailwind CSS v4, CSS-first** — Dark-first near-black (`#010102`) surface ladder with Linear lavender-blue (`#5e6ad2`) accent and a complementary light mode. Ship with the precompiled stylesheet (`@usalyt/ui/styles.css`, no Tailwind Preflight resets) or compile from raw source tokens.
 - **Two adoption paths** — Install `@usalyt/ui` with dual ESM/CJS builds and per-component subpath imports, or own the source directly via `@usalyt/cli`.
 - **AI-ready** — Includes `@usalyt/mcp-server` (`usalyt-mcp`) so editors and agents can discover components and retrieve source code over stdio MCP.
 - **Cross-framework** — Supports React 18 and 19 across Vite, Next.js App Router, and Astro.
