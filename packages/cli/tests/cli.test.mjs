@@ -66,7 +66,10 @@ function readRegistryNames() {
   return registry.items.map((item) => item.name);
 }
 
-test("help reports the Usalyt identity and 0.0.1 version", () => {
+test("help reports the Usalyt identity and package version", () => {
+  const expectedVersion = JSON.parse(
+    fs.readFileSync(path.join(cliRoot, "package.json"), "utf8"),
+  ).version;
   const { consumer } = makeConsumer("identity");
   const help = runCli(["--help"], { cwd: consumer });
   assert.equal(help.status, 0, help.stderr);
@@ -75,7 +78,7 @@ test("help reports the Usalyt identity and 0.0.1 version", () => {
 
   const version = runCli(["--version"], { cwd: consumer });
   assert.equal(version.status, 0, version.stderr);
-  assert.equal(version.stdout.trim(), "0.0.1");
+  assert.equal(version.stdout.trim(), expectedVersion);
 });
 
 test("init creates usalyt.json and a second init refuses to overwrite it", () => {

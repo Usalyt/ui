@@ -1,6 +1,6 @@
 # Usalyt release operations
 
-These scripts prepare and publish the fixed Usalyt package group (currently `0.0.1`). They never run automatically and never reserve names or create credentials.
+These scripts prepare and publish the fixed Usalyt package group. Release versioning and changelogs are automated with [Release Please](https://github.com/googleapis/release-please-action) (`release-please-config.json` + `.release-please-manifest.json`), using the `linked-versions` plugin so the workspace root and all six public packages always move together.
 
 ## Local pre-release gate
 
@@ -24,7 +24,10 @@ pnpm test:installed
 
 ## Workflow
 
-`.github/workflows/usalyt-release.yml` is manual (`workflow_dispatch`) and bound to the protected `npm-release` environment. Type `PUBLISH` only when `dry_run` is false. The workflow verifies, packs, inspects, and then calls `scripts/release/publish-public-packages.mjs`.
+`.github/workflows/usalyt-release.yml` runs in two modes:
+
+1. **Automated release (`push` to `main`)**: `googleapis/release-please-action@v4` reads Conventional Commits and opens or updates a single linked Release PR that bumps all six public packages, the root manifest, and every `CHANGELOG.md`. Merging that Release PR creates the GitHub Releases/tags (`releases_created == 'true'`) and automatically triggers the `release` job inside the protected `npm-release` environment.
+2. **Manual dry-run / partial-release recovery (`workflow_dispatch`)**: skips Release Please and runs verification, packing, and `scripts/release/publish-public-packages.mjs`. Type `PUBLISH` only when `dry_run` is false.
 
 The script:
 

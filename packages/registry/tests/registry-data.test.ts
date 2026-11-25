@@ -106,9 +106,12 @@ test("registry declares local schema, version, license, and repository metadata"
     "dependencyLicenses",
     "items",
   ]);
+  const registryPkg = JSON.parse(
+    fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  ) as { version: string };
   assert.equal(registry.$schema, "./schema/registry.schema.json");
   assert.equal(registry.name, "usalyt");
-  assert.equal(registry.version, "0.0.1");
+  assert.equal(registry.version, registryPkg.version);
   assert.equal(registry.license, "MIT");
   assert.deepEqual(registry.repository, {
     type: "git",

@@ -8,6 +8,9 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { beforeAll, describe, expect, it } from "vitest";
 
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const PACKAGE_VERSION = (
+  JSON.parse(readFileSync(resolve(PACKAGE_ROOT, "package.json"), "utf8")) as { version: string }
+).version;
 const DIST_ENTRY = resolve(PACKAGE_ROOT, "dist/index.mjs");
 // Scratch state under .tmp is intentionally left in place for inspection.
 const SCRATCH_ROOT = resolve(PACKAGE_ROOT, ".tmp/mcp-tests");
@@ -159,9 +162,9 @@ describe("MCP stdio server", () => {
     mkdirSync(SCRATCH_ROOT, { recursive: true });
   });
 
-  it("initializes the protocol and advertises the Usalyt identity at 0.0.1", async () => {
+  it("initializes the protocol and advertises the Usalyt identity and package version", async () => {
     await withClient(async (client) => {
-      expect(client.getServerVersion()).toMatchObject({ name: "usalyt", version: "0.0.1" });
+      expect(client.getServerVersion()).toMatchObject({ name: "usalyt", version: PACKAGE_VERSION });
     });
   });
 
@@ -262,7 +265,7 @@ describe("MCP stdio server", () => {
     const initialize = lines
       .map((line) => JSON.parse(line) as { id?: number; result?: { serverInfo?: unknown } })
       .find((message) => message.id === 1);
-    expect(initialize?.result?.serverInfo).toMatchObject({ name: "usalyt", version: "0.0.1" });
+    expect(initialize?.result?.serverInfo).toMatchObject({ name: "usalyt", version: PACKAGE_VERSION });
   });
 
   it("exits non-zero with an actionable stderr message when the packaged registry is missing", async () => {

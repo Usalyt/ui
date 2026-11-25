@@ -72,7 +72,7 @@ jobs:
       - name: Upload packed artifacts and inspection report
         uses: actions/upload-artifact@v7
         with:
-          name: usalyt-npm-packs-0.0.1
+          name: usalyt-npm-packs
           path: |
             odd/artifacts/usalyt-npm-release/packs/
             odd/artifacts/usalyt-npm-release/pack-report.json

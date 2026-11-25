@@ -14,20 +14,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validatePackageLicense } from "./package-licenses.mjs";
-
-const STORE_VERSION = "0.0.1";
-const PUBLIC_PACKAGES = [
-  ["@usalyt/ui", "packages/ui"],
-  ["@usalyt/registry", "packages/registry"],
-  ["@usalyt/cli", "packages/cli"],
-  ["@usalyt/mcp-server", "packages/mcp-server"],
-  ["@usalyt/tsconfig", "packages/tsconfig"],
-  ["@usalyt/eslint-config", "packages/eslint-config"],
-];
+import { PUBLIC_PACKAGES, readFixedGroupVersion } from "./release-version.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(scriptDir, "..");
 const repoRoot = workspaceRoot;
+const STORE_VERSION = readFixedGroupVersion(workspaceRoot);
 const artifactRoot = path.join(repoRoot, "odd/artifacts/usalyt-npm-release");
 const packRoot = path.join(artifactRoot, "packs", STORE_VERSION);
 const reportPath = path.join(artifactRoot, "pack-report.json");
@@ -114,8 +106,11 @@ function inspect(pkgName, pkgDir, tarball) {
     ...(manifest.dependencies ?? {}),
     ...(manifest.peerDependencies ?? {}),
   }).filter(([name]) => name.startsWith("@usalyt/"));
+  const expectedInternalRange = `^${STORE_VERSION}`;
   for (const [name, range] of internalDeps) {
-    if (!/^\^0\.0\.1$/.test(range)) fail(pkgName, `internal dependency ${name} is ${range}, expected ^0.0.1`);
+    if (range !== expectedInternalRange) {
+      fail(pkgName, `internal dependency ${name} is ${range}, expected ${expectedInternalRange}`);
+    }
   }
 
   for (const entry of entries) {
@@ -142,7 +137,7 @@ function inspect(pkgName, pkgDir, tarball) {
     fail(pkgName, error);
   }
   const changelog = tarRead(tarball, "package/CHANGELOG.md");
-  if (!changelog.includes("0.0.1")) fail(pkgName, "CHANGELOG has no 0.0.1 entry");
+  if (!changelog.includes(STORE_VERSION)) fail(pkgName, `CHANGELOG has no ${STORE_VERSION} entry`);
 
   const exportTargets = [];
   const visit = (value) => {

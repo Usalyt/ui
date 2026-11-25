@@ -1,8 +1,18 @@
 name: Usalyt npm release
 
-# Manual, human-approved release. This workflow never runs on push.
-# The `npm-release` environment must be protected with required reviewers.
+# Automated versioning via Release Please on push to main:
+#   1. Push Conventional Commits to `main` -> Release Please opens/updates one
+#      linked Release PR bumping the fixed version group and all changelogs.
+#   2. Merge the Release PR -> Release Please tags & creates GitHub Releases,
+#      then the `release` job runs full verification and publishes to npm
+#      inside the protected `npm-release` environment.
+#
+# Manual `workflow_dispatch` remains available for dry-runs and partial-release
+# recovery without creating a new version.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       confirm:
@@ -20,21 +30,43 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
-  id-token: write
-
 concurrency:
   group: usalyt-release
   cancel-in-progress: false
 
 jobs:
+  release-please:
+    name: Prepare release PR or create GitHub releases
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+    steps:
+      - name: Run Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+
   release:
-    name: Verify and publish the fixed 0.0.1 group
+    name: Verify and publish the fixed package group
+    needs: release-please
+    if: >-
+      always() && (
+        (github.event_name == 'push' && needs.release-please.result == 'success' && needs.release-please.outputs.releases_created == 'true') ||
+        (github.event_name == 'workflow_dispatch' && (inputs.dry_run || inputs.confirm == 'PUBLISH'))
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: npm-release
-    if: ${{ inputs.dry_run || inputs.confirm == 'PUBLISH' }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Check out
         uses: actions/checkout@v6
@@ -86,10 +118,10 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish missing packages
-        if: ${{ !inputs.dry_run }}
+        if: ${{ github.event_name == 'push' || !inputs.dry_run }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          PROVENANCE: ${{ inputs.provenance }}
+          PROVENANCE: ${{ github.event_name == 'workflow_dispatch' && inputs.provenance || false }}
         run: |
           if [ "$PROVENANCE" = "true" ]; then
             node scripts/release/publish-public-packages.mjs --provenance

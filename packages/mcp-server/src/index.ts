@@ -11,8 +11,10 @@ import {
   type CallToolResult
 } from "@modelcontextprotocol/sdk/types.js";
 
+import packageJson from "../package.json" with { type: "json" };
+
 const SERVER_NAME = "usalyt";
-const SERVER_VERSION = "0.0.1";
+const SERVER_VERSION = packageJson.version;
 const REGISTRY_REQUEST = "@usalyt/registry/registry.json";
 
 export interface RegistryFile {

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { defineCommand, runMain } from "citty";
+import packageJson from "../package.json" with { type: "json" };
 import { addCommand } from "./commands/add";
 import { diffCommand } from "./commands/diff";
 import { initCommand } from "./commands/init";
@@ -8,7 +9,7 @@ import { listCommand } from "./commands/list";
 const main = defineCommand({
   meta: {
     name: "usalyt",
-    version: "0.0.1",
+    version: packageJson.version,
     description: "Usalyt component distribution CLI",
   },
   subCommands: {

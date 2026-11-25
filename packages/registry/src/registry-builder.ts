@@ -1,8 +1,13 @@
 import fs from "fs-extra";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const REGISTRY_PACKAGE_MANIFEST = fs.readJsonSync(
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../package.json")
+) as { version?: string };
 
 export const REGISTRY_NAME = "usalyt";
-export const REGISTRY_VERSION = "0.0.1";
+export const REGISTRY_VERSION = REGISTRY_PACKAGE_MANIFEST.version ?? "0.0.1";
 export const REGISTRY_LICENSE = "MIT";
 export const REGISTRY_SCHEMA_REFERENCE = "./schema/registry.schema.json";
 export const REGISTRY_REPOSITORY = {
@@ -457,10 +462,16 @@ export async function buildRegistry(
     ]),
   ].sort();
 
+  const registryManifestPath = path.join(options.packageRoot, "package.json");
+  const registryManifest = (await fs.pathExists(registryManifestPath))
+    ? ((await fs.readJson(registryManifestPath)) as { version?: string })
+    : undefined;
+  const version = registryManifest?.version ?? REGISTRY_VERSION;
+
   const registry: Registry = {
     $schema: REGISTRY_SCHEMA_REFERENCE,
     name: REGISTRY_NAME,
-    version: REGISTRY_VERSION,
+    version,
     license: REGISTRY_LICENSE,
     repository: REGISTRY_REPOSITORY,
     dependencyLicenses: buildDependencyLicenses(directDependencyNames, notices),

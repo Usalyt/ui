@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": true,
+  "separate-pull-requests": false,
+  "include-component-in-tag": true,
+  "group-pull-request-title-pattern": "chore(release): release v${version}",
+  "plugins": [
+    {
+      "type": "linked-versions",
+      "groupName": "usalyt",
+      "components": [
+        "usalyt",
+        "ui",
+        "registry",
+        "cli",
+        "mcp-server",
+        "tsconfig",
+        "eslint-config"
+      ]
+    }
+  ],
+  "packages": {
+    ".": {
+      "component": "usalyt",
+      "package-name": "usalyt",
+      "include-component-in-tag": false,
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/ui": {
+      "component": "ui",
+      "package-name": "@usalyt/ui",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/registry": {
+      "component": "registry",
+      "package-name": "@usalyt/registry",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/cli": {
+      "component": "cli",
+      "package-name": "@usalyt/cli",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/mcp-server": {
+      "component": "mcp-server",
+      "package-name": "@usalyt/mcp-server",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/tsconfig": {
+      "component": "tsconfig",
+      "package-name": "@usalyt/tsconfig",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/eslint-config": {
+      "component": "eslint-config",
+      "package-name": "@usalyt/eslint-config",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
