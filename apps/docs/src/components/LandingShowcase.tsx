@@ -42,9 +42,9 @@ export function LandingShowcase() {
   };
 
   return (
-    <div className="usalyt-landing not-content w-full space-y-16 pb-20">
-      {/* Monumental Architectural Hero — full editorial width, zero eyebrow clutter */}
-      <section className="mx-auto max-w-4xl space-y-6 pt-10 text-center sm:pt-14">
+    <div className="usalyt-landing not-content flex w-full flex-col gap-20 pb-28">
+      {/* Monumental Architectural Hero — full editorial width, generous vertical rhythm */}
+      <section className="mx-auto flex max-w-4xl flex-col items-center gap-6 pt-14 text-center sm:pt-20">
         <h1 className="m-0 text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-foreground text-balance sm:text-6xl lg:text-7xl">
           Crafted React primitives you actually own.
         </h1>
@@ -54,14 +54,14 @@ export function LandingShowcase() {
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a
             href="/themes/"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground no-underline transition-colors hover:bg-primary-hover"
+            className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground no-underline transition-colors duration-150 hover:bg-primary-hover"
           >
             <span>Open Theme Studio</span>
             <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="/getting-started/installation/"
-            className="inline-flex h-10 items-center rounded-md border border-border bg-card px-5 text-sm font-medium text-foreground no-underline transition-colors hover:bg-accent"
+            className="inline-flex h-11 items-center rounded-md border border-border bg-card px-6 text-sm font-medium text-foreground no-underline transition-colors duration-150 hover:bg-accent"
           >
             Read installation guide
           </a>
@@ -69,9 +69,9 @@ export function LandingShowcase() {
       </section>
 
       {/* Interactive Framed Workspace Stage + Instant Theme Switcher */}
-      <section aria-label="Interactive component showcase" className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+      <section aria-label="Interactive component showcase" className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
             {NAMED_THEME_PRESETS.map((preset, index) => {
               const isSelected = index === presetIndex;
               const rawDotColor =
@@ -128,15 +128,15 @@ export function LandingShowcase() {
       <PaletteSpecSheet config={activeConfig} previewMode={previewMode} />
 
       {/* Below-the-Fold Editorial Architecture Grid (hairlines only, zero icon-card slop) */}
-      <section className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-5">
+      <section className="grid grid-cols-1 gap-14 pt-4 lg:grid-cols-12">
+        <div className="space-y-5 lg:col-span-5">
           <h2 className="m-0 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Zero lock-in, one CSS source of truth.
           </h2>
           <p className="m-0 text-sm leading-relaxed text-muted-foreground">
             Install primitives as an npm package or pull clean source files into your own tree. Every color, radius, and spacing scale flows from standard Tailwind v4 tokens.
           </p>
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3.5 font-mono text-xs">
             <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
               {cliCommand}
             </code>
@@ -160,7 +160,7 @@ export function LandingShowcase() {
           {[
             {
               title: "Headless Base UI accessibility",
-              body: "Keyboard navigation, focus management, ARIA roles, and reduced-motion support engineered into 60 primitives and 13 blocks.",
+              body: "Keyboard navigation, focus management, ARIA roles, and reduced-motion support engineered into 60 primitives and 15 blocks.",
             },
             {
               title: "Parametric Tailwind v4 tokens",
@@ -171,7 +171,7 @@ export function LandingShowcase() {
               body: "Bootstrap themes with @usalyt/cli and expose every component contract to AI coding tools through @usalyt/mcp-server.",
             },
           ].map((item) => (
-            <div key={item.title} className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6">
+            <div key={item.title} className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-8">
               <h3 className="m-0 text-sm font-semibold text-foreground sm:col-span-5">
                 {item.title}
               </h3>

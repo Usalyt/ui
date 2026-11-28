@@ -103,22 +103,22 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   )?.id;
 
   return (
-    <div className="usalyt-studio not-content w-full space-y-10 pb-16">
-      {/* Opening Header + Compact Inline Studio Bar (no cluttered left sidebar) */}
-      <header className="space-y-6 pt-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1.5">
+    <div className="usalyt-studio not-content flex w-full flex-col gap-14 pb-24">
+      {/* Opening Header + Spacious Horizontal Studio Bar */}
+      <header className="flex flex-col gap-8 pt-8 sm:pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-2.5">
             <h1 className="m-0 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {lang === "es" ? "Theme Studio" : "Theme Studio"}
             </h1>
-            <p className="m-0 max-w-2xl text-sm text-muted-foreground">
+            <p className="m-0 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               {lang === "es"
                 ? "Ajusta superficies, acento, radio y densidad en vivo sobre una interfaz real, inspecciona la paleta generada y exporta con @usalyt/cli."
                 : "Tune surfaces, accent, radius, and spacing density on a live workspace, inspect the generated palette, and apply it in one command."}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Button
               variant="outline"
               size="sm"
@@ -128,7 +128,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                   typeof window !== "undefined" ? window.location.href : ""
                 )
               }
-              className="gap-1.5 text-xs"
+              className="gap-2 px-3.5 text-xs"
             >
               {copiedKey === "share" ? (
                 <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
@@ -152,11 +152,11 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
         {/* Single Horizontal Studio Control Strip */}
         <div
           aria-label="Theme studio controls"
-          className="flex flex-col gap-4 border-y border-border py-4"
+          className="flex flex-col gap-6 border-y border-border py-6"
         >
           {/* Row 1: Curated Presets + Mode toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
               {NAMED_THEME_PRESETS.map((preset) => {
                 const isSelected = activePresetId === preset.id;
                 const rawDotColor =
@@ -222,7 +222,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
           </div>
 
           {/* Row 2: Orthogonal Token Axes (Surface, Accent Dots + Picker, Radius, Density, Font) */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-3.5 text-xs">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border/60 pt-5 text-xs">
             {/* Surface Base Select */}
             <label className="flex items-center gap-2">
               <span className="text-muted-foreground">Surface</span>

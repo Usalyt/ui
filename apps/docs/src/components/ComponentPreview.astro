@@ -8,17 +8,17 @@ const { title, className = "" } = Astro.props;
 ---
 
 <div
-  class="not-content my-6 w-full overflow-hidden rounded-xl border border-border bg-card"
+  class="not-content my-8 w-full overflow-hidden rounded-xl border border-border bg-card"
   data-component-preview
 >
   {
     title && (
-      <div class="border-b border-border bg-card px-4 py-2 font-mono text-label text-muted-foreground">
+      <div class="border-b border-border bg-card px-6 py-3 font-mono text-label text-muted-foreground">
         {title}
       </div>
     )
   }
-  <div class={`flex min-h-[180px] w-full items-center justify-center bg-background p-8 ${className}`}>
+  <div class={`flex min-h-[220px] w-full items-center justify-center bg-background p-8 sm:p-12 ${className}`}>
     <slot />
   </div>
 </div>

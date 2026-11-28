@@ -1,0 +1,95 @@
+---
+title: Color Palette Sheet
+description: Hairline-divided design specification board with surface ladder, interaction states, density gauge, and click-to-copy circular color swatches.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+import { PropsTable } from '../../../components/PropsTable';
+import { ColorPaletteSheetDemo } from "../../../components/demos/ColorPaletteSheetDemo";
+
+Editorial design-system specification sheet separated by crisp 1px hairlines. Displays a 4-step surface ladder, primary interaction state ramp, WCAG contrast and geometry metrics, an interactive spacing density gauge, active profile tags, and circular color swatches with click-to-copy hex codes.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+```bash
+pnpm dlx @usalyt/cli add color-palette-sheet
+```
+  </TabItem>
+  <TabItem label="npx">
+```bash
+npx @usalyt/cli add color-palette-sheet
+```
+  </TabItem>
+  <TabItem label="bunx">
+```bash
+bunx @usalyt/cli add color-palette-sheet
+```
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview title="Color Palette Sheet" className="p-6 sm:p-10">
+  <ColorPaletteSheetDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ColorPaletteSheet } from "@usalyt/ui";
+
+export function BrandPaletteBoard() {
+  return (
+    <ColorPaletteSheet
+      surfaceSteps={[
+        { name: "Canvas", hex: "#010102" },
+        { name: "Step 1", hex: "#0f1011" },
+        { name: "Step 2", hex: "#141516" },
+        { name: "Step 3", hex: "#18191a" },
+      ]}
+      interactionStates={[
+        { label: "Rest", background: "#5e6ad2", foreground: "#ffffff" },
+        { label: "Hover", background: "#828fff", foreground: "#ffffff" },
+        { label: "Focus", background: "#5e69d1", foreground: "#ffffff" },
+      ]}
+      metrics={[
+        { label: "WCAG AA", value: "4.7:1" },
+        { label: "Base radius", value: "8px" },
+        { label: "Spacing unit", value: "0.25rem" },
+      ]}
+      densityOptions={[
+        { id: "compact", label: "90%", fillPercent: 34 },
+        { id: "default", label: "100%", fillPercent: 66 },
+        { id: "comfortable", label: "110%", fillPercent: 100 },
+      ]}
+      activeDensityId="default"
+      profileTags={["Linear", "Dark canvas", "8px radius"]}
+      swatches={[
+        { label: "Canvas", hex: "#010102" },
+        { label: "Surface", hex: "#0f1011" },
+        { label: "Border", hex: "#23252a" },
+        { label: "Muted", hex: "#8a8f98" },
+        { label: "Ink", hex: "#f7f8f8" },
+        { label: "Accent", hex: "#5e6ad2" },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable props={[
+  { name: "surfaceSteps", type: "PaletteSurfaceStep[]", defaultValue: "[]", description: "Ordered surface elevation samples ({ name, hex })." },
+  { name: "interactionStates", type: "PaletteInteractionState[]", defaultValue: "[]", description: "State progression samples such as Rest, Hover, and Focus." },
+  { name: "metrics", type: "PaletteMetric[]", defaultValue: "[]", description: "Tabular metrics such as contrast ratio, base radius, and spacing anchor." },
+  { name: "densityOptions", type: "PaletteDensityOption[]", defaultValue: "[]", description: "Density steps rendered in the horizontal spacing density gauge." },
+  { name: "activeDensityId", type: "string", defaultValue: "—", description: "Currently active density step identifier." },
+  { name: "onDensityChange", type: "(id: string) => void", defaultValue: "—", description: "Optional callback enabling interactive selection on the density gauge." },
+  { name: "profileTags", type: "string[]", defaultValue: "[]", description: "Summary pills describing the active theme profile." },
+  { name: "swatches", type: "PaletteSwatchItem[]", defaultValue: "[]", description: "Circular swatches with uppercase hex labels and click-to-copy support." },
+  { name: "className", type: "string", defaultValue: "—", description: "Additional classes merged onto the outer section." },
+]} />

@@ -911,7 +911,12 @@ html:has(.docs-404) .content-panel + .content-panel {
    -------------------------------------------------------------------------- */
 html:has(.usalyt-landing),
 html:has(.usalyt-studio) {
-  --sl-content-width: 82rem;
+  --sl-content-width: 86rem;
+}
+
+html:has(.usalyt-landing) .content-panel,
+html:has(.usalyt-studio) .content-panel {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 html:has(.usalyt-landing) .content-panel:first-child,

@@ -647,6 +647,16 @@
         "default": "./dist/blocks/collaboration-chat-panel/index.cjs"
       }
     },
+    "./blocks/color-palette-sheet": {
+      "import": {
+        "types": "./dist/blocks/color-palette-sheet/index.d.mts",
+        "default": "./dist/blocks/color-palette-sheet/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/color-palette-sheet/index.d.cts",
+        "default": "./dist/blocks/color-palette-sheet/index.cjs"
+      }
+    },
     "./blocks/dashboard-header": {
       "import": {
         "types": "./dist/blocks/dashboard-header/index.d.mts",
@@ -725,6 +735,16 @@
       "require": {
         "types": "./dist/blocks/project-kanban-board/index.d.cts",
         "default": "./dist/blocks/project-kanban-board/index.cjs"
+      }
+    },
+    "./blocks/schedule-timeline-board": {
+      "import": {
+        "types": "./dist/blocks/schedule-timeline-board/index.d.mts",
+        "default": "./dist/blocks/schedule-timeline-board/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/schedule-timeline-board/index.d.cts",
+        "default": "./dist/blocks/schedule-timeline-board/index.cjs"
       }
     },
     "./blocks/stats-card-grid": {
