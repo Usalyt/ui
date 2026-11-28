@@ -1,4 +1,7 @@
 ---
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { ColorSwatch } from "@usalyt/ui";
 
 interface TokenRow {
@@ -15,6 +18,25 @@ interface Props {
 }
 
 const { lang = "en" } = Astro.props;
+
+// Read shipped theme.css directly at build time so documented hex values can
+// never drift from packages/ui/styles/theme.css.
+const here = path.dirname(fileURLToPath(import.meta.url));
+const themeCss = fs.readFileSync(
+  path.resolve(here, "../../../../packages/ui/styles/theme.css"),
+  "utf8"
+);
+
+const tokenValues: Record<string, string> = {};
+for (const match of themeCss.matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+  if (!(match[1] in tokenValues)) {
+    tokenValues[match[1]] = match[2].toLowerCase();
+  }
+}
+
+function tokenHex(name: string, fallback: string): string {
+  return tokenValues[name] ?? fallback;
+}
 
 const copy: Record<
   Lang,
@@ -36,50 +58,42 @@ const copy: Record<
   },
 };
 
-const rows: Record<Lang, TokenRow[]> = {
-  en: [
-    { figma: "color/void", variable: "--color-void", hex: "#08090a", purpose: "Page canvas, full-bleed backgrounds" },
-    { figma: "color/carbon", variable: "--color-carbon", hex: "#0f1011", purpose: "Card surfaces and nav bars" },
-    { figma: "color/obsidian", variable: "--color-obsidian", hex: "#161718", purpose: "Elevated surfaces, deeper card panels" },
-    { figma: "color/graphite", variable: "--color-graphite", hex: "#23252a", purpose: "Subtle borders, dividers, ghost outlines" },
-    { figma: "color/smoke", variable: "--color-smoke", hex: "#383b3f", purpose: "Hairline borders at higher contrast" },
-    { figma: "color/ash", variable: "--color-ash", hex: "#62666d", purpose: "Muted body text, secondary metadata" },
-    { figma: "color/fog", variable: "--color-fog", hex: "#8a8f98", purpose: "Tertiary text, placeholder copy" },
-    { figma: "color/mist", variable: "--color-mist", hex: "#d0d6e0", purpose: "Secondary headings, button text" },
-    { figma: "color/bone", variable: "--color-bone", hex: "#e5e5e6", purpose: "Near-white surface fills" },
-    { figma: "color/paper", variable: "--color-paper", hex: "#ffffff", purpose: "Primary headings, max-contrast text" },
-    { figma: "color/acid-lime", variable: "--color-acid-lime", hex: "#e4f222", purpose: "Primary actions, active indicators" },
-    { figma: "color/pulse-green", variable: "--color-pulse-green", hex: "#27a644", purpose: "Supporting accent for tags and edges" },
-    { figma: "color/coral-red", variable: "--color-coral-red", hex: "#eb5757", purpose: "Highlight washes and soft emphasis" },
-    { figma: "color/signal-teal", variable: "--color-signal-teal", hex: "#02b8cc", purpose: "Informational icons and accents" },
-    { figma: "color/iris-violet", variable: "--color-iris-violet", hex: "#6366f1", purpose: "Tag and badge fills" },
-    { figma: "color/lavender", variable: "--color-lavender", hex: "#8b5cf6", purpose: "Secondary tag fills, category indicators" },
-  ],
-  es: [
-    { figma: "color/void", variable: "--color-void", hex: "#08090a", purpose: "Lienzo de página, fondos a sangre completa" },
-    { figma: "color/carbon", variable: "--color-carbon", hex: "#0f1011", purpose: "Superficies de tarjetas y barras de navegación" },
-    { figma: "color/obsidian", variable: "--color-obsidian", hex: "#161718", purpose: "Superficies elevadas, paneles más profundos" },
-    { figma: "color/graphite", variable: "--color-graphite", hex: "#23252a", purpose: "Bordes sutiles, divisores, contornos ghost" },
-    { figma: "color/smoke", variable: "--color-smoke", hex: "#383b3f", purpose: "Bordes hairline con mayor contraste" },
-    { figma: "color/ash", variable: "--color-ash", hex: "#62666d", purpose: "Texto secundario, metadatos" },
-    { figma: "color/fog", variable: "--color-fog", hex: "#8a8f98", purpose: "Texto terciario, texto de placeholder" },
-    { figma: "color/mist", variable: "--color-mist", hex: "#d0d6e0", purpose: "Encabezados secundarios, texto de botones" },
-    { figma: "color/bone", variable: "--color-bone", hex: "#e5e5e6", purpose: "Rellenos de superficie casi blancos" },
-    { figma: "color/paper", variable: "--color-paper", hex: "#ffffff", purpose: "Encabezados principales, texto de máximo contraste" },
-    { figma: "color/acid-lime", variable: "--color-acid-lime", hex: "#e4f222", purpose: "Acciones primarias, indicadores activos" },
-    { figma: "color/pulse-green", variable: "--color-pulse-green", hex: "#27a644", purpose: "Acento de soporte para etiquetas y bordes" },
-    { figma: "color/coral-red", variable: "--color-coral-red", hex: "#eb5757", purpose: "Fondos de resaltado y énfasis suave" },
-    { figma: "color/signal-teal", variable: "--color-signal-teal", hex: "#02b8cc", purpose: "Iconos informativos y acentos" },
-    { figma: "color/iris-violet", variable: "--color-iris-violet", hex: "#6366f1", purpose: "Rellenos de etiquetas y badges" },
-    { figma: "color/lavender", variable: "--color-lavender", hex: "#8b5cf6", purpose: "Rellenos secundarios de etiquetas, indicadores de categoría" },
-  ],
-};
+const definitions: Array<{
+  figma: string;
+  key: string;
+  fallback: string;
+  en: string;
+  es: string;
+}> = [
+  { figma: "color/canvas", key: "color-canvas", fallback: "#010102", en: "Deepest near-black page canvas", es: "Lienzo principal casi negro" },
+  { figma: "color/surface-1", key: "color-surface-1", fallback: "#0f1011", en: "Primary charcoal cards, panels, and sidebar rail", es: "Tarjetas, paneles y barra lateral" },
+  { figma: "color/surface-2", key: "color-surface-2", fallback: "#141516", en: "Secondary surfaces, muted badges, and inset wells", es: "Superficies secundarias y contenedores hundidos" },
+  { figma: "color/surface-3", key: "color-surface-3", fallback: "#18191a", en: "Hovered states, active accents, and floating popovers", es: "Estados hover, acentos activos y popovers" },
+  { figma: "color/surface-4", key: "color-surface-4", fallback: "#191a1b", en: "Highest lifted surface step", es: "Nivel superior de superficie elevada" },
+  { figma: "color/hairline", key: "color-hairline", fallback: "#23252a", en: "Default 1px structural borders and dividers", es: "Bordes estructurales de 1px y divisores" },
+  { figma: "color/hairline-strong", key: "color-hairline-strong", fallback: "#34343a", en: "Input borders and emphasized outlines", es: "Bordes de inputs y contornos destacados" },
+  { figma: "color/ink", key: "color-ink", fallback: "#f7f8f8", en: "Primary headings and body copy", es: "Títulos principales y texto de cuerpo" },
+  { figma: "color/ink-muted", key: "color-ink-muted", fallback: "#d0d6e0", en: "Secondary labels and button text", es: "Etiquetas secundarias y texto de botones" },
+  { figma: "color/ink-subtle", key: "color-ink-subtle", fallback: "#8a8f98", en: "Muted copy, captions, and placeholders", es: "Texto atenuado, subtítulos y placeholders" },
+  { figma: "color/primary", key: "color-primary", fallback: "#5e6ad2", en: "Signature lavender-blue CTA and focus emphasis", es: "Acento lavanda principal para CTA y foco" },
+  { figma: "color/primary-hover", key: "color-primary-hover", fallback: "#828fff", en: "Primary interactive hover lift", es: "Estado hover del acento principal" },
+  { figma: "color/primary-focus", key: "color-primary-focus", fallback: "#5e69d1", en: "Focus ring and pressed CTA state", es: "Anillo de foco y estado presionado" },
+  { figma: "color/semantic-success", key: "color-semantic-success", fallback: "#27a644", en: "Verified and healthy semantic status", es: "Estado semántico de éxito y verificación" },
+  { figma: "color/amber-signal", key: "color-amber-signal", fallback: "#d97706", en: "Warning banners and threshold alerts", es: "Alertas de advertencia y umbrales" },
+  { figma: "color/coral-red", key: "color-coral-red", fallback: "#dc2626", en: "Destructive actions and error states", es: "Acciones destructivas y errores" },
+];
+
+const data: TokenRow[] = definitions.map((entry) => ({
+  figma: entry.figma,
+  variable: `--${entry.key}`,
+  hex: tokenHex(entry.key, entry.fallback),
+  purpose: entry[lang],
+}));
 
 const labels = copy[lang];
-const data = rows[lang];
 ---
 
-<div class="not-content my-6 w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+<div class="not-content my-6 w-full max-w-full min-w-0 overflow-hidden rounded-lg border border-border bg-card">
   <div
     class="w-full overflow-x-auto"
     tabindex="0"
@@ -89,16 +103,16 @@ const data = rows[lang];
     <table class="w-full min-w-[44rem] border-collapse text-left">
       <thead>
         <tr class="border-b border-border">
-          <th scope="col" class="whitespace-nowrap px-4 py-3 text-label font-medium uppercase tracking-wider text-muted-foreground">
+          <th scope="col" class="whitespace-nowrap px-4 py-3 text-label font-medium text-muted-foreground">
             {labels.figma}
           </th>
-          <th scope="col" class="whitespace-nowrap px-4 py-3 text-label font-medium uppercase tracking-wider text-muted-foreground">
+          <th scope="col" class="whitespace-nowrap px-4 py-3 text-label font-medium text-muted-foreground">
             {labels.variable}
           </th>
-          <th scope="col" class="whitespace-nowrap px-4 py-3 text-label font-medium uppercase tracking-wider text-muted-foreground">
+          <th scope="col" class="whitespace-nowrap px-4 py-3 text-label font-medium text-muted-foreground">
             {labels.value}
           </th>
-          <th scope="col" class="px-4 py-3 text-label font-medium uppercase tracking-wider text-muted-foreground">
+          <th scope="col" class="px-4 py-3 text-label font-medium text-muted-foreground">
             {labels.purpose}
           </th>
         </tr>

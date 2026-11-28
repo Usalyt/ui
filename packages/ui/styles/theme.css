@@ -160,13 +160,17 @@
   --text-display--line-height: var(--leading-display);
   --text-display--letter-spacing: var(--tracking-display);
 
-  /* Linear Radii Scale (4px -> 24px + pill) */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-xxl: 24px;
+  /* Spacing Density Anchor (Tailwind v4 base unit: 0.25rem = 100%) */
+  --spacing: 0.25rem;
+
+  /* Linear Radii Scale — derived from --radius anchor (4px -> 24px + pill) */
+  --radius: 8px;
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-xxl: calc(var(--radius) * 3);
   --radius-full: 9999px;
 
   /* Hairline-First Elevation Stack (Near-Black Dark Default) */

@@ -1,13 +1,13 @@
 ---
 title: Figma Kit & Token Synchronization
-description: Keep the Usalyt Figma library in sync with the Tailwind v4 @theme tokens shipped in packages/ui/styles/globals.css.
+description: Keep the Usalyt Figma library in sync with the Tailwind v4 @theme tokens shipped in packages/ui/styles/theme.css.
 ---
 
 import ColorTokenTable from "../../../components/ColorTokenTable.astro";
 
 ## Overview
 
-The **Usalyt** Figma kit maps 1:1 to the Tailwind v4 `@theme` design tokens declared in `packages/ui/styles/globals.css`. The stylesheet is the source of truth: the Figma library mirrors its values so design and implementation stay consistent.
+The **Usalyt** Figma kit maps 1:1 to the Tailwind v4 `@theme` design tokens declared in `packages/ui/styles/theme.css`. The stylesheet is the source of truth: the Figma library and the interactive [Theme Studio](/themes/) read directly from the same token contract.
 
 ## Color Tokens (Hex Palette)
 
@@ -15,18 +15,24 @@ The palette is defined as hex values in the `@theme` block. Each token has a mat
 
 <ColorTokenTable lang="en" />
 
-## Border Radii
+## Border Radii & Spacing Density
 
-| Figma Variable | Tailwind v4 Variable | Value |
+Radii derive from the `--radius` anchor (`8px` by default), and component spacing derives from Tailwind v4's `--spacing` base unit (`0.25rem` at 100%).
+
+| Figma Variable | Tailwind v4 Variable | Default Value |
 | --- | --- | --- |
-| `radius/xs` | `--radius-xs` | `2px` |
-| `radius/sm` | `--radius-sm` | `4px` |
-| `radius/md` | `--radius-md` | `6px` |
+| `spacing/unit` | `--spacing` | `0.25rem` (100%) |
+| `radius/base` | `--radius` | `8px` |
+| `radius/xs` | `--radius-xs` | `4px` |
+| `radius/sm` | `--radius-sm` | `6px` |
+| `radius/md` | `--radius-md` | `8px` |
 | `radius/lg` | `--radius-lg` | `12px` |
+| `radius/xl` | `--radius-xl` | `16px` |
+| `radius/xxl` | `--radius-xxl` | `24px` |
 | `radius/full` | `--radius-full` | `9999px` |
 
 ## Keeping in Sync
 
-1. In Figma, open the **Local Variables** panel of the Usalyt kit.
-2. When a token changes, apply the same change to the matching `@theme` variable in `packages/ui/styles/globals.css` (or the other way around, keeping one side as the source).
-3. The `@usalyt/cli` reads the `@theme` values, so components generated with `npx @usalyt/cli add` consume the updated tokens automatically.
+1. Customize colors, radius, density, and typography visually in the [Theme Studio](/themes/).
+2. Export the generated `usalyt-theme.css` or apply it directly via `npx @usalyt/cli theme apply --preset <preset>`.
+3. Mirror any custom base or accent hex updates in your Figma **Local Variables** panel so design and code stay aligned.

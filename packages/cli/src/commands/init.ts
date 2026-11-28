@@ -17,6 +17,16 @@ import {
   type TsconfigPathMapping,
 } from "../lib/project";
 import { loadRegistry } from "../lib/registry";
+import {
+  applyThemePresetToCss,
+  encodeThemePreset,
+  hasThemeFlags,
+  isDefaultThemeConfig,
+  resolveThemeFromFlags,
+  ThemeOptionError,
+  toUsalytThemeConfig,
+  type ThemePresetConfig,
+} from "../lib/theme";
 
 function aliasFromPath(
   value: string,
@@ -96,10 +106,57 @@ export const initCommand = defineCommand({
       type: "boolean",
       description: "Skip writing usalyt-theme.css and updating the Tailwind CSS entry",
     },
+    preset: {
+      type: "string",
+      description: "Named theme preset (e.g. linear, console-dense, minimal-light) or Theme Studio URL/query",
+    },
+    base: {
+      type: "string",
+      description: "Surface base palette (linear, zinc, slate, stone)",
+    },
+    accent: {
+      type: "string",
+      description: "Primary accent (lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
+    },
+    radius: {
+      type: "string",
+      description: "Border radius scale (none, sm, md, lg, xl)",
+    },
+    density: {
+      type: "string",
+      description: "Spacing density scale (compact, default, comfortable)",
+    },
+    font: {
+      type: "string",
+      description: "Sans font stack (inter, system, geist, jakarta)",
+    },
+    mode: {
+      type: "string",
+      description: "Default theme polarity (dark, light)",
+    },
   },
   async run({ args }) {
     const root = process.cwd();
     const configPath = configPathFor(root);
+
+    let resolvedTheme: ThemePresetConfig;
+    try {
+      resolvedTheme = resolveThemeFromFlags({
+        preset: args.preset,
+        base: args.base,
+        accent: args.accent,
+        radius: args.radius,
+        density: args.density,
+        font: args.font,
+        mode: args.mode,
+      });
+    } catch (error) {
+      if (error instanceof ThemeOptionError) {
+        printError(error.message);
+        return;
+      }
+      throw error;
+    }
 
     if (existsSync(configPath) && !args.overwrite) {
       printError(
@@ -125,12 +182,25 @@ export const initCommand = defineCommand({
     const interactive =
       !args.yes && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
 
+    const themeCustomized =
+      hasThemeFlags({
+        preset: args.preset,
+        base: args.base,
+        accent: args.accent,
+        radius: args.radius,
+        density: args.density,
+        font: args.font,
+        mode: args.mode,
+      }) || !isDefaultThemeConfig(resolvedTheme);
+
     const baseConfig: UsalytConfig = {
       ...defaults,
       tailwind: {
         ...defaults.tailwind,
         css: detectedCss,
+        baseColor: themeCustomized ? resolvedTheme.base : defaults.tailwind?.baseColor,
       },
+      ...(themeCustomized ? { theme: toUsalytThemeConfig(resolvedTheme) } : {}),
       aliases: tsconfigPaths
         ? {
             components: aliasFromPath("src/components/ui", false, tsconfigPaths),
@@ -139,9 +209,19 @@ export const initCommand = defineCommand({
         : defaults.aliases,
     };
 
-    const config = interactive
+    const promptedConfig = interactive
       ? await promptForConfig(defaults, detectedCss, tsconfigPaths)
       : baseConfig;
+    const config: UsalytConfig = themeCustomized
+      ? {
+          ...promptedConfig,
+          tailwind: {
+            ...promptedConfig.tailwind,
+            baseColor: resolvedTheme.base,
+          },
+          theme: toUsalytThemeConfig(resolvedTheme),
+        }
+      : promptedConfig;
 
     try {
       writeFileSync(configPath, serializeConfig(config), "utf8");
@@ -155,6 +235,9 @@ export const initCommand = defineCommand({
     if (config.tailwind?.css) {
       console.log(`  css: ${config.tailwind.css}`);
     }
+    if (themeCustomized) {
+      console.log(`  preset: ${encodeThemePreset(resolvedTheme)}`);
+    }
 
     if (args["no-theme"]) {
       return;
@@ -165,10 +248,11 @@ export const initCommand = defineCommand({
       const themeItem = registry.items.find((item) => item.name === "theme");
       const themeContent = themeItem?.files[0]?.content;
       if (themeContent && config.tailwind?.css) {
+        const finalThemeCss = applyThemePresetToCss(themeContent, resolvedTheme);
         const result = injectThemeStylesheet({
           root,
           cssEntryRelative: config.tailwind.css,
-          themeCss: themeContent,
+          themeCss: finalThemeCss,
           overwriteTheme: Boolean(args.overwrite),
         });
         console.log(`  theme: ${result.themeFile}`);

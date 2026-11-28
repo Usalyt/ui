@@ -371,3 +371,61 @@ test("diff reports up-to-date and modified local components", () => {
   assert.match(dirty.stdout, /modified/i);
   assert.match(dirty.stdout, /local tweak/);
 });
+
+test("init --preset writes calibrated theme preset overrides and persists theme metadata", () => {
+  const { consumer } = makeConsumer("init-preset");
+  const init = runCli(["init", "--yes", "--preset", "console-dense"], { cwd: consumer });
+  assert.equal(init.status, 0, `${init.stdout}\n${init.stderr}`);
+
+  const config = JSON.parse(fs.readFileSync(path.join(consumer, "usalyt.json"), "utf8"));
+  assert.equal(config.theme.preset, "console-dense");
+  assert.equal(config.theme.base, "slate");
+  assert.equal(config.theme.accent, "cobalt");
+  assert.equal(config.theme.density, "compact");
+
+  const themeCss = fs.readFileSync(
+    path.join(consumer, "src", "styles", "usalyt-theme.css"),
+    "utf8",
+  );
+  assert.match(themeCss, /Usalyt Theme Preset: console-dense/);
+  assert.match(themeCss, /--spacing:\s*0\.225rem;/);
+  assert.match(themeCss, /--radius:\s*4px;/);
+});
+
+test("theme list and theme apply update usalyt-theme.css idempotently without touching components", () => {
+  const { consumer } = makeConsumer("theme-apply");
+  runInit(consumer);
+
+  const list = runCli(["theme", "list", "--json"], { cwd: consumer });
+  assert.equal(list.status, 0, list.stderr);
+  const parsed = JSON.parse(list.stdout);
+  assert.ok(parsed.presets.some((p) => p.id === "linear"));
+  assert.ok(parsed.presets.some((p) => p.id === "console-dense"));
+
+  const applied = runCli(
+    ["theme", "apply", "--base", "stone", "--accent", "emerald", "--radius", "lg", "--density", "comfortable"],
+    { cwd: consumer },
+  );
+  assert.equal(applied.status, 0, `${applied.stdout}\n${applied.stderr}`);
+
+  const themePath = path.join(consumer, "src", "styles", "usalyt-theme.css");
+  const firstCss = fs.readFileSync(themePath, "utf8");
+  assert.match(firstCss, /--spacing:\s*0\.275rem;/);
+  assert.match(firstCss, /--radius:\s*12px;/);
+  assert.match(firstCss, /--color-primary:\s*#15803d;/);
+
+  // Re-applying with a URL preset replaces the prior marker block cleanly (no duplicates).
+  const reapplied = runCli(
+    ["theme", "apply", "--preset", "https://usalyt.dev/themes?base=zinc&accent=%237c3aed&radius=none&density=compact"],
+    { cwd: consumer },
+  );
+  assert.equal(reapplied.status, 0, `${reapplied.stdout}\n${reapplied.stderr}`);
+  const secondCss = fs.readFileSync(themePath, "utf8");
+  assert.equal((secondCss.match(/usalyt:theme-preset:start/g) ?? []).length, 1);
+  assert.match(secondCss, /--color-primary:\s*#7c3aed;/);
+  assert.match(secondCss, /--radius:\s*0px;/);
+
+  const invalid = runCli(["theme", "apply", "--preset", "not-a-real-preset"], { cwd: consumer });
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /Unknown theme preset/);
+});

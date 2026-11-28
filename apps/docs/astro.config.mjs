@@ -148,7 +148,12 @@ export default defineConfig({
         {
           label: "Getting Started",
           translations: { es: "Primeros pasos" },
-          autogenerate: { directory: "getting-started" }
+          items: [
+            { slug: "getting-started/introduction" },
+            { slug: "getting-started/installation" },
+            { slug: "themes", label: "Theme Studio", translations: { es: "Theme Studio" } },
+            { slug: "getting-started/figma-kit" }
+          ]
         },
         {
           label: "Primitive Components",

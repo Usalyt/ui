@@ -5,6 +5,7 @@ import { addCommand } from "./commands/add";
 import { diffCommand } from "./commands/diff";
 import { initCommand } from "./commands/init";
 import { listCommand } from "./commands/list";
+import { themeCommand } from "./commands/theme";
 
 const main = defineCommand({
   meta: {
@@ -17,6 +18,7 @@ const main = defineCommand({
     add: addCommand,
     diff: diffCommand,
     list: listCommand,
+    theme: themeCommand,
   },
 });
 

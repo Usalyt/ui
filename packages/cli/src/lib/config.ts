@@ -3,6 +3,16 @@ import path from "node:path";
 
 export const CONFIG_FILE = "usalyt.json";
 
+export interface UsalytThemeConfig {
+  preset?: string;
+  base?: string;
+  accent?: string;
+  radius?: string;
+  density?: string;
+  font?: string;
+  defaultMode?: string;
+}
+
 export interface UsalytConfig {
   style?: string;
   rsc?: boolean;
@@ -12,6 +22,7 @@ export interface UsalytConfig {
     css?: string;
     baseColor?: string;
   };
+  theme?: UsalytThemeConfig;
   aliases: {
     components: string;
     blocks?: string;
@@ -85,6 +96,20 @@ export function readConfig(root: string): UsalytConfig | null {
   }
 
   const defaults = defaultConfig();
+  const parsedTheme = isRecord(parsed.theme)
+    ? {
+        ...(typeof parsed.theme.preset === "string" ? { preset: parsed.theme.preset } : {}),
+        ...(typeof parsed.theme.base === "string" ? { base: parsed.theme.base } : {}),
+        ...(typeof parsed.theme.accent === "string" ? { accent: parsed.theme.accent } : {}),
+        ...(typeof parsed.theme.radius === "string" ? { radius: parsed.theme.radius } : {}),
+        ...(typeof parsed.theme.density === "string" ? { density: parsed.theme.density } : {}),
+        ...(typeof parsed.theme.font === "string" ? { font: parsed.theme.font } : {}),
+        ...(typeof parsed.theme.defaultMode === "string"
+          ? { defaultMode: parsed.theme.defaultMode }
+          : {}),
+      }
+    : undefined;
+
   return {
     style: typeof parsed.style === "string" ? parsed.style : defaults.style,
     rsc: typeof parsed.rsc === "boolean" ? parsed.rsc : defaults.rsc,
@@ -100,6 +125,7 @@ export function readConfig(root: string): UsalytConfig | null {
               : defaults.tailwind!.baseColor,
         }
       : defaults.tailwind,
+    ...(parsedTheme && Object.keys(parsedTheme).length > 0 ? { theme: parsedTheme } : {}),
     aliases: {
       components: requireAlias(parsed.aliases, "components"),
       ...(typeof parsed.aliases.blocks === "string" && parsed.aliases.blocks.trim() !== ""

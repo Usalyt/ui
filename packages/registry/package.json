@@ -5,7 +5,7 @@
   "scripts": {
     "build": "tsx scripts/build-registry.ts",
     "check": "tsx scripts/build-registry.ts --check",
-    "test": "node --import tsx --test tests/registry-data.test.ts tests/registry-cli.test.ts"
+    "test": "node --import tsx --test tests/registry-data.test.ts tests/registry-cli.test.ts tests/theme-presets.test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
