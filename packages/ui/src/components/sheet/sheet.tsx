@@ -11,7 +11,7 @@ const SheetTrigger = BaseDialog.Trigger;
 const SheetClose = BaseDialog.Close;
 
 const sheetVariants = cva(
-  "fixed z-50 gap-4 overflow-y-auto overscroll-contain bg-popover p-6 shadow-(--shadow-xl) transition ease-in-out border-border text-popover-foreground backdrop-blur-md",
+  "fixed z-50 gap-5 overflow-y-auto overscroll-contain bg-popover px-7 py-6 shadow-(--shadow-xl) transition ease-in-out border-border text-popover-foreground backdrop-blur-md",
   {
     variants: {
       side: {
@@ -61,7 +61,7 @@ const SheetHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col space-y-2 text-center sm:text-left mb-4",
+      "flex flex-col space-y-2 text-center sm:text-left mb-5",
       className
     )}
     {...props}
@@ -75,7 +75,7 @@ const SheetFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end mt-6",
+      "flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-3 mt-6",
       className
     )}
     {...props}

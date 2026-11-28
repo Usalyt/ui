@@ -7,9 +7,9 @@ export const inputVariants = cva(
   {
     variants: {
       inputSize: {
-        sm: "h-8 px-2 text-xs rounded-md",
-        md: "h-9 px-3 text-sm rounded-md",
-        lg: "h-10 px-4 text-base rounded-md",
+        sm: "h-8 px-3 py-1.5 text-xs rounded-md",
+        md: "h-9 px-3.5 py-2 text-sm rounded-md",
+        lg: "h-10 px-4 py-2 text-base rounded-md",
       },
     },
     defaultVariants: {

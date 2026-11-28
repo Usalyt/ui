@@ -52,13 +52,13 @@ export function TeamMembersTable({
   return (
     <Card
       className={cn(
-        "w-full min-w-0 border border-border shadow-xs overflow-hidden",
+        "w-full min-w-0 border border-border overflow-hidden",
         className
       )}
       {...props}
     >
-      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/40">
-        <div className="min-w-0">
+      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5 border-b border-border/60">
+        <div className="min-w-0 space-y-1">
           <CardTitle className="text-base font-semibold">
             Project Team Members
           </CardTitle>
@@ -71,7 +71,7 @@ export function TeamMembersTable({
           <Button
             size="sm"
             onClick={onInviteMember}
-            className="gap-1.5 text-xs"
+            className="gap-2 text-xs"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Invite Member</span>
@@ -94,7 +94,7 @@ export function TeamMembersTable({
               <TableRow>
                 <TableCell
                   colSpan={4}
-                  className="text-center text-xs text-muted-foreground py-8"
+                  className="text-center text-xs text-muted-foreground py-10"
                 >
                   No members found in this project.
                 </TableCell>

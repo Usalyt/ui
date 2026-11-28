@@ -4,6 +4,7 @@ import * as React from "react";
 import { ColumnDef } from "@tanstack/react-table";
 import { Combobox } from "../../components/combobox";
 import { DataTable, DataTableColumnHeader } from "../../components/data-table";
+import { cn } from "../../lib/utils";
 
 export interface SystemUser {
   id: string;
@@ -60,9 +61,9 @@ export function DataTableWithFilters({
   }, [data, selectedRole]);
 
   return (
-    <div className="w-full min-w-0 space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
+    <div className={cn("w-full min-w-0 space-y-5", className)}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
           <h3 className="text-sm font-semibold text-foreground">{title}</h3>
           <p className="text-xs text-muted-foreground">{description}</p>
         </div>

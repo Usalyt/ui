@@ -56,18 +56,18 @@ export function CollaborationChatPanel({
   return (
     <Card
       className={cn(
-        "flex flex-col h-[520px] border border-border bg-card shadow-xs overflow-hidden",
+        "flex flex-col h-[520px] border border-border bg-card overflow-hidden",
         className
       )}
       {...props}
     >
-      <CardHeader className="flex flex-row items-center justify-between py-3 px-4 border-b border-border bg-muted/40">
-        <div className="flex items-center gap-2">
+      <CardHeader className="flex flex-row items-center justify-between gap-4 py-4 px-5 border-b border-border bg-secondary/60">
+        <div className="flex items-center gap-2.5">
           <MessageSquare className="h-4 w-4 text-primary" />
           <CardTitle className="text-sm font-semibold text-foreground">{projectName}</CardTitle>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="inline-block h-2 w-2 rounded-full bg-pulse-green animate-pulse" />
+        <div className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
+          <span className="inline-block h-2 w-2 rounded-full bg-pulse-green" />
           <span>{onlineCount} online</span>
         </div>
       </CardHeader>
@@ -77,7 +77,7 @@ export function CollaborationChatPanel({
         aria-label="Project chat messages"
         aria-live="polite"
         aria-relevant="additions"
-        className="flex-1 overflow-y-auto p-4 space-y-4"
+        className="flex-1 overflow-y-auto px-5 py-5 space-y-5"
       >
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
@@ -118,7 +118,7 @@ export function CollaborationChatPanel({
 
                 <div
                   className={cn(
-                    "rounded-xl px-3 py-2 text-sm leading-relaxed border border-border",
+                    "rounded-lg px-4 py-2.5 text-sm leading-relaxed border border-border",
                     msg.isCurrentUser
                       ? "bg-secondary text-secondary-foreground rounded-tr-xs"
                       : "bg-muted text-foreground rounded-tl-xs"
@@ -154,8 +154,8 @@ export function CollaborationChatPanel({
         </div>
       )}
 
-      <CardFooter className="p-3 border-t border-border/40 bg-background">
-        <form onSubmit={handleSend} className="flex w-full items-center gap-2">
+      <CardFooter className="px-4 py-3.5 border-t border-border/60 bg-background">
+        <form onSubmit={handleSend} className="flex w-full items-center gap-2.5">
           <Input
             value={text}
             onChange={(e) => setText(e.target.value)}

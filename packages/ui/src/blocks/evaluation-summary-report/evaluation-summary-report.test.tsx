@@ -13,8 +13,9 @@ const sampleHeuristics: HeuristicScoreItem[] = [
     id: "H2",
     name: "Match between system and real world",
     score: 95,
-    findingCount: 0,
+    findingCount: 1,
   },
+  { id: "H3", name: "User control and freedom", score: 65, findingCount: 4 },
 ];
 
 describe("EvaluationSummaryReport Block", () => {
@@ -25,7 +26,7 @@ describe("EvaluationSummaryReport Block", () => {
     expect(screen.getByText("Generated with Usalyt Check")).toBeInTheDocument();
   });
 
-  it("renders report title, metrics and heuristic progress items", () => {
+  it("renders report title, metrics, pluralized findings, and heuristic scores", () => {
     render(
       <EvaluationSummaryReport
         title="Sprint 4 Audit"
@@ -45,10 +46,12 @@ describe("EvaluationSummaryReport Block", () => {
     expect(screen.getByText("4")).toBeInTheDocument();
     expect(screen.getByText("10")).toBeInTheDocument();
     expect(screen.getByText("Visibility of system status")).toBeInTheDocument();
+    expect(screen.getByText("1 finding")).toBeInTheDocument();
+    expect(screen.getByText("2 findings")).toBeInTheDocument();
     expect(screen.getByText("80%")).toBeInTheDocument();
   });
 
-  it("uses neutral score meters while preserving values", () => {
+  it("renders segmented semantic score meters with accessible progress values", () => {
     render(
       <EvaluationSummaryReport
         overallScore={78}
@@ -57,11 +60,16 @@ describe("EvaluationSummaryReport Block", () => {
     );
 
     const bars = screen.getAllByRole("progressbar");
-    expect(bars).toHaveLength(3);
-    for (const bar of bars) {
-      expect(bar.querySelector(".bg-muted-foreground")).toBeInTheDocument();
-      expect(bar.querySelector(".bg-primary")).not.toBeInTheDocument();
-    }
+    expect(bars).toHaveLength(4);
+    expect(bars[0]).toHaveAttribute("aria-valuenow", "78");
+    expect(bars[1]).toHaveAttribute("aria-valuenow", "80");
+    expect(bars[2]).toHaveAttribute("aria-valuenow", "95");
+    expect(bars[3]).toHaveAttribute("aria-valuenow", "65");
+
+    // 78 -> primary lavender-blue, 80+ -> pulse-green-foreground, <70 -> amber-signal-foreground
+    expect(bars[0].querySelector(".bg-primary")).toBeInTheDocument();
+    expect(bars[1].querySelector(".bg-pulse-green-foreground")).toBeInTheDocument();
+    expect(bars[3].querySelector(".bg-amber-signal-foreground")).toBeInTheDocument();
     expect(screen.getByText("78")).toBeInTheDocument();
   });
 

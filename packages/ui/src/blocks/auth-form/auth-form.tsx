@@ -61,7 +61,7 @@ export function AuthForm({
 
   return (
     <Card className={cn("w-full max-w-md", className)}>
-      <CardHeader className="space-y-1.5 pb-4">
+      <CardHeader className="space-y-2 px-7 pt-7 pb-5">
         <CardTitle className="text-subheading font-w590 leading-tight">
           {title}
         </CardTitle>
@@ -71,7 +71,7 @@ export function AuthForm({
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
-          <CardContent className="space-y-4 pt-0">
+          <CardContent className="space-y-5 px-7 pb-6 pt-0">
             {submitError && (
               <div
                 role="alert"
@@ -119,7 +119,7 @@ export function AuthForm({
               )}
             />
           </CardContent>
-          <CardFooter className="mt-2 border-t border-border/60 pt-4">
+          <CardFooter className="mt-1 border-t border-border/60 px-7 py-5">
             <Button
               type="submit"
               className="w-full"

@@ -64,7 +64,7 @@ export function FormWithValidation({
 
   return (
     <Card className={className}>
-      <CardHeader className="space-y-1.5 pb-4">
+      <CardHeader className="space-y-2 px-7 pt-7 pb-5">
         <CardTitle className="text-base font-semibold">
           User Profile Settings
         </CardTitle>
@@ -72,11 +72,11 @@ export function FormWithValidation({
           Update your profile details for heuristic evaluation reports.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-7 pb-6 pt-0">
         {submitError && (
           <div
             role="alert"
-            className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs font-medium text-foreground"
+            className="mb-5 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-xs font-medium text-foreground"
           >
             {submitError}
           </div>
@@ -85,7 +85,7 @@ export function FormWithValidation({
           <form
             id="profile-form"
             onSubmit={form.handleSubmit(handleSubmit)}
-            className="space-y-4"
+            className="space-y-5"
             noValidate
           >
             <FormField
@@ -135,7 +135,7 @@ export function FormWithValidation({
           </form>
         </Form>
       </CardContent>
-      <CardFooter className="flex justify-end border-t border-border/60 pt-4">
+      <CardFooter className="flex justify-end border-t border-border/60 px-7 py-5">
         <Button type="submit" form="profile-form" loading={pending} disabled={pending}>
           {submitLabel}
         </Button>

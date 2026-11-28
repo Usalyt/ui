@@ -74,7 +74,7 @@ export const HoverCardContent = React.forwardRef<
       <BasePopover.Popup
         ref={ref}
         className={cn(
-          "z-50 w-72 rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
+          "z-50 w-72 rounded-lg border border-border bg-popover px-5 py-4 text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
           className
         )}
         {...props}

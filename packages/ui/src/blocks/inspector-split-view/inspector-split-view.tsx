@@ -91,7 +91,7 @@ export function InspectorSplitView({
   return (
     <div
       className={cn(
-        "min-w-0 w-full max-w-full overflow-hidden rounded-lg border border-border bg-background shadow-xs h-[500px]",
+        "min-w-0 w-full max-w-full overflow-hidden rounded-lg border border-border bg-background h-[500px]",
         className
       )}
       {...props}
@@ -99,13 +99,13 @@ export function InspectorSplitView({
       <ResizablePanelGroup direction="horizontal">
         <ResizablePanel defaultSize={40} minSize={25}>
           <div className="flex h-full min-w-0 flex-col border-r border-border/60">
-            <div className="flex items-center gap-2 border-b border-border/60 p-3">
+            <div className="flex items-center gap-2.5 border-b border-border/60 px-4 py-3.5">
               <Layers className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="truncate text-xs font-medium text-muted-foreground">
                 DOM Hierarchy
               </span>
             </div>
-            <div className="min-w-0 flex-1 overflow-y-auto p-3">
+            <div className="min-w-0 flex-1 overflow-y-auto p-4">
               <TreeView>{nodes.map(renderTree)}</TreeView>
             </div>
           </div>
@@ -114,11 +114,11 @@ export function InspectorSplitView({
         <ResizableHandle withHandle />
 
         <ResizablePanel defaultSize={60} minSize={30}>
-          <div className="flex h-full min-w-0 flex-col overflow-y-auto bg-muted/10 p-4">
+          <div className="flex h-full min-w-0 flex-col overflow-y-auto bg-surface-raised/50 px-6 py-5">
             {selected ? (
-              <div className="flex min-w-0 flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
-                  <div className="flex min-w-0 items-center gap-2">
+              <div className="flex min-w-0 flex-col gap-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <Badge variant="outline" className="font-mono uppercase">
                       {selected.tag}
                     </Badge>
@@ -130,7 +130,7 @@ export function InspectorSplitView({
                     <Button
                       size="sm"
                       onClick={() => onAuditElement(selected)}
-                      className="gap-1 text-xs"
+                      className="gap-1.5 text-xs"
                     >
                       <Play className="h-3 w-3" />
                       <span>Audit Element</span>
@@ -138,28 +138,28 @@ export function InspectorSplitView({
                   )}
                 </div>
 
-                <div className="min-w-0 space-y-3">
-                  <div>
+                <div className="min-w-0 space-y-4">
+                  <div className="space-y-1.5">
                     <span className="text-xs font-medium text-muted-foreground">
                       Target Selector
                     </span>
-                    <div className="mt-1 flex min-w-0 items-center justify-between gap-2 rounded-md border border-border bg-background p-2 font-mono text-xs">
+                    <div className="flex min-w-0 items-center justify-between gap-3 rounded-md border border-border bg-secondary px-3.5 py-2.5 font-mono text-xs">
                       <span className="min-w-0 truncate text-primary">
                         {selected.selector}
                       </span>
                       <CopyButton
                         value={selected.selector}
-                        className="h-6 w-6 shrink-0"
+                        className="h-7 w-7 shrink-0"
                       />
                     </div>
                   </div>
 
                   {selected.classes && (
-                    <div>
+                    <div className="space-y-1.5">
                       <span className="text-xs font-medium text-muted-foreground">
                         Class List
                       </span>
-                      <div className="mt-1 rounded-md border border-border bg-background p-2 font-mono text-xs text-muted-foreground break-all">
+                      <div className="rounded-md border border-border bg-secondary px-3.5 py-2.5 font-mono text-xs text-muted-foreground break-all">
                         {selected.classes}
                       </div>
                     </div>

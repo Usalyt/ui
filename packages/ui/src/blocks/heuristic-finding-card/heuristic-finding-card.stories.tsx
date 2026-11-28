@@ -22,7 +22,7 @@ const sampleFinding: HeuristicFinding = {
   rating: 4,
   selector: "button#complete-purchase.btn-primary",
   description:
-    "El botón no muestra spinner ni estado de carga al procesar la transacción, provocando doble envío por parte del usuario.",
+    "The button does not show a spinner or loading state while processing the transaction, causing double submission by the user.",
   createdAt: "2 Sep 2026",
   evaluatorName: "María R.",
 };

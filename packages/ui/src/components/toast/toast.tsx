@@ -21,7 +21,7 @@ export const ToastViewport = React.forwardRef<
   <BaseToast.Viewport
     ref={ref}
     className={cn(
-      "fixed right-4 bottom-4 top-auto left-auto z-50 flex w-[min(calc(100vw-2rem),24rem)] flex-col items-end gap-2 outline-none",
+      "fixed right-5 bottom-5 top-auto left-auto z-50 flex w-[min(calc(100vw-2rem),24rem)] flex-col items-end gap-3 outline-none",
       className
     )}
     {...props}
@@ -32,7 +32,7 @@ ToastViewport.displayName = "ToastViewport";
 // Base UI retains toasts beyond `limit` as inert, promotable entries. Keep
 // them out of layout flow so retained entries cannot push the stack offscreen.
 export const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground p-4 shadow-subtle-2 transition-[opacity,translate,scale] duration-enter ease-out-expo data-starting-style:opacity-0 data-starting-style:translate-y-3 data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:translate-y-2 data-ending-style:scale-[0.98] data-ending-style:duration-exit data-limited:hidden",
+  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground px-5 py-4 shadow-subtle-2 transition-[opacity,translate,scale] duration-enter ease-out-expo data-starting-style:opacity-0 data-starting-style:translate-y-3 data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:translate-y-2 data-ending-style:scale-[0.98] data-ending-style:duration-exit data-limited:hidden",
   {
     variants: {
       variant: {
@@ -81,7 +81,7 @@ export const ToastContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseToast.Content
     ref={ref}
-    className={cn("flex min-w-0 flex-1 flex-col gap-1", className)}
+    className={cn("flex min-w-0 flex-1 flex-col gap-1.5", className)}
     {...props}
   />
 ));

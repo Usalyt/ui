@@ -84,7 +84,7 @@ export function ProjectKanbanBoard({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 gap-3 md:grid-cols-4 md:gap-4 w-full",
+        "grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5 w-full",
         className
       )}
       {...props}
@@ -96,17 +96,17 @@ export function ProjectKanbanBoard({
           <section
             key={column.id}
             aria-label={column.title}
-            className="flex min-h-0 flex-col rounded-lg border border-border bg-surface-raised p-3 md:h-full md:min-h-[480px]"
+            className="flex min-h-0 flex-col rounded-lg border border-border bg-surface-raised p-4 md:h-full md:min-h-[480px]"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-border">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-border">
+              <div className="flex items-center gap-2.5">
                 {column.icon}
-                <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                <span className="text-xs font-semibold text-foreground">
                   {column.title}
                 </span>
                 <Badge
                   variant="neutral"
-                  className="h-5 px-1.5 text-[10px] font-mono text-muted-foreground border-border"
+                  className="h-5 px-2 text-[11px] font-mono text-muted-foreground border-border tabular-nums"
                 >
                   {columnTasks.length}
                 </Badge>
@@ -116,7 +116,7 @@ export function ProjectKanbanBoard({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-6 w-6 text-muted-foreground hover:text-foreground"
+                  className="h-7 w-7 text-muted-foreground hover:text-foreground"
                   onClick={() => onAddTask(column.id)}
                   aria-label={`Add task to ${column.title}`}
                 >
@@ -125,9 +125,9 @@ export function ProjectKanbanBoard({
               )}
             </div>
 
-            <div className="flex flex-col gap-2.5 pt-3 md:flex-1 md:overflow-y-auto">
+            <div className="flex flex-col gap-3.5 pt-4 md:flex-1 md:overflow-y-auto">
               {columnTasks.length === 0 && (
-                <p className="rounded-md border border-dashed border-border/70 px-3 py-6 text-center text-[11px] text-muted-foreground">
+                <p className="rounded-md border border-dashed border-border/70 px-4 py-8 text-center text-xs text-muted-foreground">
                   No tasks in this column.
                 </p>
               )}
@@ -135,9 +135,9 @@ export function ProjectKanbanBoard({
               {columnTasks.map((task) => (
                 <Card
                   key={task.id}
-                  className="p-3 border border-border bg-card shadow-2xs hover:border-primary/50 transition-colors"
+                  className="p-4 border border-border bg-card hover:border-hairline-strong transition-colors"
                 >
-                  <div className="flex items-center justify-between gap-1 mb-2">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     {task.heuristicTag && (
                       <Badge
                         variant="neutral"
@@ -177,7 +177,7 @@ export function ProjectKanbanBoard({
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border/40">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-2.5 border-t border-border/50">
                     <span className="text-[10px] font-mono text-muted-foreground">
                       #{task.id}
                     </span>

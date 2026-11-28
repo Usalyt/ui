@@ -36,27 +36,27 @@ export function EmptyStateBlock({
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       className={cn(
-        "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-muted/10 p-8 text-center max-w-lg mx-auto",
+        "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-secondary/40 px-8 py-12 text-center max-w-lg mx-auto",
         className
       )}
       {...props}
     >
       <div
         aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-muted border border-border/80 text-muted-foreground mb-4"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary border border-border text-muted-foreground mb-5"
       >
         {icon ?? <HelpCircle className="h-6 w-6" />}
       </div>
 
-      <h3 id={titleId} className="text-base font-semibold text-foreground mb-1">{title}</h3>
+      <h3 id={titleId} className="m-0 text-base font-semibold text-foreground mb-2">{title}</h3>
       <p
         id={descriptionId}
-        className="text-xs text-muted-foreground max-w-sm mb-6 leading-relaxed"
+        className="m-0 text-sm text-muted-foreground max-w-sm mb-7 leading-relaxed"
       >
         {description}
       </p>
 
-      <div className="flex w-full max-w-full flex-wrap items-center justify-center gap-3">
+      <div className="flex w-full max-w-full flex-wrap items-center justify-center gap-3.5">
         {secondaryActionLabel && onSecondaryAction && (
           <Button
             variant="outline"

@@ -42,14 +42,14 @@ export function StatsCardGrid({
     return (
       <div
         className={cn(
-          "flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/10 p-8 text-center",
+          "flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-border bg-secondary/40 px-8 py-12 text-center",
           className
         )}
       >
         <p className="text-sm font-medium text-foreground">
           No metrics available
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-2 text-xs text-muted-foreground">
           Stats will appear once evaluation activity is recorded.
         </p>
       </div>
@@ -57,11 +57,11 @@ export function StatsCardGrid({
   }
 
   return (
-    <div className={cn("grid gap-4 w-full", gridColsClass, className)}>
+    <div className={cn("grid gap-5 w-full", gridColsClass, className)}>
       {stats.map((stat) => (
-        <Card key={stat.id} className="relative overflow-hidden border-border shadow-xs">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground">
+        <Card key={stat.id} className="relative overflow-hidden border-border">
+          <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 px-6 pt-6 pb-3">
+            <CardTitle className="text-xs font-medium text-muted-foreground">
               {stat.title}
             </CardTitle>
             {stat.icon && (
@@ -70,12 +70,12 @@ export function StatsCardGrid({
               </div>
             )}
           </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="text-2xl font-bold tracking-tight text-foreground font-mono">
+          <CardContent className="space-y-2.5 px-6 pb-6 pt-0">
+            <div className="text-2xl font-semibold tracking-tight text-foreground font-mono tabular-nums">
               {stat.value}
             </div>
             {(stat.change || stat.description) && (
-              <div className="flex items-center space-x-2 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
                 {stat.change && (
                   <Badge
                     variant={

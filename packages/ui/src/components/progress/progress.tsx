@@ -57,7 +57,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
         <BaseProgress.Indicator
           data-slot="progress-indicator"
           className={cn(indicatorVariants({ variant }))}
-          style={{ transform: `translateX(-${100 - Math.min(100, Math.max(0, value))})%` }}
+          style={{ transform: `translateX(-${100 - Math.min(100, Math.max(0, value))}%)` }}
         />
       </BaseProgress.Track>
     </BaseProgress.Root>
