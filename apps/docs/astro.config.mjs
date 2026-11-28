@@ -100,8 +100,7 @@ export default defineConfig({
           attrs: { is: "inline" },
           content: `(function(){
             var t = localStorage.getItem('starlight-theme') || localStorage.getItem('theme');
-            var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var m = t ?? (d ? 'dark' : 'light');
+            var m = t || 'light';
             document.documentElement.dataset.theme = m;
             if (m === 'dark') {
               document.documentElement.classList.add('dark');

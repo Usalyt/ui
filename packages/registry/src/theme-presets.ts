@@ -1,5 +1,6 @@
-export type ThemeBaseId = "linear" | "zinc" | "slate" | "stone";
+export type ThemeBaseId = "rams" | "linear" | "zinc" | "slate" | "stone";
 export type ThemeAccentId =
+  | "signal-orange"
   | "lavender"
   | "cobalt"
   | "emerald"
@@ -99,15 +100,49 @@ export interface FontSpec {
 }
 
 export const DEFAULT_THEME_CONFIG: ThemePresetConfig = {
-  base: "linear",
-  accent: "lavender",
+  base: "rams",
+  accent: "signal-orange",
   radius: "md",
   density: "default",
   font: "inter",
-  defaultMode: "dark",
+  defaultMode: "light",
 };
 
 export const THEME_BASES: Record<ThemeBaseId, BaseSurfaceSpec> = {
+  rams: {
+    id: "rams",
+    label: "Braun Rams",
+    dark: {
+      canvas: "#0e0e10",
+      surface1: "#161618",
+      surface2: "#1e1e21",
+      surface3: "#26262a",
+      surface4: "#2b2b30",
+      hairline: "#28282c",
+      hairlineStrong: "#3a3a40",
+      hairlineTertiary: "#4e4e56",
+      ink: "#f2f1ed",
+      inkMuted: "#cfcbc2",
+      inkSubtle: "#96948e",
+      inkTertiary: "#6e6c66",
+      field: "rgb(255 255 255 / 0.03)",
+    },
+    light: {
+      canvas: "#f4f3ef",
+      surface1: "#ffffff",
+      surface2: "#eae8e2",
+      surface3: "#e1dfd8",
+      surface4: "#ffffff",
+      hairline: "#d8d5cd",
+      hairlineStrong: "#bfbbb1",
+      hairlineTertiary: "#a39f94",
+      ink: "#121213",
+      inkMuted: "#343330",
+      inkSubtle: "#52514e",
+      inkTertiary: "#6e6c67",
+      field: "rgb(18 18 19 / 0.03)",
+    },
+  },
   linear: {
     id: "linear",
     label: "Linear",
@@ -247,6 +282,25 @@ export const THEME_BASES: Record<ThemeBaseId, BaseSurfaceSpec> = {
 };
 
 export const THEME_ACCENTS: Record<ThemeAccentId, AccentSpec> = {
+  "signal-orange": {
+    id: "signal-orange",
+    label: "Signal Orange",
+    swatch: "#f2541b",
+    dark: {
+      primary: "#f2541b",
+      primaryForeground: "#0e0e10",
+      primaryHover: "#ff6b35",
+      primaryFocus: "#f2541b",
+      ring: "#f2541b",
+    },
+    light: {
+      primary: "#c83e0b",
+      primaryForeground: "#ffffff",
+      primaryHover: "#b03508",
+      primaryFocus: "#ea4b14",
+      ring: "#ea4b14",
+    },
+  },
   lavender: {
     id: "lavender",
     label: "Lavender",
@@ -378,9 +432,9 @@ export const THEME_RADII: Record<ThemeRadiusId, RadiusSpec> = {
   },
   md: {
     id: "md",
-    label: "Linear (8px)",
-    basePx: 8,
-    scale: { xs: "4px", sm: "6px", md: "8px", lg: "12px", xl: "16px", xxl: "24px" },
+    label: "Machined (6px)",
+    basePx: 6,
+    scale: { xs: "3px", sm: "4.5px", md: "6px", lg: "9px", xl: "12px", xxl: "18px" },
   },
   lg: {
     id: "lg",
@@ -446,10 +500,36 @@ export const THEME_FONTS: Record<ThemeFontId, FontSpec> = {
 
 export const NAMED_THEME_PRESETS: NamedThemePreset[] = [
   {
+    id: "rams",
+    label: "Braun Rams",
+    description: "Anodized chalk light default, matte graphite dark, machined 6px corners, and Braun Signal Orange.",
+    config: { ...DEFAULT_THEME_CONFIG },
+  },
+  {
+    id: "rams-dark",
+    label: "TP-7 Graphite",
+    description: "Matte anodized graphite dark chassis with pinpoint Braun Signal Orange triggers.",
+    config: {
+      base: "rams",
+      accent: "signal-orange",
+      radius: "md",
+      density: "default",
+      font: "inter",
+      defaultMode: "dark",
+    },
+  },
+  {
     id: "linear",
     label: "Linear Craft",
-    description: "Near-black canvas, four-step charcoal ladder, and lavender-blue accent.",
-    config: { ...DEFAULT_THEME_CONFIG },
+    description: "Preserved Linear near-black canvas, four-step charcoal ladder, and lavender-blue accent.",
+    config: {
+      base: "linear",
+      accent: "lavender",
+      radius: "lg",
+      density: "default",
+      font: "inter",
+      defaultMode: "dark",
+    },
   },
   {
     id: "minimal-light",
@@ -487,19 +567,6 @@ export const NAMED_THEME_PRESETS: NamedThemePreset[] = [
       radius: "lg",
       density: "comfortable",
       font: "jakarta",
-      defaultMode: "dark",
-    },
-  },
-  {
-    id: "crimson-ops",
-    label: "Crimson Ops",
-    description: "Sharp 0px geometry, near-black canvas, and high-signal crimson.",
-    config: {
-      base: "linear",
-      accent: "crimson",
-      radius: "none",
-      density: "compact",
-      font: "system",
       defaultMode: "dark",
     },
   },
@@ -575,10 +642,10 @@ export function resolveAccentTokens(
     };
   }
 
-  const normalized = isValidHexColor(accent) ? accent.trim().toLowerCase() : "#5e6ad2";
+  const normalized = isValidHexColor(accent) ? accent.trim().toLowerCase() : "#c83e0b";
   const whiteRatio = contrastRatioHex("#ffffff", normalized);
-  const darkRatio = contrastRatioHex("#010102", normalized);
-  const primaryForeground = whiteRatio >= darkRatio ? "#ffffff" : "#010102";
+  const darkRatio = contrastRatioHex("#0e0e10", normalized);
+  const primaryForeground = whiteRatio >= darkRatio ? "#ffffff" : "#0e0e10";
   const contrast = Math.max(whiteRatio, darkRatio);
 
   return {
@@ -598,7 +665,7 @@ export function buildScopedThemeVars(
   config: ThemePresetConfig,
   activeMode: ThemePolarity
 ): Record<string, string> {
-  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.linear;
+  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.rams;
   const surface = baseSpec[activeMode];
   const accent = resolveAccentTokens(config.accent, activeMode);
   const radius = THEME_RADII[config.radius] ?? THEME_RADII.md;
@@ -690,7 +757,7 @@ export function encodeThemePreset(config: ThemePresetConfig): string {
   if (config.defaultMode !== DEFAULT_THEME_CONFIG.defaultMode) {
     params.set("mode", config.defaultMode);
   }
-  return params.toString() || "linear";
+  return params.toString() || "rams";
 }
 
 export function decodeThemePreset(input: string): ThemePresetConfig {

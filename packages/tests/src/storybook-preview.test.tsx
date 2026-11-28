@@ -94,7 +94,7 @@ describe("Storybook preview theme decorator (wiring unit)", () => {
     expect(typeof installed.useEffect).toBe("function");
 
     const preview = await loadPreview();
-    expect(preview.initialGlobals).toMatchObject({ theme: "dark" });
+    expect(preview.initialGlobals).toMatchObject({ theme: "light" });
     expect(preview.decorators).toHaveLength(1);
     expect(preview.globalTypes?.theme).toMatchObject({
       description: "Global theme for components",
@@ -109,42 +109,11 @@ describe("Storybook preview theme decorator (wiring unit)", () => {
     });
   });
 
-  it("registers and applies the default dark effect", async () => {
+  it("registers and applies the default light effect", async () => {
     const preview = await loadPreview();
     const decorator = getThemeDecorator(preview);
     const Story = () => null;
     const element = decorator(Story, { globals: {} });
-
-    expect(useEffectMock).toHaveBeenCalledTimes(1);
-    const [effect, dependencies] = useEffectMock.mock.calls[0] as [
-      () => void,
-      string[],
-    ];
-    expect(dependencies).toEqual(["dark"]);
-
-    effect();
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(document.body.classList.contains("dark")).toBe(true);
-    expect(element.props.className).toBe(
-      "dark bg-background text-foreground"
-    );
-    expect(element.props.style).toEqual({
-      padding: "2rem",
-      minHeight: "100%",
-    });
-    expect(element.props.children.type).toBe(Story);
-  });
-
-  it("registers and applies the light effect", async () => {
-    document.documentElement.dataset.theme = "dark";
-    document.documentElement.classList.add("dark");
-    document.body.classList.add("dark");
-
-    const preview = await loadPreview();
-    const decorator = getThemeDecorator(preview);
-    const Story = () => null;
-    const element = decorator(Story, { globals: { theme: "light" } });
 
     expect(useEffectMock).toHaveBeenCalledTimes(1);
     const [effect, dependencies] = useEffectMock.mock.calls[0] as [
@@ -159,6 +128,33 @@ describe("Storybook preview theme decorator (wiring unit)", () => {
     expect(document.body.classList.contains("dark")).toBe(false);
     expect(element.props.className).toBe(
       " bg-background text-foreground"
+    );
+    expect(element.props.style).toEqual({
+      padding: "2rem",
+      minHeight: "100%",
+    });
+    expect(element.props.children.type).toBe(Story);
+  });
+
+  it("registers and applies the dark effect", async () => {
+    const preview = await loadPreview();
+    const decorator = getThemeDecorator(preview);
+    const Story = () => null;
+    const element = decorator(Story, { globals: { theme: "dark" } });
+
+    expect(useEffectMock).toHaveBeenCalledTimes(1);
+    const [effect, dependencies] = useEffectMock.mock.calls[0] as [
+      () => void,
+      string[],
+    ];
+    expect(dependencies).toEqual(["dark"]);
+
+    effect();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.body.classList.contains("dark")).toBe(true);
+    expect(element.props.className).toBe(
+      "dark bg-background text-foreground"
     );
     expect(element.props.children.type).toBe(Story);
   });

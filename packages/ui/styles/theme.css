@@ -1,4 +1,9 @@
-/* Usalyt Design System — Linear Near-Black & Lavender-Blue (dark-first with light mode).
+/* Usalyt Design System — Braun / Rams Functionalism (Anodized Chalk Light default + Matte Graphite Dark).
+ *
+ * Grounded in Dieter Rams' Ten Principles for Good Design, Don Norman's
+ * affordances & signifiers, and Jakob Nielsen's 10 Usability Heuristics.
+ * The Linear Near-Black & Lavender-Blue theme remains available as the
+ * built-in `linear` preset via `@usalyt/cli theme apply --preset linear`.
  *
  * This file is the single source of truth for the design tokens. It is
  * imported by both public stylesheets:
@@ -7,9 +12,6 @@
  *                           their own theme (Preflight included there).
  *   - styles/compiled.css — the published dist/styles.css entry, which uses
  *                           Tailwind theme + utilities only (no Preflight).
- *
- * Keeping the tokens here means both paths expose the same palette, type
- * scale, radii, elevations, and dark/light semantics.
  */
 
 /* Berkeley Mono — Substitution Contract:
@@ -31,69 +33,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Linear Canonical Near-Black Surface Ladder & Hairlines */
-  --color-canvas: #010102;
-  --color-surface-1: #0f1011;
-  --color-surface-2: #141516;
-  --color-surface-3: #18191a;
-  --color-surface-4: #191a1b;
-  --color-hairline: #23252a;
-  --color-hairline-strong: #34343a;
-  --color-hairline-tertiary: #3e3e44;
+  /* Braun / Rams Canonical Anodized Chalk Light Surface Ladder (Default) */
+  --color-canvas: #f4f3ef;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #eae8e2;
+  --color-surface-3: #e1dfd8;
+  --color-surface-4: #ffffff;
+  --color-hairline: #d8d5cd;
+  --color-hairline-strong: #bfbbb1;
+  --color-hairline-tertiary: #a39f94;
 
-  /* Linear Ink Scale & Inverse Tokens */
-  --color-ink: #f7f8f8;
-  --color-ink-muted: #d0d6e0;
-  --color-ink-subtle: #8a8f98;
-  --color-ink-tertiary: #62666d;
-  --color-inverse-canvas: #ffffff;
-  --color-inverse-surface-1: #f5f6f6;
-  --color-inverse-surface-2: #f6f7f7;
-  --color-inverse-ink: #000000;
+  /* Braun / Rams Ink Scale & Dark Graphite Counterpart */
+  --color-ink: #121213;
+  --color-ink-muted: #343330;
+  --color-ink-subtle: #52514e;
+  --color-ink-tertiary: #6e6c67;
+  --color-inverse-canvas: #0e0e10;
+  --color-inverse-surface-1: #161618;
+  --color-inverse-surface-2: #1e1e21;
+  --color-inverse-ink: #f2f1ed;
 
-  /* Linear Lavender-Blue Brand & Semantic Tokens */
-  --color-primary-hover: #828fff;
-  --color-primary-focus: #5e69d1;
-  --color-brand-secure: #7a7fad;
-  --color-semantic-success: #27a644;
+  /* Braun Signal Orange Brand & Semantic Tokens */
+  --color-signal-orange: #f2541b;
+  --color-primary-hover: #b03508;
+  --color-primary-focus: #ea4b14;
+  --color-brand-secure: #7c6f64;
+  --color-semantic-success: #1e8e3e;
 
-  /* Architectural Neutral Aliases (mapped onto Linear's near-black ladder) */
-  --color-void: #010102;
-  --color-carbon: #0f1011;
-  --color-obsidian: #141516;
-  --color-graphite: #23252a;
-  --color-smoke: #34343a;
-  --color-ash: #62666d;
-  --color-fog: #8a8f98;
-  --color-mist: #d0d6e0;
-  --color-bone: #f7f8f8;
+  /* Architectural Neutral Aliases (TP-7 Matte Graphite + Warm Chalk) */
+  --color-void: #0e0e10;
+  --color-carbon: #161618;
+  --color-obsidian: #1e1e21;
+  --color-graphite: #28282c;
+  --color-smoke: #3a3a40;
+  --color-ash: #6e6c67;
+  --color-fog: #52514e;
+  --color-mist: #cfcbc2;
+  --color-bone: #f4f3ef;
   --color-paper: #ffffff;
 
   /* Chromatic Accent & Semantic Hue Primitives */
-  --color-cobalt: #5e6ad2;
+  --color-cobalt: #2563eb;
   --color-acid-lime: #e4f222;
   --color-amber-signal: #d97706;
-  --color-pulse-green: #27a644;
+  --color-pulse-green: #1e8e3e;
   --color-coral-red: #dc2626;
-  --color-signal-teal: #0284c7;
+  --color-signal-teal: #027a9e;
   --color-iris-violet: #5e6ad2;
   --color-lavender: #7a7fad;
 
-  /* Dark-first Chromatic Ink Tokens — calibrated to hold >= 4.5:1 body text
-   * on 10% tinted surfaces in dark mode (including @90% description opacity)
-   * and overridden for light mode below.
+  /* Light-first Chromatic Ink Tokens — calibrated to hold >= 4.5:1 body text
+   * on 10% tinted surfaces in light mode (and overridden for dark mode below).
    * Verified by WCAG calculation in packages/ui/src/test/palette-contract.test.ts. */
-  --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 58%, var(--color-paper));
-  --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 78%, var(--color-paper));
-  --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 76%, var(--color-paper));
-  --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 60%, var(--color-paper));
-  --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 66%, var(--color-paper));
-  --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 58%, var(--color-paper));
-  --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 64%, var(--color-paper));
+  --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 74%, var(--color-void));
+  --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 50%, var(--color-void));
+  --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 58%, var(--color-void));
+  --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 66%, var(--color-void));
+  --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 60%, var(--color-void));
+  --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 72%, var(--color-void));
+  --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 56%, var(--color-void));
 
-  /* Theme-aware form field fill: faint 2.5% white lift on dark charcoal panels,
-   * overridden to a subtle 2.5% near-black wash in light mode. */
-  --color-field: rgb(255 255 255 / 0.025);
+  /* Theme-aware form field fill: subtle warm-carbon wash on light chalk,
+   * overridden to a faint white lift on dark anodized graphite. */
+  --color-field: rgb(18 18 19 / 0.03);
 
   /* Typography Families */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -123,7 +125,7 @@
   --leading-heading-lg: 1;
   --leading-display: 1;
 
-  --tracking-body-sm: -0.165px;
+  --tracking-body-sm: -0.15px;
   --tracking-body-lg: -0.24px;
   --tracking-subheading: -0.288px;
   --tracking-heading-sm: -0.704px;
@@ -163,8 +165,8 @@
   /* Spacing Density Anchor (Tailwind v4 base unit: 0.25rem = 100%) */
   --spacing: 0.25rem;
 
-  /* Linear Radii Scale — derived from --radius anchor (4px -> 24px + pill) */
-  --radius: 8px;
+  /* Machined Braun Radii Scale — derived from --radius anchor (6px default) */
+  --radius: 6px;
   --radius-xs: calc(var(--radius) * 0.5);
   --radius-sm: calc(var(--radius) * 0.75);
   --radius-md: var(--radius);
@@ -173,34 +175,34 @@
   --radius-xxl: calc(var(--radius) * 3);
   --radius-full: 9999px;
 
-  /* Hairline-First Elevation Stack (Near-Black Dark Default) */
-  --shadow-sm: rgba(0, 0, 0, 0.35) 0px 1px 2px 0px;
-  --shadow-md: rgba(0, 0, 0, 0.45) 0px 4px 12px 0px;
-  --shadow-subtle: rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;
-  --shadow-subtle-1: rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;
-  --shadow-subtle-2: rgba(0, 0, 0, 0.32) 0px 0px 0px 1px;
-  --shadow-subtle-3: rgba(0, 0, 0, 0.36) 0px 2px 6px 0px;
-  --shadow-subtle-4: rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 4px 12px 0px;
-  --shadow-subtle-5: rgba(255, 255, 255, 0.08) 0px 0px 0px 2px;
-  --shadow-inset-hairline: rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;
-  --shadow-xl: rgba(0, 0, 0, 0.65) 0px 12px 36px 0px, rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+  /* Hairline-First Elevation Stack (Anodized Chalk Light Default) */
+  --shadow-sm: rgba(18, 18, 19, 0.05) 0px 1px 2px 0px;
+  --shadow-md: rgba(18, 18, 19, 0.07) 0px 2px 6px -1px, rgba(18, 18, 19, 0.04) 0px 1px 2px -1px;
+  --shadow-subtle: rgba(18, 18, 19, 0.08) 0px 0px 0px 1px inset;
+  --shadow-subtle-1: rgba(18, 18, 19, 0.08) 0px 0px 0px 1px inset;
+  --shadow-subtle-2: rgba(18, 18, 19, 0.05) 0px 1px 2px 0px, rgba(18, 18, 19, 0.04) 0px 0px 0px 1px;
+  --shadow-subtle-3: rgba(18, 18, 19, 0.06) 0px 1px 3px 0px, rgba(18, 18, 19, 0.04) 0px 1px 2px -1px;
+  --shadow-subtle-4: rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset, rgba(18, 18, 19, 0.08) 0px 2px 6px -1px;
+  --shadow-subtle-5: rgba(18, 18, 19, 0.08) 0px 0px 0px 2px;
+  --shadow-inset-hairline: rgba(18, 18, 19, 0.08) 0px 0px 0px 1px inset;
+  --shadow-xl: rgba(18, 18, 19, 0.12) 0px 12px 28px -4px, rgba(18, 18, 19, 0.06) 0px 2px 8px -2px;
 
-  /* Semantic Color Layer — Linear Near-Black Default */
+  /* Semantic Color Layer — Braun Anodized Chalk Light Default */
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
-  --color-primary: #5e6ad2;
+  --color-primary: #c83e0b;
   --color-primary-foreground: #ffffff;
   --color-secondary: var(--color-surface-2);
-  --color-secondary-foreground: var(--color-ink-muted);
+  --color-secondary-foreground: var(--color-ink);
   --color-muted: var(--color-surface-2);
   --color-muted-foreground: var(--color-ink-subtle);
   --color-card: var(--color-surface-1);
   --color-card-foreground: var(--color-ink);
-  --color-popover: var(--color-surface-3);
+  --color-popover: var(--color-surface-1);
   --color-popover-foreground: var(--color-ink);
   --color-accent: var(--color-surface-3);
   --color-accent-foreground: var(--color-ink);
-  --color-destructive: #dc2626;
+  --color-destructive: #b91c1c;
   --color-destructive-foreground: #ffffff;
   --color-border: var(--color-hairline);
   --color-input: var(--color-hairline-strong);
@@ -209,11 +211,11 @@
   /* Stepped Surfaces */
   --color-surface-base: var(--color-canvas);
   --color-surface-raised: var(--color-surface-1);
-  --color-surface-overlay: var(--color-surface-3);
+  --color-surface-overlay: var(--color-surface-1);
   --color-surface-inset: var(--color-surface-2);
 
-  /* Sidebar Rail — Charcoal Surface-1 Panel */
-  --color-sidebar: var(--color-surface-1);
+  /* Sidebar Rail — Warm Matte Aluminum Tray */
+  --color-sidebar: var(--color-surface-2);
   --color-sidebar-foreground: var(--color-ink);
   --color-sidebar-border: var(--color-hairline);
   --color-sidebar-ring: var(--color-primary-focus);
@@ -223,37 +225,99 @@
 
 @layer base {
   :root,
+  html[data-theme="light"]:not(.dark) {
+    --color-background: #f4f3ef;
+    --color-foreground: #121213;
+    --color-primary: #c83e0b;
+    --color-primary-foreground: #ffffff;
+    --color-primary-hover: #b03508;
+    --color-primary-focus: #ea4b14;
+    --color-secondary: #eae8e2;
+    --color-secondary-foreground: #121213;
+    --color-muted: #eae8e2;
+    --color-muted-foreground: #52514e;
+    --color-card: #ffffff;
+    --color-card-foreground: #121213;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #121213;
+    --color-accent: #e1dfd8;
+    --color-accent-foreground: #121213;
+    --color-destructive: #b91c1c;
+    --color-destructive-foreground: #ffffff;
+    --color-border: #d8d5cd;
+    --color-input: #bfbbb1;
+    --color-hairline: #d8d5cd;
+    --color-hairline-strong: #bfbbb1;
+    --color-hairline-tertiary: #a39f94;
+    --color-ring: #ea4b14;
+    --color-fog: #52514e;
+
+    --color-surface-base: #f4f3ef;
+    --color-surface-raised: #ffffff;
+    --color-surface-overlay: #ffffff;
+    --color-surface-inset: #eae8e2;
+
+    --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 74%, var(--color-void));
+    --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 50%, var(--color-void));
+    --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 58%, var(--color-void));
+    --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 66%, var(--color-void));
+    --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 60%, var(--color-void));
+    --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 72%, var(--color-void));
+    --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 56%, var(--color-void));
+
+    --color-field: rgb(18 18 19 / 0.03);
+
+    --color-sidebar: #eae8e2;
+    --color-sidebar-foreground: #121213;
+    --color-sidebar-border: #d8d5cd;
+    --color-sidebar-ring: #ea4b14;
+    --color-sidebar-accent: #e1dfd8;
+    --color-sidebar-accent-foreground: #121213;
+
+    --shadow-sm: rgba(18, 18, 19, 0.05) 0px 1px 2px 0px;
+    --shadow-md: rgba(18, 18, 19, 0.07) 0px 2px 6px -1px, rgba(18, 18, 19, 0.04) 0px 1px 2px -1px;
+    --shadow-subtle: rgba(18, 18, 19, 0.08) 0px 0px 0px 1px inset;
+    --shadow-subtle-1: rgba(18, 18, 19, 0.08) 0px 0px 0px 1px inset;
+    --shadow-subtle-2: rgba(18, 18, 19, 0.05) 0px 1px 2px 0px, rgba(18, 18, 19, 0.04) 0px 0px 0px 1px;
+    --shadow-subtle-3: rgba(18, 18, 19, 0.06) 0px 1px 3px 0px, rgba(18, 18, 19, 0.04) 0px 1px 2px -1px;
+    --shadow-subtle-4: rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset, rgba(18, 18, 19, 0.08) 0px 2px 6px -1px;
+    --shadow-xl: rgba(18, 18, 19, 0.12) 0px 12px 28px -4px, rgba(18, 18, 19, 0.06) 0px 2px 8px -2px;
+  }
+
   .dark,
   html[data-theme="dark"] {
-    --color-background: var(--color-canvas);
-    --color-foreground: var(--color-ink);
-    --color-primary: #5e6ad2;
-    --color-primary-foreground: #ffffff;
-    --color-primary-hover: #828fff;
-    --color-primary-focus: #5e69d1;
-    --color-secondary: var(--color-surface-2);
-    --color-secondary-foreground: var(--color-ink-muted);
-    --color-muted: var(--color-surface-2);
-    --color-muted-foreground: var(--color-ink-subtle);
-    --color-card: var(--color-surface-1);
-    --color-card-foreground: var(--color-ink);
-    --color-popover: var(--color-surface-3);
-    --color-popover-foreground: var(--color-ink);
-    --color-accent: var(--color-surface-3);
-    --color-accent-foreground: var(--color-ink);
+    --color-background: #0e0e10;
+    --color-foreground: #f2f1ed;
+    --color-primary: #f2541b;
+    --color-primary-foreground: #0e0e10;
+    --color-primary-hover: #ff6b35;
+    --color-primary-focus: #f2541b;
+    --color-secondary: #1e1e21;
+    --color-secondary-foreground: #cfcbc2;
+    --color-muted: #1e1e21;
+    --color-muted-foreground: #96948e;
+    --color-card: #161618;
+    --color-card-foreground: #f2f1ed;
+    --color-popover: #26262a;
+    --color-popover-foreground: #f2f1ed;
+    --color-accent: #26262a;
+    --color-accent-foreground: #f2f1ed;
     --color-destructive: #dc2626;
     --color-destructive-foreground: #ffffff;
-    --color-border: var(--color-hairline);
-    --color-input: var(--color-hairline-strong);
-    --color-ring: var(--color-primary-focus);
-    --color-fog: #8a8f98;
+    --color-border: #28282c;
+    --color-input: #3a3a40;
+    --color-hairline: #28282c;
+    --color-hairline-strong: #3a3a40;
+    --color-hairline-tertiary: #4e4e56;
+    --color-ring: #f2541b;
+    --color-fog: #96948e;
 
-    --color-surface-base: var(--color-canvas);
-    --color-surface-raised: var(--color-surface-1);
-    --color-surface-overlay: var(--color-surface-3);
-    --color-surface-inset: var(--color-surface-2);
+    --color-surface-base: #0e0e10;
+    --color-surface-raised: #161618;
+    --color-surface-overlay: #26262a;
+    --color-surface-inset: #1e1e21;
 
-    --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 58%, var(--color-paper));
+    --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 54%, var(--color-paper));
     --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 78%, var(--color-paper));
     --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 76%, var(--color-paper));
     --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 60%, var(--color-paper));
@@ -261,14 +325,14 @@
     --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 58%, var(--color-paper));
     --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 64%, var(--color-paper));
 
-    --color-field: rgb(255 255 255 / 0.025);
+    --color-field: rgb(255 255 255 / 0.03);
 
-    --color-sidebar: var(--color-surface-1);
-    --color-sidebar-foreground: var(--color-ink);
-    --color-sidebar-border: var(--color-hairline);
-    --color-sidebar-ring: var(--color-primary-focus);
-    --color-sidebar-accent: var(--color-surface-3);
-    --color-sidebar-accent-foreground: var(--color-ink);
+    --color-sidebar: #161618;
+    --color-sidebar-foreground: #f2f1ed;
+    --color-sidebar-border: #28282c;
+    --color-sidebar-ring: #f2541b;
+    --color-sidebar-accent: #26262a;
+    --color-sidebar-accent-foreground: #f2f1ed;
 
     --shadow-sm: rgba(0, 0, 0, 0.35) 0px 1px 2px 0px;
     --shadow-md: rgba(0, 0, 0, 0.45) 0px 4px 12px 0px;
@@ -278,62 +342,6 @@
     --shadow-subtle-3: rgba(0, 0, 0, 0.36) 0px 2px 6px 0px;
     --shadow-subtle-4: rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 4px 12px 0px;
     --shadow-xl: rgba(0, 0, 0, 0.65) 0px 12px 36px 0px, rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
-  }
-
-  html[data-theme="light"]:not(.dark) {
-    --color-background: var(--color-inverse-canvas);
-    --color-foreground: #010102;
-    --color-primary: #5e6ad2;
-    --color-primary-foreground: #ffffff;
-    --color-primary-hover: #6c78e0;
-    --color-primary-focus: #5e69d1;
-    --color-secondary: var(--color-inverse-surface-1);
-    --color-secondary-foreground: #010102;
-    --color-muted: var(--color-inverse-surface-2);
-    --color-muted-foreground: #5c6068;
-    --color-card: var(--color-inverse-canvas);
-    --color-card-foreground: #010102;
-    --color-popover: var(--color-inverse-canvas);
-    --color-popover-foreground: #010102;
-    --color-accent: #eceef0;
-    --color-accent-foreground: #010102;
-    --color-destructive: #b91c1c;
-    --color-destructive-foreground: #ffffff;
-    --color-border: #e4e5e7;
-    --color-input: #d2d4d8;
-    --color-ring: var(--color-primary-focus);
-    --color-fog: #62666d;
-
-    --color-surface-base: var(--color-inverse-canvas);
-    --color-surface-raised: var(--color-inverse-canvas);
-    --color-surface-overlay: var(--color-inverse-canvas);
-    --color-surface-inset: var(--color-inverse-surface-1);
-
-    --color-cobalt-foreground: color-mix(in oklab, var(--color-cobalt) 76%, var(--color-void));
-    --color-amber-signal-foreground: color-mix(in oklab, var(--color-amber-signal) 52%, var(--color-void));
-    --color-pulse-green-foreground: color-mix(in oklab, var(--color-pulse-green) 56%, var(--color-void));
-    --color-coral-red-foreground: color-mix(in oklab, var(--color-coral-red) 66%, var(--color-void));
-    --color-signal-teal-foreground: color-mix(in oklab, var(--color-signal-teal) 58%, var(--color-void));
-    --color-iris-violet-foreground: color-mix(in oklab, var(--color-iris-violet) 76%, var(--color-void));
-    --color-lavender-foreground: color-mix(in oklab, var(--color-lavender) 60%, var(--color-void));
-
-    --color-field: rgb(1 1 2 / 0.025);
-
-    --color-sidebar: var(--color-inverse-surface-1);
-    --color-sidebar-foreground: #010102;
-    --color-sidebar-border: #e4e5e7;
-    --color-sidebar-ring: var(--color-primary-focus);
-    --color-sidebar-accent: #e8e9ec;
-    --color-sidebar-accent-foreground: #010102;
-
-    --shadow-sm: rgba(1, 1, 2, 0.05) 0px 1px 2px 0px;
-    --shadow-md: rgba(1, 1, 2, 0.07) 0px 2px 6px -1px, rgba(1, 1, 2, 0.04) 0px 1px 2px -1px;
-    --shadow-subtle: rgba(1, 1, 2, 0.08) 0px 0px 0px 1px inset;
-    --shadow-subtle-1: rgba(1, 1, 2, 0.08) 0px 0px 0px 1px inset;
-    --shadow-subtle-2: rgba(1, 1, 2, 0.05) 0px 1px 2px 0px, rgba(1, 1, 2, 0.04) 0px 0px 0px 1px;
-    --shadow-subtle-3: rgba(1, 1, 2, 0.06) 0px 1px 3px 0px, rgba(1, 1, 2, 0.04) 0px 1px 2px -1px;
-    --shadow-subtle-4: rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(1, 1, 2, 0.10) 0px 2px 6px -1px;
-    --shadow-xl: rgba(1, 1, 2, 0.12) 0px 10px 28px -4px, rgba(1, 1, 2, 0.06) 0px 2px 8px -2px;
   }
 }
 
@@ -347,13 +355,12 @@
 }
 
 /* ─── Motion Layer ─────────────────────────────────────────────────────────
- * Smooth ease-out curve for overlays and interactive state transitions:
- * 170ms enter / 120ms exit, wired to Base UI data-open / data-closed and
- * data-starting-style / data-ending-style attributes.
+ * Calibrated mechanical detent curve: 160ms enter / 120ms exit, wired to
+ * Base UI data-open / data-closed and data-starting-style / data-ending-style.
  * ────────────────────────────────────────────────────────────────────────── */
 @theme {
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-duration-enter: 170ms;
+  --transition-duration-enter: 160ms;
   --transition-duration-exit: 120ms;
 
   --animate-overlay-in: overlay-in var(--transition-duration-enter) var(--ease-out-expo) both;
@@ -365,14 +372,14 @@
   @keyframes overlay-in {
     from {
       opacity: 0;
-      transform: translateY(4px) scale(0.98);
+      transform: translateY(4px) scale(0.985);
     }
   }
 
   @keyframes overlay-out {
     to {
       opacity: 0;
-      transform: translateY(2px) scale(0.985);
+      transform: translateY(2px) scale(0.99);
     }
   }
 

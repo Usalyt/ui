@@ -46,10 +46,10 @@ export function LandingShowcase() {
       {/* Monumental Architectural Hero — full editorial width, generous vertical rhythm */}
       <section className="mx-auto flex max-w-4xl flex-col items-center gap-6 pt-14 text-center sm:pt-20">
         <h1 className="m-0 text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-foreground text-balance sm:text-6xl lg:text-7xl">
-          Crafted React primitives you actually own.
+          Less, but better. React primitives you own.
         </h1>
         <p className="mx-auto m-0 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Accessible Base UI components and Tailwind v4 design tokens. Tune surfaces, density, and palette live, then copy into your repository.
+          Industrial-grade Base UI components and Tailwind v4 design tokens grounded in Dieter Rams, Don Norman, and Jakob Nielsen. Tune surfaces, density, and palette live.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a
@@ -81,10 +81,8 @@ export function LandingShowcase() {
                     ].primary
                   : preset.config.accent;
               const dotColor =
-                preset.config.accent === "monochrome" && preset.config.defaultMode === "light"
-                  ? isSelected
-                    ? "#111113"
-                    : "#f4f4f5"
+                preset.config.accent === "monochrome" && isSelected
+                  ? "#a1a1aa"
                   : rawDotColor;
               return (
                 <button

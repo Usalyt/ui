@@ -19,34 +19,33 @@
    ========================================================================= */
 
 /* ---------------------------------------------------------------------------
-   1. Token map — dark (default substrate)
+   1. Token map — Braun / Rams Anodized Chalk Light (default substrate)
    -------------------------------------------------------------------------- */
 :root,
-html[data-theme="dark"],
-html.dark {
-  color-scheme: dark;
+html[data-theme="light"]:not(.dark) {
+  color-scheme: light;
 
   /* Local derived surfaces: geometric tints of shipped palette tokens, kept as
      raw `color-mix()` so they track theme + palette without a second source. */
-  --docs-inline-code-bg: color-mix(in oklab, var(--color-graphite) 70%, transparent);
-  --docs-hover-tint: color-mix(in oklab, var(--color-graphite) 55%, transparent);
-  --docs-backdrop: color-mix(in oklab, var(--color-void) 66%, transparent);
+  --docs-inline-code-bg: color-mix(in oklab, var(--color-graphite) 6%, transparent);
+  --docs-hover-tint: color-mix(in oklab, var(--color-graphite) 7%, transparent);
+  --docs-backdrop: color-mix(in oklab, var(--color-void) 28%, transparent);
 
-  /* Starlight color system → semantic tokens (dark world) */
-  --sl-color-white: var(--color-foreground); /* Starlight "white" = headings/strong text */
+  /* Starlight color system → semantic tokens (Anodized Chalk Light default) */
+  --sl-color-white: var(--color-foreground);
   --sl-color-gray-1: var(--color-foreground);
   --sl-color-gray-2: var(--color-muted-foreground);
-  --sl-color-gray-3: var(--color-ash);
-  --sl-color-gray-4: var(--color-smoke);
+  --sl-color-gray-3: var(--color-fog);
+  --sl-color-gray-4: var(--color-mist);
   --sl-color-gray-5: var(--color-border);
-  --sl-color-gray-6: var(--color-obsidian);
-  --sl-color-gray-7: var(--color-card);
+  --sl-color-gray-6: var(--color-secondary);
+  --sl-color-gray-7: var(--color-background);
   --sl-color-black: var(--color-background);
   --sl-color-accent-low: var(--color-accent);
   --sl-color-accent: var(--color-muted-foreground);
   --sl-color-accent-high: var(--color-foreground);
   --sl-color-text: var(--color-foreground);
-  --sl-color-text-accent: var(--color-foreground); /* links are foreground, never accent */
+  --sl-color-text-accent: var(--color-foreground);
   --sl-color-text-invert: var(--color-background);
   --sl-color-bg: var(--color-background);
   --sl-color-bg-nav: var(--color-background);
@@ -107,22 +106,23 @@ html.dark {
 }
 
 /* ---------------------------------------------------------------------------
-   2. Token map — light (only the values that differ)
+   2. Token map — Matte Anodized Graphite Dark (only values that differ)
    -------------------------------------------------------------------------- */
-html[data-theme="light"]:not(.dark) {
-  color-scheme: light;
-  --docs-inline-code-bg: color-mix(in oklab, var(--color-graphite) 5%, transparent);
-  --docs-hover-tint: color-mix(in oklab, var(--color-graphite) 6%, transparent);
-  --docs-backdrop: color-mix(in oklab, var(--color-ash) 30%, transparent);
+html[data-theme="dark"],
+html.dark {
+  color-scheme: dark;
+  --docs-inline-code-bg: color-mix(in oklab, var(--color-graphite) 70%, transparent);
+  --docs-hover-tint: color-mix(in oklab, var(--color-graphite) 55%, transparent);
+  --docs-backdrop: color-mix(in oklab, var(--color-void) 66%, transparent);
 
   --sl-color-white: var(--color-foreground);
   --sl-color-gray-1: var(--color-foreground);
   --sl-color-gray-2: var(--color-muted-foreground);
-  --sl-color-gray-3: var(--color-fog);
-  --sl-color-gray-4: var(--color-mist);
+  --sl-color-gray-3: var(--color-ash);
+  --sl-color-gray-4: var(--color-smoke);
   --sl-color-gray-5: var(--color-border);
-  --sl-color-gray-6: var(--color-secondary);
-  --sl-color-gray-7: var(--color-background);
+  --sl-color-gray-6: var(--color-obsidian);
+  --sl-color-gray-7: var(--color-card);
   --sl-color-black: var(--color-background);
   --sl-color-accent-low: var(--color-accent);
   --sl-color-accent: var(--color-muted-foreground);
@@ -955,7 +955,9 @@ html:has(.docs-404) .content-panel + .content-panel {
    measure so framed live workspaces and palette sheets breathe cleanly.
    -------------------------------------------------------------------------- */
 html:has(.usalyt-landing),
-html:has(.usalyt-studio) {
+html:has(.usalyt-studio),
+html[data-theme]:has(.usalyt-landing),
+html[data-theme]:has(.usalyt-studio) {
   --sl-content-width: 86rem;
 }
 

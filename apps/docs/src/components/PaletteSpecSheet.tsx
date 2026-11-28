@@ -35,7 +35,7 @@ export function PaletteSpecSheet({
     () => resolveAccentTokens(config.accent, previewMode),
     [config.accent, previewMode]
   );
-  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.linear;
+  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.rams;
   const surface = baseSpec[previewMode];
   const radiusSpec = THEME_RADII[config.radius] ?? THEME_RADII.md;
   const densitySpec = THEME_DENSITIES[config.density] ?? THEME_DENSITIES.default;

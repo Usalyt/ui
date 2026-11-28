@@ -33,8 +33,10 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   const [config, setConfig] = React.useState<ThemePresetConfig>(() => ({
     ...DEFAULT_THEME_CONFIG,
   }));
-  const [previewMode, setPreviewMode] = React.useState<ThemePolarity>("dark");
-  const [customHexInput, setCustomHexInput] = React.useState("#5e6ad2");
+  const [previewMode, setPreviewMode] = React.useState<ThemePolarity>(
+    DEFAULT_THEME_CONFIG.defaultMode
+  );
+  const [customHexInput, setCustomHexInput] = React.useState("#c83e0b");
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -58,7 +60,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     if (typeof window === "undefined") return;
     const encoded = encodeThemePreset(config);
     const nextSearch =
-      encoded === "linear"
+      encoded === "rams"
         ? ""
         : encoded.includes("=")
           ? `?${encoded}`
@@ -166,10 +168,8 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                       ].primary
                     : preset.config.accent;
                 const dotColor =
-                  preset.config.accent === "monochrome" && preset.config.defaultMode === "light"
-                    ? isSelected
-                      ? "#111113"
-                      : "#f4f4f5"
+                  preset.config.accent === "monochrome" && isSelected
+                    ? "#a1a1aa"
                     : rawDotColor;
                 return (
                   <button
@@ -273,7 +273,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                 <input
                   type="color"
                   aria-label="Custom accent hex color"
-                  value={isValidHexColor(customHexInput) ? customHexInput : "#5e6ad2"}
+                  value={isValidHexColor(customHexInput) ? customHexInput : "#c83e0b"}
                   onChange={(e) => {
                     const hex = e.target.value.toLowerCase();
                     setCustomHexInput(hex);

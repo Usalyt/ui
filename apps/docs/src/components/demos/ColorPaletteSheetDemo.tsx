@@ -8,19 +8,19 @@ export function ColorPaletteSheetDemo() {
     <div className="w-full">
       <ColorPaletteSheet
         surfaceSteps={[
-          { name: "Canvas", hex: "#010102" },
-          { name: "Step 1", hex: "#0f1011" },
-          { name: "Step 2", hex: "#141516" },
-          { name: "Step 3", hex: "#18191a" },
+          { name: "Canvas", hex: "#f4f3ef" },
+          { name: "Step 1", hex: "#ffffff" },
+          { name: "Step 2", hex: "#eae8e2" },
+          { name: "Step 3", hex: "#e1dfd8" },
         ]}
         interactionStates={[
-          { label: "Rest", background: "#5e6ad2", foreground: "#ffffff" },
-          { label: "Hover", background: "#828fff", foreground: "#ffffff" },
-          { label: "Focus", background: "#5e69d1", foreground: "#ffffff" },
+          { label: "Rest", background: "#c83e0b", foreground: "#ffffff" },
+          { label: "Hover", background: "#b03508", foreground: "#ffffff" },
+          { label: "Focus", background: "#ea4b14", foreground: "#ffffff" },
         ]}
         metrics={[
-          { label: "WCAG AA", value: "4.7:1" },
-          { label: "Base radius", value: "8px" },
+          { label: "WCAG AA", value: "5.1:1" },
+          { label: "Base radius", value: "6px" },
           { label: "Spacing unit", value: "0.25rem" },
         ]}
         densityOptions={[
@@ -31,9 +31,9 @@ export function ColorPaletteSheetDemo() {
         activeDensityId={density}
         onDensityChange={setDensity}
         profileTags={[
-          "Linear",
-          "Dark canvas",
-          "8px radius",
+          "Braun Rams",
+          "Light canvas",
+          "6px radius",
           density === "compact"
             ? "90% density"
             : density === "comfortable"
@@ -42,14 +42,15 @@ export function ColorPaletteSheetDemo() {
           "Inter Variable",
         ]}
         swatches={[
-          { label: "Canvas", hex: "#010102" },
-          { label: "Surface", hex: "#0f1011" },
-          { label: "Border", hex: "#23252a" },
-          { label: "Muted", hex: "#8a8f98" },
-          { label: "Ink", hex: "#f7f8f8" },
-          { label: "Accent", hex: "#5e6ad2" },
+          { label: "Canvas", hex: "#f4f3ef" },
+          { label: "Surface", hex: "#ffffff" },
+          { label: "Border", hex: "#d8d5cd" },
+          { label: "Muted", hex: "#52514e" },
+          { label: "Ink", hex: "#121213" },
+          { label: "Accent", hex: "#c83e0b" },
         ]}
-        accentColor="#5e6ad2"
+        accentColor="#c83e0b"
+        sampleRadius="6px"
       />
     </div>
   );

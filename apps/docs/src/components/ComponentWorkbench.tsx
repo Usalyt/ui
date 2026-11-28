@@ -184,9 +184,9 @@ export function ComponentWorkbench({
 
   const surfaceClass =
     previewSurface === "dark"
-      ? "dark bg-[#010102] text-[#f7f8f8]"
+      ? "dark bg-[#0e0e10] text-[#f2f1ed]"
       : previewSurface === "light"
-        ? "bg-[#ffffff] text-[#09090b]"
+        ? "bg-[#f4f3ef] text-[#121213]"
         : "bg-background text-foreground";
 
   return (
