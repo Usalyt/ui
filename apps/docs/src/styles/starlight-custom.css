@@ -903,3 +903,24 @@ html:has(.docs-404) .content-panel + .content-panel {
   border-color: var(--color-muted-foreground);
   color: var(--color-foreground);
 }
+
+/* ---------------------------------------------------------------------------
+   16. Full-bleed architectural canvas for Landing Showcase & Theme Studio
+   Drops Starlight's redundant default page-title band and widens the content
+   measure so framed live workspaces and palette sheets breathe cleanly.
+   -------------------------------------------------------------------------- */
+html:has(.usalyt-landing),
+html:has(.usalyt-studio) {
+  --sl-content-width: 82rem;
+}
+
+html:has(.usalyt-landing) .content-panel:first-child,
+html:has(.usalyt-studio) .content-panel:first-child {
+  display: none;
+}
+
+html:has(.usalyt-landing) .content-panel + .content-panel,
+html:has(.usalyt-studio) .content-panel + .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
