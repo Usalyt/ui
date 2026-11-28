@@ -1,15 +1,84 @@
 ---
 title: Introducción
-description: Introducción a la plataforma de componentes Usalyt construida con Base UI y Tailwind CSS v4.
+description: Primitivos React accesibles y bloques de UI construidos sobre Base UI y tokens de Tailwind CSS v4.
 ---
 
-## Visión General
+<div class="not-content flex flex-col gap-12 pt-2">
+  <p class="m-0 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+    Usalyt es un sistema de componentes open-code construido sobre <strong class="font-medium text-foreground">Base UI v1</strong> y <strong class="font-medium text-foreground">Tailwind CSS v4</strong>. Instala componentes como paquete versionado o copia el código fuente TypeScript limpio directamente en tu repositorio con un solo comando CLI.
+  </p>
 
-**Usalyt** es una biblioteca de primitivas de interfaz headless y accesibles, basadas en **Base UI v1.x** y estilizadas con **Tailwind CSS v4** mediante clases `@theme`.
+  <section aria-label="Arquitectura principal" class="border-y border-border divide-y divide-border">
+    <div class="grid grid-cols-1 gap-6 py-7 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Accesibilidad headless lista para producción
+        </h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Cada primitivo interactivo encapsula Base UI para garantizar soporte WAI-ARIA, gestión de foco, navegación por teclado y soporte de movimiento reducido en 60 primitivos y 15 bloques.
+        </p>
+      </div>
+    </div>
 
-## Características Clave
+    <div class="grid grid-cols-1 gap-6 py-7 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Tokens paramétricos en Tailwind CSS v4
+        </h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Una sola hoja de estilos controla las superficies, el acento cromático, los radios y la densidad de espaciado global sin proveedores de tema en runtime.
+        </p>
+      </div>
+    </div>
 
-- **Headless y accesible**: Implementado sobre Base UI para soporte total WAI-ARIA y navegabilidad por teclado.
-- **Tailwind v4 CSS-First**: Tokens `@theme` nativos sin archivos de configuración JavaScript.
-- **Multiplataforma**: Compatible con Next.js 15+, React 19+ (Vite) y Astro 7+.
-- **Integración con IA**: Incluye servidor MCP (`@usalyt/mcp-server`) para generación de código asistida.
+    <div class="grid grid-cols-1 gap-6 py-7 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Código copiable y prompts para agentes IA
+        </h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Cada página de componente ofrece vista previa interactiva, código fuente completo listo para copiar en tu editor y una pestaña de prompt para pegar directamente en Cursor, Claude Code, Antigravity o Copilot junto con <code class="rounded-xs border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">@usalyt/mcp-server</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Comienza a explorar" class="flex flex-col gap-5">
+    <h2 class="m-0 text-lg font-semibold tracking-tight text-foreground">
+      Por dónde empezar
+    </h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <a
+        href="/es/getting-started/installation/"
+        class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 no-underline transition-colors duration-150 hover:border-hairline-strong hover:bg-accent/50"
+      >
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-semibold text-foreground">Instalación con CLI</div>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            Inicializa <code class="font-mono text-foreground">usalyt.json</code> y añade primitivos o bloques directamente a tu proyecto.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-primary">Configurar proyecto →</span>
+      </a>
+
+      <a
+        href="/es/themes/"
+        class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 no-underline transition-colors duration-150 hover:border-hairline-strong hover:bg-accent/50"
+      >
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-semibold text-foreground">Theme Studio</div>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            Personaliza superficies, acento, radios y densidad en vivo, inspecciona la paleta generada y exporta tu preset.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-primary">Abrir Theme Studio →</span>
+      </a>
+    </div>
+  </section>
+</div>

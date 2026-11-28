@@ -1,15 +1,112 @@
 ---
 title: Introduction
-description: Introduction to the Usalyt component platform built with Base UI and Tailwind CSS v4.
+description: Accessible React primitives and operational UI blocks built on Base UI and Tailwind CSS v4 design tokens.
 ---
 
-## Overview
+<div class="not-content flex flex-col gap-12 pt-2">
+  <p class="m-0 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+    Usalyt is an open-code component system built on <strong class="font-medium text-foreground">Base UI v1</strong> and <strong class="font-medium text-foreground">Tailwind CSS v4</strong>. Install components as a versioned package or copy clean, owned TypeScript source straight into your repository with one CLI command.
+  </p>
 
-**Usalyt** is a library of accessible headless UI primitives built on **Base UI v1.x** and styled with **Tailwind CSS v4** through `@theme` classes.
+  {/* Architectural Pillar Grid (asymmetric hairline bands, zero generic icon-card slop) */}
+  <section aria-label="Core architecture" class="border-y border-border divide-y divide-border">
+    <div class="grid grid-cols-1 gap-6 py-7 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Headless accessibility out of the box
+        </h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Every interactive primitive wraps Base UI primitives for WAI-ARIA compliance, roving focus management, keyboard navigation, and reduced-motion transitions across 60 primitives and 15 operational blocks.
+        </p>
+      </div>
+    </div>
 
-## Key Features
+    <div class="grid grid-cols-1 gap-6 py-7 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Parametric Tailwind v4 stylesheet tokens
+        </h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          One CSS source of truth drives the entire 4-step surface ladder, chromatic accent, corner radii, and global spacing density scale without JavaScript theme providers or runtime CSS-in-JS overhead.
+        </p>
+      </div>
+    </div>
 
-- **Headless & Accessible**: Implemented on top of Base UI for full WAI-ARIA support and keyboard navigation.
-- **Tailwind v4 CSS-First**: Native `@theme` tokens with no JavaScript configuration files.
-- **Cross-Framework**: Compatible with Next.js 15+, React 19+ (Vite), and Astro 7+.
-- **AI Integration**: Ships an MCP server (`@usalyt/mcp-server`) for assisted code generation.
+    <div class="grid grid-cols-1 gap-6 py-7 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Copy-paste code & AI agent prompts
+        </h2>
+      </div>
+      <div class="md:col-span-7">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Every component and block page includes an interactive workbench with live preview, selectable multi-file source code for your editor, and ready-to-paste prompts for Cursor, Claude Code, Antigravity, and Copilot alongside <code class="rounded-xs border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground">@usalyt/mcp-server</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Direct Pathways Grid */}
+  <section aria-label="Start exploring" class="flex flex-col gap-5">
+    <h2 class="m-0 text-lg font-semibold tracking-tight text-foreground">
+      Choose where to start
+    </h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <a
+        href="/getting-started/installation/"
+        class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 no-underline transition-colors duration-150 hover:border-hairline-strong hover:bg-accent/50"
+      >
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-semibold text-foreground">CLI installation</div>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            Initialize <code class="font-mono text-foreground">usalyt.json</code>, configure path aliases, and pull components directly into your tree.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-primary">Set up project →</span>
+      </a>
+
+      <a
+        href="/themes/"
+        class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 no-underline transition-colors duration-150 hover:border-hairline-strong hover:bg-accent/50"
+      >
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-semibold text-foreground">Theme Studio</div>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            Tune surface ladders, primary accents, radii, and spacing density live, then inspect the generated palette and CLI preset.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-primary">Open Theme Studio →</span>
+      </a>
+
+      <a
+        href="/components/alert/"
+        class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 no-underline transition-colors duration-150 hover:border-hairline-strong hover:bg-accent/50"
+      >
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-semibold text-foreground">60 Primitive components</div>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            Buttons, dialogs, forms, selects, tables, and overlays with copyable source code and AI agent prompts on every page.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-primary">Browse primitives →</span>
+      </a>
+
+      <a
+        href="/blocks/schedule-timeline-board/"
+        class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 no-underline transition-colors duration-150 hover:border-hairline-strong hover:bg-accent/50"
+      >
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-semibold text-foreground">15 Operational UI blocks</div>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            Production layouts including Schedule Timeline Board, Color Palette Sheet, Evaluation Summary Report, and App Shell.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-primary">Explore UI blocks →</span>
+      </a>
+    </div>
+  </section>
+</div>

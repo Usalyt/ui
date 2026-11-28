@@ -1,30 +1,85 @@
 ---
 title: Installation
-description: Installation and setup guide for the Usalyt CLI.
+description: Initialize Usalyt with @usalyt/cli, apply a theme preset, add components, and connect @usalyt/mcp-server.
 ---
 
-## Install the CLI
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Initialize the project in your Next.js, Vite or Astro app:
+Set up Usalyt in any Next.js, Vite, or Astro project running React 18/19 and Tailwind CSS v4.
 
+## 1. Initialize your workspace
+
+Run `init` at your project root to write `usalyt.json`, copy the `cn()` utility, and generate your `theme.css` tokens.
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+```bash
+pnpm dlx @usalyt/cli init
+```
+  </TabItem>
+  <TabItem label="npx">
 ```bash
 npx @usalyt/cli init
 ```
+  </TabItem>
+  <TabItem label="bunx">
+```bash
+bunx @usalyt/cli init
+```
+  </TabItem>
+</Tabs>
 
-`init` creates `usalyt.json` with the component directory and `cn()` utility paths used by the CLI.
-
-## Add Components
-
-Add primitives to your `@/components/ui` folder:
+Want a non-interactive setup using a preset exported from [Theme Studio](/themes/)? Pass `--preset` directly:
 
 ```bash
-npx @usalyt/cli add button dialog input tabs
+pnpm dlx @usalyt/cli init --yes --preset "linear:lavender:md:default:inter:dark"
 ```
 
-Blocks install the same way:
+## 2. Add primitives and blocks
+
+Install any combination of primitives or full UI blocks. The CLI automatically resolves internal dependencies, installs missing peers, and rewrites relative imports to match your configured aliases.
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+```bash
+pnpm dlx @usalyt/cli add button dialog alert schedule-timeline-board
+```
+  </TabItem>
+  <TabItem label="npx">
+```bash
+npx @usalyt/cli add button dialog alert schedule-timeline-board
+```
+  </TabItem>
+  <TabItem label="bunx">
+```bash
+bunx @usalyt/cli add button dialog alert schedule-timeline-board
+```
+  </TabItem>
+</Tabs>
+
+Prefer to copy files manually? Open any component page, switch the workbench header from **Preview** to **Code**, and copy the full TypeScript source directly into your editor.
+
+## 3. Switch themes anytime
+
+Update your project's surface ladder, accent color, corner radii, or density scale without touching component JSX:
 
 ```bash
-npx @usalyt/cli add auth-form project-kanban-board
+pnpm dlx @usalyt/cli theme apply --base stone --accent emerald --radius lg --density comfortable
 ```
 
-`usalyt add` installs every referenced primitive and the shared `cn()` utility automatically, rewrites relative imports for your configured paths, and reports how many items were installed or skipped. If none of the requested components exist in the registry, the command exits with a non-zero status and writes no files.
+## 4. Connect your AI coding agent
+
+Expose every Usalyt component contract, prop definition, and token rule to Cursor, Claude Code, Antigravity, or VS Code Copilot using `@usalyt/mcp-server`:
+
+```json
+{
+  "mcpServers": {
+    "usalyt": {
+      "command": "npx",
+      "args": ["-y", "@usalyt/mcp-server"]
+    }
+  }
+}
+```
+
+Every component page also ships an **AI Prompt** tab inside its preview header so you can paste a tailored install prompt straight into your agent.

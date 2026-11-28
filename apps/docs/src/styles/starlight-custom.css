@@ -101,8 +101,9 @@ html.dark {
   --sl-shadow-md: var(--shadow-xl);
   --sl-shadow-lg: var(--shadow-xl);
 
-  /* Sidebar rail */
-  --sl-sidebar-width: 17rem;
+  /* Sidebar rail & editorial content measure */
+  --sl-sidebar-width: 17.5rem;
+  --sl-content-width: 56rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -174,24 +175,32 @@ body {
 }
 
 html {
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* ---------------------------------------------------------------------------
-   4. Header + theme toggle
+   4. Header + theme toggle (frosted hairline surface separation)
    -------------------------------------------------------------------------- */
 header.header {
-  background-color: var(--color-background);
+  background-color: color-mix(in oklab, var(--color-background) 92%, transparent);
   border-bottom: 1px solid var(--color-border);
-  backdrop-filter: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .site-title {
-  color: var(--color-foreground); /* brand renders in foreground, never the accent */
+  color: var(--color-foreground);
   font-size: var(--text-body-lg);
-  font-weight: 510;
-  letter-spacing: var(--tracking-body-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* Functional Sun/Moon theme control (src/components/ThemeToggle.tsx) */
@@ -259,14 +268,28 @@ starlight-menu-button button {
   color: var(--color-sidebar-accent-foreground);
   background-color: var(--color-sidebar-accent);
 }
-/* Active item: neutral surface tint + foreground text (no accent fill) */
+/* Active item: elevated neutral surface tint + crisp left primary accent bar */
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover,
 .sidebar-content a[aria-current="page"]:focus {
+  position: relative;
   color: var(--color-sidebar-accent-foreground);
   background-color: var(--color-sidebar-accent);
-  font-weight: 510;
+  font-weight: 590;
   border-radius: var(--radius-md);
+}
+.sidebar-content a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.35rem;
+  inset-inline-start: 0.125rem;
+  width: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+.sidebar-content a {
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Group labels (Primitive Components, UI Blocks, …): label scale, fog */
 .sidebar-content summary .group-label,
@@ -399,19 +422,35 @@ mobile-starlight-toc .dropdown {
   color: var(--color-muted-foreground);
 }
 
-/* Page title (Starlight's own <h1>) */
+/* Page title (Starlight's own <h1>): authoritative editorial scale */
 h1#_top {
-  font-size: var(--text-heading-sm);
-  line-height: var(--leading-heading-sm);
-  letter-spacing: var(--tracking-heading-sm);
-  font-weight: 510;
+  font-size: clamp(2.125rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
   color: var(--color-foreground);
 }
 
-/* Prose measure: keep long-form lines in the 65–75ch band; code/tables stay full width */
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  margin-top: 3rem;
+  font-size: 1.375rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 590;
+}
+
+/* Prose measure: keep long-form lines in the ~65ch band; workbenches & tables stay full width */
 .sl-markdown-content p:not(:where(.not-content *)),
 .sl-markdown-content li:not(:where(.not-content *)) {
-  max-width: 36rem;
+  max-width: 42rem;
+  line-height: 1.68;
+  text-wrap: pretty;
+  color: var(--color-muted-foreground);
+}
+.sl-markdown-content strong:not(:where(.not-content *)) {
+  color: var(--color-foreground);
+  font-weight: 590;
 }
 .sl-markdown-content :is(table, pre, .expressive-code):not(:where(.not-content *)),
 .sl-markdown-content :where(.not-content) {
@@ -603,9 +642,10 @@ site-search button[data-close-modal] {
    fog vocabulary.
    -------------------------------------------------------------------------- */
 .pagination-links {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
   border-top: 1px solid var(--color-border);
+  gap: 1rem;
 }
 /* Pages outside the sidebar (home, 404) render no prev/next: collapse the
    block so its hairline does not dangle under the content. */
@@ -614,17 +654,22 @@ site-search button[data-close-modal] {
   display: none;
 }
 .pagination-links a {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   box-shadow: none;
-  background-color: transparent;
+  background-color: var(--color-card);
   color: var(--color-muted-foreground);
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .pagination-links a:hover,
 .pagination-links a:focus-visible {
   color: var(--color-foreground);
-  background-color: transparent;
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-accent);
+  transform: translateY(-1px);
 }
 /* Side labels ("Previous" / "Next") are the only children of the link span;
    label scale (12px/510) — the 10px micro step is below the legibility floor
@@ -928,4 +973,23 @@ html:has(.usalyt-landing) .content-panel + .content-panel,
 html:has(.usalyt-studio) .content-panel + .content-panel {
   border-top: 0;
   padding-top: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   17. ComponentWorkbench dot-grid studio mat & standard docs breathing room
+   -------------------------------------------------------------------------- */
+.usalyt-preview-stage {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-foreground) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.content-panel {
+  padding-block: 2rem;
+}
+.content-panel + .content-panel {
+  padding-top: 2.25rem;
+  padding-bottom: 4.5rem;
 }

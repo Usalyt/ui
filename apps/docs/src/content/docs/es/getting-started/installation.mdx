@@ -1,30 +1,67 @@
 ---
 title: Instalación
-description: Guía de instalación y configuración del CLI Usalyt.
+description: Inicializa Usalyt con @usalyt/cli, aplica presets de tema, añade componentes y conecta @usalyt/mcp-server.
 ---
 
-## Instalación del CLI
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Inicializa el proyecto en tu aplicación Next.js, Vite o Astro:
+Configura Usalyt en cualquier proyecto Next.js, Vite o Astro con React 18/19 y Tailwind CSS v4.
 
+## 1. Inicializa tu proyecto
+
+Ejecuta `init` en la raíz del proyecto para crear `usalyt.json`, el helper `cn()` y los tokens de `theme.css`.
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+```bash
+pnpm dlx @usalyt/cli init
+```
+  </TabItem>
+  <TabItem label="npx">
 ```bash
 npx @usalyt/cli init
 ```
-
-`init` crea `usalyt.json` con la carpeta de componentes y la ruta de la utilidad `cn()` que usa el CLI.
-
-## Agregar Componentes
-
-Agrega primitivas a tu carpeta `@/components/ui`:
-
+  </TabItem>
+  <TabItem label="bunx">
 ```bash
-npx @usalyt/cli add button dialog input tabs
+bunx @usalyt/cli init
 ```
+  </TabItem>
+</Tabs>
 
-Los Blocks se instalan de la misma forma:
+## 2. Añade primitivos y bloques
 
+Instala primitivos o bloques completos. El CLI resuelve dependencias internas y reescribe las rutas relativas automáticamente:
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
 ```bash
-npx @usalyt/cli add auth-form project-kanban-board
+pnpm dlx @usalyt/cli add button dialog alert schedule-timeline-board
 ```
+  </TabItem>
+  <TabItem label="npx">
+```bash
+npx @usalyt/cli add button dialog alert schedule-timeline-board
+```
+  </TabItem>
+  <TabItem label="bunx">
+```bash
+bunx @usalyt/cli add button dialog alert schedule-timeline-board
+```
+  </TabItem>
+</Tabs>
 
-`usalyt add` instala automáticamente cada primitiva referenciada y la utilidad compartida `cn()`, reescribe los imports relativos para las rutas configuradas e informa cuántos elementos se instalaron u omitieron. Si ninguno de los componentes solicitados existe en el registry, el comando termina con estado distinto de cero y no escribe archivos.
+También puedes copiar el código fuente completo desde la pestaña **Code** de cualquier página de componente o pegar el prompt listo para usar desde la pestaña **AI Prompt** en tu agente.
+
+## 3. Conecta tu agente IA por MCP
+
+```json
+{
+  "mcpServers": {
+    "usalyt": {
+      "command": "npx",
+      "args": ["-y", "@usalyt/mcp-server"]
+    }
+  }
+}
+```
