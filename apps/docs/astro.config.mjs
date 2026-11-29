@@ -213,6 +213,23 @@ export default defineConfig({
     react()
   ],
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // Pre-bundle all client-island runtime dependencies upfront so `astro dev`
+    // never triggers mid-request Vite re-optimization (which returns 504 with
+    // an empty Content-Type and causes Firefox MIME-type hydration failures).
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "react-dom/client",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "lucide-react",
+        "motion/react",
+        "clsx",
+        "tailwind-merge",
+        "react-hook-form"
+      ]
+    }
   }
 });
