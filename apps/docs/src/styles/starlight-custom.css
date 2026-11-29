@@ -995,3 +995,62 @@ html:has(.usalyt-studio) .content-panel + .content-panel {
   padding-top: 2.25rem;
   padding-bottom: 4.5rem;
 }
+
+/* ---------------------------------------------------------------------------
+   18. Landing Hero textures, hardware glassmorphism & drafting grid
+   Token-driven atmospheric layers scoped strictly to the docs landing page.
+   -------------------------------------------------------------------------- */
+.usalyt-landing-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+html[data-theme="light"]:not(.dark) .usalyt-landing-grain {
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+}
+
+.usalyt-blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-foreground) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-foreground) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 42%, black 42%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 42%, black 42%, transparent 100%);
+}
+
+.usalyt-glass-panel {
+  background: color-mix(in oklab, var(--color-card) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 18%, transparent),
+    0 18px 44px -22px color-mix(in oklab, var(--color-foreground) 26%, transparent);
+}
+
+html[data-theme="dark"] .usalyt-glass-panel,
+html.dark .usalyt-glass-panel,
+.dark .usalyt-glass-panel {
+  background: color-mix(in oklab, var(--color-card) 64%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 16%, transparent),
+    0 24px 52px -24px rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usalyt-landing * {
+    scroll-behavior: auto !important;
+  }
+}
