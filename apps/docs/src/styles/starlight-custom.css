@@ -102,7 +102,7 @@ html[data-theme="light"]:not(.dark) {
 
   /* Sidebar rail & editorial content measure */
   --sl-sidebar-width: 17.5rem;
-  --sl-content-width: 56rem;
+  --sl-content-width: 60rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -231,6 +231,18 @@ site-search button[data-open-modal] {
   border-color: var(--color-border);
   background-color: var(--color-card);
   color: var(--color-muted-foreground);
+}
+@media (max-width: 50rem) {
+  site-search button[data-open-modal] {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 site-search button[data-open-modal]:hover {
   border-color: var(--color-muted-foreground);
@@ -958,12 +970,12 @@ html:has(.usalyt-landing),
 html:has(.usalyt-studio),
 html[data-theme]:has(.usalyt-landing),
 html[data-theme]:has(.usalyt-studio) {
-  --sl-content-width: 86rem;
+  --sl-content-width: 90rem;
 }
 
 html:has(.usalyt-landing) .content-panel,
 html:has(.usalyt-studio) .content-panel {
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 3.5vw, 3rem);
 }
 
 html:has(.usalyt-landing) .content-panel:first-child,
@@ -1016,15 +1028,51 @@ html[data-theme="light"]:not(.dark) .usalyt-landing-grain {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--color-foreground) 5%, transparent) 1px,
+      color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--color-foreground) 5%, transparent) 1px,
+      color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
       transparent 1px
     );
   background-size: 48px 48px;
+}
+
+.usalyt-glass-panel {
+  background: color-mix(in oklab, var(--color-card) 74%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 12%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 14%, transparent),
+    0 18px 44px -24px color-mix(in oklab, var(--color-foreground) 22%, transparent);
+}
+
+html[data-theme="dark"] .usalyt-glass-panel,
+html.dark .usalyt-glass-panel,
+.dark .usalyt-glass-panel {
+  background: color-mix(in oklab, var(--color-card) 62%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 14%, transparent),
+    0 24px 52px -24px rgba(0, 0, 0, 0.72);
+}
+
+@media (max-width: 768px) {
+  .content-panel {
+    padding-block: 1.5rem;
+  }
+  .content-panel + .content-panel {
+    padding-top: 1.5rem;
+    padding-bottom: 3.25rem;
+  }
+  .sl-markdown-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

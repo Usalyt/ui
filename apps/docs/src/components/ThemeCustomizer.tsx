@@ -66,6 +66,54 @@ const SEMANTIC_SWATCH_PRESETS: Record<ThemeSemanticKey, { label: string; swatche
   },
 };
 
+function renderCssLine(line: string): React.ReactNode {
+  const trimmed = line.trim();
+  if (!trimmed) return " ";
+
+  if (trimmed.startsWith("/*")) {
+    return <span className="text-muted-foreground/80">{line}</span>;
+  }
+
+  const atRuleMatch = line.match(/^(\s*)(@[a-z-]+)(.*)$/i);
+  if (atRuleMatch) {
+    return (
+      <>
+        {atRuleMatch[1]}
+        <span className="font-medium text-primary">{atRuleMatch[2]}</span>
+        <span className="text-foreground">{atRuleMatch[3]}</span>
+      </>
+    );
+  }
+
+  const declMatch = line.match(/^(\s*)(--[a-z0-9-]+|[a-z-]+)(\s*:\s*)(.+?)(;?)$/i);
+  if (declMatch) {
+    const [, indent, prop, colon, rawVal, semi] = declMatch;
+    const hexMatch = rawVal.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    return (
+      <>
+        {indent}
+        <span className="text-iris-violet-foreground">{prop}</span>
+        <span className="text-muted-foreground">{colon}</span>
+        {hexMatch && (
+          <span
+            aria-hidden="true"
+            className="mr-1.5 inline-block h-2.5 w-2.5 translate-y-[1px] rounded-[2px] border border-foreground/25 align-baseline"
+            style={{ backgroundColor: rawVal.trim() }}
+          />
+        )}
+        <span className="text-pulse-green-foreground">{rawVal}</span>
+        <span className="text-muted-foreground">{semi}</span>
+      </>
+    );
+  }
+
+  if (trimmed === "}" || trimmed === "{") {
+    return <span className="text-muted-foreground">{line}</span>;
+  }
+
+  return <span className="font-medium text-signal-teal-foreground">{line}</span>;
+}
+
 export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   const [config, setConfig] = React.useState<ThemePresetConfig>(() => ({
     ...DEFAULT_THEME_CONFIG,
@@ -350,9 +398,9 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               </select>
             </label>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-muted-foreground">Primary</span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {(Object.keys(THEME_ACCENTS) as ThemeAccentId[]).map((accentId) => {
                   const spec = THEME_ACCENTS[accentId];
                   const modeHex = spec[previewMode].primary;
@@ -602,24 +650,51 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
           </TabsContent>
 
           <TabsContent value="css" className="flex flex-col gap-3">
-            <div className="flex justify-end">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleCopy("css", generatedCss)}
-                className="gap-1.5 text-xs"
-              >
-                {copiedKey === "css" ? (
-                  <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-                <span>{copiedKey === "css" ? "Copied CSS" : "Copy CSS"}</span>
-              </Button>
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-secondary/45 px-4 py-2.5 sm:px-5">
+                <div className="flex items-center gap-2.5 font-mono text-xs">
+                  <span className="font-medium text-foreground">usalyt-theme.css</span>
+                  <span className="text-muted-foreground tabular-nums">
+                    {generatedCss.trimEnd().split("\n").length} lines
+                  </span>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleCopy("css", generatedCss)}
+                  className="h-7 gap-1.5 px-2.5 text-xs"
+                >
+                  {copiedKey === "css" ? (
+                    <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copiedKey === "css" ? "Copied CSS" : "Copy CSS"}</span>
+                </Button>
+              </div>
+              <div className="max-h-[26rem] overflow-auto bg-background/70 py-3 font-mono text-[13px] leading-relaxed">
+                <table className="w-full border-collapse">
+                  <tbody>
+                    {generatedCss
+                      .trimEnd()
+                      .split("\n")
+                      .map((line, index) => (
+                        <tr key={index} className="hover:bg-secondary/35">
+                          <td
+                            aria-hidden="true"
+                            className="w-11 select-none border-r border-border/50 px-3 py-0.5 text-right text-[11px] text-muted-foreground/60 tabular-nums align-top"
+                          >
+                            {index + 1}
+                          </td>
+                          <td className="px-4 py-0.5 whitespace-pre align-top">
+                            {renderCssLine(line)}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <pre className="m-0 max-h-96 overflow-auto rounded-lg border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
-              <code>{generatedCss}</code>
-            </pre>
           </TabsContent>
         </Tabs>
       </section>

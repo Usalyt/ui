@@ -196,7 +196,7 @@ export function ComponentWorkbench({
       className="not-content my-8 w-full overflow-hidden rounded-2xl border border-border bg-card shadow-(--shadow-md)"
     >
       {/* Workbench Title & Mode Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-card/90 px-5 py-3.5 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card/90 px-4 py-3 sm:px-6 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <h3 className="m-0 truncate text-sm font-semibold tracking-tight text-foreground">
             {title}
@@ -343,7 +343,7 @@ export function ComponentWorkbench({
         className={`usalyt-preview-stage relative w-full transition-colors duration-200 ${surfaceClass}`}
       >
         <div
-          className={`flex min-h-[240px] w-full items-center justify-center p-8 sm:p-12 ${previewClassName}`}
+          className={`flex min-h-[220px] w-full items-center justify-center overflow-x-auto p-4 sm:min-h-[260px] sm:p-8 lg:p-12 ${previewClassName}`}
         >
           {children}
         </div>
