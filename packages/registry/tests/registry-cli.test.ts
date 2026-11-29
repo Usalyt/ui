@@ -41,7 +41,7 @@ test("the default build still writes the packaged registry", () => {
   const result = runGenerator([]);
 
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /77 items/);
+  assert.match(result.stdout, /78 items/);
   assert.equal(fs.readFileSync(committedRegistryPath, "utf8"), before);
 });
 
@@ -145,7 +145,7 @@ test("a copied standalone source fixture generates the same valid registry", () 
 
   assert.deepEqual(errors, []);
   assert.equal(valid, true);
-  assert.equal(data.items.length, 77);
+  assert.equal(data.items.length, 78);
   assert.ok(!fixtureRaw.includes(fixtureRoot));
   assert.equal(fixtureRaw, explicitRaw);
 });

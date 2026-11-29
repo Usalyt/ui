@@ -3,29 +3,37 @@ import { Progress } from "@usalyt/ui";
 
 export function ProgressDemo() {
   return (
-    <div className="flex flex-col gap-5 w-full max-w-md">
-      <div className="space-y-1.5">
+    <div className="flex w-full max-w-md flex-col gap-6">
+      <div className="flex flex-col gap-2">
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span>Uploading assets...</span>
-          <span>25%</span>
+          <span>Solid</span>
+          <span className="font-mono tabular-nums">68%</span>
         </div>
-        <Progress value={25} />
+        <Progress value={68} pattern="solid" />
       </div>
 
-      <div className="space-y-1.5">
+      <div className="flex flex-col gap-2">
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span>Processing export...</span>
-          <span>65%</span>
+          <span>Hatched track</span>
+          <span className="font-mono tabular-nums">85%</span>
         </div>
-        <Progress value={65} />
+        <Progress value={85} size="lg" pattern="hatched" />
       </div>
 
-      <div className="space-y-1.5">
+      <div className="flex flex-col gap-2">
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span>Complete</span>
-          <span>100%</span>
+          <span>Barcode ticks</span>
+          <span className="font-mono tabular-nums">71%</span>
         </div>
-        <Progress value={100} />
+        <Progress value={71} pattern="ticks" />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-between text-xs text-muted-foreground">
+          <span>Dot matrix</span>
+          <span className="font-mono tabular-nums">82%</span>
+        </div>
+        <Progress value={82} pattern="dots" />
       </div>
     </div>
   );

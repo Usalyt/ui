@@ -65,6 +65,7 @@ export * from "./blocks/form-with-validation";
 export * from "./blocks/stats-card-grid";
 export * from "./blocks/heuristic-finding-card";
 export * from "./blocks/inspector-split-view";
+export * from "./blocks/instrument-metrics-grid";
 export * from "./blocks/evaluation-summary-report";
 export * from "./blocks/app-shell-layout";
 export * from "./blocks/collaboration-chat-panel";

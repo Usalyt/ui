@@ -1,4 +1,4 @@
-export type ThemeBaseId = "rams" | "linear" | "zinc" | "slate" | "stone";
+export type ThemeBaseId = "graphite" | "linear" | "zinc" | "slate" | "stone";
 export type ThemeAccentId =
   | "signal-orange"
   | "lavender"
@@ -11,15 +11,25 @@ export type ThemeRadiusId = "none" | "sm" | "md" | "lg" | "xl";
 export type ThemeDensityId = "compact" | "default" | "comfortable";
 export type ThemeFontId = "inter" | "system" | "geist" | "jakarta";
 export type ThemePolarity = "dark" | "light";
+export type ThemeSemanticKey = "success" | "warning" | "danger" | "info";
+
+export interface ThemeSemanticOverrides {
+  success?: string;
+  warning?: string;
+  danger?: string;
+  info?: string;
+}
 
 export interface ThemePresetConfig {
   base: ThemeBaseId;
-  /** Either a built-in accent ID or a 6-digit hex color such as "#5e6ad2". */
+  /** Either a built-in accent ID or a 6-digit hex color such as "#c83e0b". */
   accent: ThemeAccentId | string;
   radius: ThemeRadiusId;
   density: ThemeDensityId;
   font: ThemeFontId;
   defaultMode: ThemePolarity;
+  /** Optional custom hex overrides for semantic telemetry colors. */
+  semantic?: ThemeSemanticOverrides;
 }
 
 export interface NamedThemePreset {
@@ -99,8 +109,26 @@ export interface FontSpec {
   stack: string;
 }
 
+export const DEFAULT_SEMANTIC_COLORS: Record<
+  ThemePolarity,
+  Record<ThemeSemanticKey, string>
+> = {
+  light: {
+    success: "#1e8e3e",
+    warning: "#d97706",
+    danger: "#b91c1c",
+    info: "#027a9e",
+  },
+  dark: {
+    success: "#1e8e3e",
+    warning: "#d97706",
+    danger: "#dc2626",
+    info: "#027a9e",
+  },
+};
+
 export const DEFAULT_THEME_CONFIG: ThemePresetConfig = {
-  base: "rams",
+  base: "graphite",
   accent: "signal-orange",
   radius: "md",
   density: "default",
@@ -109,9 +137,9 @@ export const DEFAULT_THEME_CONFIG: ThemePresetConfig = {
 };
 
 export const THEME_BASES: Record<ThemeBaseId, BaseSurfaceSpec> = {
-  rams: {
-    id: "rams",
-    label: "Braun Rams",
+  graphite: {
+    id: "graphite",
+    label: "Graphite",
     dark: {
       canvas: "#0e0e10",
       surface1: "#161618",
@@ -500,28 +528,17 @@ export const THEME_FONTS: Record<ThemeFontId, FontSpec> = {
 
 export const NAMED_THEME_PRESETS: NamedThemePreset[] = [
   {
-    id: "rams",
-    label: "Braun Rams",
-    description: "Anodized chalk light default, matte graphite dark, machined 6px corners, and Braun Signal Orange.",
+    id: "graphite",
+    label: "Graphite",
+    description:
+      "Dual-polarity anodized chalk light and matte graphite dark with machined 6px corners and Signal Orange.",
     config: { ...DEFAULT_THEME_CONFIG },
-  },
-  {
-    id: "rams-dark",
-    label: "TP-7 Graphite",
-    description: "Matte anodized graphite dark chassis with pinpoint Braun Signal Orange triggers.",
-    config: {
-      base: "rams",
-      accent: "signal-orange",
-      radius: "md",
-      density: "default",
-      font: "inter",
-      defaultMode: "dark",
-    },
   },
   {
     id: "linear",
     label: "Linear Craft",
-    description: "Preserved Linear near-black canvas, four-step charcoal ladder, and lavender-blue accent.",
+    description:
+      "Preserved Linear near-black canvas, four-step charcoal ladder, and lavender-blue accent.",
     config: {
       base: "linear",
       accent: "lavender",
@@ -661,13 +678,79 @@ export function resolveAccentTokens(
   };
 }
 
+function calibrateSemanticInk(hueHex: string, canvasHex: string, mode: ThemePolarity): string {
+  const target = mode === "dark" ? "#ffffff" : "#0e0e10";
+  let candidate = hueHex;
+  for (let step = 0; step <= 10; step += 1) {
+    const t = step * 0.08;
+    candidate = shiftHex(hueHex, target, t);
+    if (contrastRatioHex(candidate, canvasHex) >= 4.7) {
+      return candidate;
+    }
+  }
+  return target;
+}
+
+export function resolveSemanticTokens(
+  overrides: ThemeSemanticOverrides | undefined,
+  mode: ThemePolarity,
+  canvasHex: string
+): {
+  success: string;
+  successForeground: string;
+  warning: string;
+  warningForeground: string;
+  danger: string;
+  dangerForeground: string;
+  dangerOnSolid: string;
+  info: string;
+  infoForeground: string;
+} {
+  const defaults = DEFAULT_SEMANTIC_COLORS[mode];
+  const pick = (key: ThemeSemanticKey) => {
+    const raw = overrides?.[key];
+    return raw && isValidHexColor(raw) ? raw.trim().toLowerCase() : defaults[key];
+  };
+
+  const success = pick("success");
+  const warning = pick("warning");
+  const danger = pick("danger");
+  const info = pick("info");
+
+  const whiteOnDanger = contrastRatioHex("#ffffff", danger);
+  const darkOnDanger = contrastRatioHex("#0e0e10", danger);
+
+  return {
+    success,
+    successForeground: calibrateSemanticInk(success, canvasHex, mode),
+    warning,
+    warningForeground: calibrateSemanticInk(warning, canvasHex, mode),
+    danger,
+    dangerForeground: calibrateSemanticInk(danger, canvasHex, mode),
+    dangerOnSolid: whiteOnDanger >= darkOnDanger ? "#ffffff" : "#0e0e10",
+    info,
+    infoForeground: calibrateSemanticInk(info, canvasHex, mode),
+  };
+}
+
+function hasCustomSemantics(semantic?: ThemeSemanticOverrides): boolean {
+  if (!semantic) return false;
+  return Boolean(
+    (semantic.success && isValidHexColor(semantic.success)) ||
+      (semantic.warning && isValidHexColor(semantic.warning)) ||
+      (semantic.danger && isValidHexColor(semantic.danger)) ||
+      (semantic.info && isValidHexColor(semantic.info))
+  );
+}
+
 export function buildScopedThemeVars(
   config: ThemePresetConfig,
   activeMode: ThemePolarity
 ): Record<string, string> {
-  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.rams;
+  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.graphite;
   const surface = baseSpec[activeMode];
   const accent = resolveAccentTokens(config.accent, activeMode);
+  const semantic = resolveSemanticTokens(config.semantic, activeMode, surface.canvas);
   const radius = THEME_RADII[config.radius] ?? THEME_RADII.md;
   const density = THEME_DENSITIES[config.density] ?? THEME_DENSITIES.default;
   const font = THEME_FONTS[config.font] ?? THEME_FONTS.inter;
@@ -722,6 +805,18 @@ export function buildScopedThemeVars(
     "--color-primary-hover": accent.primaryHover,
     "--color-primary-focus": accent.primaryFocus,
     "--color-ring": accent.ring,
+
+    "--color-pulse-green": semantic.success,
+    "--color-semantic-success": semantic.success,
+    "--color-pulse-green-foreground": semantic.successForeground,
+    "--color-amber-signal": semantic.warning,
+    "--color-amber-signal-foreground": semantic.warningForeground,
+    "--color-coral-red": semantic.danger,
+    "--color-coral-red-foreground": semantic.dangerForeground,
+    "--color-destructive": semantic.danger,
+    "--color-destructive-foreground": semantic.dangerOnSolid,
+    "--color-signal-teal": semantic.info,
+    "--color-signal-teal-foreground": semantic.infoForeground,
   };
 }
 
@@ -732,21 +827,25 @@ export function isDefaultThemeConfig(config: ThemePresetConfig): boolean {
     config.radius === DEFAULT_THEME_CONFIG.radius &&
     config.density === DEFAULT_THEME_CONFIG.density &&
     config.font === DEFAULT_THEME_CONFIG.font &&
-    config.defaultMode === DEFAULT_THEME_CONFIG.defaultMode
+    config.defaultMode === DEFAULT_THEME_CONFIG.defaultMode &&
+    !hasCustomSemantics(config.semantic)
   );
 }
 
 export function encodeThemePreset(config: ThemePresetConfig): string {
-  const matched = NAMED_THEME_PRESETS.find(
-    (preset) =>
-      preset.config.base === config.base &&
-      preset.config.accent === config.accent &&
-      preset.config.radius === config.radius &&
-      preset.config.density === config.density &&
-      preset.config.font === config.font &&
-      preset.config.defaultMode === config.defaultMode
-  );
-  if (matched) return matched.id;
+  const customSem = hasCustomSemantics(config.semantic);
+  if (!customSem) {
+    const matched = NAMED_THEME_PRESETS.find(
+      (preset) =>
+        preset.config.base === config.base &&
+        preset.config.accent === config.accent &&
+        preset.config.radius === config.radius &&
+        preset.config.density === config.density &&
+        preset.config.font === config.font &&
+        preset.config.defaultMode === config.defaultMode
+    );
+    if (matched) return matched.id;
+  }
 
   const params = new URLSearchParams();
   if (config.base !== DEFAULT_THEME_CONFIG.base) params.set("base", config.base);
@@ -757,15 +856,29 @@ export function encodeThemePreset(config: ThemePresetConfig): string {
   if (config.defaultMode !== DEFAULT_THEME_CONFIG.defaultMode) {
     params.set("mode", config.defaultMode);
   }
-  return params.toString() || "rams";
+  if (config.semantic) {
+    for (const key of ["success", "warning", "danger", "info"] as const) {
+      const value = config.semantic[key];
+      if (value && isValidHexColor(value)) {
+        params.set(key, value.toLowerCase());
+      }
+    }
+  }
+  return params.toString() || "graphite";
 }
 
 export function decodeThemePreset(input: string): ThemePresetConfig {
   const trimmed = input.trim();
   if (!trimmed) return { ...DEFAULT_THEME_CONFIG };
 
+  const lower = trimmed.toLowerCase();
+  if (lower === "rams") return { ...DEFAULT_THEME_CONFIG };
+  if (lower === "rams-dark") {
+    return { ...DEFAULT_THEME_CONFIG, defaultMode: "dark" };
+  }
+
   const named = NAMED_THEME_PRESETS.find(
-    (preset) => preset.id.toLowerCase() === trimmed.toLowerCase()
+    (preset) => preset.id.toLowerCase() === lower
   );
   if (named) return { ...named.config };
 
@@ -774,16 +887,23 @@ export function decodeThemePreset(input: string): ThemePresetConfig {
     queryString = trimmed.slice(trimmed.indexOf("?") + 1);
   }
   const params = new URLSearchParams(queryString);
-  const presetParam = params.get("preset");
-  const baseFromPreset = presetParam
-    ? NAMED_THEME_PRESETS.find((p) => p.id.toLowerCase() === presetParam.toLowerCase())?.config
-    : undefined;
+  const presetParam = params.get("preset")?.toLowerCase();
+  const baseFromPreset =
+    presetParam === "rams"
+      ? DEFAULT_THEME_CONFIG
+      : presetParam === "rams-dark"
+        ? { ...DEFAULT_THEME_CONFIG, defaultMode: "dark" as const }
+        : presetParam
+          ? NAMED_THEME_PRESETS.find((p) => p.id.toLowerCase() === presetParam)?.config
+          : undefined;
   const resolved: ThemePresetConfig = {
     ...(baseFromPreset ?? DEFAULT_THEME_CONFIG),
   };
 
-  const base = params.get("base");
-  if (base && base in THEME_BASES) {
+  const base = params.get("base")?.toLowerCase();
+  if (base === "rams") {
+    resolved.base = "graphite";
+  } else if (base && base in THEME_BASES) {
     resolved.base = base as ThemeBaseId;
   }
 
@@ -816,6 +936,20 @@ export function decodeThemePreset(input: string): ThemePresetConfig {
   const mode = params.get("mode");
   if (mode === "dark" || mode === "light") {
     resolved.defaultMode = mode;
+  }
+
+  const semantic: ThemeSemanticOverrides = {};
+  for (const key of ["success", "warning", "danger", "info"] as const) {
+    const val = params.get(key);
+    if (!val) continue;
+    if (isValidHexColor(val)) {
+      semantic[key] = val.toLowerCase();
+    } else if (isValidHexColor(`#${val}`)) {
+      semantic[key] = `#${val.toLowerCase()}`;
+    }
+  }
+  if (Object.keys(semantic).length > 0) {
+    resolved.semantic = semantic;
   }
 
   return resolved;

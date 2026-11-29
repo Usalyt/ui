@@ -16,6 +16,10 @@ const meta: Meta<typeof Progress> = {
       control: "select",
       options: ["default", "neutral", "success", "warning", "destructive"],
     },
+    pattern: {
+      control: "select",
+      options: ["solid", "hatched", "ticks", "dots"],
+    },
   },
 };
 
@@ -128,6 +132,41 @@ export const DestructiveVariant: Story = {
         <span>95%</span>
       </div>
       <Progress {...args} />
+    </div>
+  ),
+};
+
+export const GraphitePatterns: Story = {
+  render: () => (
+    <div className="w-full max-w-md space-y-5">
+      <div className="space-y-1.5">
+        <div className="flex justify-between font-mono text-xs">
+          <span>Solid</span>
+          <span>64%</span>
+        </div>
+        <Progress value={64} pattern="solid" size="lg" />
+      </div>
+      <div className="space-y-1.5">
+        <div className="flex justify-between font-mono text-xs">
+          <span>Hatched (45 deg)</span>
+          <span>78%</span>
+        </div>
+        <Progress value={78} pattern="hatched" size="lg" />
+      </div>
+      <div className="space-y-1.5">
+        <div className="flex justify-between font-mono text-xs">
+          <span>Barcode ticks</span>
+          <span>71%</span>
+        </div>
+        <Progress value={71} pattern="ticks" size="lg" />
+      </div>
+      <div className="space-y-1.5">
+        <div className="flex justify-between font-mono text-xs">
+          <span>Dot matrix</span>
+          <span>82%</span>
+        </div>
+        <Progress value={82} pattern="dots" size="lg" />
+      </div>
     </div>
   ),
 };

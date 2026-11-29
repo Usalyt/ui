@@ -18,6 +18,8 @@ export interface StatItem {
   trend?: "up" | "down" | "neutral";
   description?: string;
   icon?: React.ReactNode;
+  /** Renders the metric on an inverted high-contrast Graphite faceplate. */
+  highlighted?: boolean;
 }
 
 export interface StatsCardGridProps {
@@ -59,23 +61,47 @@ export function StatsCardGrid({
   return (
     <div className={cn("grid gap-5 w-full", gridColsClass, className)}>
       {stats.map((stat) => (
-        <Card key={stat.id} className="relative overflow-hidden border-border">
+        <Card
+          key={stat.id}
+          variant={stat.highlighted ? "inverted" : "default"}
+          className="relative overflow-hidden"
+        >
           <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 px-6 pt-6 pb-3">
-            <CardTitle className="text-xs font-medium text-muted-foreground">
+            <CardTitle
+              className={cn(
+                "text-xs font-medium",
+                stat.highlighted ? "text-background/75" : "text-muted-foreground"
+              )}
+            >
               {stat.title}
             </CardTitle>
             {stat.icon && (
-              <div className="text-muted-foreground h-4 w-4 shrink-0">
+              <div
+                className={cn(
+                  "h-4 w-4 shrink-0",
+                  stat.highlighted ? "text-background/75" : "text-muted-foreground"
+                )}
+              >
                 {stat.icon}
               </div>
             )}
           </CardHeader>
           <CardContent className="space-y-2.5 px-6 pb-6 pt-0">
-            <div className="text-2xl font-semibold tracking-tight text-foreground font-mono tabular-nums">
+            <div
+              className={cn(
+                "text-2xl font-semibold tracking-tight font-mono tabular-nums",
+                stat.highlighted ? "text-background" : "text-foreground"
+              )}
+            >
               {stat.value}
             </div>
             {(stat.change || stat.description) && (
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
+              <div
+                className={cn(
+                  "flex flex-wrap items-center gap-2.5 text-xs",
+                  stat.highlighted ? "text-background/75" : "text-muted-foreground"
+                )}
+              >
                 {stat.change && (
                   <Badge
                     variant={

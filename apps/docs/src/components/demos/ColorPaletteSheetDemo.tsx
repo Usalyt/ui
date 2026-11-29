@@ -31,7 +31,7 @@ export function ColorPaletteSheetDemo() {
         activeDensityId={density}
         onDensityChange={setDensity}
         profileTags={[
-          "Braun Rams",
+          "Graphite",
           "Light canvas",
           "6px radius",
           density === "compact"

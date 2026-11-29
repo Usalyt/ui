@@ -125,7 +125,7 @@ test("registry covers every primitive, block, the shared utils item, and theme s
   const blocks = listSourceItemNames(path.join(uiSourceRoot, "blocks"));
 
   assert.equal(primitives.length, 60);
-  assert.equal(blocks.length, 15);
+  assert.equal(blocks.length, 16);
 
   const expectedNames = [...primitives, ...blocks, "theme", "utils"].sort();
   const itemNames = registry.items.map((item) => item.name);

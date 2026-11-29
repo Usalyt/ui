@@ -1,9 +1,26 @@
 import * as React from "react";
-import { Check, Code2, Copy, Link2, Moon, RotateCcw, Sun, Terminal } from "lucide-react";
-import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@usalyt/ui";
+import {
+  Check,
+  Code2,
+  Copy,
+  Link2,
+  Moon,
+  RotateCcw,
+  Sun,
+  Terminal,
+} from "lucide-react";
+import {
+  Button,
+  InstrumentMetricsGrid,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@usalyt/ui";
 import {
   buildScopedThemeVars,
   decodeThemePreset,
+  DEFAULT_SEMANTIC_COLORS,
   DEFAULT_THEME_CONFIG,
   encodeThemePreset,
   isValidHexColor,
@@ -21,6 +38,7 @@ import {
   type ThemePolarity,
   type ThemePresetConfig,
   type ThemeRadiusId,
+  type ThemeSemanticKey,
 } from "../../../../packages/registry/src/theme-presets";
 import { LiveWorkspaceShowcase } from "./LiveWorkspaceShowcase";
 import { PaletteSpecSheet } from "./PaletteSpecSheet";
@@ -28,6 +46,25 @@ import { PaletteSpecSheet } from "./PaletteSpecSheet";
 interface ThemeCustomizerProps {
   lang?: "en" | "es";
 }
+
+const SEMANTIC_SWATCH_PRESETS: Record<ThemeSemanticKey, { label: string; swatches: string[] }> = {
+  success: {
+    label: "Success",
+    swatches: ["#1e8e3e", "#059669", "#15803d", "#0d9488"],
+  },
+  warning: {
+    label: "Warning",
+    swatches: ["#d97706", "#ea580c", "#ca8a04", "#b45309"],
+  },
+  danger: {
+    label: "Danger",
+    swatches: ["#b91c1c", "#dc2626", "#e11d48", "#be123c"],
+  },
+  info: {
+    label: "Info",
+    swatches: ["#027a9e", "#0284c7", "#2563eb", "#4f46e5"],
+  },
+};
 
 export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   const [config, setConfig] = React.useState<ThemePresetConfig>(() => ({
@@ -38,7 +75,9 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   );
   const [customHexInput, setCustomHexInput] = React.useState("#c83e0b");
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
+  const userToggledModeRef = React.useRef(false);
 
+  // Read URL preset on mount, or auto-sync Graphite polarity to document theme.
   React.useEffect(() => {
     if (typeof window === "undefined") return;
     const search = window.location.search;
@@ -46,6 +85,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       const decoded = decodeThemePreset(search);
       setConfig(decoded);
       setPreviewMode(decoded.defaultMode);
+      userToggledModeRef.current = true;
       if (isValidHexColor(decoded.accent)) {
         setCustomHexInput(decoded.accent);
       } else if (decoded.accent in THEME_ACCENTS) {
@@ -53,19 +93,44 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
           THEME_ACCENTS[decoded.accent as ThemeAccentId][decoded.defaultMode].primary
         );
       }
+      return;
     }
+
+    const readSiteTheme = (): ThemePolarity =>
+      document.documentElement.dataset.theme === "dark" ||
+      document.documentElement.classList.contains("dark")
+        ? "dark"
+        : "light";
+
+    const initialSite = readSiteTheme();
+    setPreviewMode(initialSite);
+    setConfig((prev) => ({ ...prev, defaultMode: initialSite }));
+
+    const observer = new MutationObserver(() => {
+      if (userToggledModeRef.current) return;
+      const next = readSiteTheme();
+      setPreviewMode(next);
+      setConfig((prev) =>
+        prev.base === "graphite" ? { ...prev, defaultMode: next } : prev
+      );
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
+    return () => observer.disconnect();
   }, []);
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
     const encoded = encodeThemePreset(config);
     const nextSearch =
-      encoded === "rams"
+      encoded === "graphite"
         ? ""
         : encoded.includes("=")
           ? `?${encoded}`
           : `?preset=${encodeURIComponent(encoded)}`;
-    const nextUrl = `${window.location.pathname}${nextSearch}${window.location.hash}`;
+    const nextUrl = `${window.location.pathname}${nextSearch}`;
     window.history.replaceState(null, "", nextUrl);
   }, [config]);
 
@@ -73,12 +138,28 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     () => buildScopedThemeVars(config, previewMode),
     [config, previewMode]
   );
+
   const presetCode = React.useMemo(() => encodeThemePreset(config), [config]);
   const generatedCss = React.useMemo(() => renderThemeOverrideCss(config), [config]);
+
   const cliInitCommand = `pnpm dlx @usalyt/cli init --yes --preset "${presetCode}"`;
   const cliApplyCommand = `pnpm dlx @usalyt/cli theme apply --preset "${presetCode}"`;
 
-  const applyPreset = (presetConfig: ThemePresetConfig) => {
+  const applyPreset = (presetId: string, presetConfig: ThemePresetConfig) => {
+    if (presetId === "graphite" && typeof document !== "undefined") {
+      const siteMode: ThemePolarity =
+        document.documentElement.dataset.theme === "dark" ||
+        document.documentElement.classList.contains("dark")
+          ? "dark"
+          : "light";
+      userToggledModeRef.current = false;
+      setConfig({ ...presetConfig, defaultMode: siteMode });
+      setPreviewMode(siteMode);
+      setCustomHexInput(THEME_ACCENTS["signal-orange"][siteMode].primary);
+      return;
+    }
+
+    userToggledModeRef.current = true;
     setConfig({ ...presetConfig });
     setPreviewMode(presetConfig.defaultMode);
     if (isValidHexColor(presetConfig.accent)) {
@@ -88,6 +169,23 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
         THEME_ACCENTS[presetConfig.accent as ThemeAccentId][presetConfig.defaultMode].primary
       );
     }
+  };
+
+  const updateSemantic = (key: ThemeSemanticKey, hex: string) => {
+    setConfig((prev) => ({
+      ...prev,
+      semantic: {
+        ...(prev.semantic ?? {}),
+        [key]: hex.toLowerCase(),
+      },
+    }));
+  };
+
+  const resetSemantics = () => {
+    setConfig((prev) => {
+      const { semantic: _removed, ...rest } = prev;
+      return rest;
+    });
   };
 
   const handleCopy = async (key: string, text: string) => {
@@ -100,9 +198,19 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     }
   };
 
-  const activePresetId = NAMED_THEME_PRESETS.find(
-    (p) => encodeThemePreset(p.config) === presetCode
-  )?.id;
+  const activePresetId =
+    !config.semantic &&
+    config.base === "graphite" &&
+    config.accent === "signal-orange" &&
+    config.radius === "md" &&
+    config.density === "default" &&
+    config.font === "inter"
+      ? "graphite"
+      : NAMED_THEME_PRESETS.find((p) => encodeThemePreset(p.config) === presetCode)?.id;
+
+  const hasSemanticOverrides = Boolean(
+    config.semantic && Object.keys(config.semantic).length > 0
+  );
 
   return (
     <div className="usalyt-studio not-content flex w-full flex-col gap-14 pb-24">
@@ -111,12 +219,12 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-2.5">
             <h1 className="m-0 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {lang === "es" ? "Theme Studio" : "Theme Studio"}
+              Theme Studio
             </h1>
             <p className="m-0 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               {lang === "es"
-                ? "Ajusta superficies, acento, radio y densidad en vivo sobre una interfaz real, inspecciona la paleta generada y exporta con @usalyt/cli."
-                : "Tune surfaces, accent, radius, and spacing density on a live workspace, inspect the generated palette, and apply it in one command."}
+                ? "Ajusta superficies, acento principal, colores semánticos, radio y densidad en vivo sobre componentes reales y exporta con @usalyt/cli."
+                : "Tune surfaces, primary accent, semantic telemetry colors, radius, and spacing density live across real workspaces, then apply in one command."}
             </p>
           </div>
 
@@ -142,7 +250,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => applyPreset(DEFAULT_THEME_CONFIG)}
+              onClick={() => applyPreset("graphite", DEFAULT_THEME_CONFIG)}
               className="gap-1.5 text-xs text-muted-foreground"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -151,21 +259,21 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
           </div>
         </div>
 
-        {/* Single Horizontal Studio Control Strip */}
+        {/* Horizontal Studio Control Strip */}
         <div
           aria-label="Theme studio controls"
           className="flex flex-col gap-6 border-y border-border py-6"
         >
-          {/* Row 1: Curated Presets + Mode toggle */}
+          {/* Row 1: Unified Presets + Polarity toggle */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               {NAMED_THEME_PRESETS.map((preset) => {
                 const isSelected = activePresetId === preset.id;
+                const dotMode =
+                  preset.id === "graphite" ? previewMode : preset.config.defaultMode;
                 const rawDotColor =
                   preset.config.accent in THEME_ACCENTS
-                    ? THEME_ACCENTS[preset.config.accent as ThemeAccentId][
-                        preset.config.defaultMode
-                      ].primary
+                    ? THEME_ACCENTS[preset.config.accent as ThemeAccentId][dotMode].primary
                     : preset.config.accent;
                 const dotColor =
                   preset.config.accent === "monochrome" && isSelected
@@ -175,9 +283,9 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                   <button
                     key={preset.id}
                     type="button"
-                    onClick={() => applyPreset(preset.config)}
+                    onClick={() => applyPreset(preset.id, preset.config)}
                     aria-pressed={isSelected}
-                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
                       isSelected
                         ? "border-foreground bg-foreground text-background"
                         : "border-border bg-card text-muted-foreground hover:border-hairline-strong hover:text-foreground"
@@ -195,16 +303,17 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             </div>
 
             <div className="inline-flex rounded-md border border-border bg-secondary p-0.5 text-xs">
-              {(["dark", "light"] as const).map((mode) => (
+              {(["light", "dark"] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
                   onClick={() => {
+                    userToggledModeRef.current = true;
                     setPreviewMode(mode);
                     setConfig((prev) => ({ ...prev, defaultMode: mode }));
                   }}
                   aria-pressed={previewMode === mode}
-                  className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1 font-medium capitalize transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1 font-medium capitalize transition-colors duration-150 cursor-pointer ${
                     previewMode === mode
                       ? "bg-card text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -221,9 +330,8 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             </div>
           </div>
 
-          {/* Row 2: Orthogonal Token Axes (Surface, Accent Dots + Picker, Radius, Density, Font) */}
+          {/* Row 2: Surface, Primary Accent, Radius, Spacing, Font */}
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border/60 pt-5 text-xs">
-            {/* Surface Base Select */}
             <label className="flex items-center gap-2">
               <span className="text-muted-foreground">Surface</span>
               <select
@@ -242,9 +350,8 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               </select>
             </label>
 
-            {/* Accent Circular Swatch Picker */}
             <div className="flex items-center gap-2">
-              <span className="text-muted-foreground">Accent</span>
+              <span className="text-muted-foreground">Primary</span>
               <div className="flex items-center gap-1.5">
                 {(Object.keys(THEME_ACCENTS) as ThemeAccentId[]).map((accentId) => {
                   const spec = THEME_ACCENTS[accentId];
@@ -255,13 +362,13 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                       key={accentId}
                       type="button"
                       title={spec.label}
-                      aria-label={`Accent ${spec.label}`}
+                      aria-label={`Primary ${spec.label}`}
                       aria-pressed={active}
                       onClick={() => {
                         setConfig((prev) => ({ ...prev, accent: accentId }));
                         setCustomHexInput(modeHex);
                       }}
-                      className={`h-6 w-6 rounded-full border transition-transform cursor-pointer ${
+                      className={`h-6 w-6 rounded-full border transition-transform duration-150 cursor-pointer ${
                         active
                           ? "scale-110 border-foreground ring-2 ring-ring ring-offset-2 ring-offset-background"
                           : "border-border hover:scale-105"
@@ -272,7 +379,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                 })}
                 <input
                   type="color"
-                  aria-label="Custom accent hex color"
+                  aria-label="Custom primary hex color"
                   value={isValidHexColor(customHexInput) ? customHexInput : "#c83e0b"}
                   onChange={(e) => {
                     const hex = e.target.value.toLowerCase();
@@ -284,7 +391,6 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               </div>
             </div>
 
-            {/* Radius Segmented Control */}
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground">Radius</span>
               <div className="inline-flex rounded-md border border-border bg-secondary p-0.5 font-mono">
@@ -297,7 +403,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                       type="button"
                       onClick={() => setConfig((prev) => ({ ...prev, radius: radiusId }))}
                       aria-pressed={active}
-                      className={`rounded-sm px-2 py-1 text-[11px] tabular-nums transition-colors cursor-pointer ${
+                      className={`rounded-sm px-2 py-1 text-[11px] tabular-nums transition-colors duration-150 cursor-pointer ${
                         active
                           ? "bg-card font-semibold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -310,7 +416,6 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               </div>
             </div>
 
-            {/* Density Segmented Control */}
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground">Spacing</span>
               <div className="inline-flex rounded-md border border-border bg-secondary p-0.5 font-mono">
@@ -323,7 +428,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                       type="button"
                       onClick={() => setConfig((prev) => ({ ...prev, density: densityId }))}
                       aria-pressed={active}
-                      className={`rounded-sm px-2 py-1 text-[11px] tabular-nums transition-colors cursor-pointer ${
+                      className={`rounded-sm px-2 py-1 text-[11px] tabular-nums transition-colors duration-150 cursor-pointer ${
                         active
                           ? "bg-card font-semibold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -336,7 +441,6 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               </div>
             </div>
 
-            {/* Font Select */}
             <label className="flex items-center gap-2">
               <span className="text-muted-foreground">Font</span>
               <select
@@ -355,13 +459,79 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               </select>
             </label>
           </div>
+
+          {/* Row 3: Semantic Telemetry Color Editor (Success, Warning, Danger, Info) */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-5 text-xs">
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <span className="font-medium text-muted-foreground">Semantic palette</span>
+              {(["success", "warning", "danger", "info"] as const).map((key) => {
+                const meta = SEMANTIC_SWATCH_PRESETS[key];
+                const currentHex =
+                  config.semantic?.[key] ?? DEFAULT_SEMANTIC_COLORS[previewMode][key];
+                return (
+                  <div key={key} className="flex items-center gap-2">
+                    <span className="text-muted-foreground">{meta.label}</span>
+                    <div className="flex items-center gap-1">
+                      {meta.swatches.map((swatchHex) => {
+                        const isSelected = currentHex.toLowerCase() === swatchHex.toLowerCase();
+                        return (
+                          <button
+                            key={swatchHex}
+                            type="button"
+                            title={`${meta.label} ${swatchHex}`}
+                            aria-label={`${meta.label} ${swatchHex}`}
+                            aria-pressed={isSelected}
+                            onClick={() => updateSemantic(key, swatchHex)}
+                            className={`h-5 w-5 rounded-full border transition-transform duration-150 cursor-pointer ${
+                              isSelected
+                                ? "scale-110 border-foreground ring-1 ring-ring ring-offset-1 ring-offset-background"
+                                : "border-border hover:scale-105"
+                            }`}
+                            style={{ backgroundColor: swatchHex }}
+                          />
+                        );
+                      })}
+                      <input
+                        type="color"
+                        aria-label={`Custom ${meta.label} color`}
+                        value={isValidHexColor(currentHex) ? currentHex : meta.swatches[0]}
+                        onChange={(e) => updateSemantic(key, e.target.value)}
+                        className="ml-0.5 h-5 w-5 cursor-pointer rounded-full border border-border bg-transparent p-0"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {hasSemanticOverrides && (
+              <button
+                type="button"
+                onClick={resetSemantics}
+                className="text-xs font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-foreground cursor-pointer"
+              >
+                Reset semantic colors
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* Centerpiece: Full-Width Framed Live App Showcase (Image 2 composition) */}
+      {/* Centerpiece: Full-Width Framed Live App Showcase */}
       <LiveWorkspaceShowcase scopedVars={scopedVars} previewMode={previewMode} />
 
-      {/* Generated Theme Palette & Spec Sheet (Image 3 composition — in English) */}
+      {/* Live Scoped Industrial Telemetry Instruments */}
+      <div
+        data-theme={previewMode}
+        style={scopedVars as React.CSSProperties}
+        className={`${
+          previewMode === "dark" ? "dark" : ""
+        } rounded-2xl border border-border bg-background p-5 sm:p-8`}
+      >
+        <InstrumentMetricsGrid />
+      </div>
+
+      {/* Generated Theme Palette & Spec Sheet */}
       <PaletteSpecSheet
         config={config}
         previewMode={previewMode}
@@ -369,7 +539,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       />
 
       {/* Clean Export Panel (CLI Preset + Generated Theme CSS) */}
-      <section aria-label="Export theme preset" className="space-y-4">
+      <section aria-label="Export theme preset" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="m-0 text-lg font-semibold tracking-tight text-foreground">
             Export template
@@ -391,7 +561,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="cli" className="space-y-3">
+          <TabsContent value="cli" className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
               <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
                 {cliInitCommand}
@@ -431,7 +601,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             </div>
           </TabsContent>
 
-          <TabsContent value="css" className="space-y-3">
+          <TabsContent value="css" className="flex flex-col gap-3">
             <div className="flex justify-end">
               <Button
                 variant="outline"

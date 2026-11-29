@@ -727,6 +727,16 @@
         "default": "./dist/blocks/inspector-split-view/index.cjs"
       }
     },
+    "./blocks/instrument-metrics-grid": {
+      "import": {
+        "types": "./dist/blocks/instrument-metrics-grid/index.d.mts",
+        "default": "./dist/blocks/instrument-metrics-grid/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/instrument-metrics-grid/index.d.cts",
+        "default": "./dist/blocks/instrument-metrics-grid/index.cjs"
+      }
+    },
     "./blocks/project-kanban-board": {
       "import": {
         "types": "./dist/blocks/project-kanban-board/index.d.mts",

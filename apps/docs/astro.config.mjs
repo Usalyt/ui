@@ -151,6 +151,7 @@ export default defineConfig({
             { slug: "getting-started/introduction" },
             { slug: "getting-started/installation" },
             { slug: "themes", label: "Theme Studio", translations: { es: "Theme Studio" } },
+            { slug: "getting-started/design-references" },
             { slug: "getting-started/figma-kit" }
           ]
         },

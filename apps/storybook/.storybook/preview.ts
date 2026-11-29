@@ -43,8 +43,8 @@ const preview: Preview = {
         title: "Theme",
         icon: "circlehollow",
         items: [
-          { value: "light", icon: "sun", title: "Light (Braun Chalk)" },
-          { value: "dark", icon: "moon", title: "Dark (TP-7 Graphite)" },
+          { value: "light", icon: "sun", title: "Graphite Light" },
+          { value: "dark", icon: "moon", title: "Graphite Dark" },
         ],
         dynamicTitle: true,
       },

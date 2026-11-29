@@ -1,9 +1,8 @@
-/* Usalyt Design System — Braun / Rams Functionalism (Anodized Chalk Light default + Matte Graphite Dark).
+/* Usalyt Design System — Graphite (Anodized Chalk Light & Matte Graphite Dark).
  *
- * Grounded in Dieter Rams' Ten Principles for Good Design, Don Norman's
- * affordances & signifiers, and Jakob Nielsen's 10 Usability Heuristics.
- * The Linear Near-Black & Lavender-Blue theme remains available as the
- * built-in `linear` preset via `@usalyt/cli theme apply --preset linear`.
+ * Dual-polarity industrial functionalism with Signal Orange functional accents
+ * and WCAG AA calibrated semantic telemetry. The Linear Near-Black & Lavender-Blue
+ * palette remains available via `@usalyt/cli theme apply --preset linear`.
  *
  * This file is the single source of truth for the design tokens. It is
  * imported by both public stylesheets:
@@ -345,13 +344,31 @@
   }
 }
 
-/* Optical Tracking Utilities */
+/* Optical Tracking & Graphite Industrial Surface Patterns */
 .tracking-tight-linear {
   letter-spacing: -0.011em;
 }
 
 .tracking-display-linear {
   letter-spacing: -0.022em;
+}
+
+.bg-graphite-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--color-foreground) 16%, transparent) 0px,
+    color-mix(in oklab, var(--color-foreground) 16%, transparent) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+}
+
+.bg-graphite-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-foreground) 12%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
 }
 
 /* ─── Motion Layer ─────────────────────────────────────────────────────────

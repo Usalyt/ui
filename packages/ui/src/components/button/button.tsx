@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 export const buttonVariants = cva(
-  "box-border inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent text-sm font-medium transition-[background-color,border-color,color,fill,stroke,opacity,box-shadow,transform] duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+  "box-border inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent text-sm font-medium transition-[background-color,border-color,color,fill,stroke,opacity,box-shadow,transform] duration-150 ease-out active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -14,9 +14,9 @@ export const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground hover:border-hairline-strong",
+          "border border-border bg-card text-foreground shadow-(--shadow-inset-hairline) hover:bg-accent hover:text-accent-foreground hover:border-hairline-strong",
         secondary:
-          "border border-border bg-secondary text-secondary-foreground hover:bg-accent hover:border-hairline-strong",
+          "border border-border bg-secondary text-secondary-foreground shadow-(--shadow-inset-hairline) hover:bg-accent hover:border-hairline-strong",
         ghost: "bg-transparent hover:bg-accent hover:text-accent-foreground text-foreground",
         link: "bg-transparent text-primary underline-offset-4 hover:underline",
         pill: "bg-foreground text-background rounded-full hover:bg-foreground/90 font-medium",

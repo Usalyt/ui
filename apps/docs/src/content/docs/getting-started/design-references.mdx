@@ -1,0 +1,106 @@
+---
+title: Design Philosophy & References
+description: The functionalist lineage, usability principles, and industrial graphic grammar behind the Usalyt Graphite design system.
+---
+
+<div class="not-content flex flex-col gap-12 pt-2">
+  <p class="m-0 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+    Usalyt's default <strong class="font-medium text-foreground">Graphite</strong> theme draws from three complementary traditions: industrial functionalism, human-centered interaction design, and empirical usability engineering.
+  </p>
+
+  {/* Triad Architecture Breakdown */}
+  <section aria-label="Foundational thinkers" class="border-y border-border divide-y divide-border">
+    <div class="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:gap-8">
+      <div class="flex flex-col gap-1 md:col-span-4">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Dieter Rams
+        </h2>
+        <span class="font-mono text-xs text-muted-foreground">
+          Ten Principles for Good Design
+        </span>
+      </div>
+      <div class="flex flex-col gap-3 md:col-span-8">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Guided by <strong class="font-medium text-foreground">"Weniger, aber besser"</strong> (Less, but better), Graphite uses matte neutral substrates (Anodized Chalk <code class="font-mono text-foreground">#f4f3ef</code> and Matte Graphite <code class="font-mono text-foreground">#0e0e10</code>) so content and controls lead. Color is reserved strictly as a functional instrument signal — Signal Orange marks primary triggers, focus rings, and active indicators without decorative background gradients.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:gap-8">
+      <div class="flex flex-col gap-1 md:col-span-4">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Don Norman
+        </h2>
+        <span class="font-mono text-xs text-muted-foreground">
+          The Design of Everyday Things
+        </span>
+      </div>
+      <div class="flex flex-col gap-3 md:col-span-8">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Minimalism fails when interactive controls become invisible. Every Usalyt primitive enforces explicit <strong class="font-medium text-foreground">affordances, signifiers, conceptual models, constraints, and feedback</strong>: crisp 1px hairlines, connected segmented switches, high-contrast inverted active cards, tactile press detents, and immediate confirmation states.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:gap-8">
+      <div class="flex flex-col gap-1 md:col-span-4">
+        <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+          Jakob Nielsen
+        </h2>
+        <span class="font-mono text-xs text-muted-foreground">
+          10 Usability Heuristics (NN/g)
+        </span>
+      </div>
+      <div class="flex flex-col gap-3 md:col-span-8">
+        <p class="m-0 text-sm leading-relaxed text-muted-foreground">
+          Usalyt's component contracts map directly to Nielsen's heuristics — visible system status via segmented score meters and barcode tick gauges (H1), keyboard escape hatches and non-occluding inspectors (H3), WCAG AA (&gt;= 4.5:1) calibrated semantic error and warning states across both themes (H9), and copyable code plus agent prompts directly beside every live preview (H6, H10).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Industrial Visual Grammar Section */}
+  <section aria-label="Graphite visual grammar" class="flex flex-col gap-6">
+    <h2 class="m-0 text-xl font-semibold tracking-tight text-foreground">
+      Graphite visual grammar
+    </h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
+        <div class="h-10 w-full rounded-md border border-border bg-graphite-hatch" />
+        <div class="text-sm font-semibold text-foreground">45° Diagonal Hatching</div>
+        <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+          Used for remaining progress capacity and chart area fills so unfilled space reads cleanly without flat gray muddiness.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
+        <div class="h-10 w-full rounded-md border border-border bg-graphite-dots" />
+        <div class="text-sm font-semibold text-foreground">Perforated Dot Matrix</div>
+        <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+          Inspired by machined speaker grilles and pattern gauges — anchors component workbench stages and dot-matrix meters.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 rounded-2xl border border-foreground bg-foreground p-6 text-background">
+        <div class="font-mono text-2xl font-semibold tracking-tight tabular-nums">08:15</div>
+        <div class="text-sm font-semibold text-background">Inverted Active Faceplates</div>
+        <p class="m-0 text-xs leading-relaxed text-background/75">
+          Pulls immediate focus to the selected card, active metric, or radial dial using pure polarity inversion instead of drop shadows.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-4 rounded-full bg-primary" />
+          <span class="h-4 w-4 rounded-full bg-pulse-green" />
+          <span class="h-4 w-4 rounded-full bg-amber-signal" />
+          <span class="h-4 w-4 rounded-full bg-destructive" />
+        </div>
+        <div class="text-sm font-semibold text-foreground">Calibrated Telemetry LEDs</div>
+        <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+          Primary, Success, Warning, Danger, and Info tokens are fully customizable in <a href="/themes/" class="text-foreground underline">Theme Studio</a> with automatic WCAG AA foreground ink calibration.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

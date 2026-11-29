@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 export const cardVariants = cva(
-  "box-border border transition-[box-shadow,border-color] duration-200",
+  "box-border border transition-[box-shadow,border-color,background-color] duration-200",
   {
     variants: {
       variant: {
@@ -11,6 +11,10 @@ export const cardVariants = cva(
           "rounded-lg border-border bg-card text-card-foreground",
         subtle:
           "rounded-md border-border/70 bg-field text-card-foreground",
+        instrument:
+          "rounded-xl border-border bg-card text-card-foreground shadow-(--shadow-inset-hairline)",
+        inverted:
+          "rounded-xl border-foreground bg-foreground text-background",
       },
     },
     defaultVariants: {

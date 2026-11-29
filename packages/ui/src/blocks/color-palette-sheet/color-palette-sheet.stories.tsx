@@ -20,7 +20,7 @@ const DENSITY_OPTIONS = [
   { id: "comfortable", label: "110%", fillPercent: 100 },
 ];
 
-export const BraunRamsLight: Story = {
+export const GraphiteLight: Story = {
   render: () => {
     const [density, setDensity] = React.useState("default");
     return (
@@ -46,7 +46,7 @@ export const BraunRamsLight: Story = {
           activeDensityId={density}
           onDensityChange={setDensity}
           profileTags={[
-            "Braun Rams",
+            "Graphite",
             "Light canvas",
             "6px radius",
             density === "compact"
@@ -72,7 +72,7 @@ export const BraunRamsLight: Story = {
   },
 };
 
-export const TP7GraphiteDark: Story = {
+export const GraphiteDark: Story = {
   render: () => (
     <div className="dark mx-auto w-full max-w-6xl rounded-xl bg-[#0e0e10] p-8 text-[#f2f1ed] sm:p-12">
       <ColorPaletteSheet
@@ -95,7 +95,7 @@ export const TP7GraphiteDark: Story = {
         densityOptions={DENSITY_OPTIONS}
         activeDensityId="default"
         profileTags={[
-          "Braun Rams",
+          "Graphite",
           "Dark canvas",
           "6px radius",
           "100% density",

@@ -1,0 +1,65 @@
+---
+title: Instrument Metrics Grid
+description: Four industrial telemetry instruments — barcode tick meter, dot-matrix pattern gauge, inverted radial repeat dial, and hatched area curve.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+import { PropsTable } from '../../../components/PropsTable';
+import { InstrumentMetricsGridDemo } from "../../../components/demos/InstrumentMetricsGridDemo";
+
+Pure inline-SVG and CSS-token telemetry grid built in the Graphite industrial visual language: vertical barcode tick meter, circular dot-matrix gauge, inverted radial repeat dial, and diagonal-hatched area curve. Reacts live to every Theme Studio primary and semantic override with zero third-party charting dependencies.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+```bash
+pnpm dlx @usalyt/cli add instrument-metrics-grid
+```
+  </TabItem>
+  <TabItem label="npx">
+```bash
+npx @usalyt/cli add instrument-metrics-grid
+```
+  </TabItem>
+  <TabItem label="bunx">
+```bash
+bunx @usalyt/cli add instrument-metrics-grid
+```
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview title="Instrument Metrics Grid" className="p-6 sm:p-8">
+  <InstrumentMetricsGridDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { InstrumentMetricsGrid } from "@usalyt/ui";
+
+export function TelemetryOverview() {
+  return (
+    <InstrumentMetricsGrid
+      tickValue={71}
+      dotValue={82}
+      dialAngle={140}
+      curveTitle="Latency curve"
+      curveMeta="p95 · 42ms"
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable props={[
+  { name: "tickValue", type: "number", defaultValue: "71", description: "Percentage (0–100) rendered by the vertical barcode tick meter." },
+  { name: "dotValue", type: "number", defaultValue: "82", description: "Percentage (0–100) rendered by the 3×8 circular dot-matrix gauge." },
+  { name: "dialAngle", type: "number", defaultValue: "140", description: "Marker angle in degrees (0–360) around the inverted radial repeat ring." },
+  { name: "curvePoints", type: "number[]", defaultValue: "[28, 52, 42, ...]", description: "Normalized series values (0–100) plotted over the diagonal hatched area curve." },
+  { name: "className", type: "string", defaultValue: "—", description: "Additional classes merged onto the responsive 4-column grid." },
+]} />

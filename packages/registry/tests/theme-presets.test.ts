@@ -89,3 +89,27 @@ test("applyThemePresetToCss returns clean base CSS for default config and is ide
   assert.match(once, /--radius:\s*4px;/);
   assert.match(renderThemeOverrideCss(dense), /Usalyt Theme Preset: console-dense/);
 });
+
+test("semantic color overrides round-trip through preset encoding and hold >= 4.5:1 ink contrast", () => {
+  const custom = {
+    ...DEFAULT_THEME_CONFIG,
+    semantic: {
+      success: "#059669",
+      warning: "#ea580c",
+      danger: "#e11d48",
+      info: "#0284c7",
+    },
+  };
+  const encoded = encodeThemePreset(custom);
+  assert.deepEqual(decodeThemePreset(encoded), custom);
+  assert.deepEqual(decodeThemePreset("rams"), DEFAULT_THEME_CONFIG);
+
+  for (const mode of ["light", "dark"] as const) {
+    const vars = buildScopedThemeVars(custom, mode);
+    const canvas = vars["--color-background"];
+    assert.ok(contrastRatioHex(vars["--color-pulse-green-foreground"], canvas) >= 4.5);
+    assert.ok(contrastRatioHex(vars["--color-amber-signal-foreground"], canvas) >= 4.5);
+    assert.ok(contrastRatioHex(vars["--color-coral-red-foreground"], canvas) >= 4.5);
+    assert.ok(contrastRatioHex(vars["--color-signal-teal-foreground"], canvas) >= 4.5);
+  }
+});
