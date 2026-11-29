@@ -158,7 +158,7 @@ export function LandingShowcase() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="usalyt-landing not-content flex w-full flex-col gap-16 pt-6 pb-28 sm:gap-20 sm:pt-8">
+      <div className="usalyt-landing not-content flex w-full flex-col gap-12 pt-4 pb-28 sm:gap-14 sm:pt-6">
         {/* Interlocking Modular Hero Canvas */}
         <LandingHero
           activeConfig={activeConfig}

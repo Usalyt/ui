@@ -1,98 +1,10 @@
 import * as React from "react";
-import { motion, useReducedMotion, type MotionValue } from "motion/react";
-
-/**
- * Deterministic 3D halftone dot-sphere inspired by Swiss signal posters and
- * architectural tech grids. Every dot position is computed deterministically
- * from spherical coordinates so SSR and client hydration match identically.
- */
-export function HalftoneDotSphere({
-  className = "",
-  accentColor = "var(--color-primary)",
-  dotColor = "currentColor",
-  size = 132,
-}: {
-  className?: string;
-  accentColor?: string;
-  dotColor?: string;
-  size?: number;
-}) {
-  const prefersReduced = useReducedMotion();
-
-  const dots = React.useMemo(() => {
-    const pts: Array<{ x: number; y: number; r: number; o: number; accent: boolean }> = [];
-    const latSteps = 12;
-    const radius = 44;
-    const cx = 50;
-    const cy = 50;
-
-    for (let i = 1; i < latSteps; i++) {
-      const phi = (i / latSteps) * Math.PI;
-      const ringRadius = Math.sin(phi) * radius;
-      const y = cy - Math.cos(phi) * radius;
-      const lonSteps = Math.max(6, Math.round(Math.sin(phi) * 22));
-
-      for (let j = 0; j < lonSteps; j++) {
-        const theta = (j / lonSteps) * Math.PI * 2 + i * 0.16;
-        const z = Math.cos(theta) * Math.sin(phi);
-        // Project front hemisphere + faint back wrap for depth
-        if (z < -0.22) continue;
-        const x = cx + Math.sin(theta) * ringRadius;
-        const depth = (z + 0.25) / 1.25;
-        const r = Number((0.72 + depth * 1.45).toFixed(2));
-        const o = Number((0.18 + depth * 0.82).toFixed(2));
-        const accent = i === 4 && (j === 2 || j === 3);
-        pts.push({
-          x: Number(x.toFixed(2)),
-          y: Number(y.toFixed(2)),
-          r: accent ? Number((r + 0.45).toFixed(2)) : r,
-          o: accent ? 1 : o,
-          accent,
-        });
-      }
-    }
-    return pts;
-  }, []);
-
-  return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      className={`select-none ${className}`}
-      whileHover={prefersReduced ? undefined : { rotate: 18, scale: 1.04 }}
-      transition={{ type: "spring", stiffness: 240, damping: 22 }}
-    >
-      <circle
-        cx="50"
-        cy="50"
-        r="46"
-        fill="none"
-        stroke={dotColor}
-        strokeOpacity="0.14"
-        strokeWidth="0.65"
-        strokeDasharray="2 3"
-      />
-      {dots.map((pt, idx) => (
-        <circle
-          key={idx}
-          cx={pt.x}
-          cy={pt.y}
-          r={pt.r}
-          fill={pt.accent ? accentColor : dotColor}
-          fillOpacity={pt.o}
-        />
-      ))}
-    </motion.svg>
-  );
-}
+import { motion, useReducedMotion } from "motion/react";
 
 const STACK_LAYERS = [
   {
     id: "theme",
     label: "Theme Engine",
-    code: "04",
     baseY: 0,
     spreadY: -18,
     accent: true,
@@ -101,7 +13,6 @@ const STACK_LAYERS = [
   {
     id: "blocks",
     label: "UI Blocks",
-    code: "03",
     baseY: 36,
     spreadY: -6,
     accent: false,
@@ -110,7 +21,6 @@ const STACK_LAYERS = [
   {
     id: "primitives",
     label: "Base UI Primitives",
-    code: "02",
     baseY: 72,
     spreadY: 8,
     accent: false,
@@ -119,7 +29,6 @@ const STACK_LAYERS = [
   {
     id: "tokens",
     label: "Tailwind v4 Core",
-    code: "01",
     baseY: 108,
     spreadY: 22,
     accent: false,
@@ -130,29 +39,26 @@ const STACK_LAYERS = [
 /**
  * S7-inspired exploded isometric hardware schematic representing Usalyt's
  * 4-layer open-code UI architecture. Plates spring apart vertically on hover
- * and subtly respond to scroll progress.
+ * without any scroll-linked positioning listeners.
  */
 export function ExplodedStackSchematic({
   className = "",
-  scrollSpread,
 }: {
   className?: string;
-  scrollSpread?: MotionValue<number>;
 }) {
   const prefersReduced = useReducedMotion();
   const [expanded, setExpanded] = React.useState(false);
 
   return (
-    <motion.div
-      onHoverStart={() => setExpanded(true)}
-      onHoverEnd={() => setExpanded(false)}
+    <div
+      onMouseEnter={() => setExpanded(true)}
+      onMouseLeave={() => setExpanded(false)}
       onFocus={() => setExpanded(true)}
       onBlur={() => setExpanded(false)}
       tabIndex={0}
       role="img"
       aria-label="Exploded four-layer UI architecture: Tailwind v4 Core, Base UI Primitives, UI Blocks, and Theme Engine"
       className={`relative flex w-full flex-col items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`}
-      style={prefersReduced || !scrollSpread ? undefined : { y: scrollSpread }}
     >
       <svg
         viewBox="0 0 432 280"
@@ -189,10 +95,10 @@ export function ExplodedStackSchematic({
           strokeWidth="0.75"
         />
 
-        {/* Render bottom-to-top so upper layers occlude lower layers cleanly */}
         {[...STACK_LAYERS].reverse().map((layer, revIdx) => {
           const idx = STACK_LAYERS.length - 1 - revIdx;
-          const targetY = expanded && !prefersReduced ? layer.baseY + layer.spreadY : layer.baseY;
+          const targetY =
+            expanded && !prefersReduced ? layer.baseY + layer.spreadY : layer.baseY;
           return (
             <motion.g
               key={layer.id}
@@ -205,7 +111,7 @@ export function ExplodedStackSchematic({
                 delay: expanded ? idx * 0.025 : 0,
               }}
             >
-              {/* Isometric slab shadow/thickness edge */}
+              {/* Isometric slab thickness edge */}
               <path
                 d="M 168 38 L 274 86 L 274 96 L 168 144 L 62 96 L 62 86 Z"
                 fill="var(--color-background)"
@@ -217,17 +123,19 @@ export function ExplodedStackSchematic({
               {/* Isometric top face */}
               <path
                 d="M 168 38 L 274 86 L 168 134 L 62 86 Z"
-                fill={layer.accent ? "color-mix(in oklab, var(--color-primary) 16%, var(--color-card))" : "var(--color-card)"}
-                fillOpacity={layer.accent ? "0.94" : "0.86"}
+                fill={
+                  layer.accent
+                    ? "color-mix(in oklab, var(--color-primary) 14%, var(--color-card))"
+                    : "var(--color-card)"
+                }
+                fillOpacity={layer.accent ? "0.96" : "0.9"}
                 stroke={layer.accent ? "var(--color-primary)" : "currentColor"}
                 strokeOpacity={layer.accent ? "0.95" : "0.34"}
                 strokeWidth={layer.accent ? "1.45" : "1.1"}
               />
 
-              {/* Layer-specific machined internal schematic */}
               {layer.id === "theme" && (
                 <>
-                  {/* Concentric precision ring on top plate (S7 inspired) */}
                   <ellipse
                     cx="168"
                     cy="86"
@@ -243,7 +151,7 @@ export function ExplodedStackSchematic({
                     rx="18"
                     ry="8.2"
                     fill="var(--color-primary)"
-                    fillOpacity="0.22"
+                    fillOpacity="0.2"
                     stroke="var(--color-primary)"
                     strokeWidth="1.1"
                   />
@@ -253,7 +161,6 @@ export function ExplodedStackSchematic({
 
               {layer.id === "blocks" && (
                 <>
-                  {/* Modular grid cells inside the blocks plate */}
                   <path
                     d="M 134 78 L 168 62 L 202 78 L 168 94 Z"
                     fill="none"
@@ -281,7 +188,6 @@ export function ExplodedStackSchematic({
 
               {layer.id === "primitives" && (
                 <>
-                  {/* Circuit trace pins for headless Base UI primitives */}
                   <line
                     x1="126"
                     y1="86"
@@ -299,17 +205,14 @@ export function ExplodedStackSchematic({
               )}
 
               {layer.id === "tokens" && (
-                <>
-                  {/* Foundation token rail */}
-                  <path
-                    d="M 116 86 L 168 62 L 220 86 L 168 110 Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeOpacity="0.22"
-                    strokeWidth="0.9"
-                    strokeDasharray="2 3"
-                  />
-                </>
+                <path
+                  d="M 116 86 L 168 62 L 220 86 L 168 110 Z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.22"
+                  strokeWidth="0.9"
+                  strokeDasharray="2 3"
+                />
               )}
 
               {/* Callout hairline & mono spec label on the right */}
@@ -354,7 +257,7 @@ export function ExplodedStackSchematic({
           );
         })}
       </svg>
-    </motion.div>
+    </div>
   );
 }
 
@@ -427,63 +330,6 @@ export function HalftoneTextureBand({
           fillOpacity={d.o}
         />
       ))}
-    </svg>
-  );
-}
-
-/**
- * Optical radial starburst fan inspired by Swiss poster geometry.
- */
-export function StarburstFan({ className = "" }: { className?: string }) {
-  const rays = 14;
-  return (
-    <svg
-      viewBox="0 0 80 80"
-      aria-hidden="true"
-      className={`h-12 w-12 select-none ${className}`}
-    >
-      {Array.from({ length: rays }).map((_, idx) => {
-        const angle = (idx / (rays - 1)) * Math.PI;
-        const x2 = 40 + Math.cos(angle) * 36;
-        const y2 = 64 - Math.sin(angle) * 52;
-        return (
-          <line
-            key={idx}
-            x1="40"
-            y1="64"
-            x2={Number(x2.toFixed(1))}
-            y2={Number(y2.toFixed(1))}
-            stroke={idx === 6 || idx === 7 ? "var(--color-primary)" : "currentColor"}
-            strokeOpacity={idx === 6 || idx === 7 ? 0.95 : 0.48}
-            strokeWidth="1.8"
-          />
-        );
-      })}
-    </svg>
-  );
-}
-
-/**
- * Technical drafting crosshair marker (+ or target reticle).
- */
-export function BlueprintCrosshair({
-  variant = "plus",
-  className = "",
-}: {
-  variant?: "plus" | "reticle";
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={`h-4 w-4 select-none ${className}`}
-    >
-      <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" strokeWidth="1.2" />
-      <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="1.2" />
-      {variant === "reticle" && (
-        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.1" />
-      )}
     </svg>
   );
 }
