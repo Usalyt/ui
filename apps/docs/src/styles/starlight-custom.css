@@ -1024,6 +1024,21 @@ html[data-theme="light"]:not(.dark) .usalyt-landing-grain {
   mix-blend-mode: multiply;
 }
 
+.usalyt-blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
 .usalyt-glass-panel {
   background: color-mix(in oklab, var(--color-card) 74%, transparent);
   backdrop-filter: blur(20px) saturate(140%);
@@ -1042,6 +1057,18 @@ html.dark .usalyt-glass-panel,
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 14%, transparent),
     0 24px 52px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Interactive glass tiles invert cleanly with high figure-ground contrast */
+.usalyt-glass-panel.usalyt-glass-interactive:hover,
+.usalyt-glass-panel.usalyt-glass-interactive:focus-visible,
+html[data-theme="dark"] .usalyt-glass-panel.usalyt-glass-interactive:hover,
+html[data-theme="dark"] .usalyt-glass-panel.usalyt-glass-interactive:focus-visible,
+html.dark .usalyt-glass-panel.usalyt-glass-interactive:hover,
+html.dark .usalyt-glass-panel.usalyt-glass-interactive:focus-visible {
+  background: var(--color-foreground);
+  border-color: var(--color-foreground);
+  color: var(--color-background);
 }
 
 /* Travelling color-alternating wave keyframes for Halftone & Hero figures */

@@ -192,10 +192,10 @@ export function LandingHero({
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               transition={{ type: "spring", stiffness: 360, damping: 26 }}
-              className="usalyt-glass-panel group flex min-h-[168px] flex-col justify-between gap-4 rounded-2xl p-5 text-foreground no-underline transition-colors duration-200 hover:border-foreground hover:bg-foreground hover:text-background sm:col-span-3"
+              className="usalyt-glass-panel usalyt-glass-interactive group flex min-h-[168px] flex-col justify-between gap-4 rounded-2xl p-5 text-foreground no-underline transition-colors duration-200 sm:col-span-3"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-muted-foreground transition-colors duration-200 group-hover:text-background/70">
+                <span className="font-mono text-xs text-muted-foreground transition-colors duration-200 group-hover:text-background/80 group-focus-visible:text-background/80">
                   Library
                 </span>
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -204,7 +204,7 @@ export function LandingHero({
                 <span className="font-mono text-3xl font-semibold tracking-tight tabular-nums">
                   76
                 </span>
-                <span className="text-xs text-muted-foreground transition-colors duration-200 group-hover:text-background/75">
+                <span className="text-xs text-muted-foreground transition-colors duration-200 group-hover:text-background/80 group-focus-visible:text-background/80">
                   Primitives &amp; blocks
                 </span>
               </div>
@@ -212,13 +212,19 @@ export function LandingHero({
           </motion.div>
         </div>
 
-        {/* Right Zone (Cols 8-12): Tall Frosted Architectural Stage (Zero Grid, Zero Gradient) */}
+        {/* Right Zone (Cols 8-12): Tall Frosted Architectural Stage with Inner Grid */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.52, delay: 0.1, ease: EASE_OUT }}
           className="usalyt-glass-panel relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-2xl sm:min-h-[520px] lg:col-span-5 lg:min-h-[580px]"
         >
+          {/* Blueprint drafting grid scoped strictly inside the Modular architecture card */}
+          <div
+            aria-hidden="true"
+            className="usalyt-blueprint-grid pointer-events-none absolute inset-0 opacity-75"
+          />
+
           {/* Stage Header */}
           <div className="relative z-10 flex items-center justify-between gap-3 px-6 pt-6 sm:px-7 sm:pt-7">
             <div className="flex flex-col gap-0.5">
