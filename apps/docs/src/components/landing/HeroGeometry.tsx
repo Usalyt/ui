@@ -2,9 +2,9 @@ import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 /**
- * Deterministic 3D halftone dot-sphere inspired by Swiss signal posters and
- * architectural tech grids. Every dot position is computed deterministically
- * from spherical coordinates so SSR and client hydration match identically.
+ * Deterministic 3D halftone dot-sphere with a continuous wave color-alternating
+ * ripple between `currentColor` and `var(--color-primary)`.
+ * Every coordinate is deterministic so SSR and client hydration match identically.
  */
 export function HalftoneDotSphere({
   className = "",
@@ -20,7 +20,13 @@ export function HalftoneDotSphere({
   const prefersReduced = useReducedMotion();
 
   const dots = React.useMemo(() => {
-    const pts: Array<{ x: number; y: number; r: number; o: number; accent: boolean }> = [];
+    const pts: Array<{
+      x: number;
+      y: number;
+      r: number;
+      o: number;
+      delay: string;
+    }> = [];
     const latSteps = 12;
     const radius = 44;
     const cx = 50;
@@ -39,14 +45,15 @@ export function HalftoneDotSphere({
         const x = cx + Math.sin(theta) * ringRadius;
         const depth = (z + 0.25) / 1.25;
         const r = Number((0.72 + depth * 1.45).toFixed(2));
-        const o = Number((0.18 + depth * 0.82).toFixed(2));
-        const accent = i === 4 && (j === 2 || j === 3);
+        const o = Number((0.2 + depth * 0.72).toFixed(2));
+        // Diagonal spherical wave phase across x + y
+        const phase = ((x + y) / 100) * 1.9;
         pts.push({
           x: Number(x.toFixed(2)),
           y: Number(y.toFixed(2)),
-          r: accent ? Number((r + 0.45).toFixed(2)) : r,
-          o: accent ? 1 : o,
-          accent,
+          r,
+          o,
+          delay: `${phase.toFixed(2)}s`,
         });
       }
     }
@@ -59,6 +66,7 @@ export function HalftoneDotSphere({
       height={size}
       viewBox="0 0 100 100"
       aria-hidden="true"
+      style={{ "--wave-accent": accentColor } as React.CSSProperties}
       className={`select-none ${className}`}
       whileHover={prefersReduced ? undefined : { rotate: 18, scale: 1.04 }}
       transition={{ type: "spring", stiffness: 240, damping: 22 }}
@@ -79,8 +87,16 @@ export function HalftoneDotSphere({
           cx={pt.x}
           cy={pt.y}
           r={pt.r}
-          fill={pt.accent ? accentColor : dotColor}
+          className={prefersReduced ? undefined : "usalyt-wave-dot"}
+          fill={dotColor}
           fillOpacity={pt.o}
+          style={
+            {
+              "--dot-base-opacity": pt.o,
+              animationDelay: pt.delay,
+              animationDuration: "4.2s",
+            } as React.CSSProperties
+          }
         />
       ))}
     </motion.svg>
@@ -124,8 +140,8 @@ const STACK_LAYERS = [
 
 /**
  * S7-inspired exploded isometric hardware schematic representing Usalyt's
- * 4-layer open-code UI architecture. Plates spring apart vertically on hover
- * without any scroll-linked positioning listeners.
+ * 4-layer open-code UI architecture. Plates spring apart on hover and carry
+ * a gentle cascading wave color pulse from bottom layer to top.
  */
 export function ExplodedStackSchematic({
   className = "",
@@ -184,6 +200,7 @@ export function ExplodedStackSchematic({
           const idx = STACK_LAYERS.length - 1 - revIdx;
           const targetY =
             expanded && !prefersReduced ? layer.baseY + layer.spreadY : layer.baseY;
+          const waveDelay = `${(revIdx * 0.65).toFixed(2)}s`;
           return (
             <motion.g
               key={layer.id}
@@ -214,7 +231,12 @@ export function ExplodedStackSchematic({
                 fillOpacity={layer.accent ? "0.96" : "0.9"}
                 stroke={layer.accent ? "var(--color-primary)" : "currentColor"}
                 strokeOpacity={layer.accent ? "0.95" : "0.34"}
-                strokeWidth={layer.accent ? "1.45" : "1.1"}
+                strokeWidth={layer.accent ? "1.45" : "1.15"}
+                className={prefersReduced ? undefined : "usalyt-wave-stroke"}
+                style={{
+                  animationDelay: waveDelay,
+                  animationDuration: "4.6s",
+                }}
               />
 
               {layer.id === "theme" && (
@@ -238,7 +260,20 @@ export function ExplodedStackSchematic({
                     stroke="var(--color-primary)"
                     strokeWidth="1.1"
                   />
-                  <circle cx="195" cy="76" r="3.2" fill="var(--color-primary)" />
+                  <circle
+                    cx="195"
+                    cy="76"
+                    r="3.2"
+                    className={prefersReduced ? undefined : "usalyt-wave-dot"}
+                    fill="var(--color-primary)"
+                    style={
+                      {
+                        "--dot-base-opacity": 0.9,
+                        animationDelay: waveDelay,
+                        animationDuration: "4.6s",
+                      } as React.CSSProperties
+                    }
+                  />
                 </>
               )}
 
@@ -306,13 +341,26 @@ export function ExplodedStackSchematic({
                 stroke={layer.accent ? "var(--color-primary)" : "currentColor"}
                 strokeOpacity={layer.accent ? "0.9" : "0.28"}
                 strokeWidth="0.9"
+                className={prefersReduced ? undefined : "usalyt-wave-stroke"}
+                style={{
+                  animationDelay: waveDelay,
+                  animationDuration: "4.6s",
+                }}
               />
               <circle
                 cx="294"
                 cy="86"
-                r="2"
+                r="2.2"
                 fill={layer.accent ? "var(--color-primary)" : "currentColor"}
                 fillOpacity={layer.accent ? "1" : "0.45"}
+                className={prefersReduced ? undefined : "usalyt-wave-dot"}
+                style={
+                  {
+                    "--dot-base-opacity": layer.accent ? 0.95 : 0.45,
+                    animationDelay: waveDelay,
+                    animationDuration: "4.6s",
+                  } as React.CSSProperties
+                }
               />
               <text
                 x="302"
@@ -344,8 +392,9 @@ export function ExplodedStackSchematic({
 }
 
 /**
- * Deterministic procedural halftone dot-matrix density band inspired by
- * printed industrial texture sheets. Zero random calls so SSR === hydration.
+ * Deterministic procedural halftone dot-matrix density band with a fluid
+ * travelling color wave alternating smoothly between `currentColor` and
+ * `var(--color-primary)`.
  */
 export function HalftoneTextureBand({
   className = "",
@@ -358,8 +407,16 @@ export function HalftoneTextureBand({
   rows?: number;
   direction?: "left" | "right" | "center";
 }) {
+  const prefersReduced = useReducedMotion();
+
   const dots = React.useMemo(() => {
-    const items: Array<{ x: number; y: number; r: number; o: number; accent: boolean }> = [];
+    const items: Array<{
+      x: number;
+      y: number;
+      r: number;
+      o: number;
+      delay: string;
+    }> = [];
     const spacing = 10;
 
     for (let c = 0; c < columns; c++) {
@@ -377,15 +434,16 @@ export function HalftoneTextureBand({
         if (hash > threshold) continue;
 
         const radius = Number((0.95 + density * 1.45).toFixed(2));
-        const opacity = Number((0.16 + density * 0.52).toFixed(2));
-        const accent = (c * 13 + r * 7) % 41 === 0 && density > 0.52;
+        const opacity = Number((0.18 + density * 0.5).toFixed(2));
+        // Travelling sinusoidal wave delay across columns & rows
+        const waveDelay = (c / Math.max(1, columns)) * 2.8 + r * 0.16;
 
         items.push({
           x: c * spacing + 5,
           y: r * spacing + 5,
-          r: accent ? Number((radius + 0.35).toFixed(2)) : radius,
-          o: accent ? 0.92 : opacity,
-          accent,
+          r: radius,
+          o: opacity,
+          delay: `${waveDelay.toFixed(2)}s`,
         });
       }
     }
@@ -408,8 +466,16 @@ export function HalftoneTextureBand({
           cx={d.x}
           cy={d.y}
           r={d.r}
-          fill={d.accent ? "var(--color-primary)" : "currentColor"}
+          className={prefersReduced ? undefined : "usalyt-wave-dot"}
+          fill="currentColor"
           fillOpacity={d.o}
+          style={
+            {
+              "--dot-base-opacity": d.o,
+              animationDelay: d.delay,
+              animationDuration: "3.6s",
+            } as React.CSSProperties
+          }
         />
       ))}
     </svg>
@@ -417,9 +483,11 @@ export function HalftoneTextureBand({
 }
 
 /**
- * Optical radial starburst fan inspired by Swiss poster geometry.
+ * Optical radial starburst fan with a smooth wave sweep alternating colors
+ * across the 14 rays.
  */
 export function StarburstFan({ className = "" }: { className?: string }) {
+  const prefersReduced = useReducedMotion();
   const rays = 14;
   return (
     <svg
@@ -438,9 +506,14 @@ export function StarburstFan({ className = "" }: { className?: string }) {
             y1="64"
             x2={Number(x2.toFixed(1))}
             y2={Number(y2.toFixed(1))}
-            stroke={idx === 6 || idx === 7 ? "var(--color-primary)" : "currentColor"}
-            strokeOpacity={idx === 6 || idx === 7 ? 0.95 : 0.48}
+            stroke="currentColor"
+            strokeOpacity="0.45"
             strokeWidth="1.8"
+            className={prefersReduced ? undefined : "usalyt-wave-stroke"}
+            style={{
+              animationDelay: `${(idx * 0.14).toFixed(2)}s`,
+              animationDuration: "3.2s",
+            }}
           />
         );
       })}

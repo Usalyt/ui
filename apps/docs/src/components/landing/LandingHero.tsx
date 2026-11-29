@@ -76,12 +76,7 @@ export function LandingHero({
       style={heroAccentVars}
       className="relative isolate flex min-h-[calc(100dvh-6.5rem)] flex-col justify-center border-b border-border py-12 sm:py-16 lg:min-h-[740px] lg:py-20"
     >
-      {/* Subtle architectural blueprint hairline grid across hero canvas */}
-      <div
-        aria-hidden="true"
-        className="usalyt-blueprint-grid pointer-events-none absolute inset-0 -z-20 opacity-75"
-      />
-      {/* Tactile matte grain overlay */}
+      {/* Tactile matte grain overlay (zero grid background) */}
       <div
         aria-hidden="true"
         className="usalyt-landing-grain pointer-events-none absolute inset-0 -z-10"
@@ -217,19 +212,13 @@ export function LandingHero({
           </motion.div>
         </div>
 
-        {/* Right Zone (Cols 8-12): Tall Frosted Architectural Stage (No Corner Disc, Zero Gradient) */}
+        {/* Right Zone (Cols 8-12): Tall Frosted Architectural Stage (Zero Grid, Zero Gradient) */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.52, delay: 0.1, ease: EASE_OUT }}
           className="usalyt-glass-panel relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-2xl sm:min-h-[520px] lg:col-span-5 lg:min-h-[580px]"
         >
-          {/* Subtle inner drafting grid visible through the frosted glass surface */}
-          <div
-            aria-hidden="true"
-            className="usalyt-blueprint-grid pointer-events-none absolute inset-0 opacity-65"
-          />
-
           {/* Stage Header */}
           <div className="relative z-10 flex items-center justify-between gap-3 px-6 pt-6 sm:px-7 sm:pt-7">
             <div className="flex flex-col gap-0.5">

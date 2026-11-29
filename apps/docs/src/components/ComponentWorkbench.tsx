@@ -13,6 +13,12 @@ import {
   Terminal,
 } from "lucide-react";
 
+import {
+  DOCS_PRESET_EVENT,
+  readStoredDocsThemePreset,
+  type StoredDocsThemePreset,
+} from "../lib/theme-preset-store";
+
 export interface WorkbenchSourceFile {
   path: string;
   fileName: string;
@@ -123,6 +129,14 @@ export function ComponentWorkbench({
   const [previewSurface, setPreviewSurface] = React.useState<"inherit" | "dark" | "light">("inherit");
   const [codeExpanded, setCodeExpanded] = React.useState(false);
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
+  const [storedPreset, setStoredPreset] = React.useState<StoredDocsThemePreset | null>(null);
+
+  React.useEffect(() => {
+    setStoredPreset(readStoredDocsThemePreset());
+    const onPresetChange = () => setStoredPreset(readStoredDocsThemePreset());
+    window.addEventListener(DOCS_PRESET_EVENT, onPresetChange);
+    return () => window.removeEventListener(DOCS_PRESET_EVENT, onPresetChange);
+  }, []);
 
   const hasSource = files.length > 0;
   const activeFile = files[selectedFileIndex] ?? files[0] ?? null;
@@ -184,10 +198,23 @@ export function ComponentWorkbench({
 
   const surfaceClass =
     previewSurface === "dark"
-      ? "dark bg-[#0e0e10] text-[#f2f1ed]"
+      ? "dark bg-background text-foreground"
       : previewSurface === "light"
-        ? "bg-[#f4f3ef] text-[#121213]"
+        ? "bg-background text-foreground"
         : "bg-background text-foreground";
+
+  const surfaceVarsStyle: React.CSSProperties | undefined =
+    previewSurface === "dark"
+      ? ((storedPreset?.darkVars ?? {
+          "--color-background": "#0e0e10",
+          "--color-foreground": "#f2f1ed",
+        }) as React.CSSProperties)
+      : previewSurface === "light"
+        ? ((storedPreset?.lightVars ?? {
+            "--color-background": "#f4f3ef",
+            "--color-foreground": "#121213",
+          }) as React.CSSProperties)
+        : undefined;
 
   return (
     <section
@@ -340,6 +367,7 @@ export function ComponentWorkbench({
         role="tabpanel"
         hidden={activeTab !== "preview"}
         {...surfaceAttrs}
+        style={surfaceVarsStyle}
         className={`usalyt-preview-stage relative w-full transition-colors duration-200 ${surfaceClass}`}
       >
         <div

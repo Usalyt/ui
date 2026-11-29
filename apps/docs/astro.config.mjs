@@ -26,6 +26,7 @@ export default defineConfig({
       // (the default Header renders no named slots, children are dropped).
       components: {
         Header: "./src/components/overrides/Header.astro",
+        SiteTitle: "./src/components/overrides/SiteTitle.astro",
         ThemeSelect: "./src/components/overrides/ThemeSelect.astro"
       },
       expressiveCode: {
@@ -96,9 +97,47 @@ export default defineConfig({
         },
         {
           // Synchronize Starlight theme (starlight-theme) with Tailwind v4 (.dark class)
+          // and apply any cached docs theme preset (auto-expiring after 1 hour).
           tag: "script",
           attrs: { is: "inline" },
           content: `(function(){
+            var PRESET_KEY = 'usalyt-docs-theme-preset';
+            var PRESET_TTL_MS = 3600000;
+            var APPLIED_ATTR = 'data-usalyt-applied-vars';
+
+            function clearPresetVars() {
+              var root = document.documentElement;
+              var applied = root.getAttribute(APPLIED_ATTR);
+              if (applied) {
+                applied.split(',').forEach(function(k) {
+                  if (k) root.style.removeProperty(k);
+                });
+                root.removeAttribute(APPLIED_ATTR);
+              }
+            }
+
+            function applyCachedPreset(mode) {
+              try {
+                var raw = localStorage.getItem(PRESET_KEY);
+                if (!raw) { clearPresetVars(); return; }
+                var data = JSON.parse(raw);
+                if (!data || typeof data.savedAt !== 'number' || (Date.now() - data.savedAt) > PRESET_TTL_MS) {
+                  localStorage.removeItem(PRESET_KEY);
+                  clearPresetVars();
+                  return;
+                }
+                var vars = mode === 'dark' ? data.darkVars : data.lightVars;
+                if (!vars || typeof vars !== 'object') { clearPresetVars(); return; }
+                clearPresetVars();
+                var keys = Object.keys(vars);
+                var root = document.documentElement;
+                for (var i = 0; i < keys.length; i++) {
+                  root.style.setProperty(keys[i], vars[keys[i]]);
+                }
+                root.setAttribute(APPLIED_ATTR, keys.join(','));
+              } catch (e) {}
+            }
+
             var t = localStorage.getItem('starlight-theme') || localStorage.getItem('theme');
             var m = t || 'light';
             document.documentElement.dataset.theme = m;
@@ -107,18 +146,22 @@ export default defineConfig({
             } else {
               document.documentElement.classList.remove('dark');
             }
+            applyCachedPreset(m);
 
             var obs = new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                if (m.type === 'attributes' && m.attributeName === 'data-theme') {
-                  var theme = document.documentElement.dataset.theme;
+              mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+                  var theme = document.documentElement.dataset.theme || 'light';
                   if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                   } else {
                     document.documentElement.classList.remove('dark');
                   }
-                  localStorage.setItem('starlight-theme', theme);
-                  localStorage.setItem('theme', theme);
+                  try {
+                    localStorage.setItem('starlight-theme', theme);
+                    localStorage.setItem('theme', theme);
+                  } catch (e) {}
+                  applyCachedPreset(theme);
                 }
               });
             });

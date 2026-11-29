@@ -42,6 +42,11 @@ import {
 } from "../../../../packages/registry/src/theme-presets";
 import { LiveWorkspaceShowcase } from "./LiveWorkspaceShowcase";
 import { PaletteSpecSheet } from "./PaletteSpecSheet";
+import {
+  clearActiveDocsThemePreset,
+  loadActiveDocsThemeConfig,
+  saveActiveDocsThemePreset,
+} from "../lib/theme-preset-store";
 
 interface ThemeCustomizerProps {
   lang?: "en" | "es";
@@ -124,25 +129,11 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   const [customHexInput, setCustomHexInput] = React.useState("#c83e0b");
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
   const userToggledModeRef = React.useRef(false);
+  const hydratedRef = React.useRef(false);
 
-  // Read URL preset on mount, or auto-sync Graphite polarity to document theme.
+  // Read URL preset on mount, else restore 1-hour cached docs preset, else sync Graphite to site polarity.
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    const search = window.location.search;
-    if (search.length > 1) {
-      const decoded = decodeThemePreset(search);
-      setConfig(decoded);
-      setPreviewMode(decoded.defaultMode);
-      userToggledModeRef.current = true;
-      if (isValidHexColor(decoded.accent)) {
-        setCustomHexInput(decoded.accent);
-      } else if (decoded.accent in THEME_ACCENTS) {
-        setCustomHexInput(
-          THEME_ACCENTS[decoded.accent as ThemeAccentId][decoded.defaultMode].primary
-        );
-      }
-      return;
-    }
 
     const readSiteTheme = (): ThemePolarity =>
       document.documentElement.dataset.theme === "dark" ||
@@ -150,9 +141,45 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
         ? "dark"
         : "light";
 
+    const syncHexInput = (cfg: ThemePresetConfig, mode: ThemePolarity) => {
+      if (isValidHexColor(cfg.accent)) {
+        setCustomHexInput(cfg.accent);
+      } else if (cfg.accent in THEME_ACCENTS) {
+        setCustomHexInput(
+          THEME_ACCENTS[cfg.accent as ThemeAccentId][mode].primary
+        );
+      }
+    };
+
+    const search = window.location.search;
+    if (search.length > 1) {
+      const decoded = decodeThemePreset(search);
+      setConfig(decoded);
+      setPreviewMode(decoded.defaultMode);
+      userToggledModeRef.current = true;
+      syncHexInput(decoded, decoded.defaultMode);
+      saveActiveDocsThemePreset(decoded);
+      hydratedRef.current = true;
+      return;
+    }
+
+    const cached = loadActiveDocsThemeConfig();
     const initialSite = readSiteTheme();
-    setPreviewMode(initialSite);
-    setConfig((prev) => ({ ...prev, defaultMode: initialSite }));
+
+    if (cached) {
+      const mode = cached.base === "graphite" ? initialSite : cached.defaultMode;
+      setConfig(cached);
+      setPreviewMode(mode);
+      if (cached.base !== "graphite") {
+        userToggledModeRef.current = true;
+      }
+      syncHexInput(cached, mode);
+      hydratedRef.current = true;
+    } else {
+      setPreviewMode(initialSite);
+      setConfig((prev) => ({ ...prev, defaultMode: initialSite }));
+      hydratedRef.current = true;
+    }
 
     const observer = new MutationObserver(() => {
       if (userToggledModeRef.current) return;
@@ -168,6 +195,12 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     });
     return () => observer.disconnect();
   }, []);
+
+  // Persist every customization across the entire docs site (1-hour TTL cache).
+  React.useEffect(() => {
+    if (!hydratedRef.current) return;
+    saveActiveDocsThemePreset(config);
+  }, [config]);
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
@@ -298,7 +331,10 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => applyPreset("graphite", DEFAULT_THEME_CONFIG)}
+              onClick={() => {
+                clearActiveDocsThemePreset();
+                applyPreset("graphite", DEFAULT_THEME_CONFIG);
+              }}
               className="gap-1.5 text-xs text-muted-foreground"
             >
               <RotateCcw className="h-3.5 w-3.5" />

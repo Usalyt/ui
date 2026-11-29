@@ -1024,21 +1024,6 @@ html[data-theme="light"]:not(.dark) .usalyt-landing-grain {
   mix-blend-mode: multiply;
 }
 
-.usalyt-blueprint-grid {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 48px 48px;
-}
-
 .usalyt-glass-panel {
   background: color-mix(in oklab, var(--color-card) 74%, transparent);
   backdrop-filter: blur(20px) saturate(140%);
@@ -1057,6 +1042,51 @@ html.dark .usalyt-glass-panel,
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 14%, transparent),
     0 24px 52px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Travelling color-alternating wave keyframes for Halftone & Hero figures */
+@keyframes usalyt-wave-dot {
+  0%,
+  100% {
+    fill: currentColor;
+    fill-opacity: var(--dot-base-opacity, 0.3);
+  }
+  36% {
+    fill: var(--wave-accent, var(--color-primary));
+    fill-opacity: 1;
+  }
+  60% {
+    fill: color-mix(in oklab, var(--wave-accent, var(--color-primary)) 45%, currentColor);
+    fill-opacity: 0.56;
+  }
+}
+
+@keyframes usalyt-wave-stroke {
+  0%,
+  100% {
+    stroke: currentColor;
+    stroke-opacity: 0.34;
+  }
+  36% {
+    stroke: var(--wave-accent, var(--color-primary));
+    stroke-opacity: 0.96;
+  }
+  62% {
+    stroke: color-mix(in oklab, var(--wave-accent, var(--color-primary)) 48%, currentColor);
+    stroke-opacity: 0.56;
+  }
+}
+
+.usalyt-wave-dot {
+  animation-name: usalyt-wave-dot;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.usalyt-wave-stroke {
+  animation-name: usalyt-wave-stroke;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 
 @media (max-width: 768px) {
@@ -1078,5 +1108,9 @@ html.dark .usalyt-glass-panel,
 @media (prefers-reduced-motion: reduce) {
   .usalyt-landing * {
     scroll-behavior: auto !important;
+  }
+  .usalyt-wave-dot,
+  .usalyt-wave-stroke {
+    animation: none !important;
   }
 }

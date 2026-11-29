@@ -1,0 +1,20 @@
+---
+import iconUrl from "../../assets/icon.ico?url";
+const { locale } = Astro.locals.starlightRoute;
+const homeHref = locale && locale !== "root" ? `/${locale}/` : "/";
+---
+
+<a
+  href={homeHref}
+  aria-label="Usalyt home"
+  class="usalyt-brand-link inline-flex items-center gap-2.5 no-underline"
+>
+  <img
+    src={iconUrl}
+    alt="Usalyt"
+    width="28"
+    height="28"
+    class="h-7 w-7 rounded-md object-contain"
+  />
+  <span class="sr-only">Usalyt</span>
+</a>

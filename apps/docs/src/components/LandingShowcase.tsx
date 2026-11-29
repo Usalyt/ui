@@ -14,6 +14,11 @@ import { LiveWorkspaceShowcase } from "./LiveWorkspaceShowcase";
 import { PaletteSpecSheet } from "./PaletteSpecSheet";
 import { LandingHero } from "./landing/LandingHero";
 import { HalftoneTextureBand } from "./landing/HeroGeometry";
+import {
+  clearActiveDocsThemePreset,
+  loadActiveDocsThemeConfig,
+  saveActiveDocsThemePreset,
+} from "../lib/theme-preset-store";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -122,22 +127,54 @@ export function LandingShowcase() {
   const sitePolarity = useSitePolarity();
   const prefersReduced = useReducedMotion();
   const [presetIndex, setPresetIndex] = React.useState(0);
+  const [customStoredConfig, setCustomStoredConfig] = React.useState<
+    (typeof NAMED_THEME_PRESETS)[number]["config"] | null
+  >(null);
   const [copiedCli, setCopiedCli] = React.useState(false);
 
+  // Hydrate from 1-hour cached docs preset so Landing reflects Studio / global choice.
+  React.useEffect(() => {
+    const cached = loadActiveDocsThemeConfig();
+    if (!cached) return;
+    const encoded = encodeThemePreset(cached);
+    const matchIdx = NAMED_THEME_PRESETS.findIndex(
+      (p) => encodeThemePreset(p.config) === encoded
+    );
+    if (matchIdx >= 0) {
+      setPresetIndex(matchIdx);
+      setCustomStoredConfig(null);
+    } else {
+      setCustomStoredConfig(cached);
+    }
+  }, []);
+
   const activePreset = NAMED_THEME_PRESETS[presetIndex] ?? NAMED_THEME_PRESETS[0];
-  const isGraphiteDefault = activePreset.id === "graphite";
+  const baseConfig = customStoredConfig ?? activePreset.config;
+  const activePresetLabel = customStoredConfig ? "Custom preset" : activePreset.label;
+  const isGraphiteDefault = !customStoredConfig && activePreset.id === "graphite";
 
   const previewMode: ThemePolarity = isGraphiteDefault
     ? sitePolarity
-    : activePreset.config.defaultMode;
+    : baseConfig.defaultMode;
 
   const activeConfig = React.useMemo(
     () => ({
-      ...activePreset.config,
+      ...baseConfig,
       defaultMode: previewMode,
     }),
-    [activePreset.config, previewMode]
+    [baseConfig, previewMode]
   );
+
+  const handleSelectPreset = (index: number) => {
+    const nextPreset = NAMED_THEME_PRESETS[index] ?? NAMED_THEME_PRESETS[0];
+    setPresetIndex(index);
+    setCustomStoredConfig(null);
+    if (nextPreset.id === "graphite") {
+      clearActiveDocsThemePreset();
+    } else {
+      saveActiveDocsThemePreset(nextPreset.config);
+    }
+  };
 
   const scopedVars = React.useMemo(
     () => buildScopedThemeVars(activeConfig, previewMode),
@@ -162,7 +199,7 @@ export function LandingShowcase() {
         {/* Interlocking Modular Hero Canvas */}
         <LandingHero
           activeConfig={activeConfig}
-          activePresetLabel={activePreset.label}
+          activePresetLabel={activePresetLabel}
           previewMode={previewMode}
           sitePolarity={sitePolarity}
         />
@@ -183,7 +220,7 @@ export function LandingShowcase() {
               className="flex flex-wrap items-center gap-1.5 rounded-full border border-border bg-card/80 p-1"
             >
               {NAMED_THEME_PRESETS.map((preset, index) => {
-                const isSelected = index === presetIndex;
+                const isSelected = !customStoredConfig && index === presetIndex;
                 const pillMode =
                   preset.id === "graphite" ? sitePolarity : preset.config.defaultMode;
                 const rawDotColor =
@@ -198,7 +235,7 @@ export function LandingShowcase() {
                   <button
                     key={preset.id}
                     type="button"
-                    onClick={() => setPresetIndex(index)}
+                    onClick={() => handleSelectPreset(index)}
                     aria-pressed={isSelected}
                     className={`relative inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
                       isSelected
