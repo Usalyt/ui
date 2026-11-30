@@ -23,7 +23,8 @@
       "const": "usalyt"
     },
     "version": {
-      "const": "0.0.1"
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
     },
     "license": {
       "$ref": "#/$defs/license"

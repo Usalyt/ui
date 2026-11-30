@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cliPath = path.resolve(__dirname, "../../cli/dist/index.mjs");
 const registryPath = path.resolve(__dirname, "../../registry/registry.json");
+const registryPackagePath = path.resolve(__dirname, "../../registry/package.json");
 const scratchRoot = path.resolve(__dirname, "../.tmp/cli-registry");
 
 function runCli(cwd: string, args: string[]) {
@@ -47,8 +48,9 @@ beforeAll(() => {
 describe("Registry distribution data", () => {
   it("includes primitives, blocks and the shared utils item", () => {
     const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
+    const registryPkg = JSON.parse(fs.readFileSync(registryPackagePath, "utf8"));
     expect(registry.name).toBe("usalyt");
-    expect(registry.version).toBe("0.0.1");
+    expect(registry.version).toBe(registryPkg.version);
     expect(registry.license).toBe("MIT");
 
     const items = new Map<string, any>(

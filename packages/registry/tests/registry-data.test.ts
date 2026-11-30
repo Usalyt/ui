@@ -94,6 +94,12 @@ test("registry validates against the packaged JSON Schema", () => {
   const { valid, errors } = validateRegistry(registry);
   assert.deepEqual(errors, []);
   assert.equal(valid, true);
+
+  // Release bumps (e.g. 0.0.2 or prereleases) must pass schema validation,
+  // while non-SemVer strings must be rejected.
+  assert.equal(validateRegistry({ ...registry, version: "0.0.2" }).valid, true);
+  assert.equal(validateRegistry({ ...registry, version: "1.2.0-rc.1" }).valid, true);
+  assert.equal(validateRegistry({ ...registry, version: "latest" }).valid, false);
 });
 
 test("registry declares local schema, version, license, and repository metadata", () => {
