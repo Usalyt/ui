@@ -20,6 +20,13 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(scriptDir, "..");
 const repoRoot = workspaceRoot;
 const groupVersion = readFixedGroupVersion(workspaceRoot);
+const registryManifestPath = path.join(workspaceRoot, "packages/registry/registry.json");
+const expectedRegistryCount = JSON.parse(
+  fs.readFileSync(registryManifestPath, "utf8"),
+).items.length;
+if (!Number.isInteger(expectedRegistryCount) || expectedRegistryCount < 1) {
+  throw new Error(`Invalid registry item count in ${registryManifestPath}`);
+}
 const artifactRoot = path.join(repoRoot, "odd/artifacts/usalyt-npm-release");
 const packRoot = path.join(artifactRoot, "packs", groupVersion);
 const runId = new Date().toISOString().replace(/[:.]/g, "-");
@@ -297,7 +304,7 @@ function main() {
     if (hash(buttonFile) !== before) throw new Error("conflicting add changed the existing file");
     const list = run("cli list json", "pnpm", ["exec", "usalyt", "list", "--json"], { cwd: root });
     const parsed = JSON.parse(list.stdout);
-    if (parsed.name !== "usalyt" || parsed.items.length !== 75) throw new Error(`unexpected registry payload: ${list.stdout.slice(0, 200)}`);
+    if (parsed.name !== "usalyt" || parsed.items.length !== expectedRegistryCount) throw new Error(`unexpected registry payload: ${list.stdout.slice(0, 200)}`);
     record("cli-consumer", "pass", "init + add + list + overwrite refusal");
   } catch (error) {
     record("cli-consumer", "fail", error.message);
@@ -332,7 +339,7 @@ function main() {
       type: "module",
       dependencies: { "@modelcontextprotocol/sdk": "1.29.0", "@usalyt/mcp-server": `file:${tarballs.mcp}` },
     }, {
-      "check.mjs": `import assert from "node:assert/strict";\nimport { Client } from "@modelcontextprotocol/sdk/client/index.js";\nimport { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";\n\nconst bin = new URL("./node_modules/@usalyt/mcp-server/dist/index.mjs", import.meta.url).pathname;\nconst transport = new StdioClientTransport({ command: process.execPath, args: [bin], stderr: "pipe" });\nconst client = new Client({ name: "usalyt-consumer-check", version: ${JSON.stringify(groupVersion)} }, { capabilities: {} });\nawait client.connect(transport);\nconst info = client.getServerVersion();\nassert.equal(info.name, "usalyt");\nassert.equal(info.version, ${JSON.stringify(groupVersion)});\nconst tools = await client.listTools();\nassert.deepEqual(tools.tools.map((tool) => tool.name).sort(), ["get_component_code", "list_components"]);\nconst list = await client.callTool({ name: "list_components", arguments: {} });\nconst items = JSON.parse(list.content[0].text);\nassert.equal(items.length, 75);\nconst code = await client.callTool({ name: "get_component_code", arguments: { name: "button" } });\nassert.ok(code.content[0].text.includes("buttonVariants"));\nconst missing = await client.callTool({ name: "get_component_code", arguments: {} });\nassert.equal(missing.isError, true);\nconst stillAlive = await client.callTool({ name: "list_components", arguments: {} });\nassert.equal(JSON.parse(stillAlive.content[0].text).length, 75);\nawait client.close();\nconsole.log("mcp ok");\n`,
+      "check.mjs": `import assert from "node:assert/strict";\nimport { Client } from "@modelcontextprotocol/sdk/client/index.js";\nimport { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";\n\nconst bin = new URL("./node_modules/@usalyt/mcp-server/dist/index.mjs", import.meta.url).pathname;\nconst transport = new StdioClientTransport({ command: process.execPath, args: [bin], stderr: "pipe" });\nconst client = new Client({ name: "usalyt-consumer-check", version: ${JSON.stringify(groupVersion)} }, { capabilities: {} });\nawait client.connect(transport);\nconst info = client.getServerVersion();\nassert.equal(info.name, "usalyt");\nassert.equal(info.version, ${JSON.stringify(groupVersion)});\nconst tools = await client.listTools();\nassert.deepEqual(tools.tools.map((tool) => tool.name).sort(), ["get_component_code", "list_components"]);\nconst list = await client.callTool({ name: "list_components", arguments: {} });\nconst items = JSON.parse(list.content[0].text);\nassert.equal(items.length, ${expectedRegistryCount});\nconst code = await client.callTool({ name: "get_component_code", arguments: { name: "button" } });\nassert.ok(code.content[0].text.includes("buttonVariants"));\nconst missing = await client.callTool({ name: "get_component_code", arguments: {} });\nassert.equal(missing.isError, true);\nconst stillAlive = await client.callTool({ name: "list_components", arguments: {} });\nassert.equal(JSON.parse(stillAlive.content[0].text).length, ${expectedRegistryCount});\nawait client.close();\nconsole.log("mcp ok");\n`,
     });
     localRegistryOverride(root);
     install(root);
