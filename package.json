@@ -1,7 +1,7 @@
 {
   "name": "usalyt",
   "private": true,
-  "version": "0.0.2",
+  "version": "0.0.3",
   "packageManager": "pnpm@10.2.0",
   "scripts": {
     "build": "turbo run build",

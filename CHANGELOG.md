@@ -2,6 +2,13 @@
 
 All notable changes to the Usalyt package set are recorded here. Public packages follow the fixed `0.0.1` version group until a deliberate versioning change is approved.
 
+## [0.0.3](https://github.com/Usalyt/ui/compare/v0.0.2...v0.0.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** read expected registry item count dynamically in verify-installed ([ef9ffa1](https://github.com/Usalyt/ui/commit/ef9ffa1ecef21ff5469d949711da313ce6156644))
+
 ## [0.0.2](https://github.com/Usalyt/ui/compare/v0.0.1...v0.0.2) (2026-11-30)
 
 
