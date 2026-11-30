@@ -1,9 +1,9 @@
 {
-  ".": "0.0.1",
-  "packages/ui": "0.0.1",
-  "packages/registry": "0.0.1",
-  "packages/cli": "0.0.1",
-  "packages/mcp-server": "0.0.1",
-  "packages/tsconfig": "0.0.1",
-  "packages/eslint-config": "0.0.1"
+  ".": "0.0.2",
+  "packages/ui": "0.0.2",
+  "packages/registry": "0.0.2",
+  "packages/cli": "0.0.2",
+  "packages/mcp-server": "0.0.2",
+  "packages/tsconfig": "0.0.2",
+  "packages/eslint-config": "0.0.2"
 }

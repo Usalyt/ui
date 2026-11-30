@@ -1,6 +1,6 @@
 {
   "name": "@usalyt/mcp-server",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Model Context Protocol (MCP) server for Antigravity, Cursor, and Claude Code AI agents",
   "type": "module",
   "main": "./dist/index.mjs",
