@@ -15,7 +15,9 @@ const formatName = (str: string) =>
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
-const componentDirs = fs.readdirSync(componentsDir).filter((f) => fs.statSync(path.join(componentsDir, f)).isDirectory());
+const componentDirs = fs
+  .readdirSync(componentsDir)
+  .filter((f) => fs.statSync(path.join(componentsDir, f)).isDirectory());
 
 componentDirs.forEach((comp) => {
   const name = formatName(comp);
@@ -51,7 +53,9 @@ npx @usalyt/cli add ${comp}
   }
 });
 
-const blockDirs = fs.readdirSync(blocksDir).filter((f) => fs.statSync(path.join(blocksDir, f)).isDirectory());
+const blockDirs = fs
+  .readdirSync(blocksDir)
+  .filter((f) => fs.statSync(path.join(blocksDir, f)).isDirectory());
 
 blockDirs.forEach((block) => {
   const name = formatName(block);

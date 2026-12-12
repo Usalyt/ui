@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Primitives/Slider Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-slider--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-slider--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -23,19 +21,15 @@ test.describe("Primitives/Slider Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("renders vertical geometry and preserves keyboard values", async ({
-    page,
-  }) => {
+  test("renders vertical geometry and preserves keyboard values", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=primitives-slider--vertical&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-slider--vertical&viewMode=story");
     const slider = page.getByRole("slider");
     await expect(slider).toBeVisible();
 
     const metrics = await page.evaluate(() => {
       const root = document.querySelector<HTMLElement>(
-        '#storybook-root [data-orientation="vertical"]'
+        '#storybook-root [data-orientation="vertical"]',
       );
       const control = root?.children[0] as HTMLElement | undefined;
       const track = control?.children[0] as HTMLElement | undefined;
@@ -90,19 +84,15 @@ test.describe("Primitives/Slider Component E2E & A11y", () => {
     await expect(slider).toHaveAttribute("aria-valuenow", "0");
   });
 
-  test("keeps default horizontal geometry and keyboard behavior", async ({
-    page,
-  }) => {
+  test("keeps default horizontal geometry and keyboard behavior", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=primitives-slider--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-slider--default&viewMode=story");
     const slider = page.getByRole("slider");
     await expect(slider).toBeVisible();
 
     const metrics = await page.evaluate(() => {
       const root = document.querySelector<HTMLElement>(
-        '#storybook-root [data-orientation="horizontal"]'
+        '#storybook-root [data-orientation="horizontal"]',
       );
       const control = root?.children[0] as HTMLElement | undefined;
       const track = control?.children[0] as HTMLElement | undefined;

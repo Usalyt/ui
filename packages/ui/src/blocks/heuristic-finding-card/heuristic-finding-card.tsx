@@ -3,13 +3,7 @@
 import * as React from "react";
 import { Trash2, Edit2, ExternalLink, Image as ImageIcon } from "lucide-react";
 import { cn } from "../../lib/utils";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../../components/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../../components/card";
 import { Badge } from "../../components/badge";
 import { AspectRatio } from "../../components/aspect-ratio";
 import { CopyButton } from "../../components/copy-button";
@@ -30,8 +24,7 @@ export interface HeuristicFinding {
   evaluatorName?: string;
 }
 
-export interface HeuristicFindingCardProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface HeuristicFindingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   finding: HeuristicFinding;
   onEdit?: (finding: HeuristicFinding) => void;
   onDelete?: (id: string) => void;
@@ -74,18 +67,12 @@ export function HeuristicFindingCard({
   className,
   ...props
 }: HeuristicFindingCardProps) {
-  const filledSteps = Math.min(
-    SEVERITY_STEPS,
-    Math.max(0, Math.round(finding.rating))
-  );
+  const filledSteps = Math.min(SEVERITY_STEPS, Math.max(0, Math.round(finding.rating)));
   const pipActiveClass = getSeverityPipClass(finding.severity);
 
   return (
     <Card
-      className={cn(
-        "overflow-hidden border border-border bg-card text-card-foreground",
-        className
-      )}
+      className={cn("overflow-hidden border border-border bg-card text-card-foreground", className)}
       {...props}
     >
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-x-4 gap-y-3 space-y-0 border-b border-border/60 px-6 py-5">
@@ -97,9 +84,7 @@ export function HeuristicFindingCard({
             <span className="inline-flex items-center rounded-sm border border-border bg-secondary px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground tabular-nums">
               {finding.heuristicId}
             </span>
-            <Badge variant={getSeverityBadgeVariant(finding.severity)}>
-              {finding.severity}
-            </Badge>
+            <Badge variant={getSeverityBadgeVariant(finding.severity)}>{finding.severity}</Badge>
           </div>
         </div>
 
@@ -162,13 +147,8 @@ export function HeuristicFindingCard({
         )}
 
         <div className="flex min-w-0 items-center justify-between gap-3 rounded-md border border-border bg-secondary px-4 py-2.5 font-mono text-xs">
-          <span className="min-w-0 flex-1 truncate text-foreground">
-            {finding.selector}
-          </span>
-          <CopyButton
-            value={finding.selector}
-            className="h-8 w-8 shrink-0 text-muted-foreground"
-          />
+          <span className="min-w-0 flex-1 truncate text-foreground">{finding.selector}</span>
+          <CopyButton value={finding.selector} className="h-8 w-8 shrink-0 text-muted-foreground" />
         </div>
 
         <div className="flex flex-col gap-3.5 pt-1">
@@ -186,7 +166,7 @@ export function HeuristicFindingCard({
                     key={idx}
                     className={cn(
                       "h-2 w-3.5 rounded-[2px]",
-                      idx < filledSteps ? pipActiveClass : "bg-secondary"
+                      idx < filledSteps ? pipActiveClass : "bg-secondary",
                     )}
                   />
                 ))}
@@ -205,13 +185,9 @@ export function HeuristicFindingCard({
 
       <CardFooter className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border/60 px-6 py-4 text-xs text-muted-foreground">
         <span>
-          {finding.evaluatorName
-            ? `Evaluated by ${finding.evaluatorName}`
-            : "Audited element"}
+          {finding.evaluatorName ? `Evaluated by ${finding.evaluatorName}` : "Audited element"}
         </span>
-        {finding.createdAt && (
-          <span className="tabular-nums">{finding.createdAt}</span>
-        )}
+        {finding.createdAt && <span className="tabular-nums">{finding.createdAt}</span>}
       </CardFooter>
     </Card>
   );

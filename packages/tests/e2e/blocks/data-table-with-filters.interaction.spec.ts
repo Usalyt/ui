@@ -1,19 +1,13 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Blocks/DataTableWithFilters containment", () => {
-  test("uses one local table scroller and keeps the block controls", async ({
-    page,
-  }) => {
+  test("uses one local table scroller and keeps the block controls", async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 600 });
-    await page.goto(
-      "/iframe.html?id=blocks-datatablewithfilters--wide-records&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-datatablewithfilters--wide-records&viewMode=story");
     await page.waitForSelector("#storybook-root table");
 
     const metrics = await page.evaluate(() => {
-      const table = document.querySelector<HTMLTableElement>(
-        "#storybook-root table"
-      );
+      const table = document.querySelector<HTMLTableElement>("#storybook-root table");
       if (!table) return null;
       const frame = table.parentElement as HTMLElement;
       const scrollContainers: string[] = [];
@@ -47,8 +41,6 @@ test.describe("Blocks/DataTableWithFilters containment", () => {
 
     await expect(page.getByRole("combobox")).toBeVisible();
     await expect(page.getByText("Team directory")).toBeVisible();
-    await expect(
-      page.getByText("Alexandria Catherine Montgomery")
-    ).toBeVisible();
+    await expect(page.getByText("Alexandria Catherine Montgomery")).toBeVisible();
   });
 });

@@ -2,12 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import {
-  TreeView,
-  TreeItem,
-  TreeItemTrigger,
-  TreeItemContent,
-} from "./tree-view";
+import { TreeView, TreeItem, TreeItemTrigger, TreeItemContent } from "./tree-view";
 
 describe("TreeView Primitive Component", () => {
   it("renders tree and toggles child group on trigger click", async () => {
@@ -22,7 +17,7 @@ describe("TreeView Primitive Component", () => {
             </TreeItem>
           </TreeItemContent>
         </TreeItem>
-      </TreeView>
+      </TreeView>,
     );
 
     expect(screen.getByRole("tree")).toBeInTheDocument();

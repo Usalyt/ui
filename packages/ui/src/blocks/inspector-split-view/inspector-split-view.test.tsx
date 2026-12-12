@@ -33,7 +33,7 @@ describe("InspectorSplitView Block", () => {
         nodes={sampleNodes}
         onSelectNode={handleSelect}
         onAuditElement={handleAudit}
-      />
+      />,
     );
 
     expect(screen.getByText(/dom hierarchy/i)).toBeInTheDocument();
@@ -69,15 +69,11 @@ describe("InspectorSplitView Block", () => {
   });
 
   it("follows controlled selectedNodeId changes", () => {
-    const { rerender } = render(
-      <InspectorSplitView nodes={sampleNodes} selectedNodeId="node-2" />
-    );
+    const { rerender } = render(<InspectorSplitView nodes={sampleNodes} selectedNodeId="node-2" />);
 
     expect(screen.getByText("button.submit-btn")).toBeInTheDocument();
 
-    rerender(
-      <InspectorSplitView nodes={sampleNodes} selectedNodeId="node-1" />
-    );
+    rerender(<InspectorSplitView nodes={sampleNodes} selectedNodeId="node-1" />);
 
     expect(screen.getByText("main.content-area")).toBeInTheDocument();
   });
@@ -85,9 +81,7 @@ describe("InspectorSplitView Block", () => {
   it("selects the first node when nodes arrive after mount", () => {
     const { rerender } = render(<InspectorSplitView nodes={[]} />);
 
-    expect(
-      screen.getByText(/select an element from the dom tree/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/select an element from the dom tree/i)).toBeInTheDocument();
 
     rerender(<InspectorSplitView nodes={sampleNodes} />);
 

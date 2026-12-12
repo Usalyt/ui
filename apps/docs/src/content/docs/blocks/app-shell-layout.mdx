@@ -3,9 +3,9 @@ title: App Shell Layout
 description: Application shell with collapsible sidebar, header breadcrumbs, and user footer.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { AppShellLayoutDemo } from "../../../components/demos/AppShellLayoutDemo";
 
 Application shell with collapsible sidebar, header breadcrumbs, and user footer.
@@ -13,21 +13,9 @@ Application shell with collapsible sidebar, header breadcrumbs, and user footer.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add app-shell-layout
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add app-shell-layout
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add app-shell-layout
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add app-shell-layout ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add app-shell-layout ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add app-shell-layout ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -58,13 +46,55 @@ export function MyAppShell() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "brandName", type: "string", defaultValue: "'Usalyt'", description: "Brand title rendered in the sidebar header." },
-  { name: "brandLogo", type: "React.ReactNode", defaultValue: "—", description: "Optional logo node displayed next to the brand name." },
-  { name: "navItems", type: "NavItem[]", defaultValue: "[]", description: "Sidebar navigation entries ({ title, href, icon?, isActive? })." },
-  { name: "breadcrumbs", type: "Array<{ label: string; href?: string }>", defaultValue: "[{ label: 'Dashboard', href: '/' }, { label: 'Overview' }]", description: "Header breadcrumb trail; the last entry renders as the current page." },
-  { name: "user", type: "{ name: string; email: string; avatarUrl?: string }", defaultValue: "{ name: 'Alex Evaluator', email: 'alex@example.com' }", description: "Account info rendered in the sidebar footer." },
-  { name: "onSearchClick", type: "() => void", defaultValue: "—", description: "Renders the header search button and handles clicks." },
-  { name: "onNotificationsClick", type: "() => void", defaultValue: "—", description: "Renders the header notifications button and handles clicks." },
-  { name: "children", type: "React.ReactNode", defaultValue: "—", description: "Content of the main region below the header." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "brandName",
+      type: "string",
+      defaultValue: "'Usalyt'",
+      description: "Brand title rendered in the sidebar header.",
+    },
+    {
+      name: "brandLogo",
+      type: "React.ReactNode",
+      defaultValue: "—",
+      description: "Optional logo node displayed next to the brand name.",
+    },
+    {
+      name: "navItems",
+      type: "NavItem[]",
+      defaultValue: "[]",
+      description: "Sidebar navigation entries ({ title, href, icon?, isActive? }).",
+    },
+    {
+      name: "breadcrumbs",
+      type: "Array<{ label: string; href?: string }>",
+      defaultValue: "[{ label: 'Dashboard', href: '/' }, { label: 'Overview' }]",
+      description: "Header breadcrumb trail; the last entry renders as the current page.",
+    },
+    {
+      name: "user",
+      type: "{ name: string; email: string; avatarUrl?: string }",
+      defaultValue: "{ name: 'Alex Evaluator', email: 'alex@example.com' }",
+      description: "Account info rendered in the sidebar footer.",
+    },
+    {
+      name: "onSearchClick",
+      type: "() => void",
+      defaultValue: "—",
+      description: "Renders the header search button and handles clicks.",
+    },
+    {
+      name: "onNotificationsClick",
+      type: "() => void",
+      defaultValue: "—",
+      description: "Renders the header notifications button and handles clicks.",
+    },
+    {
+      name: "children",
+      type: "React.ReactNode",
+      defaultValue: "—",
+      description: "Content of the main region below the header.",
+    },
+  ]}
+/>

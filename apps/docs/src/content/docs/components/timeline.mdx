@@ -3,9 +3,9 @@ title: Timeline
 description: Vertical or horizontal ordered timeline with connector lines, icons, and mono timestamps.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { TimelineDemo } from "../../../components/demos/TimelineDemo";
 
 Ordered timeline rendered as a semantic `<ol>` with `TimelineItem`, `TimelineConnector`, `TimelineHeader`, `TimelineIcon`, `TimelineContent`, `TimelineTitle`, `TimelineDescription`, and `TimelineTime`.
@@ -13,21 +13,9 @@ Ordered timeline rendered as a semantic `<ol>` with `TimelineItem`, `TimelineCon
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add timeline
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add timeline
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add timeline
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add timeline ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add timeline ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add timeline ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -40,7 +28,17 @@ bunx @usalyt/cli add timeline
 
 ```tsx
 // components/ui/timeline.tsx
-import { Timeline, TimelineItem, TimelineConnector, TimelineHeader, TimelineIcon, TimelineContent, TimelineTitle, TimelineDescription, TimelineTime } from "@usalyt/ui";
+import {
+  Timeline,
+  TimelineItem,
+  TimelineConnector,
+  TimelineHeader,
+  TimelineIcon,
+  TimelineContent,
+  TimelineTitle,
+  TimelineDescription,
+  TimelineTime,
+} from "@usalyt/ui";
 import { Star, Check } from "lucide-react";
 
 export function ActivityHistory() {
@@ -49,7 +47,9 @@ export function ActivityHistory() {
       <TimelineItem>
         <TimelineConnector />
         <TimelineHeader>
-          <TimelineIcon><Star className="h-4 w-4" /></TimelineIcon>
+          <TimelineIcon>
+            <Star className="h-4 w-4" />
+          </TimelineIcon>
           <TimelineContent>
             <TimelineTitle>Findings logged</TimelineTitle>
             <TimelineDescription>12 findings across five heuristics.</TimelineDescription>
@@ -59,7 +59,9 @@ export function ActivityHistory() {
       </TimelineItem>
       <TimelineItem>
         <TimelineHeader>
-          <TimelineIcon><Check className="h-4 w-4" /></TimelineIcon>
+          <TimelineIcon>
+            <Check className="h-4 w-4" />
+          </TimelineIcon>
           <TimelineContent>
             <TimelineTitle>Report exported</TimelineTitle>
           </TimelineContent>
@@ -73,9 +75,17 @@ export function ActivityHistory() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "orientation", type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: "Timeline direction; vertical stacks items in a column with downward connectors, horizontal rows them." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: "'vertical' | 'horizontal'",
+      defaultValue: "'vertical'",
+      description:
+        "Timeline direction; vertical stacks items in a column with downward connectors, horizontal rows them.",
+    },
+  ]}
+/>
 
 ## Horizontal orientation
 

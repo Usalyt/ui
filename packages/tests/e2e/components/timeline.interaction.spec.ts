@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Primitives/Timeline Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-timeline--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-timeline--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -23,19 +21,13 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("gives horizontal orientation horizontal item and connector geometry", async ({
-    page,
-  }) => {
+  test("gives horizontal orientation horizontal item and connector geometry", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=primitives-timeline--horizontal&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-timeline--horizontal&viewMode=story");
     await page.getByRole("list", { name: "timeline" }).waitFor();
 
     const metrics = await page.evaluate(() => {
-      const root = document.querySelector<HTMLOListElement>(
-        'ol[aria-label="timeline"]'
-      );
+      const root = document.querySelector<HTMLOListElement>('ol[aria-label="timeline"]');
       if (!root) return null;
       const rect = (element?: Element | null) => {
         if (!element) return null;
@@ -49,24 +41,24 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
           height: +value.height.toFixed(2),
         };
       };
-      const items = Array.from(root.children).filter(
-        (element) => element.tagName === "LI"
-      );
+      const items = Array.from(root.children).filter((element) => element.tagName === "LI");
       return {
         flexDirection: getComputedStyle(root).flexDirection,
         items: items.map((item) => {
           const title = item.querySelector("h4");
           const header = title?.parentElement ?? null;
           const icon = header?.children[0] ?? null;
-          const connector = Array.from(item.children).find(
-            (element) => element.getAttribute("aria-hidden") === "true"
-          ) ?? null;
-          const content = Array.from(item.children).find(
-            (element) =>
-              element.tagName === "DIV" &&
-              element !== header &&
-              element.getAttribute("aria-hidden") !== "true"
-          ) ?? null;
+          const connector =
+            Array.from(item.children).find(
+              (element) => element.getAttribute("aria-hidden") === "true",
+            ) ?? null;
+          const content =
+            Array.from(item.children).find(
+              (element) =>
+                element.tagName === "DIV" &&
+                element !== header &&
+                element.getAttribute("aria-hidden") !== "true",
+            ) ?? null;
           return {
             item: rect(item),
             header: rect(header),
@@ -85,7 +77,7 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
     expect(metrics!.items).toHaveLength(3);
     for (let index = 1; index < metrics!.items.length; index += 1) {
       expect(metrics!.items[index].item!.left).toBeGreaterThan(
-        metrics!.items[index - 1].item!.left
+        metrics!.items[index - 1].item!.left,
       );
       expect(metrics!.items[index].item!.width).toBeGreaterThan(100);
     }
@@ -95,30 +87,18 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
       expect(entry.connector!.height).toBeLessThanOrEqual(2);
       const iconCenterX = entry.icon!.left + entry.icon!.width / 2;
       const iconCenterY = entry.icon!.top + entry.icon!.height / 2;
+      expect(Math.abs(entry.connector!.left - iconCenterX)).toBeLessThanOrEqual(2);
       expect(
-        Math.abs(entry.connector!.left - iconCenterX)
-      ).toBeLessThanOrEqual(2);
-      expect(
-        Math.abs(
-          entry.connector!.top +
-            entry.connector!.height / 2 -
-            iconCenterY
-        )
+        Math.abs(entry.connector!.top + entry.connector!.height / 2 - iconCenterY),
       ).toBeLessThanOrEqual(2);
       expect(entry.connector!.right).toBeGreaterThan(entry.item!.right);
     }
-    const iconCenters = metrics!.items.map(
-      (entry) => entry.icon!.top + entry.icon!.height / 2
-    );
+    const iconCenters = metrics!.items.map((entry) => entry.icon!.top + entry.icon!.height / 2);
     expect(Math.max(...iconCenters) - Math.min(...iconCenters)).toBeLessThanOrEqual(2);
     for (let index = 0; index < metrics!.items.length; index += 1) {
       const entry = metrics!.items[index];
-      expect(entry.titleRect!.top).toBeGreaterThanOrEqual(
-        entry.icon!.bottom - 1
-      );
-      expect(entry.content!.top).toBeGreaterThanOrEqual(
-        entry.header!.bottom - 1
-      );
+      expect(entry.titleRect!.top).toBeGreaterThanOrEqual(entry.icon!.bottom - 1);
+      expect(entry.content!.top).toBeGreaterThanOrEqual(entry.header!.bottom - 1);
     }
     expect(metrics!.items.map((entry) => entry.title)).toEqual([
       "Evaluation Created",
@@ -127,19 +107,13 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
     ]);
   });
 
-  test("keeps the default vertical stacking and connector geometry", async ({
-    page,
-  }) => {
+  test("keeps the default vertical stacking and connector geometry", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=primitives-timeline--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-timeline--default&viewMode=story");
     await page.getByRole("list", { name: "timeline" }).waitFor();
 
     const metrics = await page.evaluate(() => {
-      const root = document.querySelector<HTMLOListElement>(
-        'ol[aria-label="timeline"]'
-      );
+      const root = document.querySelector<HTMLOListElement>('ol[aria-label="timeline"]');
       if (!root) return null;
       const rect = (element?: Element | null) => {
         if (!element) return null;
@@ -153,18 +127,17 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
           height: +value.height.toFixed(2),
         };
       };
-      const items = Array.from(root.children).filter(
-        (element) => element.tagName === "LI"
-      );
+      const items = Array.from(root.children).filter((element) => element.tagName === "LI");
       return {
         flexDirection: getComputedStyle(root).flexDirection,
         items: items.map((item) => {
           const title = item.querySelector("h4");
           const header = title?.parentElement ?? null;
           const icon = header?.children[0] ?? null;
-          const connector = Array.from(item.children).find(
-            (element) => element.getAttribute("aria-hidden") === "true"
-          ) ?? null;
+          const connector =
+            Array.from(item.children).find(
+              (element) => element.getAttribute("aria-hidden") === "true",
+            ) ?? null;
           return {
             item: rect(item),
             header: rect(header),
@@ -182,20 +155,16 @@ test.describe("Primitives/Timeline Component E2E & A11y", () => {
     expect(metrics!.items).toHaveLength(3);
     for (let index = 1; index < metrics!.items.length; index += 1) {
       expect(metrics!.items[index].item!.top).toBeGreaterThanOrEqual(
-        metrics!.items[index - 1].item!.top + 40
+        metrics!.items[index - 1].item!.top + 40,
       );
     }
     for (const entry of metrics!.items.slice(0, 2)) {
       expect(entry.connector).not.toBeNull();
       expect(entry.connector!.width).toBeLessThanOrEqual(2);
-      expect(entry.connector!.height).toBeGreaterThanOrEqual(
-        entry.item!.height
-      );
+      expect(entry.connector!.height).toBeGreaterThanOrEqual(entry.item!.height);
     }
     for (const entry of metrics!.items) {
-      expect(entry.titleRect!.left).toBeGreaterThanOrEqual(
-        entry.icon!.right - 1
-      );
+      expect(entry.titleRect!.left).toBeGreaterThanOrEqual(entry.icon!.right - 1);
     }
     expect(metrics!.items.map((entry) => entry.title)).toEqual([
       "Evaluation Created",

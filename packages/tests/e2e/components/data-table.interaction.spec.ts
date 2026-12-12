@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Primitives/DataTable Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-datatable--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-datatable--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -23,19 +21,13 @@ test.describe("Primitives/DataTable Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("contains a wide table in one local horizontal scroller", async ({
-    page,
-  }) => {
+  test("contains a wide table in one local horizontal scroller", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(
-      "/iframe.html?id=primitives-datatable--wide-records&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-datatable--wide-records&viewMode=story");
     await page.waitForSelector("#storybook-root table");
 
     const metrics = await page.evaluate(() => {
-      const table = document.querySelector<HTMLTableElement>(
-        "#storybook-root table"
-      );
+      const table = document.querySelector<HTMLTableElement>("#storybook-root table");
       if (!table) return null;
       const frame = table.parentElement as HTMLElement;
       const frameRect = frame.getBoundingClientRect();
@@ -70,20 +62,14 @@ test.describe("Primitives/DataTable Component E2E & A11y", () => {
 
     expect(metrics).not.toBeNull();
     expect(metrics!.frame.overflowX).toBe("auto");
-    expect(metrics!.frame.scrollWidth).toBeGreaterThan(
-      metrics!.frame.clientWidth
-    );
+    expect(metrics!.frame.scrollWidth).toBeGreaterThan(metrics!.frame.clientWidth);
     expect(metrics!.tableWidth).toBeGreaterThan(metrics!.frame.clientWidth);
     expect(metrics!.frame.before).toBe(0);
     expect(metrics!.frame.after).toBeGreaterThan(0);
     expect(metrics!.scrollContainers).toHaveLength(1);
-    expect(metrics!.documentWidth).toBeLessThanOrEqual(
-      metrics!.viewportWidth + 1
-    );
+    expect(metrics!.documentWidth).toBeLessThanOrEqual(metrics!.viewportWidth + 1);
 
-    await expect(
-      page.getByText("Alexandria Catherine Montgomery")
-    ).toBeVisible();
+    await expect(page.getByText("Alexandria Catherine Montgomery")).toBeVisible();
     await expect(page.getByRole("button", { name: "Name" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Next page" })).toBeVisible();
   });

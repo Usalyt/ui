@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Primitives/HoverCard Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-hovercard--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-hovercard--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -17,9 +15,7 @@ test.describe("Primitives/HoverCard Component E2E & A11y", () => {
   // RED before the task-15 fix: HoverCard reused Base UI Popover without
   // `openOnHover`, so the card only ever opened on click — the pointer hover
   // below timed out with the popup still unmounted.
-  test("opens the card on pointer hover without a click and closes on leave", async ({
-    page,
-  }) => {
+  test("opens the card on pointer hover without a click and closes on leave", async ({ page }) => {
     const trigger = page.getByRole("button", { name: "@nextjs" });
     const card = page.getByRole("dialog");
 

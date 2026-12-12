@@ -36,12 +36,7 @@ export function validateRegistry(data: unknown): ValidationResult {
 }
 
 export function makeScratchDir(prefix: string): string {
-  const dir = path.join(
-    packageRoot,
-    ".tmp",
-    "tests",
-    `${prefix}-${Date.now()}-${process.pid}`
-  );
+  const dir = path.join(packageRoot, ".tmp", "tests", `${prefix}-${Date.now()}-${process.pid}`);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -54,17 +49,13 @@ export interface GeneratorResult {
 
 export function runGenerator(
   args: string[],
-  options: { cwd?: string; env?: Record<string, string> } = {}
+  options: { cwd?: string; env?: Record<string, string> } = {},
 ): GeneratorResult {
-  const result = spawnSync(
-    process.execPath,
-    ["--import", tsxLoader, scriptPath, ...args],
-    {
-      cwd: options.cwd ?? packageRoot,
-      encoding: "utf8",
-      env: { ...process.env, ...(options.env ?? {}) },
-    }
-  );
+  const result = spawnSync(process.execPath, ["--import", tsxLoader, scriptPath, ...args], {
+    cwd: options.cwd ?? packageRoot,
+    encoding: "utf8",
+    env: { ...process.env, ...(options.env ?? {}) },
+  });
 
   return {
     status: result.status,
@@ -103,8 +94,7 @@ export function readNoticeLicenses(): Record<string, string> {
   return licenses;
 }
 
-const IMPORT_PATTERN =
-  /(?:import|export)\s+(?:[^"'()]*?\s+from\s+)?["']([^"']+)["']/g;
+const IMPORT_PATTERN = /(?:import|export)\s+(?:[^"'()]*?\s+from\s+)?["']([^"']+)["']/g;
 
 export function extractSpecifiers(content: string): string[] {
   const specifiers = new Set<string>();
@@ -121,7 +111,11 @@ export function externalPackageName(specifier: string): string | null {
   if (specifier.startsWith(".") || specifier.startsWith("node:")) {
     return null;
   }
-  if (RUNTIME_PEERS.has(specifier.split("/")[0]) || specifier.startsWith("react/") || specifier.startsWith("react-dom/")) {
+  if (
+    RUNTIME_PEERS.has(specifier.split("/")[0]) ||
+    specifier.startsWith("react/") ||
+    specifier.startsWith("react-dom/")
+  ) {
     return null;
   }
   if (specifier.startsWith("@")) {
@@ -136,20 +130,14 @@ const posix = path.posix;
 export function resolveRegistrySource(
   sourcePath: string,
   specifier: string,
-  knownPaths: Set<string>
+  knownPaths: Set<string>,
 ): string | null {
   if (!specifier.startsWith(".")) {
     return null;
   }
 
   const base = posix.normalize(posix.join(posix.dirname(sourcePath), specifier));
-  const candidates = [
-    base,
-    `${base}.tsx`,
-    `${base}.ts`,
-    `${base}/index.ts`,
-    `${base}/index.tsx`,
-  ];
+  const candidates = [base, `${base}.tsx`, `${base}.ts`, `${base}/index.ts`, `${base}/index.tsx`];
 
   return candidates.find((candidate) => knownPaths.has(candidate)) ?? null;
 }

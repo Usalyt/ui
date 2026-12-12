@@ -25,9 +25,7 @@ export const Default: Story = {
       <div className="w-full max-w-sm space-y-3">
         <div className="flex items-center justify-between">
           <Label className="text-sm font-semibold">Volume Control</Label>
-          <span className="text-xs font-mono font-bold">
-            {Array.isArray(val) ? val[0] : val}%
-          </span>
+          <span className="text-xs font-mono font-bold">{Array.isArray(val) ? val[0] : val}%</span>
         </div>
         <Slider
           value={val}
@@ -45,9 +43,7 @@ export const Default: Story = {
 
 export const WithLabelAndValue: Story = {
   render: () => {
-    const [brightness, setBrightness] = React.useState<
-      number | readonly number[]
-    >(75);
+    const [brightness, setBrightness] = React.useState<number | readonly number[]>(75);
     return (
       <div className="w-full max-w-sm space-y-3">
         <div className="flex items-center justify-between">

@@ -4,11 +4,11 @@ Shared TypeScript configuration presets for Usalyt projects. The package ships J
 
 ## Supported presets
 
-| Import | Extends | Purpose |
-| --- | --- | --- |
-| `@usalyt/tsconfig/base.json` | none | Strict ES2022 baseline with `module`/`moduleResolution` set to `NodeNext`, DOM libraries, declarations, source maps, and `isolatedModules`. |
-| `@usalyt/tsconfig/react.json` | `./base.json` | React and JSX settings: `module: ESNext`, `moduleResolution: Bundler`, `jsx: react-jsx`, and `jsxImportSource: react`. |
-| `@usalyt/tsconfig/next.json` | `./react.json` | Next.js application settings: `allowJs`, `noEmit`, `incremental`, and the `next` TypeScript plugin declaration. |
+| Import                        | Extends        | Purpose                                                                                                                                     |
+| ----------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@usalyt/tsconfig/base.json`  | none           | Strict ES2022 baseline with `module`/`moduleResolution` set to `NodeNext`, DOM libraries, declarations, source maps, and `isolatedModules`. |
+| `@usalyt/tsconfig/react.json` | `./base.json`  | React and JSX settings: `module: ESNext`, `moduleResolution: Bundler`, `jsx: react-jsx`, and `jsxImportSource: react`.                      |
+| `@usalyt/tsconfig/next.json`  | `./react.json` | Next.js application settings: `allowJs`, `noEmit`, `incremental`, and the `next` TypeScript plugin declaration.                             |
 
 These three files are the complete public preset set. The package does not ship an Astro preset; Astro projects should use Astro's own presets (`astro/tsconfigs/*`) and may extend the Usalyt base preset when they want the same strict compiler options.
 

@@ -12,7 +12,9 @@ test.describe("Dynamic ARIA Live Region & Announcement E2E Audit", () => {
     expect(["polite", "assertive"]).toContain(ariaLive);
   });
 
-  test("Combobox story contains polite live region for search results announcement", async ({ page }) => {
+  test("Combobox story contains polite live region for search results announcement", async ({
+    page,
+  }) => {
     await page.goto("/iframe.html?id=primitives-combobox--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
 
@@ -24,7 +26,9 @@ test.describe("Dynamic ARIA Live Region & Announcement E2E Audit", () => {
     await expect(liveRegion).toBeAttached();
   });
 
-  test("DataTable story contains status region for row filtering announcements", async ({ page }) => {
+  test("DataTable story contains status region for row filtering announcements", async ({
+    page,
+  }) => {
     await page.goto("/iframe.html?id=primitives-datatable--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
 

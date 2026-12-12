@@ -35,5 +35,5 @@ export const Controlled: Story = {
         <p className="text-xs text-muted-foreground">Controlled value: {value}</p>
       </div>
     );
-  }
+  },
 };

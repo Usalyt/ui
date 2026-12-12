@@ -1,11 +1,5 @@
 import { spawnSync } from "node:child_process";
-import {
-  lstatSync,
-  mkdirSync,
-  realpathSync,
-  symlinkSync,
-  writeFileSync
-} from "node:fs";
+import { lstatSync, mkdirSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,7 +19,7 @@ export default usalytConfig;
   "invalid.tsx": `export function BrokenImage() {
   return <img src="/logo.png" />;
 }
-`
+`,
 };
 
 export function prepareConsumer() {
@@ -40,7 +34,7 @@ export function prepareConsumer() {
       const expected = realpathSync(packageRoot);
       if (actual !== expected) {
         throw new Error(
-          `Existing consumer link ${linkPath} points to ${actual}, expected ${expected}. Resolve it manually; this check never deletes files.`
+          `Existing consumer link ${linkPath} points to ${actual}, expected ${expected}. Resolve it manually; this check never deletes files.`,
         );
       }
       return;
@@ -60,11 +54,10 @@ export function prepareConsumer() {
 
 function runEslint(args) {
   const eslintBin = join(packageRoot, "node_modules", "eslint", "bin", "eslint.js");
-  return spawnSync(
-    process.execPath,
-    [eslintBin, "--config", "eslint.config.mjs", ...args],
-    { cwd: consumerRoot, encoding: "utf8" }
-  );
+  return spawnSync(process.execPath, [eslintBin, "--config", "eslint.config.mjs", ...args], {
+    cwd: consumerRoot,
+    encoding: "utf8",
+  });
 }
 
 /**
@@ -87,13 +80,13 @@ export function runConsumerCheck() {
     valid: {
       status: valid.status,
       stdout: valid.stdout,
-      stderr: valid.stderr
+      stderr: valid.stderr,
     },
     invalid: {
       status: invalid.status,
       stdout: invalid.stdout,
-      stderr: invalid.stderr
-    }
+      stderr: invalid.stderr,
+    },
   };
 }
 
@@ -106,7 +99,7 @@ export function runConsumerImportCheck() {
 
   const detectionFlags = [
     "--no-experimental-detect-module",
-    "--no-experimental-require-module"
+    "--no-experimental-require-module",
   ].filter((flag) => process.allowedNodeEnvironmentFlags.has(flag));
 
   const source = `
@@ -125,13 +118,13 @@ import("@usalyt/eslint-config")
   const result = spawnSync(
     process.execPath,
     [...detectionFlags, "--input-type=module", "-e", source],
-    { cwd: consumerRoot, encoding: "utf8" }
+    { cwd: consumerRoot, encoding: "utf8" },
   );
 
   return {
     flags: detectionFlags,
     status: result.status,
     stdout: result.stdout,
-    stderr: result.stderr
+    stderr: result.stderr,
   };
 }

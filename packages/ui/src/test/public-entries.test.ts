@@ -24,8 +24,7 @@ function sourceEntries(group: "components" | "blocks"): string[] {
   return readdirSync(path.join(sourceRoot, group), { withFileTypes: true })
     .filter(
       (entry) =>
-        entry.isDirectory() &&
-        existsSync(path.join(sourceRoot, group, entry.name, "index.ts")),
+        entry.isDirectory() && existsSync(path.join(sourceRoot, group, entry.name, "index.ts")),
     )
     .map((entry) => `${group}/${entry.name}`)
     .sort();
@@ -64,7 +63,9 @@ describe("public entry map", () => {
     for (const entry of publicEntries) {
       if (entry.subpath === ".") continue;
       expect(
-        barrel.includes(`export * from "./${entry.source.replace(/^src\//, "").replace(/\/index\.ts$/, "")}";`),
+        barrel.includes(
+          `export * from "./${entry.source.replace(/^src\//, "").replace(/\/index\.ts$/, "")}";`,
+        ),
         `src/index.ts must re-export ${entry.subpath}`,
       ).toBe(true);
     }
@@ -82,27 +83,17 @@ describe("public entry map", () => {
 
     for (const entry of publicEntries) {
       const target = exportsMap[entry.subpath];
-      expect(typeof target, `${entry.subpath} must have an export target`).toBe(
-        "object",
-      );
+      expect(typeof target, `${entry.subpath} must have an export target`).toBe("object");
 
       const conditions = target as {
         import: { types: string; default: string };
         require: { types: string; default: string };
       };
 
-      expect(conditions.import.default).toBe(
-        `./${entry.distBase}.${entryExtensions.esm}`,
-      );
-      expect(conditions.import.types).toBe(
-        `./${entry.distBase}.${entryExtensions.esmTypes}`,
-      );
-      expect(conditions.require.default).toBe(
-        `./${entry.distBase}.${entryExtensions.cjs}`,
-      );
-      expect(conditions.require.types).toBe(
-        `./${entry.distBase}.${entryExtensions.cjsTypes}`,
-      );
+      expect(conditions.import.default).toBe(`./${entry.distBase}.${entryExtensions.esm}`);
+      expect(conditions.import.types).toBe(`./${entry.distBase}.${entryExtensions.esmTypes}`);
+      expect(conditions.require.default).toBe(`./${entry.distBase}.${entryExtensions.cjs}`);
+      expect(conditions.require.types).toBe(`./${entry.distBase}.${entryExtensions.cjsTypes}`);
 
       // `types` must precede `default` inside each condition for TypeScript to
       // read the declaration instead of the runtime file.

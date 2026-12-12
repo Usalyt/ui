@@ -3,9 +3,9 @@ title: Stepper
 description: Step progress primitive with completed, active, error, and disabled indicator states.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { StepperDemo } from "../../../components/demos/StepperDemo";
 
 Step progress primitive. `Stepper` lays out `Step`s with `StepSeparator`s; each `StepIndicator` expresses `active`, `completed`, `inactive`, `error`, or `disabled` state, and `aria-current="step"` marks the active one.
@@ -13,21 +13,9 @@ Step progress primitive. `Stepper` lays out `Step`s with `StepSeparator`s; each 
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add stepper
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add stepper
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add stepper
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add stepper ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add stepper ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add stepper ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -40,7 +28,14 @@ bunx @usalyt/cli add stepper
 
 ```tsx
 // components/ui/stepper.tsx
-import { Stepper, Step, StepIndicator, StepTitle, StepDescription, StepSeparator } from "@usalyt/ui";
+import {
+  Stepper,
+  Step,
+  StepIndicator,
+  StepTitle,
+  StepDescription,
+  StepSeparator,
+} from "@usalyt/ui";
 
 export function SetupFlow() {
   return (
@@ -67,8 +62,26 @@ export function SetupFlow() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "orientation", type: "'horizontal' | 'vertical'", defaultValue: "'horizontal'", description: "Stepper layout direction for the row of steps." },
-  { name: "status", type: "'active' | 'completed' | 'inactive' | 'error' | 'disabled'", defaultValue: "'inactive'", description: "Shared by Step (drives aria-current and dimming) and StepIndicator (drives circle colors); completed shows a check, error shows an alert icon." },
-  { name: "stepNumber", type: "number", defaultValue: "undefined", description: "Number rendered inside StepIndicator when no children are provided." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Stepper layout direction for the row of steps.",
+    },
+    {
+      name: "status",
+      type: "'active' | 'completed' | 'inactive' | 'error' | 'disabled'",
+      defaultValue: "'inactive'",
+      description:
+        "Shared by Step (drives aria-current and dimming) and StepIndicator (drives circle colors); completed shows a check, error shows an alert icon.",
+    },
+    {
+      name: "stepNumber",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Number rendered inside StepIndicator when no children are provided.",
+    },
+  ]}
+/>

@@ -17,20 +17,20 @@ export interface SystemUser {
 const columns: ColumnDef<SystemUser>[] = [
   {
     accessorKey: "name",
-    header: ({ column }) => <DataTableColumnHeader column={column} title="User" />
+    header: ({ column }) => <DataTableColumnHeader column={column} title="User" />,
   },
   {
     accessorKey: "email",
-    header: "Email"
+    header: "Email",
   },
   {
     accessorKey: "role",
-    header: "Role"
+    header: "Role",
   },
   {
     accessorKey: "status",
-    header: "Status"
-  }
+    header: "Status",
+  },
 ];
 
 export interface DataTableWithFiltersProps {
@@ -44,14 +44,14 @@ const roleOptions = [
   { value: "all", label: "All Roles" },
   { value: "Admin", label: "Admin" },
   { value: "Evaluator", label: "Evaluator" },
-  { value: "Viewer", label: "Viewer" }
+  { value: "Viewer", label: "Viewer" },
 ];
 
 export function DataTableWithFilters({
   data,
   title = "Team directory",
   description = "Review project access and filter members by role.",
-  className
+  className,
 }: DataTableWithFiltersProps) {
   const [selectedRole, setSelectedRole] = React.useState("all");
 

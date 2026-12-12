@@ -2,12 +2,7 @@ import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "./accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./accordion";
 
 describe("Accordion Primitive Component", () => {
   it("renders accordion items and expands on trigger click", async () => {
@@ -17,15 +12,11 @@ describe("Accordion Primitive Component", () => {
           <AccordionTrigger>Is it accessible?</AccordionTrigger>
           <AccordionContent>Yes, it adheres to WAI-ARIA standards.</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
 
-    expect(
-      screen.getByRole("button", { name: /is it accessible\?/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Yes, it adheres to WAI-ARIA standards.")
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /is it accessible\?/i })).toBeInTheDocument();
+    expect(screen.getByText("Yes, it adheres to WAI-ARIA standards.")).toBeInTheDocument();
   });
 
   it("toggles panel content on trigger click", async () => {
@@ -36,7 +27,7 @@ describe("Accordion Primitive Component", () => {
           <AccordionTrigger>Item 1 Trigger</AccordionTrigger>
           <AccordionContent>Item 1 Content Body</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
 
     const trigger = screen.getByRole("button", { name: /item 1 trigger/i });
@@ -56,7 +47,7 @@ describe("Accordion Primitive Component", () => {
           <AccordionTrigger>Section 2</AccordionTrigger>
           <AccordionContent>Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
 
     expect(screen.getByText("Content 1")).toBeInTheDocument();
@@ -77,7 +68,7 @@ describe("Accordion Primitive Component", () => {
           <AccordionTrigger>Item B</AccordionTrigger>
           <AccordionContent>Body B</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
 
     expect(screen.getByText("Body A")).toBeInTheDocument();
@@ -92,13 +83,12 @@ describe("Accordion Primitive Component", () => {
           <AccordionTrigger>Disabled Trigger</AccordionTrigger>
           <AccordionContent>Disabled Body</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
 
     const trigger = screen.getByRole("button", { name: /disabled trigger/i });
     expect(
-      trigger.hasAttribute("disabled") ||
-        trigger.getAttribute("aria-disabled") === "true"
+      trigger.hasAttribute("disabled") || trigger.getAttribute("aria-disabled") === "true",
     ).toBe(true);
     await user.click(trigger);
     expect(screen.queryByText("Disabled Body")).not.toBeInTheDocument();
@@ -115,7 +105,7 @@ describe("Accordion Primitive Component", () => {
           <AccordionTrigger ref={triggerRef}>Trigger</AccordionTrigger>
           <AccordionContent ref={contentRef}>Content</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
 
     expect(itemRef.current).toBeInstanceOf(HTMLDivElement);

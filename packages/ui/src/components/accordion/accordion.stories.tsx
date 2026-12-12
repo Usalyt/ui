@@ -1,10 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "./accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./accordion";
 
 const meta: Meta<typeof Accordion> = {
   title: "Primitives/Accordion",
@@ -22,19 +17,22 @@ export const Default: Story = {
         <AccordionItem value="item-1">
           <AccordionTrigger>Is Base UI accessible?</AccordionTrigger>
           <AccordionContent>
-            Yes. Base UI components follow WAI-ARIA guidelines with complete keyboard navigation and screen reader support.
+            Yes. Base UI components follow WAI-ARIA guidelines with complete keyboard navigation and
+            screen reader support.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">
           <AccordionTrigger>Can I customize Tailwind v4 tokens?</AccordionTrigger>
           <AccordionContent>
-            Yes. All design tokens are configured via @theme variables in index.css for instant light & dark mode theming.
+            Yes. All design tokens are configured via @theme variables in index.css for instant
+            light & dark mode theming.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-3">
           <AccordionTrigger>Is it zero runtime CSS?</AccordionTrigger>
           <AccordionContent>
-            Yes, it leverages native Tailwind CSS utility classes and CVA variant mappings for high-performance rendering.
+            Yes, it leverages native Tailwind CSS utility classes and CVA variant mappings for
+            high-performance rendering.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -69,9 +67,7 @@ export const DisabledItem: Story = {
       <Accordion defaultValue={["active-1"]}>
         <AccordionItem value="active-1">
           <AccordionTrigger>Standard Shipping Features</AccordionTrigger>
-          <AccordionContent>
-            Delivery within 3-5 business days across all regions.
-          </AccordionContent>
+          <AccordionContent>Delivery within 3-5 business days across all regions.</AccordionContent>
         </AccordionItem>
         <AccordionItem disabled value="disabled-2">
           <AccordionTrigger>Same-Day Drone Delivery (Locked)</AccordionTrigger>

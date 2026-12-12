@@ -8,7 +8,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
-  type CallToolResult
+  type CallToolResult,
 } from "@modelcontextprotocol/sdk/types.js";
 
 import packageJson from "../package.json" with { type: "json" };
@@ -65,7 +65,7 @@ function resolveRegistryPath(): string {
     throw new RegistryLoadError(
       `cannot load the packaged component registry. Expected "${REGISTRY_REQUEST}" to resolve ` +
         `from this installation. Reinstall @usalyt/mcp-server (which depends on @usalyt/registry) ` +
-        `or install @usalyt/registry explicitly. Resolution error: ${reason}`
+        `or install @usalyt/registry explicitly. Resolution error: ${reason}`,
     );
   }
 }
@@ -74,7 +74,7 @@ function assertRegistryShape(value: unknown, source: string): Registry {
   if (typeof value !== "object" || value === null || !Array.isArray((value as Registry).items)) {
     throw new RegistryLoadError(
       `the packaged component registry at "${source}" is invalid: expected an object with an "items" array. ` +
-        `Reinstall @usalyt/registry to restore the packaged registry.`
+        `Reinstall @usalyt/registry to restore the packaged registry.`,
     );
   }
   for (const item of (value as Registry).items) {
@@ -86,7 +86,7 @@ function assertRegistryShape(value: unknown, source: string): Registry {
     ) {
       throw new RegistryLoadError(
         `the packaged component registry at "${source}" is invalid: every item needs a string "name" ` +
-          `and a "files" array. Reinstall @usalyt/registry to restore the packaged registry.`
+          `and a "files" array. Reinstall @usalyt/registry to restore the packaged registry.`,
       );
     }
   }
@@ -102,7 +102,7 @@ export function loadRegistry(): Registry {
     const reason = error instanceof Error ? error.message : String(error);
     throw new RegistryLoadError(
       `cannot read the packaged component registry at "${registryPath}": ${reason}. ` +
-        `Reinstall @usalyt/registry to restore the packaged registry.`
+        `Reinstall @usalyt/registry to restore the packaged registry.`,
     );
   }
 
@@ -113,7 +113,7 @@ export function loadRegistry(): Registry {
     const reason = error instanceof Error ? error.message : String(error);
     throw new RegistryLoadError(
       `the packaged component registry at "${registryPath}" is not valid JSON: ${reason}. ` +
-        `Reinstall @usalyt/registry to restore the packaged registry.`
+        `Reinstall @usalyt/registry to restore the packaged registry.`,
     );
   }
 
@@ -132,13 +132,13 @@ export function createMcpServer(registry: Registry = loadRegistry()) {
   const server = new Server(
     {
       name: SERVER_NAME,
-      version: SERVER_VERSION
+      version: SERVER_VERSION,
     },
     {
       capabilities: {
-        tools: {}
-      }
-    }
+        tools: {},
+      },
+    },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
@@ -148,8 +148,8 @@ export function createMcpServer(registry: Registry = loadRegistry()) {
         description: "List all UI components and blocks available in the registry",
         inputSchema: {
           type: "object",
-          properties: {}
-        }
+          properties: {},
+        },
       },
       {
         name: "get_component_code",
@@ -157,12 +157,12 @@ export function createMcpServer(registry: Registry = loadRegistry()) {
         inputSchema: {
           type: "object",
           properties: {
-            name: { type: "string" }
+            name: { type: "string" },
           },
-          required: ["name"]
-        }
-      }
-    ]
+          required: ["name"],
+        },
+      },
+    ],
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request): Promise<CallToolResult> => {
@@ -175,7 +175,7 @@ export function createMcpServer(registry: Registry = loadRegistry()) {
       if (typeof componentName !== "string" || componentName.trim() === "") {
         return toolError(
           `Invalid "name" argument: expected a non-empty component name such as "button". ` +
-            `Call list_components to see the available component names.`
+            `Call list_components to see the available component names.`,
         );
       }
 
@@ -183,7 +183,7 @@ export function createMcpServer(registry: Registry = loadRegistry()) {
       if (!item) {
         return toolError(
           `Component "${componentName}" was not found. ` +
-            `Call list_components to see the available component names.`
+            `Call list_components to see the available component names.`,
         );
       }
 

@@ -25,9 +25,7 @@ describe("Textarea Primitive Component", () => {
   it("disables user input when disabled prop is set", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(
-      <Textarea disabled onChange={onChange} aria-label="Disabled textarea" />
-    );
+    render(<Textarea disabled onChange={onChange} aria-label="Disabled textarea" />);
     const textarea = screen.getByRole("textbox");
     expect(textarea).toBeDisabled();
     await user.type(textarea, "test content");
@@ -42,15 +40,11 @@ describe("Textarea Primitive Component", () => {
   });
 
   it("applies resize variant classes (none, vertical, horizontal, both)", () => {
-    const { unmount: u1 } = render(
-      <Textarea resize="none" placeholder="No resize" />
-    );
+    const { unmount: u1 } = render(<Textarea resize="none" placeholder="No resize" />);
     expect(screen.getByPlaceholderText("No resize")).toHaveClass("resize-none");
     u1();
 
-    const { unmount: u2 } = render(
-      <Textarea resize="both" placeholder="Both resize" />
-    );
+    const { unmount: u2 } = render(<Textarea resize="both" placeholder="Both resize" />);
     expect(screen.getByPlaceholderText("Both resize")).toHaveClass("resize");
     u2();
   });

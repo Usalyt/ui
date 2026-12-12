@@ -11,12 +11,12 @@ export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
         aria-hidden="true"
         className={cn(
           "animate-pulse rounded-md bg-muted/80 border border-border/30 backdrop-blur-xs",
-          className
+          className,
         )}
         {...props}
       />
     );
-  }
+  },
 );
 
 Skeleton.displayName = "Skeleton";

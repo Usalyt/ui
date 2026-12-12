@@ -1,9 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  InspectorSplitView,
-  type DOMNodeItem,
-} from "./inspector-split-view";
+import { InspectorSplitView, type DOMNodeItem } from "./inspector-split-view";
 
 const meta: Meta<typeof InspectorSplitView> = {
   title: "Blocks/InspectorSplitView",

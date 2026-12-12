@@ -143,11 +143,7 @@ const STACK_LAYERS = [
  * 4-layer open-code UI architecture. Plates spring apart on hover and carry
  * a gentle cascading wave color pulse from bottom layer to top.
  */
-export function ExplodedStackSchematic({
-  className = "",
-}: {
-  className?: string;
-}) {
+export function ExplodedStackSchematic({ className = "" }: { className?: string }) {
   const prefersReduced = useReducedMotion();
   const [expanded, setExpanded] = React.useState(false);
 
@@ -198,8 +194,7 @@ export function ExplodedStackSchematic({
 
         {[...STACK_LAYERS].reverse().map((layer, revIdx) => {
           const idx = STACK_LAYERS.length - 1 - revIdx;
-          const targetY =
-            expanded && !prefersReduced ? layer.baseY + layer.spreadY : layer.baseY;
+          const targetY = expanded && !prefersReduced ? layer.baseY + layer.spreadY : layer.baseY;
           const waveDelay = `${(revIdx * 0.65).toFixed(2)}s`;
           return (
             <motion.g
@@ -490,11 +485,7 @@ export function StarburstFan({ className = "" }: { className?: string }) {
   const prefersReduced = useReducedMotion();
   const rays = 14;
   return (
-    <svg
-      viewBox="0 0 80 80"
-      aria-hidden="true"
-      className={`h-11 w-11 select-none ${className}`}
-    >
+    <svg viewBox="0 0 80 80" aria-hidden="true" className={`h-11 w-11 select-none ${className}`}>
       {Array.from({ length: rays }).map((_, idx) => {
         const angle = (idx / (rays - 1)) * Math.PI;
         const x2 = 40 + Math.cos(angle) * 36;

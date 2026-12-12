@@ -1,11 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import {
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
-} from "./resizable";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "./resizable";
 
 describe("Resizable Primitive Component", () => {
   it("renders panel group with panels and handle", () => {
@@ -18,12 +14,12 @@ describe("Resizable Primitive Component", () => {
         <ResizablePanel defaultSize={50}>
           <div>Panel Two</div>
         </ResizablePanel>
-      </ResizablePanelGroup>
+      </ResizablePanelGroup>,
     );
 
     expect(screen.getByText("Panel One")).toBeInTheDocument();
     expect(screen.getByText("Panel Two")).toBeInTheDocument();
-    const handle = container.querySelector('[data-panel-resize-handle-id]');
+    const handle = container.querySelector("[data-panel-resize-handle-id]");
     expect(handle).toBeInTheDocument();
   });
 
@@ -33,7 +29,7 @@ describe("Resizable Primitive Component", () => {
         <ResizablePanel defaultSize={30}>Top</ResizablePanel>
         <ResizableHandle />
         <ResizablePanel defaultSize={70}>Bottom</ResizablePanel>
-      </ResizablePanelGroup>
+      </ResizablePanelGroup>,
     );
 
     const group = container.querySelector('[data-panel-group-direction="vertical"]');

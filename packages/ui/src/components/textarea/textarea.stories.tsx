@@ -63,16 +63,8 @@ export const InvalidState: Story = {
       <Label htmlFor="invalid-textarea" className="text-sm font-semibold text-destructive">
         Feedback Notes
       </Label>
-      <Textarea
-        id="invalid-textarea"
-        aria-invalid="true"
-        rows={4}
-        defaultValue="Short"
-        {...args}
-      />
-      <p className="text-xs text-destructive">
-        Feedback must be at least 20 characters long.
-      </p>
+      <Textarea id="invalid-textarea" aria-invalid="true" rows={4} defaultValue="Short" {...args} />
+      <p className="text-xs text-destructive">Feedback must be at least 20 characters long.</p>
     </div>
   ),
 };

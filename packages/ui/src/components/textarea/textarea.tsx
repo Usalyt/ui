@@ -16,23 +16,20 @@ export const textareaVariants = cva(
     defaultVariants: {
       resize: "vertical",
     },
-  }
+  },
 );
 
 export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  extends
+    React.TextareaHTMLAttributes<HTMLTextAreaElement>,
     VariantProps<typeof textareaVariants> {}
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, resize, ...props }, ref) => {
     return (
-      <textarea
-        className={cn(textareaVariants({ resize, className }))}
-        ref={ref}
-        {...props}
-      />
+      <textarea className={cn(textareaVariants({ resize, className }))} ref={ref} {...props} />
     );
-  }
+  },
 );
 
 Textarea.displayName = "Textarea";

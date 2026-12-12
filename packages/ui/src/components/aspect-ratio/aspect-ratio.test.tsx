@@ -8,7 +8,7 @@ describe("AspectRatio Primitive Component", () => {
     const { container } = render(
       <AspectRatio>
         <img src="/test.jpg" alt="Test Preview" />
-      </AspectRatio>
+      </AspectRatio>,
     );
 
     const el = container.firstElementChild as HTMLElement;
@@ -21,7 +21,7 @@ describe("AspectRatio Primitive Component", () => {
     const { container } = render(
       <AspectRatio ratio={4 / 3}>
         <div>Custom Content</div>
-      </AspectRatio>
+      </AspectRatio>,
     );
 
     const el = container.firstElementChild as HTMLElement;
@@ -33,7 +33,7 @@ describe("AspectRatio Primitive Component", () => {
     render(
       <AspectRatio ratio={1} asChild>
         <section data-testid="custom-child">Child Section</section>
-      </AspectRatio>
+      </AspectRatio>,
     );
 
     const child = screen.getByTestId("custom-child");

@@ -17,9 +17,7 @@ export function ColorSwatchDemo() {
           key={token}
           className="flex items-center justify-between gap-4 rounded-md border border-border bg-card px-3 py-2"
         >
-          <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
-            {token}
-          </span>
+          <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">{token}</span>
           <ColorSwatch color={color} />
         </li>
       ))}

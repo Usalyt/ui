@@ -25,16 +25,11 @@ describe("Breadcrumb Component", () => {
             <BreadcrumbPage>Components</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb>,
     );
 
-    expect(
-      screen.getByRole("navigation", { name: /breadcrumb/i })
-    ).toBeInTheDocument();
-    expect(screen.getByText("Components")).toHaveAttribute(
-      "aria-current",
-      "page"
-    );
+    expect(screen.getByRole("navigation", { name: /breadcrumb/i })).toBeInTheDocument();
+    expect(screen.getByText("Components")).toHaveAttribute("aria-current", "page");
   });
 
   it("renders custom slash separator", () => {
@@ -49,7 +44,7 @@ describe("Breadcrumb Component", () => {
             <BreadcrumbPage>API</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb>,
     );
 
     expect(screen.getByText("/")).toBeInTheDocument();
@@ -67,7 +62,7 @@ describe("Breadcrumb Component", () => {
             <BreadcrumbPage>Current</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb>,
     );
 
     expect(screen.getByText("More")).toBeInTheDocument();
@@ -85,7 +80,7 @@ describe("Breadcrumb Component", () => {
             </BreadcrumbLink>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb>,
     );
 
     const link = screen.getByRole("link", { name: "Projects" });
@@ -101,7 +96,7 @@ describe("Breadcrumb Component", () => {
             <BreadcrumbPage className="my-custom-page">Page</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb>,
     );
 
     expect(screen.getByRole("navigation")).toHaveClass("my-custom-nav");
@@ -122,7 +117,7 @@ describe("Breadcrumb Component", () => {
             </BreadcrumbLink>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb>,
     );
 
     expect(navRef.current).toBeInstanceOf(HTMLElement);

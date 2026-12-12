@@ -1,10 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "./collapsible";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./collapsible";
 import { Button } from "../button";
 import { ChevronsUpDown } from "lucide-react";
 

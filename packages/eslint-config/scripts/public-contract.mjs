@@ -14,16 +14,16 @@ export const publishedFiles = [
   "CHANGELOG.md",
   "LICENSE",
   "NOTICE",
-  "THIRD_PARTY_NOTICES.md"
+  "THIRD_PARTY_NOTICES.md",
 ];
 
 export const publishedExports = {
   ".": {
     import: "./index.mjs",
     require: "./index.js",
-    default: "./index.mjs"
+    default: "./index.mjs",
   },
-  "./package.json": "./package.json"
+  "./package.json": "./package.json",
 };
 
 export const expectedPluginKeys = ["@typescript-eslint", "jsx-a11y", "react-hooks"];
@@ -32,5 +32,5 @@ export const expectedRules = {
   "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
   "react-hooks/rules-of-hooks": "error",
   "react-hooks/exhaustive-deps": "warn",
-  "jsx-a11y/alt-text": "error"
+  "jsx-a11y/alt-text": "error",
 };

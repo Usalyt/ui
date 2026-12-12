@@ -50,11 +50,7 @@ export function ThemeToggle() {
 
   const isDark = theme !== "light";
   const label =
-    theme === null
-      ? "Toggle color theme"
-      : isDark
-        ? "Switch to light mode"
-        : "Switch to dark mode";
+    theme === null ? "Toggle color theme" : isDark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
     <button

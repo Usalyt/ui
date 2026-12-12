@@ -1,10 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
-} from "./resizable";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "./resizable";
 
 const meta: Meta<typeof ResizablePanelGroup> = {
   title: "Primitives/Resizable",

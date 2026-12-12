@@ -4,11 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import {
-  presets,
-  publishedExports,
-  publishedFiles
-} from "../scripts/public-contract.mjs";
+import { presets, publishedExports, publishedFiles } from "../scripts/public-contract.mjs";
 import { runConsumerCheck } from "../scripts/consumer-check.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -29,10 +25,7 @@ test("only the documented presets are shipped", () => {
     .filter((file) => file.endsWith(".json") && file !== "package.json")
     .sort();
 
-  assert.deepEqual(
-    jsonFiles,
-    presets.map((preset) => `${preset}.json`).sort()
-  );
+  assert.deepEqual(jsonFiles, presets.map((preset) => `${preset}.json`).sort());
 });
 
 test("every preset parses and its extends target exists", () => {
@@ -45,29 +38,24 @@ test("every preset parses and its extends target exists", () => {
 
     if (parsed.extends) {
       const target = resolve(dirname(file), parsed.extends);
-      assert.ok(
-        existsSync(target),
-        `${preset}.json extends a missing file: ${parsed.extends}`
-      );
+      assert.ok(existsSync(target), `${preset}.json extends a missing file: ${parsed.extends}`);
     }
   }
 });
 
 test("manifest exports every preset and every target exists", () => {
-  const manifest = JSON.parse(
-    readFileSync(join(packageRoot, "package.json"), "utf8")
-  );
+  const manifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
 
   for (const preset of presets) {
     const subpath = `./${preset}.json`;
     assert.equal(
       manifest.exports?.[subpath],
       publishedExports[subpath],
-      `package.json exports must expose ${subpath}`
+      `package.json exports must expose ${subpath}`,
     );
     assert.ok(
       existsSync(join(packageRoot, `${preset}.json`)),
-      `Export target for ${subpath} does not exist`
+      `Export target for ${subpath} does not exist`,
     );
   }
 });
@@ -76,16 +64,13 @@ test("README documents only real presets, the license, and provenance", () => {
   const readme = readFileSync(join(packageRoot, "README.md"), "utf8");
 
   for (const preset of presets) {
-    assert.ok(
-      readme.includes(`${preset}.json`),
-      `README must document ${preset}.json`
-    );
+    assert.ok(readme.includes(`${preset}.json`), `README must document ${preset}.json`);
   }
 
   for (const missing of ["react-library.json", "nextjs.json", "astro.json"]) {
     assert.ok(
       !readme.includes(missing),
-      `README must not reference a preset that does not exist: ${missing}`
+      `README must not reference a preset that does not exist: ${missing}`,
     );
   }
 
@@ -100,7 +85,7 @@ test("isolated consumer type-checks every preset", () => {
     assert.equal(
       result.status,
       0,
-      `preset=${result.preset} failed:\n${result.stdout}\n${result.stderr}`
+      `preset=${result.preset} failed:\n${result.stdout}\n${result.stderr}`,
     );
   }
 });

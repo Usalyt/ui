@@ -31,7 +31,8 @@ export const Default: Story = {
         <AlertDialogHeader>
           <AlertDialogTitle>Discard Unsaved Changes?</AlertDialogTitle>
           <AlertDialogDescription>
-            You have unsaved changes in your draft. If you leave now, all your edits will be permanently lost.
+            You have unsaved changes in your draft. If you leave now, all your edits will be
+            permanently lost.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -62,12 +63,15 @@ export const DestructiveConfirmation: Story = {
             </AlertDialogTitle>
           </div>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete the repository, all branches, tags, issues, and releases.
+            This action cannot be undone. This will permanently delete the repository, all branches,
+            tags, issues, and releases.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="mt-4">
           <AlertDialogCancel render={<Button variant="outline">Cancel</Button>} />
-          <AlertDialogAction render={<Button variant="destructive">Yes, Delete Repository</Button>} />
+          <AlertDialogAction
+            render={<Button variant="destructive">Yes, Delete Repository</Button>}
+          />
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -114,8 +118,8 @@ export const LongContent: Story = {
         <div className="space-y-3 text-sm text-foreground leading-relaxed">
           {Array.from({ length: 18 }, (_, index) => (
             <p key={index}>
-              Record group {index + 1}: evaluations, findings, screenshots and
-              collaboration history retained for audit purposes.
+              Record group {index + 1}: evaluations, findings, screenshots and collaboration history
+              retained for audit purposes.
             </p>
           ))}
         </div>

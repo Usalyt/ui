@@ -6,13 +6,9 @@ test.describe("Accessibility Smoke Test", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa"])
-      .analyze();
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
 
-    const criticalViolations = results.violations.filter(
-      (v) => v.impact === "critical"
-    );
+    const criticalViolations = results.violations.filter((v) => v.impact === "critical");
 
     expect(criticalViolations).toEqual([]);
   });

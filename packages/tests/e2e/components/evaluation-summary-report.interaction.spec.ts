@@ -14,33 +14,23 @@ async function measureReport(page: import("@playwright/test").Page) {
     const header = report.children[0] as HTMLElement;
     const content = report.children[1] as HTMLElement;
     const footer = report.children[2] as HTMLElement;
-    const grid = report.querySelector<HTMLElement>(
-      '[aria-label="Evaluation score summary"]'
-    );
+    const grid = report.querySelector<HTMLElement>('[aria-label="Evaluation score summary"]');
     const heading = Array.from(report.querySelectorAll("h4")).find((element) =>
-      (element.textContent ?? "").includes("Nielsen's 10 Heuristics")
+      (element.textContent ?? "").includes("Nielsen's 10 Heuristics"),
     );
     const section = heading?.parentElement ?? null;
-    const rows = heading?.nextElementSibling
-      ? Array.from(heading.nextElementSibling.children)
-      : [];
+    const rows = heading?.nextElementSibling ? Array.from(heading.nextElementSibling.children) : [];
     const firstRow = rows[0] as HTMLElement | undefined;
     const rowHeader = firstRow?.firstElementChild as HTMLElement | undefined;
-    const progress = firstRow?.querySelector<HTMLElement>(
-      '[role="progressbar"]'
-    );
-    const probe = document.querySelector<HTMLElement>(
-      '[data-testid="reset-probe"]'
-    );
+    const progress = firstRow?.querySelector<HTMLElement>('[role="progressbar"]');
+    const probe = document.querySelector<HTMLElement>('[data-testid="reset-probe"]');
     const badge =
       Array.from(report.querySelectorAll<HTMLElement>("div")).find(
-        (element) => (element.textContent ?? "").trim() === "Executive Summary"
+        (element) => (element.textContent ?? "").trim() === "Executive Summary",
       ) ?? null;
     const badgeWrapper = badge?.parentElement ?? null;
     const values = grid
-      ? Array.from(grid.children).map(
-          (card) => card.querySelector<HTMLElement>(".text-3xl")
-        )
+      ? Array.from(grid.children).map((card) => card.querySelector<HTMLElement>(".text-3xl"))
       : [];
     const valueRows: number[][] = [];
     if (grid) {
@@ -55,23 +45,15 @@ async function measureReport(page: import("@playwright/test").Page) {
       });
       valueRows.push(...Array.from(rowsByTop.values()));
     }
-    const actionButtons = header
-      ? Array.from(header.querySelectorAll<HTMLElement>("button"))
-      : [];
-    const footerSpans = footer
-      ? Array.from(footer.querySelectorAll<HTMLElement>("span"))
-      : [];
+    const actionButtons = header ? Array.from(header.querySelectorAll<HTMLElement>("button")) : [];
+    const footerSpans = footer ? Array.from(footer.querySelectorAll<HTMLElement>("span")) : [];
     const reportRect = report.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const contentStyle = getComputedStyle(content);
-    const contentLeft =
-      contentRect.left + Number.parseFloat(contentStyle.paddingLeft);
-    const contentRight =
-      contentRect.right - Number.parseFloat(contentStyle.paddingRight);
+    const contentLeft = contentRect.left + Number.parseFloat(contentStyle.paddingLeft);
+    const contentRight = contentRect.right - Number.parseFloat(contentStyle.paddingRight);
     return {
-      resetInjected: Boolean(
-        document.querySelector("[data-fixture-reset]")
-      ),
+      resetInjected: Boolean(document.querySelector("[data-fixture-reset]")),
       resetMarginBottom: probe ? getComputedStyle(probe).marginBottom : null,
       headerFlexWrap: getComputedStyle(header).flexWrap,
       footerFlexWrap: getComputedStyle(footer).flexWrap,
@@ -84,26 +66,25 @@ async function measureReport(page: import("@playwright/test").Page) {
       contentRight: +contentRight.toFixed(2),
       scoreToSectionGap:
         section && grid
-          ? +(section.getBoundingClientRect().top -
-              grid.getBoundingClientRect().bottom).toFixed(2)
+          ? +(section.getBoundingClientRect().top - grid.getBoundingClientRect().bottom).toFixed(2)
           : null,
       rowGap:
         rows.length > 1
-          ? +(rows[1].getBoundingClientRect().top -
-              rows[0].getBoundingClientRect().bottom).toFixed(2)
+          ? +(rows[1].getBoundingClientRect().top - rows[0].getBoundingClientRect().bottom).toFixed(
+              2,
+            )
           : null,
       innerRowGap:
         progress && rowHeader
-          ? +(progress.getBoundingClientRect().top -
-              rowHeader.getBoundingClientRect().bottom).toFixed(2)
+          ? +(
+              progress.getBoundingClientRect().top - rowHeader.getBoundingClientRect().bottom
+            ).toFixed(2)
           : null,
       badge:
         badge && badgeWrapper
           ? {
               width: +badge.getBoundingClientRect().width.toFixed(2),
-              wrapperWidth: +badgeWrapper.getBoundingClientRect().width.toFixed(
-                2
-              ),
+              wrapperWidth: +badgeWrapper.getBoundingClientRect().width.toFixed(2),
               alignSelf: getComputedStyle(badge).alignSelf,
             }
           : null,
@@ -127,9 +108,7 @@ async function measureReport(page: import("@playwright/test").Page) {
         critical: report.textContent?.includes("4"),
         medium: report.textContent?.includes("6"),
         good: report.textContent?.includes("12"),
-        heuristic: report.textContent?.includes(
-          "Visibility of system status"
-        ),
+        heuristic: report.textContent?.includes("Visibility of system status"),
         total: report.textContent?.includes("Total Findings Audited: 22"),
       },
     };
@@ -166,9 +145,7 @@ test.describe("EvaluationSummaryReport under Starlight reset", () => {
     });
   });
 
-  test("aligns metric values and fits constrained header, actions and footer", async ({
-    page,
-  }) => {
+  test("aligns metric values and fits constrained header, actions and footer", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(REPORT_NARROW_STORY);
     await page.getByTestId("report").waitFor();
@@ -180,9 +157,7 @@ test.describe("EvaluationSummaryReport under Starlight reset", () => {
     expect(metrics!.report.width).toBe(260);
     expect(metrics!.headerFlexWrap).toBe("wrap");
     expect(metrics!.footerFlexWrap).toBe("wrap");
-    expect(metrics!.report.scrollWidth).toBeLessThanOrEqual(
-      metrics!.report.clientWidth + 1
-    );
+    expect(metrics!.report.scrollWidth).toBeLessThanOrEqual(metrics!.report.clientWidth + 1);
     expect(metrics!.badge).not.toBeNull();
     expect(metrics!.badge!.width).toBeLessThanOrEqual(160);
     expect(metrics!.badge!.width).toBeLessThan(metrics!.badge!.wrapperWidth);

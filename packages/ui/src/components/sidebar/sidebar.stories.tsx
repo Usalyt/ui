@@ -51,11 +51,7 @@ export const Default: Story = {
             <SidebarGroupLabel>Menu</SidebarGroupLabel>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive
-                  aria-label="Evaluations"
-                  title="Evaluations"
-                >
+                <SidebarMenuButton isActive aria-label="Evaluations" title="Evaluations">
                   <ClipboardCheck />
                   <span>Evaluations</span>
                 </SidebarMenuButton>
@@ -80,9 +76,7 @@ export const Default: Story = {
               <span className="truncate text-label font-w510 text-sidebar-foreground">
                 Alex Evaluator
               </span>
-              <span className="truncate font-mono text-micro text-muted-foreground">
-                v1.0.0
-              </span>
+              <span className="truncate font-mono text-micro text-muted-foreground">v1.0.0</span>
             </div>
           </div>
         </SidebarFooter>
@@ -90,9 +84,7 @@ export const Default: Story = {
       <SidebarInset className="p-4">
         <div className="flex items-center gap-2">
           <SidebarTrigger />
-          <span className="text-label text-muted-foreground">
-            Main App Content Area
-          </span>
+          <span className="text-label text-muted-foreground">Main App Content Area</span>
         </div>
       </SidebarInset>
     </SidebarProvider>

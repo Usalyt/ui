@@ -6,13 +6,27 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { cn } from "../../lib/utils";
 import { Button } from "../../components/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../components/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../../components/form";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../../components/card";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "../../components/form";
 import { Input } from "../../components/input";
 
 const authSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters")
+  password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 export type AuthFormValues = z.infer<typeof authSchema>;
@@ -30,14 +44,14 @@ export function AuthForm({
   title = "Sign In",
   description = "Enter your email and password to access your account",
   submitLabel,
-  className
+  className,
 }: AuthFormProps) {
   const form = useForm<AuthFormValues>({
     resolver: zodResolver(authSchema),
     defaultValues: {
       email: "",
-      password: ""
-    }
+      password: "",
+    },
   });
   const [pending, setPending] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
@@ -50,9 +64,7 @@ export function AuthForm({
       await onSubmit?.(values);
     } catch (error) {
       setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "Unable to sign in. Please try again."
+        error instanceof Error ? error.message : "Unable to sign in. Please try again.",
       );
     } finally {
       setPending(false);
@@ -62,9 +74,7 @@ export function AuthForm({
   return (
     <Card className={cn("w-full max-w-md", className)}>
       <CardHeader className="space-y-2 px-7 pt-7 pb-5">
-        <CardTitle className="text-subheading font-w590 leading-tight">
-          {title}
-        </CardTitle>
+        <CardTitle className="text-subheading font-w590 leading-tight">{title}</CardTitle>
         <CardDescription className="text-body-sm text-muted-foreground">
           {description}
         </CardDescription>
@@ -120,12 +130,7 @@ export function AuthForm({
             />
           </CardContent>
           <CardFooter className="mt-1 border-t border-border/60 px-7 py-5">
-            <Button
-              type="submit"
-              className="w-full"
-              loading={pending}
-              disabled={pending}
-            >
+            <Button type="submit" className="w-full" loading={pending} disabled={pending}>
               {submitLabel ?? title}
             </Button>
           </CardFooter>

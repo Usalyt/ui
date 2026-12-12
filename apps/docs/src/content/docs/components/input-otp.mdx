@@ -3,9 +3,9 @@ title: Input OTP
 description: One-time-code input built on input-otp, with grouped slots and separators.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { InputOtpDemo } from "../../../components/demos/InputOtpDemo";
 
 One-time-code input built on the `input-otp` library. `InputOTPSlot` elements read their character and caret state from position `index`, so group and decorate them freely.
@@ -13,21 +13,9 @@ One-time-code input built on the `input-otp` library. `InputOTPSlot` elements re
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add input-otp
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add input-otp
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add input-otp
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add input-otp ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add input-otp ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add input-otp ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -63,11 +51,43 @@ export function VerificationCode() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "maxLength", type: "number", defaultValue: "—", description: "Total number of characters the input accepts; required." },
-  { name: "value", type: "string", defaultValue: "undefined", description: "Controlled value of the input." },
-  { name: "defaultValue", type: "string", defaultValue: "undefined", description: "Initial value for uncontrolled usage." },
-  { name: "onChange", type: "(value: string) => void", defaultValue: "undefined", description: "Called with the full string value whenever it changes." },
-  { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables typing and dims the container." },
-  { name: "containerClassName", type: "string", defaultValue: "undefined", description: "Additional classes for the wrapper that holds the slots." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "maxLength",
+      type: "number",
+      defaultValue: "—",
+      description: "Total number of characters the input accepts; required.",
+    },
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Controlled value of the input.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Initial value for uncontrolled usage.",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      defaultValue: "undefined",
+      description: "Called with the full string value whenever it changes.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables typing and dims the container.",
+    },
+    {
+      name: "containerClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Additional classes for the wrapper that holds the slots.",
+    },
+  ]}
+/>

@@ -3,9 +3,9 @@ title: Progress
 description: Progress primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { ProgressDemo } from "../../../components/demos/ProgressDemo";
 
 Progress primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Progress primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add progress
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add progress
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add progress
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add progress ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add progress ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add progress ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -49,7 +37,20 @@ export function ProgressExample() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "value", type: "number", defaultValue: "0", description: "Current progress value (0 to 100)." },
-  { name: "variant", type: "'default' | 'neutral' | 'success' | 'warning' | 'destructive'", defaultValue: "'default'", description: "Indicator emphasis; neutral uses the existing muted foreground for non-action metrics." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "0",
+      description: "Current progress value (0 to 100).",
+    },
+    {
+      name: "variant",
+      type: "'default' | 'neutral' | 'success' | 'warning' | 'destructive'",
+      defaultValue: "'default'",
+      description:
+        "Indicator emphasis; neutral uses the existing muted foreground for non-action metrics.",
+    },
+  ]}
+/>

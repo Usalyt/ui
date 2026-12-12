@@ -3,9 +3,9 @@ title: Project Kanban Board
 description: Four-column task board with heuristic tags, severity badges, assignee avatars, semantic task activation, and a keyboard-accessible move menu.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { ProjectKanbanBoardDemo } from "../../../components/demos/ProjectKanbanBoardDemo";
 
 Four-column task board with heuristic tags, severity badges, assignee avatars, semantic task activation, and a keyboard-accessible move menu.
@@ -13,21 +13,9 @@ Four-column task board with heuristic tags, severity badges, assignee avatars, s
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add project-kanban-board
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add project-kanban-board
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add project-kanban-board
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add project-kanban-board ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add project-kanban-board ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add project-kanban-board ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -67,9 +55,33 @@ export function RemediationBoard() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "tasks", type: "KanbanTask[]", defaultValue: "[]", description: "Board tasks ({ id, title, status, heuristicTag?, severity?, assigneeName?, assigneeAvatar? }). Empty columns render an explicit empty state." },
-  { name: "onTaskMove", type: "(taskId: string, targetStatus: KanbanColumnId) => void", defaultValue: "—", description: "Renders a per-task move menu; selecting a column calls this handler without requiring drag-and-drop." },
-  { name: "onTaskClick", type: "(task: KanbanTask) => void", defaultValue: "—", description: "Renders the task title as a button that activates with click, Enter, or Space." },
-  { name: "onAddTask", type: "(status: KanbanColumnId) => void", defaultValue: "—", description: "Renders the per-column add button and handles clicks." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "tasks",
+      type: "KanbanTask[]",
+      defaultValue: "[]",
+      description:
+        "Board tasks ({ id, title, status, heuristicTag?, severity?, assigneeName?, assigneeAvatar? }). Empty columns render an explicit empty state.",
+    },
+    {
+      name: "onTaskMove",
+      type: "(taskId: string, targetStatus: KanbanColumnId) => void",
+      defaultValue: "—",
+      description:
+        "Renders a per-task move menu; selecting a column calls this handler without requiring drag-and-drop.",
+    },
+    {
+      name: "onTaskClick",
+      type: "(task: KanbanTask) => void",
+      defaultValue: "—",
+      description: "Renders the task title as a button that activates with click, Enter, or Space.",
+    },
+    {
+      name: "onAddTask",
+      type: "(status: KanbanColumnId) => void",
+      defaultValue: "—",
+      description: "Renders the per-column add button and handles clicks.",
+    },
+  ]}
+/>

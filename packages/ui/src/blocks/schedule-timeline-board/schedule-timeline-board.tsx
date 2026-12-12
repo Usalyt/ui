@@ -13,11 +13,7 @@ import {
 import { Button } from "../../components/button";
 import { cn } from "../../lib/utils";
 
-export type ScheduleEventStatus =
-  | "confirmed"
-  | "in-progress"
-  | "completed"
-  | "attention";
+export type ScheduleEventStatus = "confirmed" | "in-progress" | "completed" | "attention";
 
 export interface ScheduleResource {
   id: string;
@@ -104,18 +100,16 @@ export function ScheduleTimelineBoard({
   className,
 }: ScheduleTimelineBoardProps) {
   const [rangeMode, setRangeMode] = React.useState<"day" | "week">("day");
-  const [groupMode, setGroupMode] = React.useState<"reviewers" | "projects">(
-    "reviewers"
-  );
+  const [groupMode, setGroupMode] = React.useState<"reviewers" | "projects">("reviewers");
   const [selectedEventId, setSelectedEventId] = React.useState<string | null>(
     defaultSelectedEventId !== undefined
       ? defaultSelectedEventId
-      : (events[1]?.id ?? events[0]?.id ?? null)
+      : (events[1]?.id ?? events[0]?.id ?? null),
   );
 
   const selectedEvent = React.useMemo(
     () => events.find((item) => item.id === selectedEventId) ?? null,
-    [events, selectedEventId]
+    [events, selectedEventId],
   );
 
   if (resources.length === 0) {
@@ -123,12 +117,10 @@ export function ScheduleTimelineBoard({
       <div
         className={cn(
           "flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-border bg-secondary/30 px-8 py-16 text-center",
-          className
+          className,
         )}
       >
-        <p className="m-0 text-sm font-medium text-foreground">
-          No scheduled coordinators yet
-        </p>
+        <p className="m-0 text-sm font-medium text-foreground">No scheduled coordinators yet</p>
         <p className="m-0 mt-2 max-w-sm text-xs text-muted-foreground">
           Assign coordinators or review windows to populate the timeline board.
         </p>
@@ -149,12 +141,8 @@ export function ScheduleTimelineBoard({
       {/* Header & Operational Controls */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h3 className="m-0 text-xl font-semibold tracking-tight text-foreground">
-            {title}
-          </h3>
-          <p className="m-0 text-sm text-muted-foreground tabular-nums">
-            {subtitle}
-          </p>
+          <h3 className="m-0 text-xl font-semibold tracking-tight text-foreground">{title}</h3>
+          <p className="m-0 text-sm text-muted-foreground tabular-nums">{subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -195,7 +183,7 @@ export function ScheduleTimelineBoard({
                   "rounded-sm px-3 py-1 font-medium capitalize transition-colors duration-150 cursor-pointer",
                   rangeMode === mode
                     ? "bg-card text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {mode}
@@ -219,7 +207,7 @@ export function ScheduleTimelineBoard({
                   "rounded-sm px-3 py-1 font-medium capitalize transition-colors duration-150 cursor-pointer",
                   groupMode === group
                     ? "bg-card text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {group}
@@ -232,11 +220,7 @@ export function ScheduleTimelineBoard({
             <span>All areas</span>
           </span>
 
-          <Button
-            size="sm"
-            onClick={onPrimaryAction}
-            className="gap-1.5 px-4 text-xs"
-          >
+          <Button size="sm" onClick={onPrimaryAction} className="gap-1.5 px-4 text-xs">
             <Plus className="h-3.5 w-3.5" />
             <span>{primaryActionLabel}</span>
           </Button>
@@ -308,9 +292,7 @@ export function ScheduleTimelineBoard({
             />
 
             {resources.map((resource) => {
-              const rowEvents = events.filter(
-                (event) => event.resourceId === resource.id
-              );
+              const rowEvents = events.filter((event) => event.resourceId === resource.id);
 
               return (
                 <div
@@ -359,9 +341,7 @@ export function ScheduleTimelineBoard({
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() =>
-                            setSelectedEventId((curr) =>
-                              curr === event.id ? null : event.id
-                            )
+                            setSelectedEventId((curr) => (curr === event.id ? null : event.id))
                           }
                           style={{
                             gridColumn: `${event.startCol + 1} / span ${event.spanCols}`,
@@ -369,8 +349,7 @@ export function ScheduleTimelineBoard({
                           className={cn(
                             "mx-1 flex flex-col gap-0.5 rounded-lg border px-2.5 py-2 text-left transition-colors duration-150 cursor-pointer",
                             toneClasses,
-                            isSelected &&
-                              "ring-2 ring-ring ring-offset-2 ring-offset-card"
+                            isSelected && "ring-2 ring-ring ring-offset-2 ring-offset-card",
                           )}
                         >
                           <span className="truncate text-xs font-medium leading-snug">
@@ -413,9 +392,7 @@ export function ScheduleTimelineBoard({
                       {selectedEvent.status.replace("-", " ")}
                     </span>
                   </div>
-                  <p className="m-0 text-xs text-muted-foreground">
-                    {selectedEvent.subtitle}
-                  </p>
+                  <p className="m-0 text-xs text-muted-foreground">{selectedEvent.subtitle}</p>
                 </div>
               </div>
 

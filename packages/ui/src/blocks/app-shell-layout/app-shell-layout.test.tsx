@@ -25,7 +25,7 @@ describe("AppShellLayout Block", () => {
         user={{ name: "Elena R.", email: "elena@example.com" }}
       >
         <div>Main Dashboard Content</div>
-      </AppShellLayout>
+      </AppShellLayout>,
     );
 
     expect(screen.getByText("Custom Studio")).toBeInTheDocument();
@@ -42,10 +42,7 @@ describe("AppShellLayout Block", () => {
     const handleNotifications = vi.fn();
 
     render(
-      <AppShellLayout
-        onSearchClick={handleSearch}
-        onNotificationsClick={handleNotifications}
-      />
+      <AppShellLayout onSearchClick={handleSearch} onNotificationsClick={handleNotifications} />,
     );
 
     const searchBtn = screen.getByRole("button", { name: /search/i });

@@ -10,7 +10,7 @@ const COMPLEX_COMPONENTS = new Set([
   "combobox",
   "calendar",
   "date-picker",
-  "chart"
+  "chart",
 ]);
 
 const MEDIUM_COMPONENTS = new Set([
@@ -20,7 +20,7 @@ const MEDIUM_COMPONENTS = new Set([
   "drawer",
   "sheet",
   "dropdown-menu",
-  "form"
+  "form",
 ]);
 
 function getGzipSizeInKb(content: string): number {
@@ -63,14 +63,18 @@ function auditBundleSizes() {
     }
 
     if (gzipKb > limitKb) {
-      console.error(`❌ [${name}] Size ${gzipKb} KB exceeds ${category} threshold of ${limitKb} KB!`);
+      console.error(
+        `❌ [${name}] Size ${gzipKb} KB exceeds ${category} threshold of ${limitKb} KB!`,
+      );
       totalViolations++;
     } else {
       console.log(`✅ [${name}] ${gzipKb} KB (Category: ${category}, Limit: ${limitKb} KB)`);
     }
   }
 
-  console.log(`\nAudit Complete: ${totalChecked} components checked, ${totalViolations} violations.`);
+  console.log(
+    `\nAudit Complete: ${totalChecked} components checked, ${totalViolations} violations.`,
+  );
 
   if (totalViolations > 0) {
     process.exit(1);

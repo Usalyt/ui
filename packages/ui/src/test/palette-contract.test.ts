@@ -37,10 +37,7 @@ import {
 } from "./contrast";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const themeCss = readFileSync(
-  path.resolve(here, "../../styles/theme.css"),
-  "utf8",
-);
+const themeCss = readFileSync(path.resolve(here, "../../styles/theme.css"), "utf8");
 
 const COMPONENT_DIR = path.resolve(here, "../components");
 
@@ -139,18 +136,14 @@ function resolveInkToken(classes: string[], hue: string): string {
   if (explicit) return `${hue}-foreground`;
   const legacy = classes.find((c) => c === `text-${hue}`);
   if (legacy) return hue;
-  throw new Error(
-    `No text pair found for hue "${hue}" in classes: ${classes.join(" ")}`,
-  );
+  throw new Error(`No text pair found for hue "${hue}" in classes: ${classes.join(" ")}`);
 }
 
 /** Extract `bg-<token>/<alpha>` tint from a CVA class string. */
 function resolveBgTint(classes: string[]): { token: string; alpha: number } {
   const bg = classes.find((c) => /^bg-[a-z0-9-]+\/\d+$/.test(c));
   if (!bg) {
-    throw new Error(
-      `No tinted surface (bg-<token>/<alpha>) in classes: ${classes.join(" ")}`,
-    );
+    throw new Error(`No tinted surface (bg-<token>/<alpha>) in classes: ${classes.join(" ")}`);
   }
   const [, token, alpha] = bg.match(/^bg-([a-z0-9-]+)\/(\d+)$/)!;
   return { token, alpha: parseInt(alpha, 10) / 100 };
@@ -213,9 +206,7 @@ function contrastAgainst(
 
 describe("Theme gate (task 10)", () => {
   it("theme.css gates the dark: variant to the .dark class strategy", () => {
-    expect(
-      themeCss.includes("@custom-variant dark (&:where(.dark, .dark *));"),
-    ).toBe(true);
+    expect(themeCss.includes("@custom-variant dark (&:where(.dark, .dark *));")).toBe(true);
   });
 });
 
@@ -238,12 +229,7 @@ describe("Badge chromatic contrast (Both-Theme Contrast Floor)", () => {
       const { token: tintToken, alpha: tintAlpha } = resolveBgTint(classes);
       for (const theme of ["light", "dark"] as const) {
         const ink = resolveToken(inkToken, theme);
-        for (const { bg, ratio } of contrastAgainst(
-          ink,
-          tintToken,
-          tintAlpha,
-          theme,
-        )) {
+        for (const { bg, ratio } of contrastAgainst(ink, tintToken, tintAlpha, theme)) {
           const line = `badge ${variant} [${theme}] ${formatRgb(ink)} on ${formatRgb(bg)} -> ${ratio.toFixed(2)}:1`;
           report.push(line);
           console.log(`[palette-contract] ${line}`);
@@ -261,16 +247,11 @@ describe("Badge chromatic contrast (Both-Theme Contrast Floor)", () => {
     const lime = classList(badgeVariants({ variant: "acid-lime" }) as string);
     expect(lime).toContain("bg-acid-lime");
     expect(lime).toContain("text-void");
-    const destructive = classList(
-      badgeVariants({ variant: "destructive" }) as string,
-    );
+    const destructive = classList(badgeVariants({ variant: "destructive" }) as string);
     expect(destructive).toContain("bg-destructive");
     expect(destructive).toContain("text-destructive-foreground");
     for (const theme of ["light", "dark"] as const) {
-      const onLime = contrastRatio(
-        resolveToken("void", theme),
-        resolveToken("acid-lime", theme),
-      );
+      const onLime = contrastRatio(resolveToken("void", theme), resolveToken("acid-lime", theme));
       const onCoral = contrastRatio(
         resolveToken("destructive-foreground", theme),
         resolveToken("destructive", theme),
@@ -281,9 +262,7 @@ describe("Badge chromatic contrast (Both-Theme Contrast Floor)", () => {
   });
 
   it("keeps the destructive hover fill on-contrast in BOTH themes (owner measured 4.0:1)", () => {
-    const destructive = classList(
-      badgeVariants({ variant: "destructive" }) as string,
-    );
+    const destructive = classList(badgeVariants({ variant: "destructive" }) as string);
     // The hover fill is declared as `hover:bg-<token>/<alpha>`; resolve it
     // from the CVA string instead of hardcoding so the contract tracks the
     // component.
@@ -292,9 +271,7 @@ describe("Badge chromatic contrast (Both-Theme Contrast Floor)", () => {
       hoverClass,
       `badge destructive must declare a hover:bg-<token>/<alpha> treatment (${destructive.join(" ")})`,
     ).toBeTruthy();
-    const [, hoverToken, hoverAlphaRaw] = hoverClass!.match(
-      /^hover:bg-([a-z0-9-]+)\/(\d+)$/,
-    )!;
+    const [, hoverToken, hoverAlphaRaw] = hoverClass!.match(/^hover:bg-([a-z0-9-]+)\/(\d+)$/)!;
     const hoverAlpha = Number(hoverAlphaRaw) / 100;
     expect(hoverToken).toBe("destructive");
 
@@ -304,10 +281,7 @@ describe("Badge chromatic contrast (Both-Theme Contrast Floor)", () => {
     for (const theme of ["light", "dark"] as const) {
       const ink = resolveToken("destructive-foreground", theme);
       for (const canvas of themeCanvases[theme]()) {
-        const bg = blend(
-          { rgb: resolveToken(hoverToken, theme), alpha: hoverAlpha },
-          canvas,
-        );
+        const bg = blend({ rgb: resolveToken(hoverToken, theme), alpha: hoverAlpha }, canvas);
         const ratio = contrastRatio(ink, bg);
         console.log(
           `[palette-contract] badge destructive hover:${hoverToken}/${hoverAlphaRaw}% [${theme}] ink ${formatRgb(ink)} on ${formatRgb(bg)} -> ${ratio.toFixed(2)}:1`,
@@ -383,16 +357,8 @@ describe("Alert / Toast semantic palettes (task 11)", () => {
         const { token: tintToken, alpha: tintAlpha } = resolveBgTint(classes);
         for (const theme of ["light", "dark"] as const) {
           const ink = resolveToken(inkToken, theme);
-          for (const { bg, ratio } of contrastAgainst(
-            ink,
-            tintToken,
-            tintAlpha,
-            theme,
-          )) {
-            const softened = contrastRatio(
-              blend({ rgb: ink, alpha: 0.9 }, bg),
-              bg,
-            );
+          for (const { bg, ratio } of contrastAgainst(ink, tintToken, tintAlpha, theme)) {
+            const softened = contrastRatio(blend({ rgb: ink, alpha: 0.9 }, bg), bg);
             const line = `${name} ${variant} [${theme}] ${formatRgb(ink)} on ${formatRgb(bg)} -> ${ratio.toFixed(2)}:1 (description @90%: ${softened.toFixed(2)}:1)`;
             report.push(line);
             console.log(`[palette-contract] ${line}`);
@@ -478,10 +444,7 @@ describe("Progress / Rating / CopyButton chromatic ink (task 11)", () => {
 
 describe("Field fills (task 11)", () => {
   it("theme.css declares --color-field with distinct light and dark alphas", () => {
-    expect(
-      lightVars["color-field"],
-      "--color-field must exist in light theme",
-    ).toBeTruthy();
+    expect(lightVars["color-field"], "--color-field must exist in light theme").toBeTruthy();
     expect(
       darkVars["color-field"],
       "--color-field must be overridden in the dark theme block",
@@ -523,16 +486,11 @@ describe("Light-theme overlay shadow (task 14)", () => {
       "--shadow-xl must be declared in the dark theme block",
     ).toBeTruthy();
     const light = lightVars["shadow-xl"];
-    expect(
-      light,
-      '--shadow-xl must exist in the light theme',
-    ).toBeTruthy();
+    expect(light, "--shadow-xl must exist in the light theme").toBeTruthy();
     expect(light).not.toBe(darkVars["shadow-xl"]);
 
     const alphas = [
-      ...light.matchAll(
-        /rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)/g,
-      ),
+      ...light.matchAll(/rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)/g),
     ].map((m) => Number(m[1]));
     expect(
       alphas.length,
@@ -609,12 +567,8 @@ describe("contrast helper sanity", () => {
     expect(contrastRatio(hexToRgb("#ffffff"), hexToRgb("#08090a"))).toBeGreaterThan(18);
     expect(relativeLuminance(hexToRgb("#ffffff"))).toBeCloseTo(1, 5);
     // mixOklab at 100%/0% weight returns the endpoints.
-    expect(mixOklab(hexToRgb("#27a644"), hexToRgb("#08090a"), 100)).toEqual([
-      0x27, 0xa6, 0x44,
-    ]);
-    expect(mixOklab(hexToRgb("#27a644"), hexToRgb("#08090a"), 0)).toEqual([
-      0x08, 0x09, 0x0a,
-    ]);
+    expect(mixOklab(hexToRgb("#27a644"), hexToRgb("#08090a"), 100)).toEqual([0x27, 0xa6, 0x44]);
+    expect(mixOklab(hexToRgb("#27a644"), hexToRgb("#08090a"), 0)).toEqual([0x08, 0x09, 0x0a]);
   });
 });
 

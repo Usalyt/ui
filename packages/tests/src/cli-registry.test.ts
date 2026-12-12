@@ -35,8 +35,8 @@ function createConsumer(name: string) {
         },
       },
       null,
-      2
-    )
+      2,
+    ),
   );
   return dir;
 }
@@ -53,9 +53,7 @@ describe("Registry distribution data", () => {
     expect(registry.version).toBe(registryPkg.version);
     expect(registry.license).toBe("MIT");
 
-    const items = new Map<string, any>(
-      registry.items.map((item: any) => [item.name, item])
-    );
+    const items = new Map<string, any>(registry.items.map((item: any) => [item.name, item]));
 
     expect(items.size).toBe(78);
     expect(items.get("theme")).toBeDefined();
@@ -68,21 +66,17 @@ describe("Registry distribution data", () => {
     expect(authForm).toBeDefined();
     expect(authForm.type).toBe("registry:block");
     expect(authForm.registryDependencies).toEqual(
-      expect.arrayContaining(["button", "card", "form", "input"])
+      expect.arrayContaining(["button", "card", "form", "input"]),
     );
     expect(authForm.dependencies).toEqual(
-      expect.arrayContaining(["react-hook-form", "zod", "@hookform/resolvers"])
+      expect.arrayContaining(["react-hook-form", "zod", "@hookform/resolvers"]),
     );
 
     const form = items.get("form");
-    expect(form.registryDependencies).toEqual(
-      expect.arrayContaining(["label"])
-    );
+    expect(form.registryDependencies).toEqual(expect.arrayContaining(["label"]));
 
     const rating = items.get("rating");
-    expect(rating.dependencies).toEqual(
-      expect.arrayContaining(["lucide-react"])
-    );
+    expect(rating.dependencies).toEqual(expect.arrayContaining(["lucide-react"]));
   });
 });
 
@@ -96,21 +90,14 @@ describe("usalyt add in an isolated consumer", () => {
     expect(output).toContain("Installed");
 
     const componentDir = path.join(consumer, "src/components/ui");
-    for (const name of [
-      "auth-form",
-      "button",
-      "card",
-      "form",
-      "input",
-      "label",
-    ]) {
+    for (const name of ["auth-form", "button", "card", "form", "input", "label"]) {
       expect(fs.existsSync(path.join(componentDir, name))).toBe(true);
     }
     expect(fs.existsSync(path.join(consumer, "src/lib/utils.ts"))).toBe(true);
 
     const authFormSource = fs.readFileSync(
       path.join(componentDir, "auth-form/auth-form.tsx"),
-      "utf8"
+      "utf8",
     );
     expect(authFormSource).toContain('from "../button"');
     expect(authFormSource).toContain('from "../card"');
@@ -118,10 +105,7 @@ describe("usalyt add in an isolated consumer", () => {
     expect(authFormSource).toContain('from "../input"');
     expect(authFormSource).not.toContain('from "../../components/');
 
-    const formSource = fs.readFileSync(
-      path.join(componentDir, "form/form.tsx"),
-      "utf8"
-    );
+    const formSource = fs.readFileSync(path.join(componentDir, "form/form.tsx"), "utf8");
     expect(formSource).toContain('from "../label"');
     expect(formSource).toContain('from "../../../lib/utils"');
   });

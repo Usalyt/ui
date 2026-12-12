@@ -102,28 +102,20 @@ test("workspace execution docs use Usalyt identities", () => {
 });
 
 test("public tree excludes AI-process documents", () => {
-  for (const file of [
-    "AGENTS.md", "openspec", ".agent", ".agents", "PRODUCT.md", "DESIGN.md",
-  ]) {
+  for (const file of ["AGENTS.md", "openspec", ".agent", ".agents", "PRODUCT.md", "DESIGN.md"]) {
     assert.equal(fs.existsSync(path.join(repoRoot, file)), false, file);
   }
   assert.match(readRepo(".gitignore"), /^odd\/$/m);
 });
 
 test("pack and verify usage headers point at repository root", () => {
-  for (const file of [
-    "scripts/pack-public-packages.mjs",
-    "scripts/verify-installed.mjs",
-  ]) {
+  for (const file of ["scripts/pack-public-packages.mjs", "scripts/verify-installed.mjs"]) {
     const content = read(file);
     assert.match(content, /Run from the repository root after building:/);
     assert.doesNotMatch(content, /Run from the (?:ui-library|usalyt) workspace root/);
   }
   const verifyInstalled = read("scripts/verify-installed.mjs");
-  assert.match(
-    verifyInstalled,
-    /function writeConsumer[\s\S]*?pnpm-workspace\.yaml/,
-  );
+  assert.match(verifyInstalled, /function writeConsumer[\s\S]*?pnpm-workspace\.yaml/);
 });
 
 test("@usalyt/ui source does not depend on workspace apps/*", () => {
@@ -144,4 +136,3 @@ test("@usalyt/ui source does not depend on workspace apps/*", () => {
     }
   }
 });
-

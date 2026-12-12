@@ -26,7 +26,7 @@ describe("Sheet Component", () => {
             <SheetDescription>Main navigation options.</SheetDescription>
           </SheetHeader>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -45,7 +45,7 @@ describe("Sheet Component", () => {
         <SheetContent side="left">
           <SheetTitle>Left Panel</SheetTitle>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
     await user.click(screen.getByRole("button", { name: /open left sheet/i }));
@@ -62,12 +62,10 @@ describe("Sheet Component", () => {
         <SheetContent side="bottom">
           <SheetTitle>Bottom Panel</SheetTitle>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open bottom sheet/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open bottom sheet/i }));
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toHaveClass("bottom-0");
     expect(dialog).toHaveClass("border-t");
@@ -87,12 +85,10 @@ describe("Sheet Component", () => {
             <Button variant="default">Save</Button>
           </SheetFooter>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open footer sheet/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open footer sheet/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
@@ -106,7 +102,7 @@ describe("Sheet Component", () => {
         <SheetContent>
           <SheetTitle>Dismissable Sheet</SheetTitle>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
     await user.click(screen.getByRole("button", { name: /open sheet/i }));
@@ -132,7 +128,7 @@ describe("Sheet overlay spacing and containment", () => {
             <Button>Save</Button>
           </SheetFooter>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
     await user.click(screen.getByRole("button", { name: /open spacing sheet/i }));
@@ -153,7 +149,7 @@ describe("Sheet overlay spacing and containment", () => {
         <SheetContent side="right">
           <SheetTitle>Scroll Sheet</SheetTitle>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
     await user.click(screen.getByRole("button", { name: /open scroll sheet/i }));
@@ -173,7 +169,7 @@ describe("Sheet overlay spacing and containment", () => {
         <SheetContent side="bottom" className="p-0">
           <SheetTitle>Bounded Sheet</SheetTitle>
         </SheetContent>
-      </Sheet>
+      </Sheet>,
     );
 
     await user.click(screen.getByRole("button", { name: /open bounded sheet/i }));

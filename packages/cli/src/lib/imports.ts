@@ -8,15 +8,13 @@ const SOURCE_EXTENSIONS = [".tsx", ".ts", ".jsx", ".js", ".mts", ".cts", ".mjs",
 function resolveSourceFile(
   sourcePath: string,
   specifier: string,
-  knownSources: ReadonlySet<string>
+  knownSources: ReadonlySet<string>,
 ): string | null {
   if (!specifier.startsWith(".")) {
     return null;
   }
 
-  const base = pathPosixNormalize(
-    pathPosixJoin(pathPosixDirname(sourcePath), specifier)
-  );
+  const base = pathPosixNormalize(pathPosixJoin(pathPosixDirname(sourcePath), specifier));
   const candidates = [base];
   for (const extension of SOURCE_EXTENSIONS) {
     candidates.push(`${base}${extension}`);
@@ -30,17 +28,21 @@ function resolveSourceFile(
 
 // The registry stores POSIX-style paths on every platform.
 function pathPosixNormalize(value: string): string {
-  return value.replace(/\\/g, "/").split("/").reduce<string[]>((segments, segment) => {
-    if (segment === "" || segment === ".") {
+  return value
+    .replace(/\\/g, "/")
+    .split("/")
+    .reduce<string[]>((segments, segment) => {
+      if (segment === "" || segment === ".") {
+        return segments;
+      }
+      if (segment === ".." && segments.length > 0 && segments[segments.length - 1] !== "..") {
+        segments.pop();
+        return segments;
+      }
+      segments.push(segment);
       return segments;
-    }
-    if (segment === ".." && segments.length > 0 && segments[segments.length - 1] !== "..") {
-      segments.pop();
-      return segments;
-    }
-    segments.push(segment);
-    return segments;
-  }, []).join("/");
+    }, [])
+    .join("/");
 }
 
 function pathPosixJoin(...parts: string[]): string {
@@ -56,15 +58,13 @@ function toImportSpecifier(
   fromFile: string,
   toFile: string,
   root?: string,
-  tsconfigPaths?: TsconfigPathMapping | null
+  tsconfigPaths?: TsconfigPathMapping | null,
 ): string {
   if (root && tsconfigPaths) {
     const relToRoot = path.relative(root, toFile).split(path.sep).join("/");
     const baseDir = tsconfigPaths.targetDir;
     const withinTarget =
-      baseDir === ""
-        ? !relToRoot.startsWith("..")
-        : relToRoot.startsWith(`${baseDir}/`);
+      baseDir === "" ? !relToRoot.startsWith("..") : relToRoot.startsWith(`${baseDir}/`);
 
     if (withinTarget) {
       const subPath = baseDir === "" ? relToRoot : relToRoot.slice(baseDir.length + 1);
@@ -113,6 +113,6 @@ export function rewriteRelativeImports(options: {
         return match;
       }
       return `${prefix}${quote}${toImportSpecifier(destPath, targetDest, root, tsconfigPaths)}${quote}`;
-    }
+    },
   );
 }

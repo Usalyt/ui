@@ -6,9 +6,7 @@ const skeletonUrl = (id: string, theme = "light") =>
 
 test.describe("Primitives/Skeleton Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-skeleton--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-skeleton--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -26,18 +24,14 @@ test.describe("Primitives/Skeleton Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("default example uses a definite, viewport-bounded width", async ({
-    page,
-  }) => {
+  test("default example uses a definite, viewport-bounded width", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(skeletonUrl("primitives-skeleton--default"));
     await page.waitForSelector('#storybook-root [aria-hidden="true"]');
 
     const geometry = await page.evaluate(() => {
       const bars = Array.from(
-        document.querySelectorAll<HTMLElement>(
-          '#storybook-root [aria-hidden="true"]'
-        )
+        document.querySelectorAll<HTMLElement>('#storybook-root [aria-hidden="true"]'),
       );
       const wrapper = bars[0]?.parentElement;
       const wrapperRect = wrapper?.getBoundingClientRect();
@@ -58,9 +52,7 @@ test.describe("Primitives/Skeleton Component E2E & A11y", () => {
     expect(geometry.wrapper!.width).toBeGreaterThanOrEqual(300);
     expect(geometry.wrapper!.width).toBeLessThanOrEqual(384);
     expect(geometry.wrapper!.left).toBeGreaterThanOrEqual(0);
-    expect(geometry.wrapper!.right).toBeLessThanOrEqual(
-      geometry.viewportWidth
-    );
+    expect(geometry.wrapper!.right).toBeLessThanOrEqual(geometry.viewportWidth);
     for (const bar of geometry.bars) {
       expect(bar.width).toBeGreaterThanOrEqual(200);
       expect(bar.width).toBeLessThanOrEqual(384);
@@ -68,18 +60,14 @@ test.describe("Primitives/Skeleton Component E2E & A11y", () => {
     }
   });
 
-  test("default example stays bounded and legible on a narrow viewport", async ({
-    page,
-  }) => {
+  test("default example stays bounded and legible on a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(skeletonUrl("primitives-skeleton--default"));
     await page.waitForSelector('#storybook-root [aria-hidden="true"]');
 
     const geometry = await page.evaluate(() => {
       const bars = Array.from(
-        document.querySelectorAll<HTMLElement>(
-          '#storybook-root [aria-hidden="true"]'
-        )
+        document.querySelectorAll<HTMLElement>('#storybook-root [aria-hidden="true"]'),
       );
       const wrapper = bars[0]?.parentElement?.getBoundingClientRect();
       return {
@@ -94,9 +82,7 @@ test.describe("Primitives/Skeleton Component E2E & A11y", () => {
     expect(geometry.wrapper).not.toBeNull();
     expect(geometry.wrapper!.width).toBeGreaterThanOrEqual(250);
     expect(geometry.wrapper!.left).toBeGreaterThanOrEqual(0);
-    expect(geometry.wrapper!.right).toBeLessThanOrEqual(
-      geometry.viewportWidth
-    );
+    expect(geometry.wrapper!.right).toBeLessThanOrEqual(geometry.viewportWidth);
     for (const width of geometry.bars) {
       expect(width).toBeGreaterThanOrEqual(150);
       expect(width).toBeLessThanOrEqual(geometry.wrapper!.width);
@@ -111,15 +97,13 @@ test.describe("Primitives/Skeleton Component E2E & A11y", () => {
     await page.waitForSelector('#storybook-root [aria-hidden="true"]');
 
     const geometry = await page.evaluate(() => {
-      const card = document.querySelector<HTMLElement>(
-        "#storybook-root > div > div"
-      );
+      const card = document.querySelector<HTMLElement>("#storybook-root > div > div");
       const cardRect = card?.getBoundingClientRect();
-      const bars = Array.from(
-        card?.querySelectorAll<HTMLElement>('[aria-hidden="true"]') ?? []
-      );
+      const bars = Array.from(card?.querySelectorAll<HTMLElement>('[aria-hidden="true"]') ?? []);
       return {
-        card: cardRect ? { width: cardRect.width, left: cardRect.left, right: cardRect.right } : null,
+        card: cardRect
+          ? { width: cardRect.width, left: cardRect.left, right: cardRect.right }
+          : null,
         viewportWidth: window.innerWidth,
         barWidths: bars.map((bar) => bar.getBoundingClientRect().width),
       };

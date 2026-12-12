@@ -40,7 +40,7 @@ async function withClient(run: (client: Client) => Promise<void>): Promise<void>
     command: process.execPath,
     args: [DIST_ENTRY],
     cwd: PACKAGE_ROOT,
-    stderr: "pipe"
+    stderr: "pipe",
   });
   const client = new Client({ name: "mcp-server-protocol-test", version: "0.0.1" });
   await client.connect(transport);
@@ -59,7 +59,7 @@ function runRawSession(): Promise<string[]> {
   return new Promise((resolveLines, reject) => {
     const child: ChildProcessWithoutNullStreams = spawn(process.execPath, [DIST_ENTRY], {
       cwd: PACKAGE_ROOT,
-      stdio: ["pipe", "pipe", "pipe"]
+      stdio: ["pipe", "pipe", "pipe"],
     });
     let stdout = "";
     const timeout = setTimeout(() => {
@@ -88,12 +88,12 @@ function runRawSession(): Promise<string[]> {
         params: {
           protocolVersion: "2025-06-18",
           capabilities: {},
-          clientInfo: { name: "raw-harness", version: "0.0.1" }
-        }
-      })}\n`
+          clientInfo: { name: "raw-harness", version: "0.0.1" },
+        },
+      })}\n`,
     );
     child.stdin.write(
-      `${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`
+      `${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`,
     );
     child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" })}\n`);
   });
@@ -122,18 +122,18 @@ function prepareBrokenInstallation(kind: BrokenInstallation): string {
     name: "@usalyt/registry",
     version: "0.0.1",
     type: "module",
-    exports: { "./package.json": "./package.json" }
+    exports: { "./package.json": "./package.json" },
   };
   if (kind === "invalid") {
     exportedPackageJson.exports = {
       "./registry.json": "./registry.json",
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
     };
     writeFileSync(resolve(fakePackageDir, "registry.json"), "{ this is not valid json\n");
   }
   writeFileSync(
     resolve(fakePackageDir, "package.json"),
-    `${JSON.stringify(exportedPackageJson, null, 2)}\n`
+    `${JSON.stringify(exportedPackageJson, null, 2)}\n`,
   );
   copyFileSync(DIST_ENTRY, resolve(root, "index.mjs"));
   return root;
@@ -145,7 +145,7 @@ function runBrokenInstallation(kind: BrokenInstallation): Promise<BrokenInstalla
   return new Promise((resolveRun, reject) => {
     const child = spawn(process.execPath, [resolve(root, "index.mjs")], {
       cwd: root,
-      stdio: ["pipe", "pipe", "pipe"]
+      stdio: ["pipe", "pipe", "pipe"],
     });
     let stdout = "";
     let stderr = "";
@@ -175,7 +175,7 @@ describe("MCP stdio server", () => {
 
       const listTool = tools.find((tool) => tool.name === "list_components");
       expect(listTool?.description).toBe(
-        "List all UI components and blocks available in the registry"
+        "List all UI components and blocks available in the registry",
       );
       expect(listTool?.inputSchema).toMatchObject({ type: "object", properties: {} });
 
@@ -184,7 +184,7 @@ describe("MCP stdio server", () => {
       expect(codeTool?.inputSchema).toMatchObject({
         type: "object",
         properties: { name: { type: "string" } },
-        required: ["name"]
+        required: ["name"],
       });
     });
   });
@@ -195,7 +195,7 @@ describe("MCP stdio server", () => {
       expect(result.isError).toBeFalsy();
       const items = JSON.parse(firstText(result.content)) as Array<{ name: string }>;
       expect(items.map((item) => item.name)).toEqual(
-        PACKAGED_REGISTRY.items.map((item) => item.name)
+        PACKAGED_REGISTRY.items.map((item) => item.name),
       );
       expect(items.length).toBeGreaterThan(0);
     });
@@ -205,7 +205,7 @@ describe("MCP stdio server", () => {
     await withClient(async (client) => {
       const result = await client.callTool({
         name: "get_component_code",
-        arguments: { name: "button" }
+        arguments: { name: "button" },
       });
       expect(result.isError).toBeFalsy();
       const files = JSON.parse(firstText(result.content)) as Array<{
@@ -221,7 +221,7 @@ describe("MCP stdio server", () => {
     await withClient(async (client) => {
       const unknown = await client.callTool({
         name: "get_component_code",
-        arguments: { name: "does-not-exist" }
+        arguments: { name: "does-not-exist" },
       });
       expect(unknown.isError).toBe(true);
       const message = firstText(unknown.content);
@@ -238,14 +238,14 @@ describe("MCP stdio server", () => {
     await withClient(async (client) => {
       const missing = await client.callTool({
         name: "get_component_code",
-        arguments: {}
+        arguments: {},
       });
       expect(missing.isError).toBe(true);
       expect(firstText(missing.content)).toContain("name");
 
       const wrongType = await client.callTool({
         name: "get_component_code",
-        arguments: { name: 42 }
+        arguments: { name: 42 },
       });
       expect(wrongType.isError).toBe(true);
 
@@ -265,7 +265,10 @@ describe("MCP stdio server", () => {
     const initialize = lines
       .map((line) => JSON.parse(line) as { id?: number; result?: { serverInfo?: unknown } })
       .find((message) => message.id === 1);
-    expect(initialize?.result?.serverInfo).toMatchObject({ name: "usalyt", version: PACKAGE_VERSION });
+    expect(initialize?.result?.serverInfo).toMatchObject({
+      name: "usalyt",
+      version: PACKAGE_VERSION,
+    });
   });
 
   it("exits non-zero with an actionable stderr message when the packaged registry is missing", async () => {

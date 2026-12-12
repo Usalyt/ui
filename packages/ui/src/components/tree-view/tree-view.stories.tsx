@@ -1,11 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  TreeView,
-  TreeItem,
-  TreeItemTrigger,
-  TreeItemContent,
-} from "./tree-view";
+import { TreeView, TreeItem, TreeItemTrigger, TreeItemContent } from "./tree-view";
 import { Folder, File } from "lucide-react";
 
 const meta: Meta<typeof TreeView> = {

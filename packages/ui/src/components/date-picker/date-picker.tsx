@@ -15,20 +15,8 @@ export interface DatePickerProps {
   className?: string;
 }
 
-export const DatePicker = React.forwardRef<
-  HTMLButtonElement,
-  DatePickerProps
->(
-  (
-    {
-      value,
-      onChange,
-      placeholder = "Pick a date",
-      disabled = false,
-      className,
-    },
-    ref
-  ) => {
+export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
+  ({ value, onChange, placeholder = "Pick a date", disabled = false, className }, ref) => {
     const [open, setOpen] = React.useState(false);
 
     const formattedDate = value
@@ -49,10 +37,7 @@ export const DatePicker = React.forwardRef<
               disabled={disabled}
               aria-expanded={open}
               aria-label={formattedDate ?? placeholder}
-              className={cn(
-                "w-full justify-between font-normal text-xs h-9",
-                className
-              )}
+              className={cn("w-full justify-between font-normal text-xs h-9", className)}
             >
               <span className={cn(!value && "text-muted-foreground")}>
                 {formattedDate ?? placeholder}
@@ -72,7 +57,7 @@ export const DatePicker = React.forwardRef<
         </PopoverContent>
       </Popover>
     );
-  }
+  },
 );
 
 DatePicker.displayName = "DatePicker";

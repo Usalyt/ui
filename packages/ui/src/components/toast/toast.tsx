@@ -22,7 +22,7 @@ export const ToastViewport = React.forwardRef<
     ref={ref}
     className={cn(
       "fixed right-5 bottom-5 top-auto left-auto z-50 flex w-[min(calc(100vw-2rem),24rem)] flex-col items-end gap-3 outline-none",
-      className
+      className,
     )}
     {...props}
   />
@@ -37,23 +37,21 @@ export const toastVariants = cva(
     variants: {
       variant: {
         default: "",
-        destructive:
-          "border-coral-red/40 bg-coral-red/10 text-coral-red-foreground",
-        success:
-          "border-pulse-green/40 bg-pulse-green/10 text-pulse-green-foreground",
-        warning:
-          "border-amber-signal/40 bg-amber-signal/10 text-amber-signal-foreground",
+        destructive: "border-coral-red/40 bg-coral-red/10 text-coral-red-foreground",
+        success: "border-pulse-green/40 bg-pulse-green/10 text-pulse-green-foreground",
+        warning: "border-amber-signal/40 bg-amber-signal/10 text-amber-signal-foreground",
         info: "border-iris-violet/40 bg-iris-violet/10 text-iris-violet-foreground",
       },
     },
     defaultVariants: {
       variant: "default",
     },
-  }
+  },
 );
 
 export interface ToastProps
-  extends React.ComponentPropsWithoutRef<typeof BaseToast.Root>,
+  extends
+    React.ComponentPropsWithoutRef<typeof BaseToast.Root>,
     VariantProps<typeof toastVariants> {}
 
 export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
@@ -71,7 +69,7 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Toast.displayName = "Toast";
 
@@ -125,7 +123,7 @@ export const ToastClose = React.forwardRef<
     aria-hidden={false}
     className={cn(
       "absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-foreground/50 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-      className
+      className,
     )}
     {...props}
   >

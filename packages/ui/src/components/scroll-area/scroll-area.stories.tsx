@@ -36,9 +36,7 @@ export const HorizontalOverflow: Story = {
             className="w-40 h-24 shrink-0 rounded-lg border bg-card p-4 flex flex-col justify-between"
           >
             <span className="text-xs font-semibold">Card #{i + 1}</span>
-            <span className="text-[10px] text-muted-foreground">
-              Horizontal scroll item
-            </span>
+            <span className="text-[10px] text-muted-foreground">Horizontal scroll item</span>
           </div>
         ))}
       </div>

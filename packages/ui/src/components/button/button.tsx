@@ -11,8 +11,7 @@ export const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-focus tracking-[-0.011em]",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-border bg-card text-foreground shadow-(--shadow-inset-hairline) hover:bg-accent hover:text-accent-foreground hover:border-hairline-strong",
         secondary:
@@ -32,12 +31,11 @@ export const buttonVariants = cva(
       variant: "default",
       size: "md",
     },
-  }
+  },
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   render?: React.ComponentPropsWithoutRef<typeof BaseButton>["render"];
   loading?: boolean;
@@ -59,7 +57,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       type = "button",
       ...props
     },
-    ref
+    ref,
   ) => {
     const isDisabled = disabled || loading;
 
@@ -74,10 +72,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref,
         "aria-disabled": isDisabled || undefined,
         "aria-busy": loading || undefined,
-        className: cn(
-          buttonVariants({ variant, size, className }),
-          childElement.props.className
-        ),
+        className: cn(buttonVariants({ variant, size, className }), childElement.props.className),
       } as React.Attributes & Record<string, unknown>);
     }
 
@@ -96,16 +91,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           "aria-busy": loading || undefined,
           className: cn(
             buttonVariants({ variant, size, className }),
-            anchorElement.props.className
+            anchorElement.props.className,
           ),
         } as React.Attributes & Record<string, unknown>,
-        anchorElement.props.children ?? children
+        anchorElement.props.children ?? children,
       );
     }
 
     const customRender = render ?? <button />;
-    const isNativeButton =
-      !render || (React.isValidElement(render) && render.type === "button");
+    const isNativeButton = !render || (React.isValidElement(render) && render.type === "button");
 
     return (
       <BaseButton
@@ -134,7 +128,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </BaseButton>
     );
-  }
+  },
 );
 
 Button.displayName = "Button";

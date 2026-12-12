@@ -22,20 +22,15 @@ export const kbdVariants = cva(
       variant: "default",
       size: "md",
     },
-  }
+  },
 );
 
 export interface KbdProps
-  extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof kbdVariants> {}
+  extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof kbdVariants> {}
 
 export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
   ({ className, variant, size, ...props }, ref) => (
-    <kbd
-      ref={ref}
-      className={cn(kbdVariants({ variant, size }), className)}
-      {...props}
-    />
-  )
+    <kbd ref={ref} className={cn(kbdVariants({ variant, size }), className)} {...props} />
+  ),
 );
 Kbd.displayName = "Kbd";

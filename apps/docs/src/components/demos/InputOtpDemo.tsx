@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-  InputOTPSeparator,
-} from "@usalyt/ui";
+import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@usalyt/ui";
 
 export function InputOtpDemo() {
   const [value, setValue] = React.useState("");

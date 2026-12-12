@@ -98,7 +98,8 @@ async function serveDist() {
       }
 
       res.writeHead(200, {
-        "content-type": MIME_TYPES[path.extname(filePath).toLowerCase()] ?? "application/octet-stream",
+        "content-type":
+          MIME_TYPES[path.extname(filePath).toLowerCase()] ?? "application/octet-stream",
         "cache-control": "no-store",
       });
       createReadStream(filePath).pipe(res);
@@ -186,16 +187,20 @@ function renderTextReport(entries, skippedBuild) {
       lines.push(`${label} PASS    0 violations`);
     } else {
       lines.push(
-        `${label} ${failing ? "FAIL" : "WARN"}    ${entry.violations.length} rule(s), ${entry.totalNodes} node(s)`
+        `${label} ${failing ? "FAIL" : "WARN"}    ${entry.violations.length} rule(s), ${entry.totalNodes} node(s)`,
       );
     }
     for (const violation of entry.violations) {
       const mark = FAILING_IMPACTS.has(violation.impact) ? "!" : " ";
       lines.push(
-        `  ${mark} ${pad(violation.id, 30)} ${pad(violation.impact, 9)} ${right(violation.nodes, 4)} node(s)  ${violation.help}`
+        `  ${mark} ${pad(violation.id, 30)} ${pad(violation.impact, 9)} ${right(violation.nodes, 4)} node(s)  ${violation.help}`,
       );
       if (violation.targets.length > 0) lines.push(`      e.g. ${violation.targets.join(" | ")}`);
-      const current = ruleTotals.get(violation.id) ?? { nodes: 0, entries: 0, impact: violation.impact };
+      const current = ruleTotals.get(violation.id) ?? {
+        nodes: 0,
+        entries: 0,
+        impact: violation.impact,
+      };
       ruleTotals.set(violation.id, {
         nodes: current.nodes + violation.nodes,
         entries: current.entries + 1,
@@ -206,9 +211,13 @@ function renderTextReport(entries, skippedBuild) {
 
   lines.push("");
   lines.push("Violation totals by rule:");
-  const sortedRules = [...ruleTotals.entries()].sort((a, b) => b[1].nodes - a[1].nodes || a[0].localeCompare(b[0]));
+  const sortedRules = [...ruleTotals.entries()].sort(
+    (a, b) => b[1].nodes - a[1].nodes || a[0].localeCompare(b[0]),
+  );
   for (const [id, meta] of sortedRules) {
-    lines.push(`  ${meta.impact === "serious" || meta.impact === "critical" ? "!" : " "} ${pad(id, 30)} ${right(meta.nodes, 5)} node(s) across ${meta.entries} audit(s)`);
+    lines.push(
+      `  ${meta.impact === "serious" || meta.impact === "critical" ? "!" : " "} ${pad(id, 30)} ${right(meta.nodes, 5)} node(s) across ${meta.entries} audit(s)`,
+    );
     if (FAILING_IMPACTS.has(meta.impact)) seriousCriticalTotal += meta.nodes;
   }
   if (sortedRules.length === 0) lines.push("  (none)");
@@ -223,7 +232,9 @@ function renderTextReport(entries, skippedBuild) {
       const failingRules = entry.violations
         .filter((violation) => FAILING_IMPACTS.has(violation.impact))
         .map((violation) => `${violation.id} (${violation.nodes})`);
-      lines.push(`  - ${entry.route} [${entry.theme} ${entry.viewport}] ${entry.error ?? failingRules.join(", ")}`);
+      lines.push(
+        `  - ${entry.route} [${entry.theme} ${entry.viewport}] ${entry.error ?? failingRules.join(", ")}`,
+      );
     }
   }
   if (skippedBuild) lines.push("(build was skipped; audited the existing apps/docs/dist)");
@@ -241,8 +252,12 @@ async function main() {
     browser = await chromium.launch({ headless: true });
 
     const targets = [
-      ...DESKTOP_ROUTES.flatMap((route) => THEMES.map((theme) => ({ route, theme, viewport: "desktop" }))),
-      ...MOBILE_ROUTES.flatMap((route) => THEMES.map((theme) => ({ route, theme, viewport: "mobile" }))),
+      ...DESKTOP_ROUTES.flatMap((route) =>
+        THEMES.map((theme) => ({ route, theme, viewport: "desktop" })),
+      ),
+      ...MOBILE_ROUTES.flatMap((route) =>
+        THEMES.map((theme) => ({ route, theme, viewport: "mobile" })),
+      ),
     ];
 
     for (const target of targets) {
@@ -264,11 +279,16 @@ async function main() {
       const page = await context.newPage();
       const entry = { ...target, violations: [], totalNodes: 0 };
       try {
-        const response = await page.goto(origin + target.route, { waitUntil: "load", timeout: 45_000 });
+        const response = await page.goto(origin + target.route, {
+          waitUntil: "load",
+          timeout: 45_000,
+        });
         if (response && response.status() >= 400) {
           throw new Error(`HTTP ${response.status()} for ${target.route}`);
         }
-        await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]));
+        await page.evaluate(() =>
+          Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]),
+        );
         await applyTheme(page, target.theme);
 
         const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
@@ -281,11 +301,13 @@ async function main() {
         }));
         entry.htmlTheme = htmlTheme;
         console.log(
-          `docs-a11y: ${target.route} [${target.theme} ${target.viewport}] -> ${entry.violations.length} rule(s), ${entry.totalNodes} node(s)`
+          `docs-a11y: ${target.route} [${target.theme} ${target.viewport}] -> ${entry.violations.length} rule(s), ${entry.totalNodes} node(s)`,
         );
       } catch (error) {
         entry.error = String(error instanceof Error ? error.message : error);
-        console.error(`docs-a11y: ${target.route} [${target.theme} ${target.viewport}] ERROR ${entry.error}`);
+        console.error(
+          `docs-a11y: ${target.route} [${target.theme} ${target.viewport}] ERROR ${entry.error}`,
+        );
       } finally {
         await context.close();
       }
@@ -296,7 +318,10 @@ async function main() {
     await new Promise((resolve) => server.close(resolve));
   }
 
-  const { text, failingCount } = renderTextReport(entries, process.env.DOCS_A11Y_SKIP_BUILD === "1");
+  const { text, failingCount } = renderTextReport(
+    entries,
+    process.env.DOCS_A11Y_SKIP_BUILD === "1",
+  );
   const report = [
     text,
     "",
@@ -310,7 +335,10 @@ async function main() {
   if (logPath) {
     await mkdir(path.dirname(logPath), { recursive: true });
     await writeFile(logPath, report, "utf8");
-    const jsonPath = logPath.replace(/\.log$/, ".json") === logPath ? `${logPath}.json` : logPath.replace(/\.log$/, ".json");
+    const jsonPath =
+      logPath.replace(/\.log$/, ".json") === logPath
+        ? `${logPath}.json`
+        : logPath.replace(/\.log$/, ".json");
     await writeFile(jsonPath, JSON.stringify({ generatedAt: startedAt, entries }, null, 2), "utf8");
     console.log(`docs-a11y: report written to ${logPath} (JSON: ${jsonPath})`);
   }

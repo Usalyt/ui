@@ -46,7 +46,7 @@ describe("Slider Primitive Component", () => {
       slider.hasAttribute("disabled") ||
         slider.getAttribute("aria-disabled") === "true" ||
         slider.classList.contains("disabled") ||
-        slider.parentElement?.querySelector("[disabled]") !== null
+        slider.parentElement?.querySelector("[disabled]") !== null,
     ).toBe(true);
   });
 

@@ -3,9 +3,9 @@ title: Hover Card
 description: Hover Card primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { HoverCardDemo } from "../../../components/demos/HoverCardDemo";
 
 Hover Card primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Hover Card primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add hover-card
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add hover-card
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add hover-card
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add hover-card ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add hover-card ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add hover-card ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -49,7 +37,19 @@ export function HoverCardExample() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "openDelay", type: "number", defaultValue: "700", description: "Hover delay in ms before card opens." },
-  { name: "closeDelay", type: "number", defaultValue: "300", description: "Hover delay in ms before card closes." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "openDelay",
+      type: "number",
+      defaultValue: "700",
+      description: "Hover delay in ms before card opens.",
+    },
+    {
+      name: "closeDelay",
+      type: "number",
+      defaultValue: "300",
+      description: "Hover delay in ms before card closes.",
+    },
+  ]}
+/>

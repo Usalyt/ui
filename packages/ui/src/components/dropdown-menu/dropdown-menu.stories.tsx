@@ -72,23 +72,23 @@ export const WithShortcuts: Story = {
           <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
-          <span className="flex items-center gap-2">
-            <Plus className="h-4 w-4" /> New Team
-          </span>
-          <DropdownMenuShortcut>⌘+N</DropdownMenuShortcut>
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <span className="flex items-center gap-2">
-            <Users className="h-4 w-4" /> Invite Members
-          </span>
-          <DropdownMenuShortcut>⌘+I</DropdownMenuShortcut>
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <span className="flex items-center gap-2">
-            <Mail className="h-4 w-4" /> Send Email
-          </span>
-          <DropdownMenuShortcut>⌘+E</DropdownMenuShortcut>
-        </DropdownMenuItem>
+            <span className="flex items-center gap-2">
+              <Plus className="h-4 w-4" /> New Team
+            </span>
+            <DropdownMenuShortcut>⌘+N</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <span className="flex items-center gap-2">
+              <Users className="h-4 w-4" /> Invite Members
+            </span>
+            <DropdownMenuShortcut>⌘+I</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <span className="flex items-center gap-2">
+              <Mail className="h-4 w-4" /> Send Email
+            </span>
+            <DropdownMenuShortcut>⌘+E</DropdownMenuShortcut>
+          </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

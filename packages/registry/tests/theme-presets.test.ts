@@ -22,7 +22,7 @@ test("every built-in accent meets >= 4.5:1 WCAG AA contrast in both dark and lig
       const resolved = resolveAccentTokens(accentId, mode);
       assert.ok(
         resolved.contrast >= 4.5,
-        `accent "${accentId}" [${mode}] contrast ${resolved.contrast.toFixed(2)}:1 < 4.5:1`
+        `accent "${accentId}" [${mode}] contrast ${resolved.contrast.toFixed(2)}:1 < 4.5:1`,
       );
     }
   }
@@ -31,25 +31,16 @@ test("every built-in accent meets >= 4.5:1 WCAG AA contrast in both dark and lig
 test("every base surface palette holds >= 4.5:1 body and muted ink contrast in both modes", () => {
   for (const baseId of Object.keys(THEME_BASES) as ThemeBaseId[]) {
     for (const mode of ["dark", "light"] as const) {
-      const vars = buildScopedThemeVars(
-        { ...DEFAULT_THEME_CONFIG, base: baseId },
-        mode
-      );
-      const bodyRatio = contrastRatioHex(
-        vars["--color-foreground"],
-        vars["--color-background"]
-      );
-      const mutedRatio = contrastRatioHex(
-        vars["--color-muted-foreground"],
-        vars["--color-card"]
-      );
+      const vars = buildScopedThemeVars({ ...DEFAULT_THEME_CONFIG, base: baseId }, mode);
+      const bodyRatio = contrastRatioHex(vars["--color-foreground"], vars["--color-background"]);
+      const mutedRatio = contrastRatioHex(vars["--color-muted-foreground"], vars["--color-card"]);
       assert.ok(
         bodyRatio >= 12,
-        `base "${baseId}" [${mode}] body contrast ${bodyRatio.toFixed(2)}:1`
+        `base "${baseId}" [${mode}] body contrast ${bodyRatio.toFixed(2)}:1`,
       );
       assert.ok(
         mutedRatio >= 4.5,
-        `base "${baseId}" [${mode}] muted contrast ${mutedRatio.toFixed(2)}:1 < 4.5:1`
+        `base "${baseId}" [${mode}] muted contrast ${mutedRatio.toFixed(2)}:1 < 4.5:1`,
       );
     }
   }
@@ -71,10 +62,7 @@ test("encodeThemePreset and decodeThemePreset round-trip named presets, custom h
   };
   const encoded = encodeThemePreset(custom);
   assert.deepEqual(decodeThemePreset(encoded), custom);
-  assert.deepEqual(
-    decodeThemePreset(`https://usalyt.dev/themes?${encoded}`),
-    custom
-  );
+  assert.deepEqual(decodeThemePreset(`https://usalyt.dev/themes?${encoded}`), custom);
 });
 
 test("applyThemePresetToCss returns clean base CSS for default config and is idempotent for presets", () => {

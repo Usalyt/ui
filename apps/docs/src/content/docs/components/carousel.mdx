@@ -3,9 +3,9 @@ title: Carousel
 description: Embla-based scroll carousel with keyboard navigation and edge-aware arrow controls.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { CarouselDemo } from "../../../components/demos/CarouselDemo";
 
 Embla-based scroll carousel. Compose [`Carousel`](#props) with `CarouselContent`, `CarouselItem`, `CarouselPrevious`, and `CarouselNext`; handle keyboard movement out of the box and pass the Embla API through `setApi` for custom controls.
@@ -13,21 +13,9 @@ Embla-based scroll carousel. Compose [`Carousel`](#props) with `CarouselContent`
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add carousel
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add carousel
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add carousel
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add carousel ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add carousel ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add carousel ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -40,7 +28,13 @@ bunx @usalyt/cli add carousel
 
 ```tsx
 // components/ui/carousel.tsx
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@usalyt/ui";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@usalyt/ui";
 
 export function HighlightsCarousel() {
   return (
@@ -59,9 +53,33 @@ export function HighlightsCarousel() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "opts", type: "EmblaOptionsType", defaultValue: "undefined", description: "Embla carousel options (e.g. { loop: true }); the scroll axis is derived from orientation." },
-  { name: "plugins", type: "EmblaPluginType[]", defaultValue: "undefined", description: "Embla plugins forwarded to the carousel instance." },
-  { name: "orientation", type: "'horizontal' | 'vertical'", defaultValue: "'horizontal'", description: "Scroll axis; sets the axis option and switches item spacing to vertical." },
-  { name: "setApi", type: "(api: CarouselApi) => void", defaultValue: "undefined", description: "Receives the Embla API so you can subscribe to select/scroll events and build custom controls." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "opts",
+      type: "EmblaOptionsType",
+      defaultValue: "undefined",
+      description:
+        "Embla carousel options (e.g. { loop: true }); the scroll axis is derived from orientation.",
+    },
+    {
+      name: "plugins",
+      type: "EmblaPluginType[]",
+      defaultValue: "undefined",
+      description: "Embla plugins forwarded to the carousel instance.",
+    },
+    {
+      name: "orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Scroll axis; sets the axis option and switches item spacing to vertical.",
+    },
+    {
+      name: "setApi",
+      type: "(api: CarouselApi) => void",
+      defaultValue: "undefined",
+      description:
+        "Receives the Embla API so you can subscribe to select/scroll events and build custom controls.",
+    },
+  ]}
+/>

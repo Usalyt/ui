@@ -31,7 +31,7 @@ const withTheme: Decorator = (Story, context) => {
         minHeight: "100%",
       },
     },
-    React.createElement(Story)
+    React.createElement(Story),
   );
 };
 

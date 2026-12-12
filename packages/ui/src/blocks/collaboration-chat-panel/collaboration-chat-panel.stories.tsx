@@ -40,6 +40,6 @@ export const EmptyConversation: Story = {
   args: {
     messages: [],
     onlineCount: 1,
-    className: "max-w-md mx-auto"
-  }
+    className: "max-w-md mx-auto",
+  },
 };

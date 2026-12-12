@@ -58,8 +58,8 @@ function run(command, args, options = {}) {
 }
 
 function tarList(tarball) {
-  return run("tar", ["-tzf", tarball]).stdout
-    .split(/\r?\n/)
+  return run("tar", ["-tzf", tarball])
+    .stdout.split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
 }
@@ -96,11 +96,13 @@ function inspect(pkgName, pkgDir, tarball) {
   if (manifest.name !== pkgName) fail(pkgName, `name is ${manifest.name}`);
   if (manifest.version !== STORE_VERSION) fail(pkgName, `version is ${manifest.version}`);
   if (manifest.private === true) fail(pkgName, "package is private");
-  if (manifest.publishConfig?.access !== "public") fail(pkgName, "publishConfig.access is not public");
+  if (manifest.publishConfig?.access !== "public")
+    fail(pkgName, "publishConfig.access is not public");
   if (manifest.engines?.node !== ">=20") fail(pkgName, "engines.node is not >=20");
 
   const serialized = JSON.stringify(manifest);
-  if (serialized.includes("workspace:")) fail(pkgName, "packed manifest still contains workspace: protocol");
+  if (serialized.includes("workspace:"))
+    fail(pkgName, "packed manifest still contains workspace: protocol");
 
   const internalDeps = Object.entries({
     ...(manifest.dependencies ?? {}),
@@ -120,9 +122,11 @@ function inspect(pkgName, pkgDir, tarball) {
     if (entry.startsWith("/")) fail(pkgName, `absolute tarball entry ${entry}`);
   }
 
-  const textEntries = entries.filter((entry) =>
-    /(?:^|\/)(?:package\.json|README\.md|CHANGELOG\.md|NOTICE|THIRD_PARTY_NOTICES\.md)$/.test(entry) ||
-    /\.(?:ts|tsx|js|mjs|cjs|css|json)$/.test(entry)
+  const textEntries = entries.filter(
+    (entry) =>
+      /(?:^|\/)(?:package\.json|README\.md|CHANGELOG\.md|NOTICE|THIRD_PARTY_NOTICES\.md)$/.test(
+        entry,
+      ) || /\.(?:ts|tsx|js|mjs|cjs|css|json)$/.test(entry),
   );
   for (const entry of textEntries) {
     const content = tarRead(tarball, entry);
@@ -206,6 +210,8 @@ if (failures.length > 0) {
 
 console.log(`Packed and inspected ${report.packages.length} public packages.`);
 for (const pkg of report.packages) {
-  console.log(`- ${pkg.name}: ${pkg.tarball} (${pkg.files} files, ${pkg.exportTargets} export targets, ${pkg.sizeBytes} bytes)`);
+  console.log(
+    `- ${pkg.name}: ${pkg.tarball} (${pkg.files} files, ${pkg.exportTargets} export targets, ${pkg.sizeBytes} bytes)`,
+  );
 }
 console.log(`Report: ${reportPath}`);

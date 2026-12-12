@@ -78,12 +78,7 @@ let raw = "";
 let registry: Registry;
 
 before(() => {
-  const result = runGenerator([
-    "--source",
-    uiSourceRoot,
-    "--out",
-    generatedPath,
-  ]);
+  const result = runGenerator(["--source", uiSourceRoot, "--out", generatedPath]);
 
   assert.equal(result.status, 0, result.stderr);
   raw = fs.readFileSync(generatedPath, "utf8");
@@ -161,22 +156,14 @@ test("every item carries the MIT license and sorted dependency metadata", () => 
     assert.ok(item.description.length > 0, item.name);
     assert.deepEqual(item.devDependencies, [], item.name);
     assert.deepEqual(item.dependencies, [...item.dependencies].sort(), item.name);
-    assert.deepEqual(
-      item.registryDependencies,
-      [...item.registryDependencies].sort(),
-      item.name
-    );
-    assert.deepEqual(
-      Object.keys(item.dependencyVersions),
-      item.dependencies,
-      item.name
-    );
+    assert.deepEqual(item.registryDependencies, [...item.registryDependencies].sort(), item.name);
+    assert.deepEqual(Object.keys(item.dependencyVersions), item.dependencies, item.name);
 
     for (const dependency of item.dependencies) {
       assert.ok(
         typeof item.dependencyVersions[dependency] === "string" &&
           item.dependencyVersions[dependency].length > 0,
-        `${item.name}: missing version range for ${dependency}`
+        `${item.name}: missing version range for ${dependency}`,
       );
     }
   }
@@ -188,7 +175,7 @@ test("every file entry points at non-empty embedded source", () => {
     assert.deepEqual(
       item.files.map((file) => file.path),
       [...item.files.map((file) => file.path)].sort(),
-      item.name
+      item.name,
     );
 
     for (const file of item.files) {
@@ -204,7 +191,7 @@ test("every file entry points at non-empty embedded source", () => {
       assert.equal(
         file.content,
         fs.readFileSync(absolute, "utf8"),
-        `embedded content differs: ${file.path}`
+        `embedded content differs: ${file.path}`,
       );
       assert.ok(file.content.trim().length > 0, `empty content: ${file.path}`);
     }
@@ -241,11 +228,7 @@ test("registry dependencies match source imports", () => {
       }
     }
 
-    assert.deepEqual(
-      item.registryDependencies,
-      [...expected].sort(),
-      item.name
-    );
+    assert.deepEqual(item.registryDependencies, [...expected].sort(), item.name);
   }
 
   const utils = registry.items.find((item) => item.name === "utils");
@@ -275,10 +258,7 @@ test("npm dependencies and version ranges match UI package declarations", () => 
       for (const specifier of extractSpecifiers(file.content)) {
         const name = externalPackageName(specifier);
         if (name) {
-          assert.ok(
-            !RUNTIME_PEERS.has(name),
-            `${item.name}: peer dependency leaked into ${name}`
-          );
+          assert.ok(!RUNTIME_PEERS.has(name), `${item.name}: peer dependency leaked into ${name}`);
           expected.add(name);
         }
       }
@@ -289,10 +269,7 @@ test("npm dependencies and version ranges match UI package declarations", () => 
 
     const expectedVersions: Record<string, string> = {};
     for (const name of expectedNames) {
-      assert.ok(
-        declared[name],
-        `${item.name}: ${name} is not declared by @usalyt/ui`
-      );
+      assert.ok(declared[name], `${item.name}: ${name} is not declared by @usalyt/ui`);
       expectedVersions[name] = declared[name];
     }
     assert.deepEqual(item.dependencyVersions, expectedVersions, item.name);
@@ -313,7 +290,7 @@ test("dependency license map matches the audited workspace notices", () => {
     assert.equal(
       registry.dependencyLicenses[name],
       notices[name],
-      `license for ${name} must come from THIRD_PARTY_NOTICES.md`
+      `license for ${name} must come from THIRD_PARTY_NOTICES.md`,
     );
   }
 
@@ -332,22 +309,12 @@ test("output has no absolute paths, timestamps, or former branding", () => {
 });
 
 test("two generations are byte-identical", () => {
-  const second = runGenerator([
-    "--source",
-    uiSourceRoot,
-    "--out",
-    secondPath,
-  ]);
+  const second = runGenerator(["--source", uiSourceRoot, "--out", secondPath]);
 
   assert.equal(second.status, 0, second.stderr);
   assert.equal(fs.readFileSync(secondPath, "utf8"), raw);
 
-  const rewritten = runGenerator([
-    "--source",
-    uiSourceRoot,
-    "--out",
-    generatedPath,
-  ]);
+  const rewritten = runGenerator(["--source", uiSourceRoot, "--out", generatedPath]);
   assert.equal(rewritten.status, 0, rewritten.stderr);
   assert.equal(fs.readFileSync(generatedPath, "utf8"), raw);
 });

@@ -3,9 +3,9 @@ title: Data Table With Filters
 description: User directory Block pairing a titled header and role filter with the DataTable primitive.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { DataTableWithFiltersDemo } from "../../../components/demos/DataTableWithFiltersDemo";
 
 User directory Block pairing a titled header and role filter with the DataTable primitive.
@@ -13,21 +13,9 @@ User directory Block pairing a titled header and role filter with the DataTable 
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add data-table-with-filters
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add data-table-with-filters
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add data-table-with-filters
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add data-table-with-filters ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add data-table-with-filters ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add data-table-with-filters ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -69,8 +57,25 @@ The Block relies on DataTable's local horizontal scrolling; it adds no second ov
 
 ## Props
 
-<PropsTable props={[
-  { name: "data", type: "SystemUser[]", defaultValue: "—", description: "Directory rows ({ id, name, email, role, status }). Required." },
-  { name: "title", type: "string", defaultValue: "'Team directory'", description: "Heading rendered above the role filter." },
-  { name: "description", type: "string", defaultValue: "role filter description", description: "Supporting copy under the heading." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "data",
+      type: "SystemUser[]",
+      defaultValue: "—",
+      description: "Directory rows ({ id, name, email, role, status }). Required.",
+    },
+    {
+      name: "title",
+      type: "string",
+      defaultValue: "'Team directory'",
+      description: "Heading rendered above the role filter.",
+    },
+    {
+      name: "description",
+      type: "string",
+      defaultValue: "role filter description",
+      description: "Supporting copy under the heading.",
+    },
+  ]}
+/>

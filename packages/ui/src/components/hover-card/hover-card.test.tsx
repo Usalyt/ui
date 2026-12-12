@@ -1,11 +1,7 @@
 import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import {
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent,
-} from "./hover-card";
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "./hover-card";
 
 describe("HoverCard Primitive Component", () => {
   it("renders trigger element", () => {
@@ -13,7 +9,7 @@ describe("HoverCard Primitive Component", () => {
       <HoverCard>
         <HoverCardTrigger>Hover over @username</HoverCardTrigger>
         <HoverCardContent>User Profile Card</HoverCardContent>
-      </HoverCard>
+      </HoverCard>,
     );
 
     expect(screen.getByText("Hover over @username")).toBeInTheDocument();
@@ -26,7 +22,7 @@ describe("HoverCard Primitive Component", () => {
         <HoverCardContent>
           <div>User Bio Preview</div>
         </HoverCardContent>
-      </HoverCard>
+      </HoverCard>,
     );
 
     expect(screen.getByText("User Bio Preview")).toBeInTheDocument();
@@ -39,12 +35,10 @@ describe("HoverCard Primitive Component", () => {
         <HoverCardContent className="my-custom-hover-card p-6">
           <div>Custom Content</div>
         </HoverCardContent>
-      </HoverCard>
+      </HoverCard>,
     );
 
-    expect(screen.getByText("Custom Content").parentElement).toHaveClass(
-      "my-custom-hover-card"
-    );
+    expect(screen.getByText("Custom Content").parentElement).toHaveClass("my-custom-hover-card");
   });
 
   it("forwards ref to HoverCardContent popup element", () => {
@@ -55,7 +49,7 @@ describe("HoverCard Primitive Component", () => {
         <HoverCardContent ref={ref}>
           <div>Ref Body</div>
         </HoverCardContent>
-      </HoverCard>
+      </HoverCard>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);

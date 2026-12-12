@@ -42,9 +42,7 @@ export const listCommand = defineCommand({
       return;
     }
 
-    console.log(
-      `${registry.name} registry ${registry.version}: ${registry.items.length} items`
-    );
+    console.log(`${registry.name} registry ${registry.version}: ${registry.items.length} items`);
     for (const item of registry.items) {
       console.log(`  ${pc.bold(item.name)} (${item.type}) - ${item.description}`);
     }

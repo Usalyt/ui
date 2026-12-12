@@ -29,8 +29,7 @@ export interface NavItem {
   isActive?: boolean;
 }
 
-export interface AppShellLayoutProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface AppShellLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
   brandName?: string;
   brandLogo?: React.ReactNode;
   navItems?: NavItem[];
@@ -72,10 +71,7 @@ export function AppShellLayout({
           </SidebarHeader>
 
           <SidebarContent className="px-3.5 py-4 bg-surface-raised">
-            <nav
-              className="flex flex-col gap-1.5"
-              aria-label="Sidebar Navigation"
-            >
+            <nav className="flex flex-col gap-1.5" aria-label="Sidebar Navigation">
               {navItems.map((item, idx) => (
                 <a
                   key={idx}
@@ -85,7 +81,7 @@ export function AppShellLayout({
                     "flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium tracking-tight-linear transition-colors",
                     item.isActive
                       ? "bg-muted text-foreground border border-border"
-                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                   )}
                 >
                   {item.icon}
@@ -98,20 +94,14 @@ export function AppShellLayout({
           <SidebarFooter className="border-t border-border px-4 py-3.5 bg-surface-raised">
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8 border border-border">
-                {user.avatarUrl && (
-                  <AvatarImage src={user.avatarUrl} alt={user.name} />
-                )}
+                {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user.name} />}
                 <AvatarFallback className="bg-muted text-foreground text-xs">
                   {user.name.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div className="flex flex-col truncate">
-                <span className="text-xs font-semibold text-foreground truncate">
-                  {user.name}
-                </span>
-                <span className="text-[10px] text-muted-foreground truncate">
-                  {user.email}
-                </span>
+                <span className="text-xs font-semibold text-foreground truncate">{user.name}</span>
+                <span className="text-[10px] text-muted-foreground truncate">{user.email}</span>
               </div>
             </div>
           </SidebarFooter>
@@ -132,9 +122,7 @@ export function AppShellLayout({
                             {isLast ? (
                               <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                             ) : (
-                              <BreadcrumbLink href={crumb.href}>
-                                {crumb.label}
-                              </BreadcrumbLink>
+                              <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
                             )}
                           </BreadcrumbItem>
                           {!isLast && <BreadcrumbSeparator />}
@@ -172,7 +160,9 @@ export function AppShellLayout({
             </div>
           </header>
 
-          <main className="flex-1 overflow-y-auto px-6 py-7 lg:px-8 lg:py-8 bg-background">{children}</main>
+          <main className="flex-1 overflow-y-auto px-6 py-7 lg:px-8 lg:py-8 bg-background">
+            {children}
+          </main>
         </div>
       </div>
     </SidebarProvider>

@@ -11,9 +11,7 @@ import {
 export function DropdownMenuDemo() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button variant="outline">Open Menu</Button>}
-      />
+      <DropdownMenuTrigger render={<Button variant="outline">Open Menu</Button>} />
       <DropdownMenuContent>
         <DropdownMenuItem>Profile</DropdownMenuItem>
         <DropdownMenuItem>Billing</DropdownMenuItem>

@@ -21,11 +21,7 @@ const schema = z.object({
   email: z.string().email("Email inválido"),
 });
 
-function TestForm({
-  onSubmit,
-}: {
-  onSubmit: (data: z.infer<typeof schema>) => void;
-}) {
+function TestForm({ onSubmit }: { onSubmit: (data: z.infer<typeof schema>) => void }) {
   const form = useForm({
     resolver: zodResolver(schema),
     defaultValues: { email: "" },
@@ -59,9 +55,7 @@ describe("Form Primitive Component", () => {
     render(<TestForm onSubmit={vi.fn()} />);
     expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
     expect(screen.getByText("We never share your email.")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /submit/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /submit/i })).toBeInTheDocument();
   });
 
   it("shows validation error message on invalid submit", async () => {
@@ -108,16 +102,13 @@ describe("Form Primitive Component", () => {
     const onSubmit = vi.fn();
     render(<TestForm onSubmit={onSubmit} />);
 
-    await user.type(
-      screen.getByLabelText(/email address/i),
-      "user@example.com"
-    );
+    await user.type(screen.getByLabelText(/email address/i), "user@example.com");
     await user.click(screen.getByRole("button", { name: /submit/i }));
 
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith(
         expect.objectContaining({ email: "user@example.com" }),
-        expect.anything()
+        expect.anything(),
       );
     });
   });
@@ -129,10 +120,7 @@ describe("Form Primitive Component", () => {
     await user.click(screen.getByRole("button", { name: /submit/i }));
     expect(await screen.findByText("Email inválido")).toBeInTheDocument();
 
-    await user.type(
-      screen.getByLabelText(/email address/i),
-      "valid@domain.com"
-    );
+    await user.type(screen.getByLabelText(/email address/i), "valid@domain.com");
     await user.click(screen.getByRole("button", { name: /submit/i }));
 
     await waitFor(() => {
@@ -153,7 +141,7 @@ describe("Form Primitive Component", () => {
         <FormItem ref={itemRef} className="custom-item">
           <div>Item content</div>
         </FormItem>
-      </Form>
+      </Form>,
     );
 
     expect(itemRef.current).toBeInstanceOf(HTMLDivElement);
@@ -224,9 +212,7 @@ describe("FormControl ref composition", () => {
     const input = screen.getByLabelText(/focus email/i);
     input.blur();
 
-    await user.click(
-      screen.getByRole("button", { name: /focus programmatically/i })
-    );
+    await user.click(screen.getByRole("button", { name: /focus programmatically/i }));
 
     expect(input).toHaveFocus();
   });
@@ -234,9 +220,7 @@ describe("FormControl ref composition", () => {
   it("preserves the child ref while composing the FormControl ref", () => {
     const controlRef = createRef<HTMLElement>();
     const onChildRef = vi.fn();
-    render(
-      <FocusableForm controlRef={controlRef} onChildRef={onChildRef} />
-    );
+    render(<FocusableForm controlRef={controlRef} onChildRef={onChildRef} />);
 
     const input = screen.getByLabelText(/focus email/i);
     expect(input).toBeInstanceOf(HTMLInputElement);

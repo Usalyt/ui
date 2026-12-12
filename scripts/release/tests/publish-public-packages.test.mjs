@@ -152,7 +152,10 @@ test("bumped fixed group skips only the exact existing version", () => {
   });
   const result = runFixture(fixture);
   assert.equal(result.status, 0, result.output);
-  assert.equal((result.stdout.match(/skip @usalyt\/.*@0\.0\.2: already published/g) ?? []).length, 6);
+  assert.equal(
+    (result.stdout.match(/skip @usalyt\/.*@0\.0\.2: already published/g) ?? []).length,
+    6,
+  );
   assert.match(result.stdout, /0 to publish, 6 already present/);
   assert.doesNotMatch(result.stdout, /0\.0\.1/);
 });
@@ -161,7 +164,10 @@ test("existing 0.0.1 dry-run skip behavior still holds", () => {
   const fixture = createFixture("existing-001", { version: "0.0.1", existing: allAt("0.0.1") });
   const result = runFixture(fixture);
   assert.equal(result.status, 0, result.output);
-  assert.equal((result.stdout.match(/skip @usalyt\/.*@0\.0\.1: already published/g) ?? []).length, 6);
+  assert.equal(
+    (result.stdout.match(/skip @usalyt\/.*@0\.0\.1: already published/g) ?? []).length,
+    6,
+  );
   assert.match(result.stdout, /0 to publish, 6 already present/);
 });
 

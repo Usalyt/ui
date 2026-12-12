@@ -47,9 +47,7 @@ export function validatePackageLicense(name, manifestLicense, licenseText) {
 
   const errors = [];
   if (manifestLicense !== contract.license) {
-    errors.push(
-      `manifest license is ${String(manifestLicense)}, expected ${contract.license}`,
-    );
+    errors.push(`manifest license is ${String(manifestLicense)}, expected ${contract.license}`);
   }
   for (const marker of contract.markers) {
     if (typeof licenseText !== "string" || !licenseText.includes(marker)) {

@@ -1,13 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "./card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./card";
 import { Button } from "../button";
 import { Badge } from "../badge";
 import { Input } from "../input";
@@ -38,9 +31,7 @@ export const Default: Story = {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="text-3xl font-extrabold tracking-tight font-mono">
-          14,280
-        </div>
+        <div className="text-3xl font-extrabold tracking-tight font-mono">14,280</div>
         <p className="text-xs text-muted-foreground mt-1">
           Compared to 12,700 in the previous billing cycle.
         </p>
@@ -80,9 +71,7 @@ export const FormCard: Story = {
     <Card className="w-[380px]">
       <CardHeader>
         <CardTitle>Create Project</CardTitle>
-        <CardDescription>
-          Deploy your new project in one click.
-        </CardDescription>
+        <CardDescription>Deploy your new project in one click.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">

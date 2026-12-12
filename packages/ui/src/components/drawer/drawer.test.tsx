@@ -26,7 +26,7 @@ describe("Drawer Primitive Component", () => {
             <DrawerDescription>Sidebar navigation items</DrawerDescription>
           </DrawerHeader>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
     const trigger = screen.getByRole("button", { name: /open drawer/i });
@@ -47,12 +47,10 @@ describe("Drawer Primitive Component", () => {
         <DrawerContent side="bottom">
           <DrawerTitle>Bottom Drawer</DrawerTitle>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open bottom drawer/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open bottom drawer/i }));
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toHaveClass("bottom-0");
   });
@@ -71,12 +69,10 @@ describe("Drawer Primitive Component", () => {
             <Button variant="default">Save</Button>
           </DrawerFooter>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open action drawer/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open action drawer/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
@@ -90,12 +86,10 @@ describe("Drawer Primitive Component", () => {
         <DrawerContent>
           <DrawerTitle>Keyboard Drawer</DrawerTitle>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open keyboard drawer/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open keyboard drawer/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
@@ -111,12 +105,10 @@ describe("Drawer Primitive Component", () => {
         <DrawerContent ref={ref}>
           <DrawerTitle>Ref Drawer</DrawerTitle>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open ref drawer/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open ref drawer/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
   });
@@ -135,7 +127,7 @@ describe("Drawer overlay spacing and containment", () => {
             <Button>Create</Button>
           </DrawerFooter>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
     await user.click(screen.getByRole("button", { name: /open spacing drawer/i }));
@@ -156,7 +148,7 @@ describe("Drawer overlay spacing and containment", () => {
         <DrawerContent side="right">
           <DrawerTitle>Scroll Drawer</DrawerTitle>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
     await user.click(screen.getByRole("button", { name: /open scroll drawer/i }));
@@ -176,7 +168,7 @@ describe("Drawer overlay spacing and containment", () => {
         <DrawerContent side="bottom">
           <DrawerTitle>Bounded Drawer</DrawerTitle>
         </DrawerContent>
-      </Drawer>
+      </Drawer>,
     );
 
     await user.click(screen.getByRole("button", { name: /open bounded drawer/i }));

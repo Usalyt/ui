@@ -34,11 +34,7 @@ export const AssociatedInput: Story = {
       <Label htmlFor="storybook-email" required {...args}>
         Account Email
       </Label>
-      <Input
-        id="storybook-email"
-        type="email"
-        placeholder="alex@company.com"
-      />
+      <Input id="storybook-email" type="email" placeholder="alex@company.com" />
     </div>
   ),
 };

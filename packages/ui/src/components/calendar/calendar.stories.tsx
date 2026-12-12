@@ -32,9 +32,7 @@ export const PreselectedDate: Story = {
     return (
       <div className="space-y-3">
         <Calendar selected={date} onSelect={setDate} />
-        <p className="text-xs text-muted-foreground font-mono">
-          Christmas 2026 Selected
-        </p>
+        <p className="text-xs text-muted-foreground font-mono">Christmas 2026 Selected</p>
       </div>
     );
   },
@@ -49,12 +47,7 @@ export const MinMaxConstrained: Story = {
 
     return (
       <div className="space-y-3">
-        <Calendar
-          selected={date}
-          onSelect={setDate}
-          minDate={minDate}
-          maxDate={maxDate}
-        />
+        <Calendar selected={date} onSelect={setDate} minDate={minDate} maxDate={maxDate} />
         <p className="text-xs text-muted-foreground font-mono">
           Only days between 5th and 25th of this month are selectable.
         </p>

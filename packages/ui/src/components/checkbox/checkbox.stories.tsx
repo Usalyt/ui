@@ -22,12 +22,7 @@ export const Default: Story = {
     const [checked, setChecked] = React.useState(false);
     return (
       <div className="flex items-center space-x-2">
-        <Checkbox
-          id="default-terms"
-          checked={checked}
-          onCheckedChange={setChecked}
-          {...args}
-        />
+        <Checkbox id="default-terms" checked={checked} onCheckedChange={setChecked} {...args} />
         <Label htmlFor="default-terms" className="cursor-pointer">
           Accept terms and conditions
         </Label>
@@ -85,9 +80,7 @@ export const FormIntegration: Story = {
             <Checkbox
               id="pref-marketing"
               checked={preferences.marketing}
-              onCheckedChange={(c) =>
-                setPreferences((p) => ({ ...p, marketing: Boolean(c) }))
-              }
+              onCheckedChange={(c) => setPreferences((p) => ({ ...p, marketing: Boolean(c) }))}
             />
             <Label htmlFor="pref-marketing">Marketing updates</Label>
           </div>
@@ -95,9 +88,7 @@ export const FormIntegration: Story = {
             <Checkbox
               id="pref-product"
               checked={preferences.product}
-              onCheckedChange={(c) =>
-                setPreferences((p) => ({ ...p, product: Boolean(c) }))
-              }
+              onCheckedChange={(c) => setPreferences((p) => ({ ...p, product: Boolean(c) }))}
             />
             <Label htmlFor="pref-product">Product announcements</Label>
           </div>
@@ -105,9 +96,7 @@ export const FormIntegration: Story = {
             <Checkbox
               id="pref-security"
               checked={preferences.security}
-              onCheckedChange={(c) =>
-                setPreferences((p) => ({ ...p, security: Boolean(c) }))
-              }
+              onCheckedChange={(c) => setPreferences((p) => ({ ...p, security: Boolean(c) }))}
             />
             <Label htmlFor="pref-security">Security alerts (Required)</Label>
           </div>

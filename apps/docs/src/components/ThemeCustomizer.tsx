@@ -1,14 +1,5 @@
 import * as React from "react";
-import {
-  Check,
-  Code2,
-  Copy,
-  Link2,
-  Moon,
-  RotateCcw,
-  Sun,
-  Terminal,
-} from "lucide-react";
+import { Check, Code2, Copy, Link2, Moon, RotateCcw, Sun, Terminal } from "lucide-react";
 import {
   Button,
   InstrumentMetricsGrid,
@@ -124,7 +115,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     ...DEFAULT_THEME_CONFIG,
   }));
   const [previewMode, setPreviewMode] = React.useState<ThemePolarity>(
-    DEFAULT_THEME_CONFIG.defaultMode
+    DEFAULT_THEME_CONFIG.defaultMode,
   );
   const [customHexInput, setCustomHexInput] = React.useState("#c83e0b");
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
@@ -145,9 +136,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       if (isValidHexColor(cfg.accent)) {
         setCustomHexInput(cfg.accent);
       } else if (cfg.accent in THEME_ACCENTS) {
-        setCustomHexInput(
-          THEME_ACCENTS[cfg.accent as ThemeAccentId][mode].primary
-        );
+        setCustomHexInput(THEME_ACCENTS[cfg.accent as ThemeAccentId][mode].primary);
       }
     };
 
@@ -185,9 +174,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       if (userToggledModeRef.current) return;
       const next = readSiteTheme();
       setPreviewMode(next);
-      setConfig((prev) =>
-        prev.base === "graphite" ? { ...prev, defaultMode: next } : prev
-      );
+      setConfig((prev) => (prev.base === "graphite" ? { ...prev, defaultMode: next } : prev));
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -217,7 +204,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
 
   const scopedVars = React.useMemo(
     () => buildScopedThemeVars(config, previewMode),
-    [config, previewMode]
+    [config, previewMode],
   );
 
   const presetCode = React.useMemo(() => encodeThemePreset(config), [config]);
@@ -247,7 +234,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       setCustomHexInput(presetConfig.accent);
     } else if (presetConfig.accent in THEME_ACCENTS) {
       setCustomHexInput(
-        THEME_ACCENTS[presetConfig.accent as ThemeAccentId][presetConfig.defaultMode].primary
+        THEME_ACCENTS[presetConfig.accent as ThemeAccentId][presetConfig.defaultMode].primary,
       );
     }
   };
@@ -289,9 +276,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       ? "graphite"
       : NAMED_THEME_PRESETS.find((p) => encodeThemePreset(p.config) === presetCode)?.id;
 
-  const hasSemanticOverrides = Boolean(
-    config.semantic && Object.keys(config.semantic).length > 0
-  );
+  const hasSemanticOverrides = Boolean(config.semantic && Object.keys(config.semantic).length > 0);
 
   return (
     <div className="usalyt-studio not-content flex w-full flex-col gap-14 pb-24">
@@ -314,10 +299,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
               variant="outline"
               size="sm"
               onClick={() =>
-                handleCopy(
-                  "share",
-                  typeof window !== "undefined" ? window.location.href : ""
-                )
+                handleCopy("share", typeof window !== "undefined" ? window.location.href : "")
               }
               className="gap-2 px-3.5 text-xs"
             >
@@ -353,16 +335,13 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             <div className="flex flex-wrap items-center gap-2">
               {NAMED_THEME_PRESETS.map((preset) => {
                 const isSelected = activePresetId === preset.id;
-                const dotMode =
-                  preset.id === "graphite" ? previewMode : preset.config.defaultMode;
+                const dotMode = preset.id === "graphite" ? previewMode : preset.config.defaultMode;
                 const rawDotColor =
                   preset.config.accent in THEME_ACCENTS
                     ? THEME_ACCENTS[preset.config.accent as ThemeAccentId][dotMode].primary
                     : preset.config.accent;
                 const dotColor =
-                  preset.config.accent === "monochrome" && isSelected
-                    ? "#a1a1aa"
-                    : rawDotColor;
+                  preset.config.accent === "monochrome" && isSelected ? "#a1a1aa" : rawDotColor;
                 return (
                   <button
                     key={preset.id}
@@ -427,7 +406,11 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                 className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               >
                 {(Object.keys(THEME_BASES) as ThemeBaseId[]).map((baseId) => (
-                  <option key={baseId} value={baseId} className="bg-popover text-popover-foreground">
+                  <option
+                    key={baseId}
+                    value={baseId}
+                    className="bg-popover text-popover-foreground"
+                  >
                     {THEME_BASES[baseId].label}
                   </option>
                 ))}
@@ -536,7 +519,11 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
                 className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               >
                 {(Object.keys(THEME_FONTS) as ThemeFontId[]).map((fontId) => (
-                  <option key={fontId} value={fontId} className="bg-popover text-popover-foreground">
+                  <option
+                    key={fontId}
+                    value={fontId}
+                    className="bg-popover text-popover-foreground"
+                  >
                     {THEME_FONTS[fontId].label}
                   </option>
                 ))}
@@ -628,9 +615,7 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
           <h2 className="m-0 text-lg font-semibold tracking-tight text-foreground">
             Export template
           </h2>
-          <span className="font-mono text-xs text-muted-foreground">
-            preset: {presetCode}
-          </span>
+          <span className="font-mono text-xs text-muted-foreground">preset: {presetCode}</span>
         </div>
 
         <Tabs defaultValue="cli">

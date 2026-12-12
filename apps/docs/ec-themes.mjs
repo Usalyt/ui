@@ -39,7 +39,14 @@ const tokenColors = [
     settings: { foreground: "var(--color-muted-foreground)", fontStyle: "italic" },
   },
   {
-    scope: ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.new"],
+    scope: [
+      "keyword",
+      "storage",
+      "storage.type",
+      "storage.modifier",
+      "keyword.control",
+      "keyword.operator.new",
+    ],
     settings: { foreground: "var(--color-lavender-foreground)" },
   },
   {
@@ -101,11 +108,23 @@ const tokenColors = [
     settings: { foreground: "var(--color-foreground)" },
   },
   {
-    scope: ["punctuation", "keyword.operator", "punctuation.separator", "punctuation.terminator", "meta.brace"],
+    scope: [
+      "punctuation",
+      "keyword.operator",
+      "punctuation.separator",
+      "punctuation.terminator",
+      "meta.brace",
+    ],
     settings: { foreground: "var(--color-muted-foreground)" },
   },
   {
-    scope: ["invalid", "invalid.illegal", "invalid.deprecated", "invalid.unimplemented", "message.error"],
+    scope: [
+      "invalid",
+      "invalid.illegal",
+      "invalid.deprecated",
+      "invalid.unimplemented",
+      "message.error",
+    ],
     settings: { foreground: "var(--color-coral-red-foreground)" },
   },
   {

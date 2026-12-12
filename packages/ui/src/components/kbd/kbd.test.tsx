@@ -16,7 +16,7 @@ describe("Kbd Primitive Component", () => {
     render(
       <Kbd variant="outline" size="sm">
         ⌘K
-      </Kbd>
+      </Kbd>,
     );
     const kbd = screen.getByText("⌘K");
     expect(kbd).toHaveClass("text-[10px]");

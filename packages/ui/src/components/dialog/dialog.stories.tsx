@@ -35,10 +35,9 @@ export const StandardModal: Story = {
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 text-sm text-foreground leading-relaxed max-h-48 overflow-y-auto">
-          By accessing or using our platform, you agree to be bound by these
-          Terms of Service and all applicable laws and regulations. If you do
-          not agree with any of these terms, you are prohibited from using or
-          accessing this site.
+          By accessing or using our platform, you agree to be bound by these Terms of Service and
+          all applicable laws and regulations. If you do not agree with any of these terms, you are
+          prohibited from using or accessing this site.
         </div>
         <DialogFooter>
           <DialogClose render={<Button variant="default">I Understand</Button>} />
@@ -88,8 +87,8 @@ export const CustomCloseButton: Story = {
         <DialogHeader>
           <DialogTitle>Are you absolutely sure?</DialogTitle>
           <DialogDescription>
-            This action cannot be undone. This will permanently delete your
-            project repository and remove all data from our servers.
+            This action cannot be undone. This will permanently delete your project repository and
+            remove all data from our servers.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="mt-4">
@@ -115,9 +114,9 @@ export const LongContent: Story = {
         <div className="space-y-3 text-sm text-foreground leading-relaxed">
           {Array.from({ length: 18 }, (_, index) => (
             <p key={index}>
-              Paragraph {index + 1}: This release includes layout, spacing and
-              accessibility corrections across the component library. Review
-              each section before continuing to the next step.
+              Paragraph {index + 1}: This release includes layout, spacing and accessibility
+              corrections across the component library. Review each section before continuing to the
+              next step.
             </p>
           ))}
         </div>

@@ -63,16 +63,16 @@ pnpm dlx @usalyt/cli list --json
 
 ## Monorepo structure
 
-| Workspace | Package | Description |
-| --- | --- | --- |
-| [`packages/ui`](packages/ui/README.md) | `@usalyt/ui` | 60 React primitives, 13 UI blocks, and compiled/raw stylesheets |
-| [`packages/cli`](packages/cli/README.md) | `@usalyt/cli` | CLI to initialize projects and copy registry components into your codebase |
-| [`packages/registry`](packages/registry/README.md) | `@usalyt/registry` | Deterministic component registry and JSON Schema |
-| [`packages/mcp-server`](packages/mcp-server/README.md) | `@usalyt/mcp-server` | Stdio Model Context Protocol server (`usalyt-mcp`) |
-| [`packages/tsconfig`](packages/tsconfig/README.md) | `@usalyt/tsconfig` | Shared TypeScript presets (`base`, `react`, `next`) |
-| [`packages/eslint-config`](packages/eslint-config/README.md) | `@usalyt/eslint-config` | Shared flat ESLint config for TypeScript and React |
-| [`apps/docs`](apps/docs/README.md) | `@usalyt/docs` | Astro + Starlight documentation site |
-| [`apps/storybook`](apps/storybook/README.md) | `@usalyt/storybook` | Interactive Storybook component catalog |
+| Workspace                                                    | Package                 | Description                                                                |
+| ------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------- |
+| [`packages/ui`](packages/ui/README.md)                       | `@usalyt/ui`            | 60 React primitives, 13 UI blocks, and compiled/raw stylesheets            |
+| [`packages/cli`](packages/cli/README.md)                     | `@usalyt/cli`           | CLI to initialize projects and copy registry components into your codebase |
+| [`packages/registry`](packages/registry/README.md)           | `@usalyt/registry`      | Deterministic component registry and JSON Schema                           |
+| [`packages/mcp-server`](packages/mcp-server/README.md)       | `@usalyt/mcp-server`    | Stdio Model Context Protocol server (`usalyt-mcp`)                         |
+| [`packages/tsconfig`](packages/tsconfig/README.md)           | `@usalyt/tsconfig`      | Shared TypeScript presets (`base`, `react`, `next`)                        |
+| [`packages/eslint-config`](packages/eslint-config/README.md) | `@usalyt/eslint-config` | Shared flat ESLint config for TypeScript and React                         |
+| [`apps/docs`](apps/docs/README.md)                           | `@usalyt/docs`          | Astro + Starlight documentation site                                       |
+| [`apps/storybook`](apps/storybook/README.md)                 | `@usalyt/storybook`     | Interactive Storybook component catalog                                    |
 
 ## Local development
 

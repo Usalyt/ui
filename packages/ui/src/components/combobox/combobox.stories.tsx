@@ -48,11 +48,7 @@ export const WithSelectedValue: Story = {
     return (
       <div className="w-full max-w-xs space-y-2">
         <Label>Pre-selected Framework</Label>
-        <Combobox
-          options={frameworkOptions}
-          value={val}
-          onChange={setVal}
-        />
+        <Combobox options={frameworkOptions} value={val} onChange={setVal} />
       </div>
     );
   },
@@ -62,11 +58,7 @@ export const DisabledCombobox: Story = {
   render: () => (
     <div className="w-full max-w-xs space-y-2">
       <Label>Disabled Selector</Label>
-      <Combobox
-        disabled
-        options={frameworkOptions}
-        placeholder="Locked selector"
-      />
+      <Combobox disabled options={frameworkOptions} placeholder="Locked selector" />
     </div>
   ),
 };

@@ -17,11 +17,9 @@ describe("RadioGroup Primitive Component", () => {
           <RadioGroupItem value="option-two" id="r2" />
           <Label htmlFor="r2">Option Two</Label>
         </div>
-      </RadioGroup>
+      </RadioGroup>,
     );
-    expect(
-      screen.getByRole("radiogroup", { name: /options/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("radiogroup", { name: /options/i })).toBeInTheDocument();
     expect(screen.getAllByRole("radio")).toHaveLength(2);
   });
 
@@ -32,7 +30,7 @@ describe("RadioGroup Primitive Component", () => {
       <RadioGroup onValueChange={onValueChange} aria-label="Selection">
         <RadioGroupItem value="a" aria-label="Option A" />
         <RadioGroupItem value="b" aria-label="Option B" />
-      </RadioGroup>
+      </RadioGroup>,
     );
     const radioB = screen.getByRole("radio", { name: /option b/i });
     await user.click(radioB);
@@ -44,7 +42,7 @@ describe("RadioGroup Primitive Component", () => {
     render(
       <RadioGroup defaultValue="active" aria-label="Status">
         <RadioGroupItem value="active" aria-label="Active" />
-      </RadioGroup>
+      </RadioGroup>,
     );
     const radio = screen.getByRole("radio", { name: /active/i });
     expect(radio).toBeChecked();
@@ -58,7 +56,7 @@ describe("RadioGroup Primitive Component", () => {
       <RadioGroup onValueChange={onValueChange} aria-label="Disabled test">
         <RadioGroupItem value="enabled" aria-label="Enabled option" />
         <RadioGroupItem disabled value="disabled" aria-label="Disabled option" />
-      </RadioGroup>
+      </RadioGroup>,
     );
     const disabledRadio = screen.getByRole("radio", {
       name: /disabled option/i,
@@ -77,7 +75,7 @@ describe("RadioGroup Primitive Component", () => {
           <RadioGroupItem value="email" id="email-opt" />
           <Label htmlFor="email-opt">Email Notifications</Label>
         </div>
-      </RadioGroup>
+      </RadioGroup>,
     );
 
     const label = screen.getByText("Email Notifications");
@@ -91,7 +89,7 @@ describe("RadioGroup Primitive Component", () => {
     render(
       <RadioGroup ref={ref} aria-label="Ref Radio">
         <RadioGroupItem value="val" aria-label="Val" />
-      </RadioGroup>
+      </RadioGroup>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
@@ -113,7 +111,7 @@ describe("RadioGroup DESIGN.md token contract (task 15)", () => {
     render(
       <RadioGroup aria-label="Unchecked">
         <RadioGroupItem value="alpha" aria-label="Alpha" />
-      </RadioGroup>
+      </RadioGroup>,
     );
 
     const radio = screen.getByRole("radio", { name: /alpha/i });
@@ -131,7 +129,7 @@ describe("RadioGroup DESIGN.md token contract (task 15)", () => {
     render(
       <RadioGroup defaultValue="alpha" aria-label="Checked">
         <RadioGroupItem value="alpha" aria-label="Alpha" />
-      </RadioGroup>
+      </RadioGroup>,
     );
 
     const radio = screen.getByRole("radio", { name: /alpha/i });
@@ -150,11 +148,9 @@ describe("RadioGroup DESIGN.md token contract (task 15)", () => {
     render(
       <RadioGroup aria-label="Rhythm">
         <RadioGroupItem value="alpha" aria-label="Alpha" />
-      </RadioGroup>
+      </RadioGroup>,
     );
 
-    expect(screen.getByRole("radiogroup", { name: /rhythm/i })).toHaveClass(
-      "gap-2.5"
-    );
+    expect(screen.getByRole("radiogroup", { name: /rhythm/i })).toHaveClass("gap-2.5");
   });
 });

@@ -3,7 +3,7 @@ title: Installation
 description: Initialize Usalyt with @usalyt/cli, apply a theme preset, add components, and connect @usalyt/mcp-server.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 Set up Usalyt in any Next.js, Vite, or Astro project running React 18/19 and Tailwind CSS v4.
 
@@ -12,21 +12,9 @@ Set up Usalyt in any Next.js, Vite, or Astro project running React 18/19 and Tai
 Run `init` at your project root to write `usalyt.json`, copy the `cn()` utility, and generate your `theme.css` tokens.
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli init
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli init
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli init
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli init ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli init ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli init ```</TabItem>
 </Tabs>
 
 Want a non-interactive setup using a preset exported from [Theme Studio](/themes/)? Pass `--preset` directly (default is `graphite`; `linear` is also built in):
@@ -41,19 +29,13 @@ Install any combination of primitives or full UI blocks. The CLI automatically r
 
 <Tabs syncKey="package-manager">
   <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add button dialog alert schedule-timeline-board
-```
+    ```bash pnpm dlx @usalyt/cli add button dialog alert schedule-timeline-board ```
   </TabItem>
   <TabItem label="npx">
-```bash
-npx @usalyt/cli add button dialog alert schedule-timeline-board
-```
+    ```bash npx @usalyt/cli add button dialog alert schedule-timeline-board ```
   </TabItem>
   <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add button dialog alert schedule-timeline-board
-```
+    ```bash bunx @usalyt/cli add button dialog alert schedule-timeline-board ```
   </TabItem>
 </Tabs>
 

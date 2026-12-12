@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REGISTRY_PACKAGE_MANIFEST = fs.readJsonSync(
-  path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../package.json")
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../package.json"),
 ) as { version?: string };
 
 export const REGISTRY_NAME = "usalyt";
@@ -72,8 +72,7 @@ interface UiPackageManifest {
   peerDependencies?: Record<string, string>;
 }
 
-const IMPORT_PATTERN =
-  /(?:import|export)\s+(?:[^"'()]*?\s+from\s+)?["']([^"']+)["']/g;
+const IMPORT_PATTERN = /(?:import|export)\s+(?:[^"'()]*?\s+from\s+)?["']([^"']+)["']/g;
 
 const RUNTIME_PEERS = new Set(["react", "react-dom"]);
 
@@ -129,12 +128,10 @@ async function readItemFiles(
   sourceRoot: string,
   kind: "components" | "blocks",
   itemName: string,
-  type: string
+  type: string,
 ): Promise<RegistryFile[]> {
   const itemDir = path.join(sourceRoot, kind, itemName);
-  const fileNames = (await fs.readdir(itemDir))
-    .filter(isItemSourceFile)
-    .sort();
+  const fileNames = (await fs.readdir(itemDir)).filter(isItemSourceFile).sort();
 
   const files: RegistryFile[] = [];
   for (const fileName of fileNames) {
@@ -148,46 +145,32 @@ async function readItemFiles(
   return files;
 }
 
-function sourcePathFor(
-  itemName: string,
-  fileName: string,
-  kind: "components" | "blocks"
-): string {
+function sourcePathFor(itemName: string, fileName: string, kind: "components" | "blocks"): string {
   return `${kind}/${itemName}/${fileName}`;
 }
 
 function resolveRelativeImport(
   sourcePath: string,
   specifier: string,
-  knownPaths: Set<string>
+  knownPaths: Set<string>,
 ): string | null {
   if (!specifier.startsWith(".")) {
     return null;
   }
 
-  const base = posix.normalize(
-    posix.join(posix.dirname(sourcePath), specifier)
-  );
-  const candidates = [
-    base,
-    `${base}.tsx`,
-    `${base}.ts`,
-    `${base}/index.ts`,
-    `${base}/index.tsx`,
-  ];
+  const base = posix.normalize(posix.join(posix.dirname(sourcePath), specifier));
+  const candidates = [base, `${base}.tsx`, `${base}.ts`, `${base}/index.ts`, `${base}/index.tsx`];
 
   return candidates.find((candidate) => knownPaths.has(candidate)) ?? null;
 }
 
 function sortedRecord(entries: Iterable<[string, string]>): Record<string, string> {
   return Object.fromEntries(
-    [...entries].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+    [...entries].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)),
   );
 }
 
-async function readUiPackageManifest(
-  sourceRoot: string
-): Promise<UiPackageManifest> {
+async function readUiPackageManifest(sourceRoot: string): Promise<UiPackageManifest> {
   const candidates = [
     path.resolve(sourceRoot, "..", "package.json"),
     path.resolve(sourceRoot, "package.json"),
@@ -203,14 +186,10 @@ async function readUiPackageManifest(
     }
   }
 
-  throw new Error(
-    `Cannot find the @usalyt/ui package.json next to source root: ${sourceRoot}`
-  );
+  throw new Error(`Cannot find the @usalyt/ui package.json next to source root: ${sourceRoot}`);
 }
 
-async function readNoticeLicenses(
-  packageRoot: string
-): Promise<Record<string, string>> {
+async function readNoticeLicenses(packageRoot: string): Promise<Record<string, string>> {
   const noticesPath = path.join(packageRoot, "THIRD_PARTY_NOTICES.md");
   if (!(await fs.pathExists(noticesPath))) {
     throw new Error(`Third-party notices file not found: ${noticesPath}`);
@@ -232,7 +211,7 @@ async function readNoticeLicenses(
 
 function buildDependencyLicenses(
   directDependencyNames: string[],
-  notices: Record<string, string>
+  notices: Record<string, string>,
 ): Record<string, string> {
   const entries: Array<[string, string]> = [];
   const missing: string[] = [];
@@ -248,7 +227,7 @@ function buildDependencyLicenses(
 
   if (missing.length > 0) {
     throw new Error(
-      `Missing audited licenses in THIRD_PARTY_NOTICES.md for: ${missing.join(", ")}`
+      `Missing audited licenses in THIRD_PARTY_NOTICES.md for: ${missing.join(", ")}`,
     );
   }
 
@@ -265,9 +244,7 @@ async function resolveThemeCssPath(sourceRoot: string): Promise<string> {
       return candidate;
     }
   }
-  throw new Error(
-    `Shared theme stylesheet not found next to source root: ${sourceRoot}`
-  );
+  throw new Error(`Shared theme stylesheet not found next to source root: ${sourceRoot}`);
 }
 
 /**
@@ -275,9 +252,7 @@ async function resolveThemeCssPath(sourceRoot: string): Promise<string> {
  * reads files below `sourceRoot` (plus its sibling `styles/theme.css`) and the
  * package-local notices file, and it never records absolute paths or timestamps.
  */
-export async function buildRegistry(
-  options: RegistryBuildOptions
-): Promise<RegistryBuildResult> {
+export async function buildRegistry(options: RegistryBuildOptions): Promise<RegistryBuildResult> {
   const sourceRoot = path.resolve(options.sourceRoot);
   const componentsDir = path.join(sourceRoot, "components");
   const blocksDir = path.join(sourceRoot, "blocks");
@@ -341,7 +316,7 @@ export async function buildRegistry(
 
   const dependencyVersionsFor = (
     itemName: string,
-    files: RegistryFile[]
+    files: RegistryFile[],
   ): { dependencies: string[]; dependencyVersions: Record<string, string> } => {
     const dependencies = new Set<string>();
 
@@ -353,7 +328,7 @@ export async function buildRegistry(
         }
         if (!declaredVersions[packageName]) {
           throw new Error(
-            `${itemName}: imported package "${packageName}" is not declared by @usalyt/ui`
+            `${itemName}: imported package "${packageName}" is not declared by @usalyt/ui`,
           );
         }
         dependencies.add(packageName);
@@ -364,7 +339,7 @@ export async function buildRegistry(
     return {
       dependencies: sortedDependencies,
       dependencyVersions: sortedRecord(
-        sortedDependencies.map((name) => [name, declaredVersions[name]])
+        sortedDependencies.map((name) => [name, declaredVersions[name]]),
       ),
     };
   };

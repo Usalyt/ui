@@ -56,11 +56,7 @@ function useSitePolarity(): ThemePolarity {
  */
 function GraphiteGeometricFigure({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 180 64"
-      aria-hidden="true"
-      className={`h-12 w-auto select-none ${className}`}
-    >
+    <svg viewBox="0 0 180 64" aria-hidden="true" className={`h-12 w-auto select-none ${className}`}>
       {/* Concentric quarter-arcs */}
       <path
         d="M 8 56 A 48 48 0 0 1 56 8"
@@ -104,14 +100,10 @@ function GraphiteGeometricFigure({ className = "" }: { className?: string }) {
             cx={146 + col * 11}
             cy={14 + row * 12}
             r="3.2"
-            fill={
-              col === 2 && row === 0
-                ? "var(--color-primary)"
-                : "var(--color-foreground)"
-            }
+            fill={col === 2 && row === 0 ? "var(--color-primary)" : "var(--color-foreground)"}
             fillOpacity={col === 2 && row === 0 ? 1 : 0.25 + row * 0.16}
           />
-        ))
+        )),
       )}
     </svg>
   );
@@ -137,9 +129,7 @@ export function LandingShowcase() {
     const cached = loadActiveDocsThemeConfig();
     if (!cached) return;
     const encoded = encodeThemePreset(cached);
-    const matchIdx = NAMED_THEME_PRESETS.findIndex(
-      (p) => encodeThemePreset(p.config) === encoded
-    );
+    const matchIdx = NAMED_THEME_PRESETS.findIndex((p) => encodeThemePreset(p.config) === encoded);
     if (matchIdx >= 0) {
       setPresetIndex(matchIdx);
       setCustomStoredConfig(null);
@@ -153,16 +143,14 @@ export function LandingShowcase() {
   const activePresetLabel = customStoredConfig ? "Custom preset" : activePreset.label;
   const isGraphiteDefault = !customStoredConfig && activePreset.id === "graphite";
 
-  const previewMode: ThemePolarity = isGraphiteDefault
-    ? sitePolarity
-    : baseConfig.defaultMode;
+  const previewMode: ThemePolarity = isGraphiteDefault ? sitePolarity : baseConfig.defaultMode;
 
   const activeConfig = React.useMemo(
     () => ({
       ...baseConfig,
       defaultMode: previewMode,
     }),
-    [baseConfig, previewMode]
+    [baseConfig, previewMode],
   );
 
   const handleSelectPreset = (index: number) => {
@@ -178,7 +166,7 @@ export function LandingShowcase() {
 
   const scopedVars = React.useMemo(
     () => buildScopedThemeVars(activeConfig, previewMode),
-    [activeConfig, previewMode]
+    [activeConfig, previewMode],
   );
 
   const cliCommand = `pnpm dlx @usalyt/cli init --yes --preset "${encodeThemePreset(activeConfig)}"`;
@@ -228,9 +216,7 @@ export function LandingShowcase() {
                     ? THEME_ACCENTS[preset.config.accent as ThemeAccentId][pillMode].primary
                     : preset.config.accent;
                 const dotColor =
-                  preset.config.accent === "monochrome" && isSelected
-                    ? "#a1a1aa"
-                    : rawDotColor;
+                  preset.config.accent === "monochrome" && isSelected ? "#a1a1aa" : rawDotColor;
                 return (
                   <button
                     key={preset.id}
@@ -238,9 +224,7 @@ export function LandingShowcase() {
                     onClick={() => handleSelectPreset(index)}
                     aria-pressed={isSelected}
                     className={`relative inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
-                      isSelected
-                        ? "text-background"
-                        : "text-muted-foreground hover:text-foreground"
+                      isSelected ? "text-background" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {isSelected && (
@@ -269,11 +253,7 @@ export function LandingShowcase() {
             </a>
           </div>
 
-          <LiveWorkspaceShowcase
-            scopedVars={scopedVars}
-            previewMode={previewMode}
-            compact
-          />
+          <LiveWorkspaceShowcase scopedVars={scopedVars} previewMode={previewMode} compact />
         </motion.section>
 
         {/* Procedural Halftone Dot-Matrix Texture Transition */}
@@ -299,7 +279,8 @@ export function LandingShowcase() {
                 Tactile instruments, zero bloat.
               </h2>
               <p className="m-0 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Hatched progress tracks, barcode tick meters, dot-matrix gauges, and radial dials built strictly on CSS custom properties.
+                Hatched progress tracks, barcode tick meters, dot-matrix gauges, and radial dials
+                built strictly on CSS custom properties.
               </p>
             </div>
             <GraphiteGeometricFigure className="hidden sm:block" />
@@ -340,7 +321,8 @@ export function LandingShowcase() {
               Zero lock-in, one CSS source of truth.
             </h2>
             <p className="m-0 text-sm leading-relaxed text-muted-foreground">
-              Install primitives as an npm package or pull clean TypeScript files into your own tree. Every color, radius, and spacing scale flows from standard Tailwind v4 tokens.
+              Install primitives as an npm package or pull clean TypeScript files into your own
+              tree. Every color, radius, and spacing scale flows from standard Tailwind v4 tokens.
             </p>
             <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3.5 font-mono text-xs">
               <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
@@ -383,7 +365,10 @@ export function LandingShowcase() {
                 body: "Bootstrap Graphite or Linear themes with @usalyt/cli and expose every component contract to coding agents through @usalyt/mcp-server.",
               },
             ].map((item) => (
-              <div key={item.title} className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-8">
+              <div
+                key={item.title}
+                className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-8"
+              >
                 <h3 className="m-0 text-sm font-semibold text-foreground sm:col-span-5">
                   {item.title}
                 </h3>

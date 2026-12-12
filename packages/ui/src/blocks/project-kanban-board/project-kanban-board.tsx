@@ -1,14 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Plus,
-  CheckCircle2,
-  Clock,
-  Eye,
-  AlertCircle,
-  MoreHorizontal,
-} from "lucide-react";
+import { Plus, CheckCircle2, Clock, Eye, AlertCircle, MoreHorizontal } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Card } from "../../components/card";
 import { Badge } from "../../components/badge";
@@ -35,8 +28,7 @@ export interface KanbanTask {
   assigneeAvatar?: string;
 }
 
-export interface ProjectKanbanBoardProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface ProjectKanbanBoardProps extends React.HTMLAttributes<HTMLDivElement> {
   tasks?: KanbanTask[];
   onTaskMove?: (taskId: string, targetStatus: KanbanColumnId) => void;
   onTaskClick?: (task: KanbanTask) => void;
@@ -78,15 +70,11 @@ export function ProjectKanbanBoard({
   className,
   ...props
 }: ProjectKanbanBoardProps) {
-  const getTasksByStatus = (status: KanbanColumnId) =>
-    tasks.filter((t) => t.status === status);
+  const getTasksByStatus = (status: KanbanColumnId) => tasks.filter((t) => t.status === status);
 
   return (
     <div
-      className={cn(
-        "grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5 w-full",
-        className
-      )}
+      className={cn("grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5 w-full", className)}
       {...props}
     >
       {COLUMNS.map((column) => {
@@ -101,9 +89,7 @@ export function ProjectKanbanBoard({
             <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-border">
               <div className="flex items-center gap-2.5">
                 {column.icon}
-                <span className="text-xs font-semibold text-foreground">
-                  {column.title}
-                </span>
+                <span className="text-xs font-semibold text-foreground">{column.title}</span>
                 <Badge
                   variant="neutral"
                   className="h-5 px-2 text-[11px] font-mono text-muted-foreground border-border tabular-nums"
@@ -152,8 +138,8 @@ export function ProjectKanbanBoard({
                           task.severity === "CRITICAL"
                             ? "coral-red"
                             : task.severity === "GOOD"
-                            ? "pulse-green"
-                            : "signal-teal"
+                              ? "pulse-green"
+                              : "signal-teal"
                         }
                         className="text-[10px] px-1.5 py-0"
                       >
@@ -178,9 +164,7 @@ export function ProjectKanbanBoard({
                   )}
 
                   <div className="flex items-center justify-between text-xs text-muted-foreground pt-2.5 border-t border-border/50">
-                    <span className="text-[10px] font-mono text-muted-foreground">
-                      #{task.id}
-                    </span>
+                    <span className="text-[10px] font-mono text-muted-foreground">#{task.id}</span>
                     <div className="flex items-center gap-1.5">
                       {task.assigneeName && (
                         <>
@@ -188,9 +172,7 @@ export function ProjectKanbanBoard({
                             {task.assigneeName}
                           </span>
                           <Avatar className="h-4 w-4 border border-border">
-                            {task.assigneeAvatar && (
-                              <AvatarImage src={task.assigneeAvatar} />
-                            )}
+                            {task.assigneeAvatar && <AvatarImage src={task.assigneeAvatar} />}
                             <AvatarFallback className="text-[8px] bg-muted text-foreground">
                               {task.assigneeName.slice(0, 2).toUpperCase()}
                             </AvatarFallback>
@@ -214,18 +196,16 @@ export function ProjectKanbanBoard({
                           <DropdownMenuContent align="end">
                             <DropdownMenuGroup>
                               <DropdownMenuLabel>Move to</DropdownMenuLabel>
-                              {COLUMNS.filter(
-                                (target) => target.id !== task.status
-                              ).map((target) => (
-                                <DropdownMenuItem
-                                  key={target.id}
-                                  onClick={() =>
-                                    onTaskMove(task.id, target.id)
-                                  }
-                                >
-                                  {target.title}
-                                </DropdownMenuItem>
-                              ))}
+                              {COLUMNS.filter((target) => target.id !== task.status).map(
+                                (target) => (
+                                  <DropdownMenuItem
+                                    key={target.id}
+                                    onClick={() => onTaskMove(task.id, target.id)}
+                                  >
+                                    {target.title}
+                                  </DropdownMenuItem>
+                                ),
+                              )}
                             </DropdownMenuGroup>
                           </DropdownMenuContent>
                         </DropdownMenu>

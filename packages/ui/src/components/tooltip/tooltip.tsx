@@ -20,7 +20,7 @@ export const TooltipContent = React.forwardRef<
         role={role}
         className={cn(
           "z-50 overflow-hidden rounded-sm border border-border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
-          className
+          className,
         )}
         {...props}
       />

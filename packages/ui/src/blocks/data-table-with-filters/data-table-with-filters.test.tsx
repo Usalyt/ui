@@ -7,7 +7,13 @@ import { DataTableWithFilters, SystemUser } from "./data-table-with-filters";
 const mockUsers: SystemUser[] = [
   { id: "1", name: "Alice Johnson", email: "alice@example.com", role: "Admin", status: "Active" },
   { id: "2", name: "Bob Smith", email: "bob@example.com", role: "Evaluator", status: "Active" },
-  { id: "3", name: "Charlie Brown", email: "charlie@example.com", role: "Viewer", status: "Inactive" },
+  {
+    id: "3",
+    name: "Charlie Brown",
+    email: "charlie@example.com",
+    role: "Viewer",
+    status: "Inactive",
+  },
 ];
 
 describe("DataTableWithFilters Block Component", () => {

@@ -3,9 +3,9 @@ title: Inspector Split View
 description: Resizable split view pairing a DOM hierarchy tree with the inspected element details. Selection re-resolves against the current nodes so renamed or replaced node objects never leave stale details behind.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { InspectorSplitViewDemo } from "../../../components/demos/InspectorSplitViewDemo";
 
 Resizable split view pairing a DOM hierarchy tree with the inspected element details. Selection re-resolves against the current nodes so renamed or replaced node objects never leave stale details behind.
@@ -13,21 +13,9 @@ Resizable split view pairing a DOM hierarchy tree with the inspected element det
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add inspector-split-view
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add inspector-split-view
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add inspector-split-view
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add inspector-split-view ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add inspector-split-view ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add inspector-split-view ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -77,10 +65,39 @@ The details pane scrolls vertically inside the fixed-height split view, while th
 
 ## Props
 
-<PropsTable props={[
-  { name: "nodes", type: "DOMNodeItem[]", defaultValue: "[]", description: "DOM hierarchy to render as a tree ({ id, tag, selector, classes?, role?, children? })." },
-  { name: "selectedNodeId", type: "string", defaultValue: "—", description: "Controlled selection; the details panel follows this id and re-resolves it against the current nodes." },
-  { name: "defaultSelectedNodeId", type: "string", defaultValue: "—", description: "Initial selection for uncontrolled usage; falls back to the first node." },
-  { name: "onSelectNode", type: "(node: DOMNodeItem) => void", defaultValue: "—", description: "Called when a tree node is selected." },
-  { name: "onAuditElement", type: "(node: DOMNodeItem) => void", defaultValue: "—", description: "Renders the Audit Element button for the current selection." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "nodes",
+      type: "DOMNodeItem[]",
+      defaultValue: "[]",
+      description:
+        "DOM hierarchy to render as a tree ({ id, tag, selector, classes?, role?, children? }).",
+    },
+    {
+      name: "selectedNodeId",
+      type: "string",
+      defaultValue: "—",
+      description:
+        "Controlled selection; the details panel follows this id and re-resolves it against the current nodes.",
+    },
+    {
+      name: "defaultSelectedNodeId",
+      type: "string",
+      defaultValue: "—",
+      description: "Initial selection for uncontrolled usage; falls back to the first node.",
+    },
+    {
+      name: "onSelectNode",
+      type: "(node: DOMNodeItem) => void",
+      defaultValue: "—",
+      description: "Called when a tree node is selected.",
+    },
+    {
+      name: "onAuditElement",
+      type: "(node: DOMNodeItem) => void",
+      defaultValue: "—",
+      description: "Renders the Audit Element button for the current selection.",
+    },
+  ]}
+/>

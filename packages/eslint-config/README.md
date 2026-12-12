@@ -41,9 +41,9 @@ export default [
   ...usalytConfig,
   {
     rules: {
-      "no-console": "warn"
-    }
-  }
+      "no-console": "warn",
+    },
+  },
 ];
 ```
 
@@ -51,10 +51,10 @@ export default [
 
 The package ships two entries that expose the same flat config array:
 
-| File | Module format | Use |
-| --- | --- | --- |
-| `index.mjs` | ES module | `import` from `eslint.config.mjs` or any ESM consumer. |
-| `index.js` | CommonJS | `require` from `eslint.config.cjs` or any CommonJS consumer. |
+| File        | Module format | Use                                                          |
+| ----------- | ------------- | ------------------------------------------------------------ |
+| `index.mjs` | ES module     | `import` from `eslint.config.mjs` or any ESM consumer.       |
+| `index.js`  | CommonJS      | `require` from `eslint.config.cjs` or any CommonJS consumer. |
 
 The `.mjs` extension makes the ESM entry explicit, so it does not depend on Node module-syntax detection. `index.js` is valid CommonJS and keeps legacy `main` resolution working without a `"type": "module"` declaration.
 
@@ -66,12 +66,12 @@ Parser settings: `@typescript-eslint/parser` with `ecmaVersion: "latest"`, `sour
 
 Configured rules:
 
-| Rule | Severity | Notes |
-| --- | --- | --- |
-| `@typescript-eslint/no-unused-vars` | `error` | Arguments whose names start with `_` are ignored. |
-| `react-hooks/rules-of-hooks` | `error` | Enforces the Rules of Hooks. |
-| `react-hooks/exhaustive-deps` | `warn` | Warns about incomplete dependency arrays. |
-| `jsx-a11y/alt-text` | `error` | Requires alternative text for images. |
+| Rule                                | Severity | Notes                                             |
+| ----------------------------------- | -------- | ------------------------------------------------- |
+| `@typescript-eslint/no-unused-vars` | `error`  | Arguments whose names start with `_` are ignored. |
+| `react-hooks/rules-of-hooks`        | `error`  | Enforces the Rules of Hooks.                      |
+| `react-hooks/exhaustive-deps`       | `warn`   | Warns about incomplete dependency arrays.         |
+| `jsx-a11y/alt-text`                 | `error`  | Requires alternative text for images.             |
 
 ## Development checks
 

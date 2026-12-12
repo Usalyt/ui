@@ -21,12 +21,10 @@ describe("NavigationMenu Primitive Component", () => {
             <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
-      </NavigationMenu>
+      </NavigationMenu>,
     );
 
-    expect(
-      screen.getByRole("navigation", { name: /main navigation/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: /main navigation/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Docs" })).toBeInTheDocument();
   });
 
@@ -44,7 +42,7 @@ describe("NavigationMenu Primitive Component", () => {
             </BasePopover.Root>
           </NavigationMenuItem>
         </NavigationMenuList>
-      </NavigationMenu>
+      </NavigationMenu>,
     );
 
     const trigger = screen.getByRole("button", { name: /components/i });
@@ -62,12 +60,10 @@ describe("NavigationMenu Primitive Component", () => {
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
-      </NavigationMenu>
+      </NavigationMenu>,
     );
 
-    expect(screen.getByRole("link", { name: "Link" })).toHaveClass(
-      "my-nav-link"
-    );
+    expect(screen.getByRole("link", { name: "Link" })).toHaveClass("my-nav-link");
   });
 
   it("forwards ref to HTMLElement nav tag", () => {
@@ -75,7 +71,7 @@ describe("NavigationMenu Primitive Component", () => {
     render(
       <NavigationMenu ref={ref}>
         <NavigationMenuList />
-      </NavigationMenu>
+      </NavigationMenu>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLElement);

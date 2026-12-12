@@ -35,7 +35,7 @@ export function TeamMembersTableDemo() {
         members={members}
         onRoleChange={(memberId, newRole) => {
           setMembers((prev) =>
-            prev.map((member) => (member.id === memberId ? { ...member, role: newRole } : member))
+            prev.map((member) => (member.id === memberId ? { ...member, role: newRole } : member)),
           );
           setLastAction(`Role updated to ${newRole}`);
         }}

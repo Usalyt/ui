@@ -2,10 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import {
-  HeuristicFindingCard,
-  type HeuristicFinding,
-} from "./heuristic-finding-card";
+import { HeuristicFindingCard, type HeuristicFinding } from "./heuristic-finding-card";
 
 const mockFinding: HeuristicFinding = {
   id: "finding-1",
@@ -28,9 +25,7 @@ describe("HeuristicFindingCard Block", () => {
     expect(screen.getByText("Visibility of System Status")).toBeInTheDocument();
     expect(screen.getByText("button.checkout-btn")).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Checkout button does not indicate ongoing request state."
-      )
+      screen.getByText("Checkout button does not indicate ongoing request state."),
     ).toBeInTheDocument();
     expect(screen.getByText("Evaluated by UX Evaluator")).toBeInTheDocument();
   });
@@ -49,11 +44,7 @@ describe("HeuristicFindingCard Block", () => {
     const handleDelete = vi.fn();
 
     render(
-      <HeuristicFindingCard
-        finding={mockFinding}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-      />
+      <HeuristicFindingCard finding={mockFinding} onEdit={handleEdit} onDelete={handleDelete} />,
     );
 
     const editBtn = screen.getByRole("button", { name: /edit finding/i });

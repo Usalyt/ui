@@ -11,7 +11,7 @@ describe("Alert Component", () => {
         <Info data-testid="alert-icon" className="h-4 w-4" />
         <AlertTitle>Notice</AlertTitle>
         <AlertDescription>This is a system notice.</AlertDescription>
-      </Alert>
+      </Alert>,
     );
 
     const alert = screen.getByRole("alert");
@@ -28,7 +28,7 @@ describe("Alert Component", () => {
         <XCircle className="h-4 w-4" />
         <AlertTitle>Error</AlertTitle>
         <AlertDescription>Action failed.</AlertDescription>
-      </Alert>
+      </Alert>,
     );
 
     const alert = screen.getByRole("alert");
@@ -42,7 +42,7 @@ describe("Alert Component", () => {
         <CheckCircle2 className="h-4 w-4" />
         <AlertTitle>Success</AlertTitle>
         <AlertDescription>Changes saved.</AlertDescription>
-      </Alert>
+      </Alert>,
     );
 
     const alert = screen.getByRole("alert");
@@ -56,7 +56,7 @@ describe("Alert Component", () => {
         <AlertTriangle className="h-4 w-4" />
         <AlertTitle>Warning</AlertTitle>
         <AlertDescription>High storage usage.</AlertDescription>
-      </Alert>
+      </Alert>,
     );
 
     const alert = screen.getByRole("alert");
@@ -70,7 +70,7 @@ describe("Alert Component", () => {
         <Info className="h-4 w-4" />
         <AlertTitle>Info</AlertTitle>
         <AlertDescription>Additional details available.</AlertDescription>
-      </Alert>
+      </Alert>,
     );
 
     const alert = screen.getByRole("alert");
@@ -83,7 +83,7 @@ describe("Alert Component", () => {
     render(
       <Alert ref={ref}>
         <AlertTitle>Ref Test</AlertTitle>
-      </Alert>
+      </Alert>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
@@ -94,7 +94,7 @@ describe("Alert Component", () => {
     render(
       <Alert className="my-custom-class shadow-lg">
         <AlertTitle>Custom Class</AlertTitle>
-      </Alert>
+      </Alert>,
     );
 
     const alert = screen.getByRole("alert");
@@ -109,7 +109,7 @@ describe("Alert Component", () => {
         <AlertTitle>Update Available</AlertTitle>
         <AlertDescription>A new version is available.</AlertDescription>
         <button type="button">Upgrade</button>
-      </Alert>
+      </Alert>,
     );
 
     const button = screen.getByRole("button", { name: "Upgrade" });

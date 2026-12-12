@@ -14,9 +14,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <div className="w-full max-w-md p-4">
-      <FormWithValidation
-        onSubmit={(vals) => alert(JSON.stringify(vals, null, 2))}
-      />
+      <FormWithValidation onSubmit={(vals) => alert(JSON.stringify(vals, null, 2))} />
     </div>
   ),
 };
@@ -25,12 +23,14 @@ export const AsyncPending: Story = {
   render: () => (
     <div className="w-full max-w-md p-4">
       <FormWithValidation
-        onSubmit={() => new Promise<void>(() => {
-          // Stays pending so Storybook can show the disabled action state.
-        })}
+        onSubmit={() =>
+          new Promise<void>(() => {
+            // Stays pending so Storybook can show the disabled action state.
+          })
+        }
       />
     </div>
-  )
+  ),
 };
 
 export const SubmissionError: Story = {
@@ -39,10 +39,10 @@ export const SubmissionError: Story = {
       <FormWithValidation
         onSubmit={async () => {
           throw new Error(
-            "Profile update failed. Please try again. If the problem persists, contact your administrator."
+            "Profile update failed. Please try again. If the problem persists, contact your administrator.",
           );
         }}
       />
     </div>
-  )
+  ),
 };

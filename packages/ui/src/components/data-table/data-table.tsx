@@ -13,13 +13,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  ArrowUpDown,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ArrowUpDown } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Button } from "../button";
 import { Input } from "../input";
@@ -44,9 +38,7 @@ export function DataTableColumnHeader<_TData, _TValue>({
 }) {
   if (!column.getCanSort()) {
     return (
-      <div className={cn("text-xs font-semibold text-muted-foreground", className)}>
-        {title}
-      </div>
+      <div className={cn("text-xs font-semibold text-muted-foreground", className)}>{title}</div>
     );
   }
 
@@ -57,7 +49,7 @@ export function DataTableColumnHeader<_TData, _TValue>({
       onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
       className={cn(
         "-ml-3 h-8 text-xs font-semibold text-muted-foreground hover:text-foreground",
-        className
+        className,
       )}
     >
       <span>{title}</span>
@@ -75,11 +67,8 @@ export function DataTable<TData, TValue>({
   className,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  );
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
   const [globalFilter, setGlobalFilter] = React.useState("");
 
   const table = useReactTable({
@@ -114,15 +103,12 @@ export function DataTable<TData, TValue>({
           placeholder={filterPlaceholder}
           value={
             filterColumnKey
-              ? (table.getColumn(filterColumnKey)?.getFilterValue() as string) ??
-                ""
+              ? ((table.getColumn(filterColumnKey)?.getFilterValue() as string) ?? "")
               : globalFilter
           }
           onChange={(event) => {
             if (filterColumnKey) {
-              table
-                .getColumn(filterColumnKey)
-                ?.setFilterValue(event.target.value);
+              table.getColumn(filterColumnKey)?.setFilterValue(event.target.value);
             } else {
               setGlobalFilter(event.target.value);
             }
@@ -149,10 +135,7 @@ export function DataTable<TData, TValue>({
                   <th key={header.id} className="px-4 py-3 font-semibold">
                     {header.isPlaceholder
                       ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
+                      : flexRender(header.column.columnDef.header, header.getContext())}
                   </th>
                 ))}
               </tr>
@@ -167,20 +150,14 @@ export function DataTable<TData, TValue>({
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td key={cell.id} className="px-4 py-3 text-foreground">
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
                 </tr>
               ))
             ) : (
               <tr>
-                <td
-                  colSpan={columns.length}
-                  className="h-24 text-center text-muted-foreground"
-                >
+                <td colSpan={columns.length} className="h-24 text-center text-muted-foreground">
                   No results found.
                 </td>
               </tr>
@@ -192,8 +169,7 @@ export function DataTable<TData, TValue>({
       {/* Pagination controls */}
       <div className="flex items-center justify-between px-2 text-xs text-muted-foreground">
         <div>
-          Page {table.getState().pagination.pageIndex + 1} of{" "}
-          {table.getPageCount() || 1}
+          Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount() || 1}
         </div>
         <div className="flex items-center space-x-2">
           <Button

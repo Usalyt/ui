@@ -33,10 +33,7 @@ export const WithHelperText: Story = {
 export const ErrorState: Story = {
   render: () => (
     <div className="w-full max-w-sm">
-      <FileInput
-        label="Upload Heuristic Result"
-        error="File size exceeds maximum limit of 10MB."
-      />
+      <FileInput label="Upload Heuristic Result" error="File size exceeds maximum limit of 10MB." />
     </div>
   ),
 };

@@ -31,12 +31,13 @@ import {
 function aliasFromPath(
   value: string,
   stripExtension = false,
-  tsconfigPaths?: TsconfigPathMapping | null
+  tsconfigPaths?: TsconfigPathMapping | null,
 ): string {
-  const normalized = value.trim().replace(/\\/g, "/").replace(/^\.?\//, "");
-  const withoutExtension = stripExtension
-    ? normalized.replace(/\.(tsx?|jsx?)$/, "")
-    : normalized;
+  const normalized = value
+    .trim()
+    .replace(/\\/g, "/")
+    .replace(/^\.?\//, "");
+  const withoutExtension = stripExtension ? normalized.replace(/\.(tsx?|jsx?)$/, "") : normalized;
   if (tsconfigPaths && tsconfigPaths.targetDir !== "") {
     if (withoutExtension.startsWith(`${tsconfigPaths.targetDir}/`)) {
       return `${tsconfigPaths.prefix}${withoutExtension.slice(tsconfigPaths.targetDir.length + 1)}`;
@@ -49,7 +50,7 @@ function aliasFromPath(
 async function promptForConfig(
   defaults: UsalytConfig,
   detectedCss: string,
-  tsconfigPaths: TsconfigPathMapping | null
+  tsconfigPaths: TsconfigPathMapping | null,
 ): Promise<UsalytConfig> {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
@@ -57,13 +58,13 @@ async function promptForConfig(
     const defaultUtils = `${defaults.aliases.utils.replace(/^@\//, "")}.ts`;
 
     const componentsAnswer = await rl.question(
-      `Components directory (relative to the project root) [${defaultComponents}]: `
+      `Components directory (relative to the project root) [${defaultComponents}]: `,
     );
     const utilsAnswer = await rl.question(
-      `Utils file (relative to the project root) [${defaultUtils}]: `
+      `Utils file (relative to the project root) [${defaultUtils}]: `,
     );
     const cssAnswer = await rl.question(
-      `Global Tailwind CSS file (relative to the project root) [${detectedCss}]: `
+      `Global Tailwind CSS file (relative to the project root) [${detectedCss}]: `,
     );
 
     const componentsPath = componentsAnswer.trim() || defaultComponents;
@@ -108,7 +109,8 @@ export const initCommand = defineCommand({
     },
     preset: {
       type: "string",
-      description: "Named theme preset (e.g. linear, console-dense, minimal-light) or Theme Studio URL/query",
+      description:
+        "Named theme preset (e.g. linear, console-dense, minimal-light) or Theme Studio URL/query",
     },
     base: {
       type: "string",
@@ -116,7 +118,8 @@ export const initCommand = defineCommand({
     },
     accent: {
       type: "string",
-      description: "Primary accent (lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
+      description:
+        "Primary accent (lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
     },
     radius: {
       type: "string",
@@ -159,16 +162,14 @@ export const initCommand = defineCommand({
     }
 
     if (existsSync(configPath) && !args.overwrite) {
-      printError(
-        `${CONFIG_FILE} already exists at ${configPath}. Pass --overwrite to replace it.`
-      );
+      printError(`${CONFIG_FILE} already exists at ${configPath}. Pass --overwrite to replace it.`);
       return;
     }
 
     try {
       if (lstatSync(configPath).isSymbolicLink()) {
         printError(
-          `${CONFIG_FILE} at ${configPath} is a symbolic link. Remove the link and run init again.`
+          `${CONFIG_FILE} at ${configPath} is a symbolic link. Remove the link and run init again.`,
         );
         return;
       }
@@ -179,8 +180,7 @@ export const initCommand = defineCommand({
     const defaults = defaultConfig();
     const detectedCss = detectCssEntry(root);
     const tsconfigPaths = detectTsconfigPathMapping(root);
-    const interactive =
-      !args.yes && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
+    const interactive = !args.yes && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
 
     const themeCustomized =
       hasThemeFlags({

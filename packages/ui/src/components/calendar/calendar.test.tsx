@@ -13,14 +13,10 @@ describe("Calendar Component", () => {
     render(<Calendar selected={testDate} onSelect={onSelect} />);
 
     expect(screen.getByText("July 2026")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: testDate.toDateString() })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: testDate.toDateString() })).toBeInTheDocument();
 
     const day10 = new Date(2026, 6, 10);
-    await user.click(
-      screen.getByRole("button", { name: day10.toDateString() })
-    );
+    await user.click(screen.getByRole("button", { name: day10.toDateString() }));
     expect(onSelect).toHaveBeenCalledWith(day10);
   });
 

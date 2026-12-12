@@ -1,23 +1,17 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Blocks/InspectorSplitView containment and selection", () => {
-  test("makes long details reachable through one local panel scroller", async ({
-    page,
-  }) => {
+  test("makes long details reachable through one local panel scroller", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=blocks-inspectorsplitview--long-details&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-inspectorsplitview--long-details&viewMode=story");
     await page.getByText("Target Selector").waitFor();
 
     const metrics = await page.evaluate(() => {
-      const panel = Array.from(
-        document.querySelectorAll<HTMLElement>("#storybook-root div")
-      ).find(
+      const panel = Array.from(document.querySelectorAll<HTMLElement>("#storybook-root div")).find(
         (element) =>
           element.className.includes("bg-muted/10") &&
           element.className.includes("p-4") &&
-          (element.textContent ?? "").includes("Target Selector")
+          (element.textContent ?? "").includes("Target Selector"),
       );
       if (!panel) return null;
       const classBlock = panel.querySelector<HTMLElement>(".break-all");
@@ -49,33 +43,21 @@ test.describe("Blocks/InspectorSplitView containment and selection", () => {
 
     expect(metrics).not.toBeNull();
     expect(metrics!.before.overflowY).toBe("auto");
-    expect(metrics!.before.scrollHeight).toBeGreaterThan(
-      metrics!.before.clientHeight
-    );
+    expect(metrics!.before.scrollHeight).toBeGreaterThan(metrics!.before.clientHeight);
     expect(metrics!.before.scrollTop).toBe(0);
-    expect(metrics!.before.classBottom).toBeGreaterThan(
-      metrics!.before.panelBottom
-    );
+    expect(metrics!.before.classBottom).toBeGreaterThan(metrics!.before.panelBottom);
     expect(metrics!.after.scrollTop).toBeGreaterThan(0);
-    expect(metrics!.after.classBottom).toBeLessThanOrEqual(
-      metrics!.after.panelBottom + 1
-    );
-    expect(metrics!.after.classTop).toBeLessThan(
-      metrics!.after.panelBottom
-    );
+    expect(metrics!.after.classBottom).toBeLessThanOrEqual(metrics!.after.panelBottom + 1);
+    expect(metrics!.after.classTop).toBeLessThan(metrics!.after.panelBottom);
     expect(metrics!.classText).toContain("utility-class-79");
   });
 
   test("preserves tree selection and details updates", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=blocks-inspectorsplitview--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-inspectorsplitview--default&viewMode=story");
     await page.getByText("DOM Hierarchy").waitFor();
 
     await page.getByText("<button>").last().click();
-    await expect(
-      page.getByText("button#checkout-btn.btn-primary")
-    ).toBeVisible();
+    await expect(page.getByText("button#checkout-btn.btn-primary")).toBeVisible();
   });
 });

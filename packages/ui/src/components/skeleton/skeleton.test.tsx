@@ -29,9 +29,7 @@ describe("Skeleton Component", () => {
   });
 
   it("merges custom className without dropping base styling", () => {
-    const { container } = render(
-      <Skeleton className="my-custom-skeleton h-12 w-full" />
-    );
+    const { container } = render(<Skeleton className="my-custom-skeleton h-12 w-full" />);
     const el = container.firstChild as HTMLElement;
 
     expect(el).toHaveClass("my-custom-skeleton");

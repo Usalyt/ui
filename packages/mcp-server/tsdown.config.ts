@@ -13,8 +13,10 @@ export default defineConfig({
   onSuccess() {
     const output = readFileSync(BIN_OUTPUT, "utf8");
     if (!output.startsWith(NODE_SHEBANG)) {
-      throw new Error(`${BIN_OUTPUT} must start with "${NODE_SHEBANG}" for the usalyt-mcp bin entry.`);
+      throw new Error(
+        `${BIN_OUTPUT} must start with "${NODE_SHEBANG}" for the usalyt-mcp bin entry.`,
+      );
     }
     chmodSync(BIN_OUTPUT, 0o755);
-  }
+  },
 });

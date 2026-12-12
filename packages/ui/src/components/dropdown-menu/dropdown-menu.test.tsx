@@ -25,7 +25,7 @@ describe("DropdownMenu Primitive Component", () => {
           <DropdownMenuItem onClick={onClick}>Profile</DropdownMenuItem>
           <DropdownMenuItem>Settings</DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>,
     );
 
     const trigger = screen.getByRole("button", { name: /options/i });
@@ -54,7 +54,7 @@ describe("DropdownMenu Primitive Component", () => {
             <DropdownMenuItem>Settings</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>,
     );
 
     await user.click(screen.getByRole("button", { name: /account menu/i }));
@@ -72,7 +72,7 @@ describe("DropdownMenu Primitive Component", () => {
             New Tab <DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>,
     );
 
     await user.click(screen.getByRole("button", { name: /file menu/i }));
@@ -87,7 +87,7 @@ describe("DropdownMenu Primitive Component", () => {
         <DropdownMenuContent>
           <DropdownMenuItem>Item 1</DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>,
     );
 
     await user.click(screen.getByRole("button", { name: /open menu/i }));
@@ -106,7 +106,7 @@ describe("DropdownMenu Primitive Component", () => {
           <DropdownMenuItem>First Item</DropdownMenuItem>
           <DropdownMenuItem>Second Item</DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>,
     );
 
     await user.click(screen.getByRole("button", { name: /nav menu/i }));
@@ -129,7 +129,7 @@ describe("DropdownMenu Primitive Component", () => {
         <DropdownMenuContent>
           <DropdownMenuItem ref={ref}>Ref Item</DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>,
     );
 
     await user.click(screen.getByRole("button", { name: /ref menu/i }));

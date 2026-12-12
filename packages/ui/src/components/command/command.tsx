@@ -13,7 +13,7 @@ const Command = React.forwardRef<
     ref={ref}
     className={cn(
       "flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-(--shadow-xl)",
-      className
+      className,
     )}
     {...props}
   />
@@ -30,7 +30,7 @@ const CommandInput = React.forwardRef<
       ref={ref}
       className={cn(
         "h-10 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-fog disabled:cursor-not-allowed disabled:opacity-50",
-        className
+        className,
       )}
       {...props}
     />
@@ -44,10 +44,7 @@ const CommandList = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.List
     ref={ref}
-    className={cn(
-      "max-h-[320px] overflow-y-auto overflow-x-hidden p-1",
-      className
-    )}
+    className={cn("max-h-[320px] overflow-y-auto overflow-x-hidden p-1", className)}
     {...props}
   />
 ));
@@ -73,7 +70,7 @@ const CommandGroup = React.forwardRef<
     ref={ref}
     className={cn(
       "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-label [&_[cmdk-group-heading]]:font-w510 [&_[cmdk-group-heading]]:text-muted-foreground",
-      className
+      className,
     )}
     {...props}
   />
@@ -88,22 +85,19 @@ const CommandItem = React.forwardRef<
     ref={ref}
     className={cn(
       "relative flex h-8 cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 text-caption text-muted-foreground outline-none transition-colors data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-foreground",
-      className
+      className,
     )}
     {...props}
   />
 ));
 CommandItem.displayName = CommandPrimitive.Item.displayName;
 
-const CommandShortcut = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement>) => {
+const CommandShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span
       className={cn(
         "ml-auto font-mono text-label text-muted-foreground tracking-normal",
-        className
+        className,
       )}
       {...props}
     />
@@ -118,26 +112,25 @@ const COMMAND_KEY_HINTS = [
   { keys: "esc", label: "Close" },
 ] as const;
 
-const CommandFooter = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "flex h-8 items-center justify-end gap-3 border-t border-border px-2.5 text-[11px] text-muted-foreground",
-      className
-    )}
-    {...props}
-  >
-    {COMMAND_KEY_HINTS.map(({ keys, label }) => (
-      <span key={label} className="flex items-center gap-1">
-        <span className="font-mono">{keys}</span>
-        <span>{label}</span>
-      </span>
-    ))}
-  </div>
-));
+const CommandFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "flex h-8 items-center justify-end gap-3 border-t border-border px-2.5 text-[11px] text-muted-foreground",
+        className,
+      )}
+      {...props}
+    >
+      {COMMAND_KEY_HINTS.map(({ keys, label }) => (
+        <span key={label} className="flex items-center gap-1">
+          <span className="font-mono">{keys}</span>
+          <span>{label}</span>
+        </span>
+      ))}
+    </div>
+  ),
+);
 CommandFooter.displayName = "CommandFooter";
 
 export {

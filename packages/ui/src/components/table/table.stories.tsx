@@ -51,8 +51,8 @@ export const Default: Story = {
                     inv.status === "Paid"
                       ? "default"
                       : inv.status === "Pending"
-                      ? "outline"
-                      : "destructive"
+                        ? "outline"
+                        : "destructive"
                   }
                 >
                   {inv.status}

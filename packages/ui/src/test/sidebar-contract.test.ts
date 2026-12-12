@@ -25,10 +25,7 @@ import { describe, expect, it } from "vitest";
 import { contrastRatio, hexToRgb, type RGB } from "./contrast";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const themeCss = readFileSync(
-  path.resolve(here, "../../styles/theme.css"),
-  "utf8",
-);
+const themeCss = readFileSync(path.resolve(here, "../../styles/theme.css"), "utf8");
 
 const COMPONENT_DIR = path.resolve(here, "../components");
 
@@ -111,10 +108,7 @@ describe("Sidebar surface tokens (task 15)", () => {
 
   it("overrides the sidebar surface tokens in the light theme block", () => {
     for (const token of SIDEBAR_TOKENS) {
-      expect(
-        lightVars[token],
-        `--${token} must be overridden in ${LIGHT_SELECTOR}`,
-      ).toBeTruthy();
+      expect(lightVars[token], `--${token} must be overridden in ${LIGHT_SELECTOR}`).toBeTruthy();
     }
     expect(
       resolveVar(lightVars, "color-sidebar"),
@@ -152,10 +146,9 @@ describe("Sidebar collapsed rail (task 15)", () => {
       sidebarSource,
       "menu buttons must shrink to a centred icon square when collapsible=icon",
     ).toContain("group-data-[collapsible=icon]:size-8");
-    expect(
-      sidebarSource,
-      "menu buttons must centre their icon when collapsible=icon",
-    ).toContain("group-data-[collapsible=icon]:justify-center");
+    expect(sidebarSource, "menu buttons must centre their icon when collapsible=icon").toContain(
+      "group-data-[collapsible=icon]:justify-center",
+    );
     expect(
       sidebarSource,
       "the trailing label span must be hidden when collapsible=icon (no single-letter clipping)",
@@ -163,9 +156,7 @@ describe("Sidebar collapsed rail (task 15)", () => {
   });
 
   it("removes the group padding in the collapsed rail so the icon square fits", () => {
-    expect(sidebarSource).toContain(
-      "group-data-[collapsible=icon]:p-0",
-    );
+    expect(sidebarSource).toContain("group-data-[collapsible=icon]:p-0");
   });
 });
 

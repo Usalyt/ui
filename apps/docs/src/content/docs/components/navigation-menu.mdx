@@ -3,9 +3,9 @@ title: Navigation Menu
 description: Navigation Menu primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { NavigationMenuDemo } from "../../../components/demos/NavigationMenuDemo";
 
 Navigation Menu primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Navigation Menu primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add navigation-menu
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add navigation-menu
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add navigation-menu
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add navigation-menu ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add navigation-menu ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add navigation-menu ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -53,6 +41,13 @@ The popup prefers its configured width (400px by default) and caps to the availa
 
 ## Props
 
-<PropsTable props={[
-  { name: "value", type: "string", defaultValue: "undefined", description: "Controlled active navigation menu item." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Controlled active navigation menu item.",
+    },
+  ]}
+/>

@@ -14,7 +14,7 @@ describe("Tabs Primitive Component", () => {
         </TabsList>
         <TabsContent value="account">Account Details</TabsContent>
         <TabsContent value="password">Password Settings</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     expect(screen.getByRole("tab", { name: /account/i })).toBeInTheDocument();
@@ -31,7 +31,7 @@ describe("Tabs Primitive Component", () => {
         </TabsList>
         <TabsContent value="tab1">Content 1</TabsContent>
         <TabsContent value="tab2">Content 2</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     const tab2 = screen.getByRole("tab", { name: /tab 2/i });
@@ -51,7 +51,7 @@ describe("Tabs Primitive Component", () => {
         </TabsList>
         <TabsContent value="tab1">Content 1</TabsContent>
         <TabsContent value="tab2">Content 2</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     const disabledTab = screen.getByRole("tab", { name: /disabled tab/i });
@@ -71,7 +71,7 @@ describe("Tabs Primitive Component", () => {
         </TabsList>
         <TabsContent value="tab1">Content 1</TabsContent>
         <TabsContent value="tab2">Content 2</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     const firstTab = screen.getByRole("tab", { name: /first/i });
@@ -91,7 +91,7 @@ describe("Tabs Primitive Component", () => {
         </TabsList>
         <TabsContent value="overview">Overview panel</TabsContent>
         <TabsContent value="settings">Settings panel</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     const settings = screen.getByRole("tab", { name: /settings/i });
@@ -130,7 +130,7 @@ describe("Tabs Primitive Component", () => {
           <TabsTrigger value="one">One</TabsTrigger>
         </TabsList>
         <TabsContent value="one">One panel</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     const list = screen.getByRole("tablist");
@@ -166,7 +166,7 @@ describe("Tabs Primitive Component", () => {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="t1">Content</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
 
     expect(listRef.current).toBeInstanceOf(HTMLDivElement);

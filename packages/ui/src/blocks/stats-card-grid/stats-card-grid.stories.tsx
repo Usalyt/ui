@@ -61,6 +61,6 @@ export const Default: Story = {
 
 export const Empty: Story = {
   args: {
-    stats: []
-  }
+    stats: [],
+  },
 };

@@ -24,26 +24,16 @@ export const spinnerVariants = cva(
       size: "md",
       variant: "default",
     },
-  }
+  },
 );
 
 export interface SpinnerProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof spinnerVariants> {
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof spinnerVariants> {
   label?: string;
 }
 
 export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
-  (
-    {
-      size = "md",
-      variant = "default",
-      label = "Loading...",
-      className,
-      ...props
-    },
-    ref
-  ) => {
+  ({ size = "md", variant = "default", label = "Loading...", className, ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -59,7 +49,7 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
         <span className="sr-only">{label}</span>
       </div>
     );
-  }
+  },
 );
 
 Spinner.displayName = "Spinner";

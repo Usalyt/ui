@@ -32,9 +32,7 @@ describe("FileInput Primitive Component", () => {
 
   it("displays error message when error prop is provided", () => {
     render(<FileInput error="Invalid file format selected." />);
-    expect(
-      screen.getByText("Invalid file format selected.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Invalid file format selected.")).toBeInTheDocument();
   });
 
   it("disables input when disabled prop is true", () => {
@@ -55,7 +53,7 @@ describe("FileInput Primitive Component", () => {
       <>
         <FileInput aria-label="Upload file" />
         <button type="button">After</button>
-      </>
+      </>,
     );
 
     await user.tab();
@@ -63,9 +61,7 @@ describe("FileInput Primitive Component", () => {
     const input = screen.getByLabelText(/upload file/i);
     expect(input).toHaveFocus();
 
-    const dropzone = screen
-      .getByText(/click to browse files/i)
-      .closest("label");
+    const dropzone = screen.getByText(/click to browse files/i).closest("label");
     expect(dropzone).toHaveAttribute("data-focused", "true");
     expect(dropzone?.className).toContain("ring-2");
 

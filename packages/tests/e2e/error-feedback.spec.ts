@@ -13,10 +13,7 @@ const FORMS = [
       { label: "Email Address", value: "visual-review@example.com" },
       { label: "Password", value: "ReviewPass123!" },
     ],
-    emptyErrors: [
-      "Please enter a valid email address",
-      "Password must be at least 6 characters",
-    ],
+    emptyErrors: ["Please enter a valid email address", "Password must be at least 6 characters"],
     submitName: "Sign In",
     alertText:
       "Invalid credentials. Please try again. If the problem persists, contact your administrator.",
@@ -47,23 +44,16 @@ const VIEWPORTS: Array<{ name: ViewportName; width: number; height: number }> = 
 
 function channelToLinear(channel: number) {
   const value = channel / 255;
-  return value <= 0.04045
-    ? value / 12.92
-    : ((value + 0.055) / 1.055) ** 2.4;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 
 function relativeLuminance([red, green, blue]: [number, number, number]) {
   return (
-    0.2126 * channelToLinear(red) +
-    0.7152 * channelToLinear(green) +
-    0.0722 * channelToLinear(blue)
+    0.2126 * channelToLinear(red) + 0.7152 * channelToLinear(green) + 0.0722 * channelToLinear(blue)
   );
 }
 
-function contrastRatio(
-  foreground: [number, number, number],
-  background: [number, number, number]
-) {
+function contrastRatio(foreground: [number, number, number], background: [number, number, number]) {
   const first = relativeLuminance(foreground);
   const second = relativeLuminance(background);
   const lighter = Math.max(first, second);
@@ -73,7 +63,7 @@ function contrastRatio(
 
 async function expectVisibleKeyboardFocus(locator: Locator) {
   await expect(locator).toBeFocused();
-  const indicator = await locator.evaluate(element => {
+  const indicator = await locator.evaluate((element) => {
     const style = getComputedStyle(element);
     return {
       focusVisible: element.matches(":focus-visible"),
@@ -88,38 +78,31 @@ async function expectVisibleKeyboardFocus(locator: Locator) {
     indicator.boxShadow.includes("0px 0px 0px 2px") &&
     indicator.boxShadow.includes("0px 0px 0px 4px");
   const hasOutline =
-    indicator.outlineStyle !== "none" &&
-    Number.parseFloat(indicator.outlineWidth) > 0;
+    indicator.outlineStyle !== "none" && Number.parseFloat(indicator.outlineWidth) > 0;
   expect(
     hasFocusRing || hasOutline,
-    `Expected an observable focus indicator (2px/4px ring or outline): ${JSON.stringify(indicator)}`
+    `Expected an observable focus indicator (2px/4px ring or outline): ${JSON.stringify(indicator)}`,
   ).toBe(true);
   return indicator;
 }
 
-async function openErrorStory(
-  page: Page,
-  form: (typeof FORMS)[number],
-  theme: Theme
-) {
+async function openErrorStory(page: Page, form: (typeof FORMS)[number], theme: Theme) {
   await page.emulateMedia({ colorScheme: theme });
-  await page.goto(
-    `/iframe.html?id=${form.id}&viewMode=story&globals=theme:${theme}`,
-    { waitUntil: "domcontentloaded" }
-  );
+  await page.goto(`/iframe.html?id=${form.id}&viewMode=story&globals=theme:${theme}`, {
+    waitUntil: "domcontentloaded",
+  });
   await page.waitForSelector("#storybook-root > *", {
     state: "attached",
     timeout: 15_000,
   });
   await page.waitForFunction(
-    expected => document.documentElement.dataset.theme === expected,
+    (expected) => document.documentElement.dataset.theme === expected,
     theme,
-    { timeout: 8_000 }
+    { timeout: 8_000 },
   );
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({
-    content:
-      "*, *::before, *::after { transition: none !important; animation: none !important; }",
+    content: "*, *::before, *::after { transition: none !important; animation: none !important; }",
   });
 }
 
@@ -128,7 +111,7 @@ async function readAlertContrast(page: Page) {
   await expect(alert).toBeVisible();
 
   const screenshot = await alert.screenshot({ animations: "disabled" });
-  const sample = await page.evaluate(async base64 => {
+  const sample = await page.evaluate(async (base64) => {
     const image = new Image();
     image.src = `data:image/png;base64,${base64}`;
     await image.decode();
@@ -141,12 +124,7 @@ async function readAlertContrast(page: Page) {
       throw new Error("Unable to read the rendered alert pixels.");
     }
     context.drawImage(image, 0, 0);
-    const { data, width, height } = context.getImageData(
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
+    const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
 
     // Sample the flat top padding strip, inside the 6px radius and border,
     // and above the first text line. The mode is the actual composited color.
@@ -160,14 +138,12 @@ async function readAlertContrast(page: Page) {
       }
     }
     const [backgroundKey, backgroundSamples] = [...counts.entries()].sort(
-      (first, second) => second[1] - first[1]
+      (first, second) => second[1] - first[1],
     )[0] ?? ["0,0,0", 0];
     if (!backgroundSamples) {
       throw new Error("No opaque alert background pixels were sampled.");
     }
-    const background = backgroundKey
-      .split(",")
-      .map(Number) as [number, number, number];
+    const background = backgroundKey.split(",").map(Number) as [number, number, number];
 
     const alertElement = document.querySelector('[role="alert"]');
     if (!alertElement) {
@@ -183,9 +159,11 @@ async function readAlertContrast(page: Page) {
     }
     colorContext.fillStyle = computedColor;
     colorContext.fillRect(0, 0, 1, 1);
-    const foreground = [
-      ...colorContext.getImageData(0, 0, 1, 1).data,
-    ].slice(0, 3) as [number, number, number];
+    const foreground = [...colorContext.getImageData(0, 0, 1, 1).data].slice(0, 3) as [
+      number,
+      number,
+      number,
+    ];
 
     return {
       background,
@@ -210,16 +188,14 @@ for (const viewport of VIEWPORTS) {
 
     for (const theme of ["dark", "light"] as const) {
       for (const form of FORMS) {
-        test(`${form.name} ${theme} error is readable and recoverable`, async ({
-          page,
-        }) => {
+        test(`${form.name} ${theme} error is readable and recoverable`, async ({ page }) => {
           await openErrorStory(page, form, theme);
           const submit = page.getByRole("button", { name: form.submitName });
 
           // The focus ring must be added by focus, not inherited from the
           // button's base shadow.
           const unfocusedShadow = await submit.evaluate(
-            element => getComputedStyle(element).boxShadow
+            (element) => getComputedStyle(element).boxShadow,
           );
           expect(unfocusedShadow).not.toContain("0px 0px 0px 2px");
           expect(unfocusedShadow).not.toContain("0px 0px 0px 4px");
@@ -237,14 +213,12 @@ for (const viewport of VIEWPORTS) {
           console.log(
             `[error-feedback-focus] ${form.name} pre-submit ` +
               `focusVisible=${beforeSubmitIndicator.focusVisible} ` +
-              `boxShadow=${beforeSubmitIndicator.boxShadow}`
+              `boxShadow=${beforeSubmitIndicator.boxShadow}`,
           );
 
           // Real reverse traversal from the action to the previous field, then
           // real forward traversal back to the action.
-          const lastField = page.getByLabel(
-            form.fields[form.fields.length - 1].label
-          );
+          const lastField = page.getByLabel(form.fields[form.fields.length - 1].label);
           await page.keyboard.press("Shift+Tab");
           await expect(lastField).toBeFocused();
           await page.keyboard.press("Tab");
@@ -288,34 +262,29 @@ for (const viewport of VIEWPORTS) {
           await sentinel.focus();
           await expect(sentinel).toBeFocused();
           await page.keyboard.press("Shift+Tab");
-          const afterRecoveryIndicator =
-            await expectVisibleKeyboardFocus(submit);
+          const afterRecoveryIndicator = await expectVisibleKeyboardFocus(submit);
           console.log(
             `[error-feedback-focus] ${form.name} post-recovery ` +
               `focusVisible=${afterRecoveryIndicator.focusVisible} ` +
-              `boxShadow=${afterRecoveryIndicator.boxShadow}`
+              `boxShadow=${afterRecoveryIndicator.boxShadow}`,
           );
-          await page.evaluate(id => {
+          await page.evaluate((id) => {
             document.getElementById(id)?.remove();
           }, sentinelId);
 
           const alertBox = await alert.boundingBox();
           expect(alertBox).not.toBeNull();
           expect(alertBox!.x).toBeGreaterThanOrEqual(0);
-          expect(alertBox!.x + alertBox!.width).toBeLessThanOrEqual(
-            viewport.width + 1
-          );
+          expect(alertBox!.x + alertBox!.width).toBeLessThanOrEqual(viewport.width + 1);
           expect(
-            await alert.evaluate(
-              element => element.scrollWidth <= element.clientWidth + 1
-            )
+            await alert.evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
           ).toBe(true);
           expect(
-            await alert.evaluate(element => {
+            await alert.evaluate((element) => {
               const range = document.createRange();
               range.selectNodeContents(element);
               return range.getClientRects().length;
-            })
+            }),
           ).toBeGreaterThanOrEqual(2);
 
           const contrast = await readAlertContrast(page);
@@ -324,17 +293,14 @@ for (const viewport of VIEWPORTS) {
             `[error-feedback] ${label} ratio=${contrast.ratio.toFixed(2)} ` +
               `text=rgb(${contrast.foreground.join(",")}) ` +
               `bg=rgb(${contrast.background.join(",")}) ` +
-              `computed=${contrast.computedColor}`
+              `computed=${contrast.computedColor}`,
           );
 
           const artifactDirectory = process.env.ERROR_FEEDBACK_SCRATCH;
           if (artifactDirectory) {
             fs.mkdirSync(artifactDirectory, { recursive: true });
             const stem = `${form.name}-${theme}-${viewport.name}`;
-            fs.writeFileSync(
-              path.join(artifactDirectory, `${stem}.png`),
-              contrast.screenshot
-            );
+            fs.writeFileSync(path.join(artifactDirectory, `${stem}.png`), contrast.screenshot);
             fs.writeFileSync(
               path.join(artifactDirectory, `${stem}.json`),
               JSON.stringify(
@@ -349,14 +315,14 @@ for (const viewport of VIEWPORTS) {
                   backgroundSamples: contrast.backgroundSamples,
                 },
                 null,
-                2
-              )
+                2,
+              ),
             );
           }
 
           expect(
             contrast.ratio,
-            `${label}: readable error text on the actual composited alert background`
+            `${label}: readable error text on the actual composited alert background`,
           ).toBeGreaterThanOrEqual(4.5);
         });
       }

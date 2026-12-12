@@ -10,15 +10,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "default",
-        "secondary",
-        "outline",
-        "destructive",
-        "ghost",
-        "link",
-        "pill",
-      ],
+      options: ["default", "secondary", "outline", "destructive", "ghost", "link", "pill"],
     },
     size: {
       control: "select",

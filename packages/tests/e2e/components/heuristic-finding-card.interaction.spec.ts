@@ -9,14 +9,9 @@ const FINDING_NARROW_STORY =
 const FINDING_EMPTY_STORY =
   "/iframe.html?id=blocks-heuristicfindingcard--fixture-empty&viewMode=story&globals=theme:dark";
 
-async function measureFinding(
-  page: import("@playwright/test").Page,
-  testId: string
-) {
+async function measureFinding(page: import("@playwright/test").Page, testId: string) {
   return page.evaluate((testId) => {
-    const card = document.querySelector<HTMLElement>(
-      `[data-testid="${testId}"]`
-    );
+    const card = document.querySelector<HTMLElement>(`[data-testid="${testId}"]`);
     if (!card) return null;
     const header = card.children[0] as HTMLElement;
     const content = card.children[1] as HTMLElement;
@@ -26,24 +21,17 @@ async function measureFinding(
     const selector = children[1];
     const severity = children[2];
     const severityHeader = severity?.firstElementChild as HTMLElement | null;
-    const severityDescription =
-      severity?.lastElementChild as HTMLElement | null;
+    const severityDescription = severity?.lastElementChild as HTMLElement | null;
     const actions = header?.children[1] as HTMLElement | undefined;
-    const buttons = actions
-      ? Array.from(actions.querySelectorAll<HTMLElement>("button"))
-      : [];
-    const footerSpans = footer
-      ? Array.from(footer.querySelectorAll<HTMLElement>("span"))
-      : [];
+    const buttons = actions ? Array.from(actions.querySelectorAll<HTMLElement>("button")) : [];
+    const footerSpans = footer ? Array.from(footer.querySelectorAll<HTMLElement>("span")) : [];
     const selectorSpan = selector?.querySelector<HTMLElement>("span");
     const copyButton = selector?.querySelector<HTMLElement>("button");
     const cardRect = card.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const contentStyle = getComputedStyle(content);
-    const contentLeft =
-      contentRect.left + Number.parseFloat(contentStyle.paddingLeft);
-    const contentRight =
-      contentRect.right - Number.parseFloat(contentStyle.paddingRight);
+    const contentLeft = contentRect.left + Number.parseFloat(contentStyle.paddingLeft);
+    const contentRight = contentRect.right - Number.parseFloat(contentStyle.paddingRight);
     return {
       resetInjected: Boolean(document.querySelector("[data-fixture-reset]")),
       headerFlexWrap: getComputedStyle(header).flexWrap,
@@ -58,29 +46,29 @@ async function measureFinding(
       contentChildren: children.length,
       screenshotToSelectorGap:
         screenshot && selector
-          ? +(selector.getBoundingClientRect().top -
-              screenshot.getBoundingClientRect().bottom).toFixed(2)
+          ? +(
+              selector.getBoundingClientRect().top - screenshot.getBoundingClientRect().bottom
+            ).toFixed(2)
           : null,
       selectorToSeverityGap:
         selector && severity
-          ? +(severity.getBoundingClientRect().top -
-              selector.getBoundingClientRect().bottom).toFixed(2)
+          ? +(
+              severity.getBoundingClientRect().top - selector.getBoundingClientRect().bottom
+            ).toFixed(2)
           : null,
       severityInnerGap:
         severityHeader && severityDescription
-          ? +(severityDescription.getBoundingClientRect().top -
-              severityHeader.getBoundingClientRect().bottom).toFixed(2)
+          ? +(
+              severityDescription.getBoundingClientRect().top -
+              severityHeader.getBoundingClientRect().bottom
+            ).toFixed(2)
           : null,
       selector: selector
         ? {
             clientWidth: selector.clientWidth,
             scrollWidth: selector.scrollWidth,
-            spanRight: selectorSpan
-              ? +selectorSpan.getBoundingClientRect().right.toFixed(2)
-              : null,
-            copyRight: copyButton
-              ? +copyButton.getBoundingClientRect().right.toFixed(2)
-              : null,
+            spanRight: selectorSpan ? +selectorSpan.getBoundingClientRect().right.toFixed(2) : null,
+            copyRight: copyButton ? +copyButton.getBoundingClientRect().right.toFixed(2) : null,
           }
         : null,
       actions: buttons.map((button) => ({
@@ -98,9 +86,7 @@ async function measureFinding(
         severity: card.textContent?.includes("CRITICAL"),
         rating: card.textContent?.includes("4 / 5"),
         selector: card.textContent?.includes("complete-purchase"),
-        description: card.textContent?.includes(
-          "does not show a spinner or loading state"
-        ),
+        description: card.textContent?.includes("does not show a spinner or loading state"),
         evaluated: card.textContent?.includes("Evaluated by María R."),
         date: card.textContent?.includes("2 Sep 2026"),
       },
@@ -145,18 +131,10 @@ test.describe("HeuristicFindingCard under Starlight reset", () => {
     expect(metrics).not.toBeNull();
     expect(metrics!.headerFlexWrap).toBe("wrap");
     expect(metrics!.footerFlexWrap).toBe("wrap");
-    expect(metrics!.card.scrollWidth).toBeLessThanOrEqual(
-      metrics!.card.clientWidth + 1
-    );
-    expect(metrics!.selector!.scrollWidth).toBeLessThanOrEqual(
-      metrics!.selector!.clientWidth + 1
-    );
-    expect(metrics!.selector!.spanRight).toBeLessThanOrEqual(
-      metrics!.contentRight + 1
-    );
-    expect(metrics!.selector!.copyRight).toBeLessThanOrEqual(
-      metrics!.contentRight + 1
-    );
+    expect(metrics!.card.scrollWidth).toBeLessThanOrEqual(metrics!.card.clientWidth + 1);
+    expect(metrics!.selector!.scrollWidth).toBeLessThanOrEqual(metrics!.selector!.clientWidth + 1);
+    expect(metrics!.selector!.spanRight).toBeLessThanOrEqual(metrics!.contentRight + 1);
+    expect(metrics!.selector!.copyRight).toBeLessThanOrEqual(metrics!.contentRight + 1);
     for (const action of metrics!.actions) {
       expect(action.left).toBeGreaterThanOrEqual(metrics!.contentLeft - 1);
       expect(action.right).toBeLessThanOrEqual(metrics!.contentRight + 1);
@@ -167,10 +145,7 @@ test.describe("HeuristicFindingCard under Starlight reset", () => {
     }
   });
 
-  test("keeps edit, delete, screenshot and copy behavior", async ({
-    page,
-    context,
-  }) => {
+  test("keeps edit, delete, screenshot and copy behavior", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(FINDING_STORY);
     await page.getByTestId("finding-with-screenshot").waitFor();
@@ -186,14 +161,10 @@ test.describe("HeuristicFindingCard under Starlight reset", () => {
     await screenshot.getByRole("button", { name: "Expand" }).click();
     await expect(page.getByTestId("status")).toHaveText("view-screenshot");
 
-    await screenshot
-      .getByRole("button", { name: "Copy to clipboard" })
-      .click();
+    await screenshot.getByRole("button", { name: "Copy to clipboard" }).click();
     await page.getByTestId("clipboard-read").click();
     await expect(page.getByTestId("copied")).toHaveText("copied");
-    await expect(
-      screenshot.getByText("No screenshot captured")
-    ).toHaveCount(0);
+    await expect(screenshot.getByText("No screenshot captured")).toHaveCount(0);
   });
 
   test("keeps the screenshot empty placeholder", async ({ page }) => {

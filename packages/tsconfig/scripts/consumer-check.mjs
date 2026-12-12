@@ -5,7 +5,7 @@ import {
   mkdirSync,
   realpathSync,
   symlinkSync,
-  writeFileSync
+  writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,38 +35,38 @@ const consumerFiles = {
     "tsconfig.json": {
       extends: "@usalyt/tsconfig/base.json",
       include: ["index.ts"],
-      compilerOptions: { noEmit: true }
+      compilerOptions: { noEmit: true },
     },
     "index.ts": `export interface Sample {
   readonly id: string;
 }
 
 export const sample: Sample = { id: "base" };
-`
+`,
   },
   react: {
     "tsconfig.json": {
       extends: "@usalyt/tsconfig/react.json",
       include: ["App.tsx", "react-shim.d.ts"],
-      compilerOptions: { noEmit: true }
+      compilerOptions: { noEmit: true },
     },
     "App.tsx": `export function App({ label }: { label: string }) {
   return <span data-label={label}>{label}</span>;
 }
 `,
-    "react-shim.d.ts": reactShim
+    "react-shim.d.ts": reactShim,
   },
   next: {
     "tsconfig.json": {
       extends: "@usalyt/tsconfig/next.json",
-      include: ["App.tsx", "react-shim.d.ts"]
+      include: ["App.tsx", "react-shim.d.ts"],
     },
     "App.tsx": `export function Page({ label }: { label: string }) {
   return <main>{label}</main>;
 }
 `,
-    "react-shim.d.ts": reactShim
-  }
+    "react-shim.d.ts": reactShim,
+  },
 };
 
 export function prepareConsumer() {
@@ -82,7 +82,7 @@ export function prepareConsumer() {
       const expected = realpathSync(packageRoot);
       if (actual !== expected) {
         throw new Error(
-          `Existing consumer link ${linkPath} points to ${actual}, expected ${expected}. Resolve it manually; this check never deletes files.`
+          `Existing consumer link ${linkPath} points to ${actual}, expected ${expected}. Resolve it manually; this check never deletes files.`,
         );
       }
       return;
@@ -105,22 +105,20 @@ function runPreset(preset) {
   mkdirSync(presetRoot, { recursive: true });
 
   for (const [fileName, contents] of Object.entries(consumerFiles[preset])) {
-    const text =
-      typeof contents === "string" ? contents : `${JSON.stringify(contents, null, 2)}\n`;
+    const text = typeof contents === "string" ? contents : `${JSON.stringify(contents, null, 2)}\n`;
     writeFileSync(join(presetRoot, fileName), text, "utf8");
   }
 
-  const result = spawnSync(
-    process.execPath,
-    [tscBin, "-p", join(presetRoot, "tsconfig.json")],
-    { cwd: presetRoot, encoding: "utf8" }
-  );
+  const result = spawnSync(process.execPath, [tscBin, "-p", join(presetRoot, "tsconfig.json")], {
+    cwd: presetRoot,
+    encoding: "utf8",
+  });
 
   return {
     preset,
     status: result.status,
     stdout: result.stdout,
-    stderr: result.stderr
+    stderr: result.stderr,
   };
 }
 

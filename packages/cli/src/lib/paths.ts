@@ -20,7 +20,7 @@ const WINDOWS_ABSOLUTE = /^[A-Za-z]:[\\/]/;
 export function aliasToRelativePath(
   alias: string,
   label: string,
-  tsconfigPaths?: TsconfigPathMapping | null
+  tsconfigPaths?: TsconfigPathMapping | null,
 ): string {
   if (typeof alias !== "string" || alias.trim() === "") {
     throw new UnsafePathError(alias, "", `The ${label} alias must be a non-empty string.`);
@@ -41,14 +41,14 @@ export function aliasToRelativePath(
     throw new UnsafePathError(
       original,
       "",
-      `The ${label} alias contains a null byte and cannot be used.`
+      `The ${label} alias contains a null byte and cannot be used.`,
     );
   }
   if (path.isAbsolute(value) || WINDOWS_ABSOLUTE.test(value)) {
     throw new UnsafePathError(
       original,
       value,
-      `The ${label} alias "${original}" is absolute. Aliases must resolve inside the consumer root.`
+      `The ${label} alias "${original}" is absolute. Aliases must resolve inside the consumer root.`,
     );
   }
 
@@ -96,7 +96,7 @@ export function assertWithinRoot(root: string, destination: string, label: strin
     throw new UnsafePathError(
       label,
       destination,
-      `The ${label} destination "${destination}" resolves outside the consumer root ${root}.`
+      `The ${label} destination "${destination}" resolves outside the consumer root ${root}.`,
     );
   }
 
@@ -106,7 +106,7 @@ export function assertWithinRoot(root: string, destination: string, label: strin
     throw new UnsafePathError(
       label,
       destination,
-      `The ${label} destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`
+      `The ${label} destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`,
     );
   }
 }
@@ -116,7 +116,7 @@ export function resolveAliasWithinRoot(
   root: string,
   alias: string,
   label: string,
-  tsconfigPaths?: TsconfigPathMapping | null
+  tsconfigPaths?: TsconfigPathMapping | null,
 ): string {
   const relative = aliasToRelativePath(alias, label, tsconfigPaths);
   const destination = path.resolve(root, relative);

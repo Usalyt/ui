@@ -19,7 +19,7 @@ describe("Carousel Primitive Component", () => {
         </CarouselContent>
         <CarouselPrevious />
         <CarouselNext />
-      </Carousel>
+      </Carousel>,
     );
 
     const region = screen.getByRole("region");

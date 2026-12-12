@@ -95,12 +95,7 @@ const SCALE_ROWS: Array<{
   },
 ];
 
-function ScaleRow({
-  utility,
-  weight,
-  metrics,
-  sample,
-}: (typeof SCALE_ROWS)[number]) {
+function ScaleRow({ utility, weight, metrics, sample }: (typeof SCALE_ROWS)[number]) {
   return (
     <div className="flex flex-col gap-1 border-t border-graphite py-5 sm:flex-row sm:items-baseline sm:gap-6">
       <div className="font-berkeley-mono text-label w-48 shrink-0 text-fog">
@@ -109,9 +104,7 @@ function ScaleRow({
           {metrics} · {weight}
         </span>
       </div>
-      <p className={`${utility} font-w${weight} text-mist m-0 min-w-0`}>
-        {sample}
-      </p>
+      <p className={`${utility} font-w${weight} text-mist m-0 min-w-0`}>{sample}</p>
     </div>
   );
 }
@@ -158,13 +151,10 @@ export const Mono: Story = {
   name: "Berkeley Mono + substitution",
   render: () => (
     <div className="max-w-3xl border-t border-graphite pt-5">
-      <p className="font-berkeley-mono text-body-sm text-mist m-0">
-        ENG-2703 · ⌘K · 402 ms
-      </p>
+      <p className="font-berkeley-mono text-body-sm text-mist m-0">ENG-2703 · ⌘K · 402 ms</p>
       <p className="text-caption text-fog mt-2 mb-0 max-w-xl">
-        Berkeley Mono is commercial and never bundled: the local() source wins
-        when the face is installed; otherwise the stack falls back to JetBrains
-        Mono, then ui-monospace.
+        Berkeley Mono is commercial and never bundled: the local() source wins when the face is
+        installed; otherwise the stack falls back to JetBrains Mono, then ui-monospace.
       </p>
     </div>
   ),

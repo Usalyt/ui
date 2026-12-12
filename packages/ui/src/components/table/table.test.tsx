@@ -34,7 +34,7 @@ describe("Table Primitive Component", () => {
             <TableCell colSpan={2}>Total: $250.00</TableCell>
           </TableRow>
         </TableFooter>
-      </Table>
+      </Table>,
     );
 
     expect(screen.getByRole("table")).toBeInTheDocument();
@@ -51,7 +51,7 @@ describe("Table Primitive Component", () => {
             <TableHead>Status</TableHead>
           </TableRow>
         </TableHeader>
-      </Table>
+      </Table>,
     );
 
     const th = screen.getByRole("columnheader", { name: "Status" });
@@ -66,7 +66,7 @@ describe("Table Primitive Component", () => {
             <TableCell>Selected Row</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </Table>,
     );
 
     expect(screen.getByTestId("row")).toHaveAttribute("data-state", "selected");
@@ -81,7 +81,7 @@ describe("Table Primitive Component", () => {
             <TableCell>Cell</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </Table>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLTableElement);

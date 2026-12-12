@@ -9,20 +9,17 @@ import { cn } from "../../lib/utils";
  * the non-color-only information, so the chip itself is hidden from assistive
  * technology to avoid a redundant announcement.
  */
-export const colorSwatchVariants = cva(
-  "inline-flex min-w-0 items-center align-middle",
-  {
-    variants: {
-      size: {
-        sm: "gap-1.5 text-[11px]",
-        md: "gap-2 text-xs",
-      },
+export const colorSwatchVariants = cva("inline-flex min-w-0 items-center align-middle", {
+  variants: {
+    size: {
+      sm: "gap-1.5 text-[11px]",
+      md: "gap-2 text-xs",
     },
-    defaultVariants: {
-      size: "md",
-    },
-  }
-);
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
 
 const colorSwatchChipVariants = cva(
   "shrink-0 rounded-[3px] border border-border ring-1 ring-inset ring-foreground/10",
@@ -36,11 +33,12 @@ const colorSwatchChipVariants = cva(
     defaultVariants: {
       size: "md",
     },
-  }
+  },
 );
 
 export interface ColorSwatchProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, "color">,
+  extends
+    Omit<React.HTMLAttributes<HTMLSpanElement>, "color">,
     VariantProps<typeof colorSwatchVariants> {
   /** Any valid CSS color string; rendered verbatim as the visible value. */
   color: string;
@@ -61,12 +59,10 @@ export const ColorSwatch = React.forwardRef<HTMLSpanElement, ColorSwatchProps>(
           className={colorSwatchChipVariants({ size: resolvedSize })}
           style={{ backgroundColor: color }}
         />
-        <span className="whitespace-nowrap font-mono text-foreground">
-          {color}
-        </span>
+        <span className="whitespace-nowrap font-mono text-foreground">{color}</span>
       </span>
     );
-  }
+  },
 );
 
 ColorSwatch.displayName = "ColorSwatch";

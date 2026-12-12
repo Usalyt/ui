@@ -25,12 +25,10 @@ describe("Command Primitive Component", () => {
             <CommandItem>Settings</CommandItem>
           </CommandGroup>
         </CommandList>
-      </Command>
+      </Command>,
     );
 
-    expect(
-      screen.getByPlaceholderText("Type a command...")
-    ).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Type a command...")).toBeInTheDocument();
     expect(screen.getByText("Calendar")).toBeInTheDocument();
   });
 
@@ -46,7 +44,7 @@ describe("Command Primitive Component", () => {
             <CommandItem>Settings</CommandItem>
           </CommandGroup>
         </CommandList>
-      </Command>
+      </Command>,
     );
 
     await user.type(screen.getByPlaceholderText("Search..."), "prof");
@@ -65,7 +63,7 @@ describe("Command Primitive Component", () => {
             <CommandItem onSelect={onSelect}>Billing</CommandItem>
           </CommandGroup>
         </CommandList>
-      </Command>
+      </Command>,
     );
 
     await user.click(screen.getByText("Billing"));
@@ -81,7 +79,7 @@ describe("Command Primitive Component", () => {
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
         </CommandList>
-      </Command>
+      </Command>,
     );
 
     expect(screen.getByText("⌘N")).toBeInTheDocument();
@@ -92,7 +90,7 @@ describe("Command Primitive Component", () => {
     render(
       <Command ref={ref}>
         <CommandInput placeholder="Ref test" />
-      </Command>
+      </Command>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
@@ -113,7 +111,7 @@ describe("Command redesign contract", () => {
           <CommandItem>Calendar</CommandItem>
         </CommandList>
         <CommandFooter />
-      </Command>
+      </Command>,
     );
 
     expect(screen.getByText("↑↓")).toBeInTheDocument();
@@ -144,7 +142,7 @@ describe("Command redesign contract", () => {
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
         </CommandList>
-      </Command>
+      </Command>,
     );
 
     const shortcut = screen.getByText("⌘N");
@@ -161,12 +159,10 @@ describe("Command redesign contract", () => {
             <CommandItem>Calendar</CommandItem>
           </CommandGroup>
         </CommandList>
-      </Command>
+      </Command>,
     );
 
-    const group = screen
-      .getByText("Calendar")
-      .closest("[cmdk-group]") as HTMLElement;
+    const group = screen.getByText("Calendar").closest("[cmdk-group]") as HTMLElement;
     expect(group.className).toContain("[&_[cmdk-group-heading]]:text-label");
     expect(group.className).toContain("[&_[cmdk-group-heading]]:font-w510");
     expect(group.className).not.toMatch(/font-semibold/);

@@ -2,11 +2,7 @@ import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "./collapsible";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./collapsible";
 import { Button } from "../button";
 
 describe("Collapsible Primitive Component", () => {
@@ -18,7 +14,7 @@ describe("Collapsible Primitive Component", () => {
         <CollapsibleContent>
           <div>Hidden Detail Content</div>
         </CollapsibleContent>
-      </Collapsible>
+      </Collapsible>,
     );
 
     const trigger = screen.getByRole("button", { name: /toggle content/i });
@@ -39,7 +35,7 @@ describe("Collapsible Primitive Component", () => {
         <CollapsibleContent>
           <div>Keyboard Content</div>
         </CollapsibleContent>
-      </Collapsible>
+      </Collapsible>,
     );
 
     const trigger = screen.getByRole("button", { name: /keyboard toggle/i });
@@ -56,13 +52,14 @@ describe("Collapsible Primitive Component", () => {
         <CollapsibleContent>
           <div>Pre-opened Details</div>
         </CollapsibleContent>
-      </Collapsible>
+      </Collapsible>,
     );
 
     expect(screen.getByText("Pre-opened Details")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /open initially/i })
-    ).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: /open initially/i })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
   });
 
   it("merges custom className on CollapsibleContent", async () => {
@@ -73,7 +70,7 @@ describe("Collapsible Primitive Component", () => {
         <CollapsibleContent className="my-custom-collapsible bg-muted p-4">
           <div>Custom Body</div>
         </CollapsibleContent>
-      </Collapsible>
+      </Collapsible>,
     );
 
     await user.click(screen.getByRole("button", { name: /custom class/i }));
@@ -88,7 +85,7 @@ describe("Collapsible Primitive Component", () => {
       <Collapsible>
         <CollapsibleTrigger render={<Button>Ref Toggle</Button>} />
         <CollapsibleContent ref={ref}>Ref Content</CollapsibleContent>
-      </Collapsible>
+      </Collapsible>,
     );
 
     await user.click(screen.getByRole("button", { name: /ref toggle/i }));

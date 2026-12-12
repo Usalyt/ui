@@ -69,11 +69,14 @@ export function blend(fg: { rgb: RGB; alpha: number }, bg: RGB): RGB {
 }
 
 // sRGB transfer functions (CSS Color 4): gamma-encode linear, decode gamma.
-const toLinear = (c: number) =>
-  c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
 
 const toGamma = (c: number) =>
-  c <= 0 ? 0 : c >= 1 ? 255 : Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055));
+  c <= 0
+    ? 0
+    : c >= 1
+      ? 255
+      : Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055));
 
 // Oklab matrices — CSS Color 4 reference implementation.
 function linearRgbToOklab(r: number, g: number, b: number): [number, number, number] {
@@ -117,17 +120,9 @@ export function mixOklab(a: RGB, b: RGB, weightA: number): RGB {
     toLinear(b[1] / 255),
     toLinear(b[2] / 255),
   );
-  const [L, aComp, bComp] = [
-    lb + (la - lb) * w,
-    ab + (aa - ab) * w,
-    bb + (ba - bb) * w,
-  ];
+  const [L, aComp, bComp] = [lb + (la - lb) * w, ab + (aa - ab) * w, bb + (ba - bb) * w];
   const lin = oklabToLinearRgb(L, aComp, bComp);
-  return [
-    toGamma(clamp01(lin[0])),
-    toGamma(clamp01(lin[1])),
-    toGamma(clamp01(lin[2])),
-  ];
+  return [toGamma(clamp01(lin[0])), toGamma(clamp01(lin[1])), toGamma(clamp01(lin[2]))];
 }
 
 function clamp01(v: number) {

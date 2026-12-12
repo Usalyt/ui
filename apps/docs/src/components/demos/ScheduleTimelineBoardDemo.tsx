@@ -1,9 +1,5 @@
 import * as React from "react";
-import {
-  ScheduleTimelineBoard,
-  type ScheduleEventItem,
-  type ScheduleResource,
-} from "@usalyt/ui";
+import { ScheduleTimelineBoard, type ScheduleEventItem, type ScheduleResource } from "@usalyt/ui";
 
 const RESOURCES: ScheduleResource[] = [
   { id: "r1", name: "Marisol Quintanar", meta: "Lead · 7.5 h", initials: "MQ" },

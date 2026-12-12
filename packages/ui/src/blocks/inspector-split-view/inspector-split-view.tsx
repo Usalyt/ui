@@ -3,17 +3,8 @@
 import * as React from "react";
 import { Layers, Play } from "lucide-react";
 import { cn } from "../../lib/utils";
-import {
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
-} from "../../components/resizable";
-import {
-  TreeView,
-  TreeItem,
-  TreeItemTrigger,
-  TreeItemContent,
-} from "../../components/tree-view";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../../components/resizable";
+import { TreeView, TreeItem, TreeItemTrigger, TreeItemContent } from "../../components/tree-view";
 import { Badge } from "../../components/badge";
 import { Button } from "../../components/button";
 import { CopyButton } from "../../components/copy-button";
@@ -27,8 +18,7 @@ export interface DOMNodeItem {
   children?: DOMNodeItem[];
 }
 
-export interface InspectorSplitViewProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface InspectorSplitViewProps extends React.HTMLAttributes<HTMLDivElement> {
   nodes?: DOMNodeItem[];
   selectedNodeId?: string;
   defaultSelectedNodeId?: string;
@@ -46,13 +36,13 @@ export function InspectorSplitView({
   ...props
 }: InspectorSplitViewProps) {
   const isControlled = selectedNodeId !== undefined;
-  const [internalSelectedId, setInternalSelectedId] = React.useState<
-    string | null
-  >(defaultSelectedNodeId ?? null);
+  const [internalSelectedId, setInternalSelectedId] = React.useState<string | null>(
+    defaultSelectedNodeId ?? null,
+  );
 
   const currentId = isControlled ? selectedNodeId : internalSelectedId;
   const matchedNode = currentId ? findNodeById(nodes, currentId) : null;
-  const selected = matchedNode ?? (!isControlled ? nodes[0] ?? null : null);
+  const selected = matchedNode ?? (!isControlled ? (nodes[0] ?? null) : null);
 
   const handleNodeClick = (node: DOMNodeItem) => {
     if (!isControlled) {
@@ -69,21 +59,14 @@ export function InspectorSplitView({
       <TreeItem key={item.id} defaultExpanded>
         <TreeItemTrigger
           onClick={() => handleNodeClick(item)}
-          className={cn(
-            "min-w-0",
-            isSelected && "bg-accent text-accent-foreground font-medium"
-          )}
+          className={cn("min-w-0", isSelected && "bg-accent text-accent-foreground font-medium")}
         >
-          <span className="font-mono text-xs text-primary font-semibold">
-            &lt;{item.tag}&gt;
-          </span>
+          <span className="font-mono text-xs text-primary font-semibold">&lt;{item.tag}&gt;</span>
           <span className="font-mono text-xs text-muted-foreground truncate">
             {item.classes ? `.${item.classes.replace(/\s+/g, ".")}` : ""}
           </span>
         </TreeItemTrigger>
-        {hasChildren && (
-          <TreeItemContent>{item.children!.map(renderTree)}</TreeItemContent>
-        )}
+        {hasChildren && <TreeItemContent>{item.children!.map(renderTree)}</TreeItemContent>}
       </TreeItem>
     );
   }
@@ -92,7 +75,7 @@ export function InspectorSplitView({
     <div
       className={cn(
         "min-w-0 w-full max-w-full overflow-hidden rounded-lg border border-border bg-background h-[500px]",
-        className
+        className,
       )}
       {...props}
     >
@@ -122,9 +105,7 @@ export function InspectorSplitView({
                     <Badge variant="outline" className="font-mono uppercase">
                       {selected.tag}
                     </Badge>
-                    {selected.role && (
-                      <Badge variant="secondary">role="{selected.role}"</Badge>
-                    )}
+                    {selected.role && <Badge variant="secondary">role="{selected.role}"</Badge>}
                   </div>
                   {onAuditElement && (
                     <Button
@@ -144,21 +125,14 @@ export function InspectorSplitView({
                       Target Selector
                     </span>
                     <div className="flex min-w-0 items-center justify-between gap-3 rounded-md border border-border bg-secondary px-3.5 py-2.5 font-mono text-xs">
-                      <span className="min-w-0 truncate text-primary">
-                        {selected.selector}
-                      </span>
-                      <CopyButton
-                        value={selected.selector}
-                        className="h-7 w-7 shrink-0"
-                      />
+                      <span className="min-w-0 truncate text-primary">{selected.selector}</span>
+                      <CopyButton value={selected.selector} className="h-7 w-7 shrink-0" />
                     </div>
                   </div>
 
                   {selected.classes && (
                     <div className="space-y-1.5">
-                      <span className="text-xs font-medium text-muted-foreground">
-                        Class List
-                      </span>
+                      <span className="text-xs font-medium text-muted-foreground">Class List</span>
                       <div className="rounded-md border border-border bg-secondary px-3.5 py-2.5 font-mono text-xs text-muted-foreground break-all">
                         {selected.classes}
                       </div>

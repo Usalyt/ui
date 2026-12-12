@@ -18,9 +18,7 @@ describe("Switch Primitive Component", () => {
   it("toggles state and invokes onCheckedChange when clicked", async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
-    render(
-      <Switch onCheckedChange={onCheckedChange} aria-label="Dark Mode" />
-    );
+    render(<Switch onCheckedChange={onCheckedChange} aria-label="Dark Mode" />);
     const toggle = screen.getByRole("switch");
     await user.click(toggle);
     expect(onCheckedChange).toHaveBeenCalled();
@@ -35,9 +33,7 @@ describe("Switch Primitive Component", () => {
   it("toggles state with Space key when focused", async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
-    render(
-      <Switch onCheckedChange={onCheckedChange} aria-label="Keyboard switch" />
-    );
+    render(<Switch onCheckedChange={onCheckedChange} aria-label="Keyboard switch" />);
     const toggle = screen.getByRole("switch");
     toggle.focus();
     expect(toggle).toHaveFocus();
@@ -48,9 +44,7 @@ describe("Switch Primitive Component", () => {
   it("does NOT toggle when disabled", async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
-    render(
-      <Switch disabled onCheckedChange={onCheckedChange} aria-label="Disabled" />
-    );
+    render(<Switch disabled onCheckedChange={onCheckedChange} aria-label="Disabled" />);
     const toggle = screen.getByRole("switch");
     expect(toggle).toHaveAttribute("aria-disabled", "true");
     await user.click(toggle);
@@ -64,7 +58,7 @@ describe("Switch Primitive Component", () => {
       <div className="flex items-center gap-2">
         <Switch id="wifi" onCheckedChange={onCheckedChange} />
         <Label htmlFor="wifi">Enable Wi-Fi</Label>
-      </div>
+      </div>,
     );
 
     const label = screen.getByText("Enable Wi-Fi");

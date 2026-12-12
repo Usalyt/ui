@@ -50,7 +50,7 @@ function buildAgentPrompt(
     dependencies: string[];
     registryDependencies: string[];
     primaryFilePath: string;
-  }
+  },
 ): string {
   const depsLine =
     meta.dependencies.length > 0
@@ -126,7 +126,9 @@ export function ComponentWorkbench({
   const [activeTab, setActiveTab] = React.useState<WorkbenchTab>("preview");
   const [selectedFileIndex, setSelectedFileIndex] = React.useState(0);
   const [promptStrategy, setPromptStrategy] = React.useState<PromptStrategy>("cli");
-  const [previewSurface, setPreviewSurface] = React.useState<"inherit" | "dark" | "light">("inherit");
+  const [previewSurface, setPreviewSurface] = React.useState<"inherit" | "dark" | "light">(
+    "inherit",
+  );
   const [codeExpanded, setCodeExpanded] = React.useState(false);
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
   const [storedPreset, setStoredPreset] = React.useState<StoredDocsThemePreset | null>(null);
@@ -157,7 +159,9 @@ export function ComponentWorkbench({
         description,
         dependencies,
         registryDependencies,
-        primaryFilePath: activeFile ? `src/components/ui/${activeFile.path}` : `src/components/ui/${resolvedSlug}.tsx`,
+        primaryFilePath: activeFile
+          ? `src/components/ui/${activeFile.path}`
+          : `src/components/ui/${resolvedSlug}.tsx`,
       }),
     [
       promptStrategy,
@@ -168,7 +172,7 @@ export function ComponentWorkbench({
       dependencies,
       registryDependencies,
       activeFile,
-    ]
+    ],
   );
 
   const cliAddCommand = `pnpm dlx @usalyt/cli add ${resolvedSlug}`;
@@ -177,10 +181,7 @@ export function ComponentWorkbench({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
-      window.setTimeout(
-        () => setCopiedKey((curr) => (curr === key ? null : curr)),
-        1800
-      );
+      window.setTimeout(() => setCopiedKey((curr) => (curr === key ? null : curr)), 1800);
     } catch {
       // Clipboard unavailable in restricted contexts.
     }
@@ -188,13 +189,10 @@ export function ComponentWorkbench({
 
   const codeLines = React.useMemo(
     () => (activeFile ? activeFile.content.replace(/\n$/, "").split("\n") : []),
-    [activeFile]
+    [activeFile],
   );
 
-  const surfaceAttrs =
-    previewSurface === "inherit"
-      ? {}
-      : { "data-theme": previewSurface };
+  const surfaceAttrs = previewSurface === "inherit" ? {} : { "data-theme": previewSurface };
 
   const surfaceClass =
     previewSurface === "dark"
@@ -300,9 +298,7 @@ export function ComponentWorkbench({
                 title="Preview on dark surface"
                 aria-label="Preview on dark surface"
                 aria-pressed={previewSurface === "dark"}
-                onClick={() =>
-                  setPreviewSurface((curr) => (curr === "dark" ? "inherit" : "dark"))
-                }
+                onClick={() => setPreviewSurface((curr) => (curr === "dark" ? "inherit" : "dark"))}
                 className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-150 cursor-pointer ${
                   previewSurface === "dark"
                     ? "bg-card text-foreground shadow-xs"
@@ -404,9 +400,7 @@ export function ComponentWorkbench({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              <span className="font-mono text-[11px] tabular-nums">
-                {codeLines.length} lines
-              </span>
+              <span className="font-mono text-[11px] tabular-nums">{codeLines.length} lines</span>
               {codeLines.length > 26 && (
                 <button
                   type="button"
@@ -498,7 +492,8 @@ export function ComponentWorkbench({
                 Paste into your coding agent
               </div>
               <p className="m-0 text-xs text-muted-foreground">
-                Drop this prompt into Cursor, Claude Code, Antigravity, or Copilot to install and wire {title} with Usalyt tokens.
+                Drop this prompt into Cursor, Claude Code, Antigravity, or Copilot to install and
+                wire {title} with Usalyt tokens.
               </p>
             </div>
 
@@ -540,7 +535,11 @@ export function ComponentWorkbench({
 
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
             <span>
-              Tip: Connect <code className="rounded-xs border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] text-foreground">@usalyt/mcp-server</code> so your agent reads live props directly.
+              Tip: Connect{" "}
+              <code className="rounded-xs border border-border bg-secondary px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                @usalyt/mcp-server
+              </code>{" "}
+              so your agent reads live props directly.
             </span>
             <button
               type="button"

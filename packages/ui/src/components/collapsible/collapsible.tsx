@@ -13,7 +13,7 @@ export const CollapsibleContent = React.forwardRef<
     ref={ref}
     className={cn(
       "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-enter ease-out-expo data-starting-style:h-0 data-ending-style:h-0",
-      className
+      className,
     )}
     {...props}
   >

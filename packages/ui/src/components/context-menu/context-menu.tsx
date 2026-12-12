@@ -10,11 +10,7 @@ export const ContextMenuTrigger = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn("cursor-context-menu", className)}
-    {...props}
-  />
+  <div ref={ref} className={cn("cursor-context-menu", className)} {...props} />
 ));
 ContextMenuTrigger.displayName = "ContextMenuTrigger";
 
@@ -28,7 +24,7 @@ export const ContextMenuContent = React.forwardRef<
         ref={ref}
         className={cn(
           "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
-          className
+          className,
         )}
         {...props}
       />
@@ -48,7 +44,7 @@ export const ContextMenuItem = React.forwardRef<
     className={cn(
       "relative flex cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-xs outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
       inset && "pl-8",
-      className
+      className,
     )}
     {...props}
   />
@@ -59,11 +55,7 @@ export const ContextMenuSeparator = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof BaseMenu.Separator>
 >(({ className, ...props }, ref) => (
-  <BaseMenu.Separator
-    ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-border", className)}
-    {...props}
-  />
+  <BaseMenu.Separator ref={ref} className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
 ));
 ContextMenuSeparator.displayName = "ContextMenuSeparator";
 
@@ -73,10 +65,7 @@ export const ContextMenuShortcut = ({
 }: React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground font-mono",
-        className
-      )}
+      className={cn("ml-auto text-xs tracking-widest text-muted-foreground font-mono", className)}
       {...props}
     />
   );

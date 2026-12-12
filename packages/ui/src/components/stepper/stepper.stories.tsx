@@ -1,13 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Stepper,
-  Step,
-  StepIndicator,
-  StepTitle,
-  StepDescription,
-  StepSeparator,
-} from "./stepper";
+import { Stepper, Step, StepIndicator, StepTitle, StepDescription, StepSeparator } from "./stepper";
 
 const meta: Meta<typeof Stepper> = {
   title: "Primitives/Stepper",

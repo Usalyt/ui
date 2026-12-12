@@ -3,13 +3,7 @@
 import * as React from "react";
 import { UserPlus, Trash2 } from "lucide-react";
 import { cn } from "../../lib/utils";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "../../components/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../components/card";
 import { Avatar, AvatarFallback, AvatarImage } from "../../components/avatar";
 import { Badge } from "../../components/badge";
 import { Button } from "../../components/button";
@@ -33,8 +27,7 @@ export interface TeamMember {
   joinedAt?: string;
 }
 
-export interface TeamMembersTableProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface TeamMembersTableProps extends React.HTMLAttributes<HTMLDivElement> {
   members?: TeamMember[];
   onRoleChange?: (memberId: string, newRole: ProjectRole) => void;
   onRemoveMember?: (memberId: string) => void;
@@ -51,28 +44,19 @@ export function TeamMembersTable({
 }: TeamMembersTableProps) {
   return (
     <Card
-      className={cn(
-        "w-full min-w-0 border border-border overflow-hidden",
-        className
-      )}
+      className={cn("w-full min-w-0 border border-border overflow-hidden", className)}
       {...props}
     >
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5 border-b border-border/60">
         <div className="min-w-0 space-y-1">
-          <CardTitle className="text-base font-semibold">
-            Project Team Members
-          </CardTitle>
+          <CardTitle className="text-base font-semibold">Project Team Members</CardTitle>
           <CardDescription className="text-xs text-muted-foreground">
             Manage who has access and evaluate permissions in this project.
           </CardDescription>
         </div>
 
         {onInviteMember && (
-          <Button
-            size="sm"
-            onClick={onInviteMember}
-            className="gap-2 text-xs"
-          >
+          <Button size="sm" onClick={onInviteMember} className="gap-2 text-xs">
             <UserPlus className="h-3.5 w-3.5" />
             <span>Invite Member</span>
           </Button>
@@ -92,10 +76,7 @@ export function TeamMembersTable({
           <TableBody>
             {members.length === 0 ? (
               <TableRow>
-                <TableCell
-                  colSpan={4}
-                  className="text-center text-xs text-muted-foreground py-10"
-                >
+                <TableCell colSpan={4} className="text-center text-xs text-muted-foreground py-10">
                   No members found in this project.
                 </TableCell>
               </TableRow>
@@ -108,14 +89,10 @@ export function TeamMembersTable({
                         {member.avatarUrl && (
                           <AvatarImage src={member.avatarUrl} alt={member.name} />
                         )}
-                        <AvatarFallback>
-                          {member.name.slice(0, 2).toUpperCase()}
-                        </AvatarFallback>
+                        <AvatarFallback>{member.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <div className="flex flex-col">
-                        <span className="text-xs font-semibold text-foreground">
-                          {member.name}
-                        </span>
+                        <span className="text-xs font-semibold text-foreground">{member.name}</span>
                         <span className="text-[11px] text-muted-foreground font-mono">
                           {member.email}
                         </span>
@@ -125,22 +102,14 @@ export function TeamMembersTable({
 
                   <TableCell>
                     {member.role === "owner" ? (
-                      <Badge
-                        variant="default"
-                        className="text-[11px] capitalize font-medium"
-                      >
+                      <Badge variant="default" className="text-[11px] capitalize font-medium">
                         Owner
                       </Badge>
                     ) : (
                       <select
                         aria-label={`Change role for ${member.name}`}
                         value={member.role}
-                        onChange={(e) =>
-                          onRoleChange?.(
-                            member.id,
-                            e.target.value as ProjectRole
-                          )
-                        }
+                        onChange={(e) => onRoleChange?.(member.id, e.target.value as ProjectRole)}
                         className="rounded-md border border-border bg-popover text-popover-foreground px-2.5 py-1 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-ring"
                       >
                         <option value="moderator">Moderator</option>

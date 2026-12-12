@@ -117,8 +117,11 @@ export function readConfig(root: string): UsalytConfig | null {
     tailwind: isRecord(parsed.tailwind)
       ? {
           config:
-            typeof parsed.tailwind.config === "string" ? parsed.tailwind.config : defaults.tailwind!.config,
-          css: typeof parsed.tailwind.css === "string" ? parsed.tailwind.css : defaults.tailwind!.css,
+            typeof parsed.tailwind.config === "string"
+              ? parsed.tailwind.config
+              : defaults.tailwind!.config,
+          css:
+            typeof parsed.tailwind.css === "string" ? parsed.tailwind.css : defaults.tailwind!.css,
           baseColor:
             typeof parsed.tailwind.baseColor === "string"
               ? parsed.tailwind.baseColor

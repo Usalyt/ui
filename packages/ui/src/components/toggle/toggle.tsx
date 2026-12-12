@@ -9,33 +9,29 @@ export const toggleVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent text-foreground/80",
-        outline: "border border-input/80 bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground data-[pressed]:border-primary"
+        outline:
+          "border border-input/80 bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground data-[pressed]:border-primary",
       },
       size: {
         sm: "h-8 px-2.5 min-w-8 text-xs",
         md: "h-9 px-3.5 min-w-9 text-sm",
-        lg: "h-10 px-4 min-w-10 text-base"
-      }
+        lg: "h-10 px-4 min-w-10 text-base",
+      },
     },
     defaultVariants: {
       variant: "default",
-      size: "md"
-    }
-  }
+      size: "md",
+    },
+  },
 );
 
 export interface ToggleProps
-  extends React.ComponentPropsWithoutRef<typeof BaseToggle>,
-    VariantProps<typeof toggleVariants> {}
+  extends React.ComponentPropsWithoutRef<typeof BaseToggle>, VariantProps<typeof toggleVariants> {}
 
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
   ({ className, variant, size, ...props }, ref) => (
-    <BaseToggle
-      ref={ref}
-      className={cn(toggleVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
+    <BaseToggle ref={ref} className={cn(toggleVariants({ variant, size, className }))} {...props} />
+  ),
 );
 
 Toggle.displayName = "Toggle";

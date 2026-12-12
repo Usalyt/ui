@@ -2,12 +2,7 @@ import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-  TooltipProvider,
-} from "./tooltip";
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./tooltip";
 import { Button } from "../button";
 
 describe("Tooltip Primitive Component", () => {
@@ -19,7 +14,7 @@ describe("Tooltip Primitive Component", () => {
           <TooltipTrigger render={<Button>Hover Me</Button>} />
           <TooltipContent>Tooltip Information</TooltipContent>
         </Tooltip>
-      </TooltipProvider>
+      </TooltipProvider>,
     );
 
     const trigger = screen.getByRole("button", { name: /hover me/i });
@@ -37,7 +32,7 @@ describe("Tooltip Primitive Component", () => {
           <TooltipTrigger render={<Button>Focus Me</Button>} />
           <TooltipContent>Focus Info</TooltipContent>
         </Tooltip>
-      </TooltipProvider>
+      </TooltipProvider>,
     );
 
     const trigger = screen.getByRole("button", { name: /focus me/i });
@@ -54,7 +49,7 @@ describe("Tooltip Primitive Component", () => {
           <TooltipTrigger render={<Button>Escape Test</Button>} />
           <TooltipContent>Escape Info</TooltipContent>
         </Tooltip>
-      </TooltipProvider>
+      </TooltipProvider>,
     );
 
     const trigger = screen.getByRole("button", { name: /escape test/i });
@@ -71,11 +66,9 @@ describe("Tooltip Primitive Component", () => {
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger render={<Button>Custom Class</Button>} />
-          <TooltipContent className="my-custom-tooltip font-bold">
-            Class Info
-          </TooltipContent>
+          <TooltipContent className="my-custom-tooltip font-bold">Class Info</TooltipContent>
         </Tooltip>
-      </TooltipProvider>
+      </TooltipProvider>,
     );
 
     await user.hover(screen.getByRole("button", { name: /custom class/i }));
@@ -93,7 +86,7 @@ describe("Tooltip Primitive Component", () => {
           <TooltipTrigger render={<Button>Ref Test</Button>} />
           <TooltipContent ref={ref}>Ref Content</TooltipContent>
         </Tooltip>
-      </TooltipProvider>
+      </TooltipProvider>,
     );
 
     await user.hover(screen.getByRole("button", { name: /ref test/i }));

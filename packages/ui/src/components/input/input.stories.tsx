@@ -37,12 +37,7 @@ export const WithLabelAndHelper: Story = {
       <Label htmlFor="email" className="text-sm font-semibold text-foreground">
         Email Address
       </Label>
-      <Input
-        id="email"
-        type="email"
-        placeholder="name@example.com"
-        {...args}
-      />
+      <Input id="email" type="email" placeholder="name@example.com" {...args} />
       <p className="text-xs text-muted-foreground">
         We will send your order receipt to this address.
       </p>
@@ -53,10 +48,7 @@ export const WithLabelAndHelper: Story = {
 export const InvalidState: Story = {
   render: (args) => (
     <div className="w-full max-w-sm space-y-1.5">
-      <Label
-        htmlFor="invalid-email"
-        className="text-sm font-semibold text-destructive"
-      >
+      <Label htmlFor="invalid-email" className="text-sm font-semibold text-destructive">
         Email Address
       </Label>
       <Input
@@ -66,9 +58,7 @@ export const InvalidState: Story = {
         defaultValue="invalid-email-format"
         {...args}
       />
-      <p className="text-xs text-destructive">
-        Please enter a valid email address.
-      </p>
+      <p className="text-xs text-destructive">Please enter a valid email address.</p>
     </div>
   ),
 };
@@ -76,18 +66,10 @@ export const InvalidState: Story = {
 export const DisabledState: Story = {
   render: (args) => (
     <div className="w-full max-w-sm space-y-1.5">
-      <Label
-        htmlFor="disabled-input"
-        className="text-sm font-semibold text-muted-foreground"
-      >
+      <Label htmlFor="disabled-input" className="text-sm font-semibold text-muted-foreground">
         Disabled Field
       </Label>
-      <Input
-        id="disabled-input"
-        disabled
-        value="admin@internal.system"
-        {...args}
-      />
+      <Input id="disabled-input" disabled value="admin@internal.system" {...args} />
     </div>
   ),
 };
@@ -100,12 +82,7 @@ export const WithIcon: Story = {
       </Label>
       <div className="relative">
         <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-        <Input
-          id="search"
-          placeholder="Search components..."
-          className="pl-9"
-          {...args}
-        />
+        <Input id="search" placeholder="Search components..." className="pl-9" {...args} />
       </div>
     </div>
   ),

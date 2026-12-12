@@ -24,7 +24,7 @@ describe("Select Primitive Component", () => {
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     const trigger = screen.getByRole("combobox", { name: /fruit/i });
@@ -46,7 +46,7 @@ describe("Select Primitive Component", () => {
           <SelectItem value="red">Red</SelectItem>
           <SelectItem value="blue">Blue</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     const trigger = screen.getByRole("combobox", { name: /color/i });
@@ -72,7 +72,7 @@ describe("Select Primitive Component", () => {
             <SelectItem value="cat">Cat</SelectItem>
           </SelectGroup>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     const trigger = screen.getByRole("combobox", { name: /pet/i });
@@ -110,7 +110,7 @@ describe("Select Primitive Component", () => {
             Enterprise (Locked)
           </SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     await user.click(screen.getByRole("combobox"));
@@ -130,7 +130,7 @@ describe("Select Primitive Component", () => {
         <SelectContent>
           <SelectItem value="opt1">Opt 1</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);
@@ -147,7 +147,7 @@ describe("Select Primitive Component", () => {
           <SelectItem value="a">Alpha</SelectItem>
           <SelectItem value="b">Beta</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     await user.click(screen.getByRole("combobox", { name: /width/i }));
