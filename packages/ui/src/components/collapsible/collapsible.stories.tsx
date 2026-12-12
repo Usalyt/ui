@@ -6,7 +6,7 @@ import {
   CollapsibleContent,
 } from "./collapsible";
 import { Button } from "../button";
-import { ChevronsUpDown, Eye, EyeOff } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 
 const meta: Meta<typeof Collapsible> = {
   title: "Primitives/Collapsible",

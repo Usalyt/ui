@@ -136,8 +136,7 @@ function hash(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
-function viteFiles({ reactMajor, pluginReact, typescript, vite }) {
-  const reactTypes = reactMajor === 18 ? "18.3.1" : "19.3.0";
+function viteFiles() {
   return {
     "index.html": `<!doctype html><html><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>\n`,
     "vite.config.ts": `import { defineConfig } from "vite";\nimport react from "@vitejs/plugin-react";\nexport default defineConfig({ plugins: [react()] });\n`,

@@ -33,7 +33,7 @@ export interface DataTableProps<TData, TValue> {
   className?: string;
 }
 
-export function DataTableColumnHeader<TData, TValue>({
+export function DataTableColumnHeader<_TData, _TValue>({
   column,
   title,
   className,

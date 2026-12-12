@@ -30,7 +30,7 @@ export interface StepProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Step = React.forwardRef<HTMLDivElement, StepProps>(
-  ({ className, status = "inactive", stepNumber, children, ...props }, ref) => (
+  ({ className, status = "inactive", stepNumber: _stepNumber, children, ...props }, ref) => (
     <div
       ref={ref}
       aria-current={status === "active" ? "step" : undefined}

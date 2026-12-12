@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { Check, ChevronRight, Circle } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 export const ContextMenu = BaseMenu.Root;

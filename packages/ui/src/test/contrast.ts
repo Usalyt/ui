@@ -28,7 +28,7 @@ export function parseRgbString(value: string): { rgb: RGB; alpha: number } {
   const nums = value
     .replace(/^rgba?\(/, "")
     .replace(/\)$/, "")
-    .split(/[\s,\/]+/)
+    .split(/[\s,/]+/)
     .filter(Boolean)
     .map((n) => parseFloat(n));
   if (nums.length < 3) throw new Error(`Unsupported rgb string: "${value}"`);

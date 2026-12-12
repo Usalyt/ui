@@ -88,7 +88,6 @@ test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
         'input[aria-label="Search dashboard"]'
       );
       if (!header || !search) return null;
-      const headerRect = header.getBoundingClientRect();
       const searchRect = search.getBoundingClientRect();
       return {
         headerScrollWidth: header.scrollWidth,

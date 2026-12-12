@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
-import { User, Key, Bell, Shield } from "lucide-react";
+import { User, Bell, Shield } from "lucide-react";
 
 const meta: Meta<typeof Tabs> = {
   title: "Primitives/Tabs",

@@ -8,7 +8,6 @@ import {
   MenubarTrigger,
   MenubarContent,
   MenubarItem,
-  MenubarSeparator,
   MenubarShortcut,
 } from "./menubar";
 

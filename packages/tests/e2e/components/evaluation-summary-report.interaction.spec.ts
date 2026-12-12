@@ -61,10 +61,7 @@ async function measureReport(page: import("@playwright/test").Page) {
     const footerSpans = footer
       ? Array.from(footer.querySelectorAll<HTMLElement>("span"))
       : [];
-    const rect = (element?: HTMLElement | null) =>
-      element?.getBoundingClientRect() ?? null;
     const reportRect = report.getBoundingClientRect();
-    const reportStyle = getComputedStyle(report);
     const contentRect = content.getBoundingClientRect();
     const contentStyle = getComputedStyle(content);
     const contentLeft =

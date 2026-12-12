@@ -37,8 +37,6 @@ async function measureFinding(
       : [];
     const selectorSpan = selector?.querySelector<HTMLElement>("span");
     const copyButton = selector?.querySelector<HTMLElement>("button");
-    const rect = (element?: HTMLElement | null) =>
-      element?.getBoundingClientRect() ?? null;
     const cardRect = card.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const contentStyle = getComputedStyle(content);

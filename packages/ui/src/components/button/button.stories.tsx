@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./button";
-import { Mail, ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const meta: Meta<typeof Button> = {
   title: "Primitives/Button",

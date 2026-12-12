@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Input } from "./input";
 import { Label } from "../label";
-import { Search, Mail, Lock } from "lucide-react";
+import { Search } from "lucide-react";
 
 const meta: Meta<typeof Input> = {
   title: "Primitives/Input",

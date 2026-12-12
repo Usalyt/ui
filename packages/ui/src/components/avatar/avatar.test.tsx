@@ -15,7 +15,7 @@ describe("Avatar Component", () => {
   });
 
   it("renders AvatarFallback and AvatarImage component", () => {
-    const { container } = render(
+    render(
       <Avatar>
         <AvatarImage src="https://images.unsplash.com/photo-1534528741775-53994a69daeb" alt="Alex Rivera" />
         <AvatarFallback>AR</AvatarFallback>

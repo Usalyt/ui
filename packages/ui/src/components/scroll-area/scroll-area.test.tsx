@@ -15,7 +15,7 @@ describe("ScrollArea Primitive Component", () => {
   });
 
   it("renders vertical scrollbar", () => {
-    const { container } = render(
+    render(
       <ScrollArea className="h-40 w-40">
         <ScrollBar orientation="vertical" data-testid="v-scrollbar" />
       </ScrollArea>

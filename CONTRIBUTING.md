@@ -46,7 +46,8 @@ Run all commands from the repository root:
 | Start docs or Storybook only | `pnpm --filter @usalyt/docs dev` / `pnpm --filter @usalyt/storybook dev` |
 | Build all workspaces | `pnpm build` |
 | Type-check all workspaces | `pnpm type-check` |
-| Lint all workspaces | `pnpm lint` |
+| Lint all workspaces (`oxlint`) | `pnpm lint` / `pnpm lint:fix` |
+| Format or check formatting (`oxfmt`) | `pnpm format` / `pnpm format:check` |
 | UI unit tests | `pnpm test:unit` |
 | Workspace integration smoke tests | `pnpm test:integration` |
 | Registry, CLI, MCP, and config suites | `pnpm test:registry`, `pnpm test:cli`, `pnpm test:mcp`, `pnpm test:configs` |

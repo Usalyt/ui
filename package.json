@@ -6,7 +6,10 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "type-check": "turbo run type-check",
     "test": "pnpm --filter @usalyt/ui test:unit",
     "test:unit": "pnpm --filter @usalyt/ui test:unit",
@@ -21,11 +24,13 @@
     "test:configs": "pnpm --filter @usalyt/tsconfig test && pnpm --filter @usalyt/eslint-config test",
     "test:installed": "node scripts/verify-installed.mjs",
     "pack:public": "node scripts/pack-public-packages.mjs",
-    "check": "pnpm type-check && pnpm test:unit && pnpm test:integration && pnpm test:registry && pnpm test:cli && pnpm test:mcp && pnpm test:configs && pnpm build:registry && pnpm --filter @usalyt/ui build && pnpm --filter @usalyt/ui verify:artifacts:strict"
+    "check": "pnpm lint && pnpm format:check && pnpm type-check && pnpm test:unit && pnpm test:integration && pnpm test:registry && pnpm test:cli && pnpm test:mcp && pnpm test:configs && pnpm build:registry && pnpm --filter @usalyt/ui build && pnpm --filter @usalyt/ui verify:artifacts:strict"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.1.10",
     "jsdom": "^29.1.1",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "turbo": "^2.10.7",
     "typescript": "^6.0.0",
     "vitest": "^4.1.10"

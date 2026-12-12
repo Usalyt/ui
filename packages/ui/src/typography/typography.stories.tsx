@@ -96,7 +96,6 @@ const SCALE_ROWS: Array<{
 ];
 
 function ScaleRow({
-  role,
   utility,
   weight,
   metrics,

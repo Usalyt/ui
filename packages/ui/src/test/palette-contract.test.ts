@@ -93,7 +93,7 @@ function resolveToken(name: string, theme: "light" | "dark"): RGB {
   if (varRef) return resolveToken(varRef[1], theme);
 
   const colorMix = value.match(
-    /^color-mix\(in oklab,\s*var\(--([a-z0-9-]+)\)\s+([\d.]+)%,\s*var\(--([a-z0-9-]+)\)\)$/,
+    /^color-mix\(\s*in\s+oklab,\s*var\(--([a-z0-9-]+)\)\s+([\d.]+)%,\s*var\(--([a-z0-9-]+)\)\s*\)$/,
   );
   if (colorMix) {
     const a = resolveToken(colorMix[1], theme);

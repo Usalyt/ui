@@ -7,7 +7,7 @@ import {
   TooltipProvider,
 } from "./tooltip";
 import { Button } from "../button";
-import { Info, HelpCircle, Plus, Settings } from "lucide-react";
+import { HelpCircle, Plus, Settings } from "lucide-react";
 
 const meta: Meta<typeof Tooltip> = {
   title: "Primitives/Tooltip",
