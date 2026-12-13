@@ -3,8 +3,9 @@
   "version": "0.0.2",
   "type": "module",
   "scripts": {
-    "build": "tsx scripts/build-registry.ts",
+    "build": "tsc -p tsconfig.build.json && tsx scripts/build-registry.ts",
     "check": "tsx scripts/build-registry.ts --check",
+    "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/registry-data.test.ts tests/registry-cli.test.ts tests/theme-presets.test.ts"
   },
   "devDependencies": {
@@ -31,11 +32,16 @@
     "access": "public"
   },
   "exports": {
+    "./theme-presets": {
+      "types": "./dist/theme-presets.d.ts",
+      "import": "./dist/theme-presets.js"
+    },
     "./registry.json": "./registry.json",
     "./schema/registry.schema.json": "./schema/registry.schema.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "dist",
     "registry.json",
     "schema",
     "scripts",
