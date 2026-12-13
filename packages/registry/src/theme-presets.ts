@@ -1,6 +1,7 @@
-export type ThemeBaseId = "graphite" | "linear" | "zinc" | "slate" | "stone";
+export type ThemeBaseId = "graphite" | "linear" | "zinc" | "slate" | "stone" | "nothing";
 export type ThemeAccentId =
   | "signal-orange"
+  | "nothing-red"
   | "lavender"
   | "cobalt"
   | "emerald"
@@ -10,6 +11,10 @@ export type ThemeAccentId =
 export type ThemeRadiusId = "none" | "sm" | "md" | "lg" | "xl";
 export type ThemeDensityId = "compact" | "default" | "comfortable";
 export type ThemeFontId = "inter" | "system" | "geist" | "jakarta";
+export type ThemeDisplayFontId = "inherit" | "doto";
+export type ThemeBorderStyleId = "hairline" | "crisp" | "stark";
+export type ThemeSurfacePatternId = "none" | "dots" | "hatch" | "grid";
+export type ThemeMotionId = "tactile" | "crisp" | "minimal" | "none";
 export type ThemePolarity = "dark" | "light";
 export type ThemeSemanticKey = "success" | "warning" | "danger" | "info";
 
@@ -28,6 +33,14 @@ export interface ThemePresetConfig {
   density: ThemeDensityId;
   font: ThemeFontId;
   defaultMode: ThemePolarity;
+  /** Optional display font override (defaults to `"inherit"`). */
+  displayFont?: ThemeDisplayFontId;
+  /** Optional border and elevation treatment (defaults to `"hairline"`). */
+  borderStyle?: ThemeBorderStyleId;
+  /** Optional background surface texture pattern (defaults to `"none"`). */
+  surfacePattern?: ThemeSurfacePatternId;
+  /** Optional motion curve and duration profile (defaults to `"tactile"`). */
+  motion?: ThemeMotionId;
   /** Optional custom hex overrides for semantic telemetry colors. */
   semantic?: ThemeSemanticOverrides;
 }
@@ -109,6 +122,39 @@ export interface FontSpec {
   stack: string;
 }
 
+export interface DisplayFontSpec {
+  id: ThemeDisplayFontId;
+  label: string;
+  stack: string;
+}
+
+export interface BorderStyleSpec {
+  id: ThemeBorderStyleId;
+  label: string;
+  description: string;
+}
+
+export interface SurfacePatternSpec {
+  id: ThemeSurfacePatternId;
+  label: string;
+  backgroundImage: string;
+  backgroundSize?: string;
+}
+
+export interface MotionSpec {
+  id: ThemeMotionId;
+  label: string;
+  durationEnter: string;
+  durationExit: string;
+  durationInstant: string;
+  durationFast: string;
+  durationNormal: string;
+  durationSlow: string;
+  ease: string;
+  easeMechanical: string;
+  easeSnappy: string;
+}
+
 export const DEFAULT_SEMANTIC_COLORS: Record<ThemePolarity, Record<ThemeSemanticKey, string>> = {
   light: {
     success: "#1e8e3e",
@@ -123,6 +169,8 @@ export const DEFAULT_SEMANTIC_COLORS: Record<ThemePolarity, Record<ThemeSemantic
     info: "#027a9e",
   },
 };
+
+export const DEFAULT_THEME_PRESET = "graphite" as const;
 
 export const DEFAULT_THEME_CONFIG: ThemePresetConfig = {
   base: "graphite",
@@ -304,6 +352,40 @@ export const THEME_BASES: Record<ThemeBaseId, BaseSurfaceSpec> = {
       field: "rgb(12 10 9 / 0.025)",
     },
   },
+  nothing: {
+    id: "nothing",
+    label: "Nothing",
+    dark: {
+      canvas: "#000000",
+      surface1: "#0d0d0d",
+      surface2: "#161616",
+      surface3: "#1f1f1f",
+      surface4: "#282828",
+      hairline: "#2e2e2e",
+      hairlineStrong: "#4a4a4a",
+      hairlineTertiary: "#666666",
+      ink: "#ffffff",
+      inkMuted: "#d4d4d4",
+      inkSubtle: "#a3a3a3",
+      inkTertiary: "#7a7a7a",
+      field: "rgb(255 255 255 / 0.04)",
+    },
+    light: {
+      canvas: "#ffffff",
+      surface1: "#f7f7f7",
+      surface2: "#efefef",
+      surface3: "#e5e5e5",
+      surface4: "#ffffff",
+      hairline: "#cccccc",
+      hairlineStrong: "#999999",
+      hairlineTertiary: "#666666",
+      ink: "#000000",
+      inkMuted: "#262626",
+      inkSubtle: "#525252",
+      inkTertiary: "#737373",
+      field: "rgb(0 0 0 / 0.035)",
+    },
+  },
 };
 
 export const THEME_ACCENTS: Record<ThemeAccentId, AccentSpec> = {
@@ -324,6 +406,25 @@ export const THEME_ACCENTS: Record<ThemeAccentId, AccentSpec> = {
       primaryHover: "#b03508",
       primaryFocus: "#ea4b14",
       ring: "#ea4b14",
+    },
+  },
+  "nothing-red": {
+    id: "nothing-red",
+    label: "Nothing Red",
+    swatch: "#d71921",
+    dark: {
+      primary: "#ff3030",
+      primaryForeground: "#000000",
+      primaryHover: "#ff4d4d",
+      primaryFocus: "#ff3030",
+      ring: "#ff3030",
+    },
+    light: {
+      primary: "#d71921",
+      primaryForeground: "#ffffff",
+      primaryHover: "#b8141b",
+      primaryFocus: "#d71921",
+      ring: "#d71921",
     },
   },
   lavender: {
@@ -522,6 +623,128 @@ export const THEME_FONTS: Record<ThemeFontId, FontSpec> = {
   },
 };
 
+export const THEME_DISPLAY_FONTS: Record<ThemeDisplayFontId, DisplayFontSpec> = {
+  inherit: {
+    id: "inherit",
+    label: "Inherit (Sans)",
+    stack: "var(--font-sans)",
+  },
+  doto: {
+    id: "doto",
+    label: "Doto (Dot Matrix)",
+    stack: '"Doto", var(--font-mono)',
+  },
+};
+
+export const THEME_BORDER_STYLES: Record<ThemeBorderStyleId, BorderStyleSpec> = {
+  hairline: {
+    id: "hairline",
+    label: "Hairline",
+    description: "Subtle 1px architectural hairlines with calibrated elevation shadows.",
+  },
+  crisp: {
+    id: "crisp",
+    label: "Crisp",
+    description: "Higher-contrast 1px borders with tightened surface shadows.",
+  },
+  stark: {
+    id: "stark",
+    label: "Stark",
+    description: "Hardware-grade stark 1px borders with flat zero-blur elevation.",
+  },
+};
+
+export const THEME_SURFACE_PATTERNS: Record<ThemeSurfacePatternId, SurfacePatternSpec> = {
+  none: {
+    id: "none",
+    label: "None",
+    backgroundImage: "none",
+  },
+  dots: {
+    id: "dots",
+    label: "Dot Matrix",
+    backgroundImage:
+      "radial-gradient(color-mix(in oklab, var(--color-foreground) 14%, transparent) 1px, transparent 1px)",
+    backgroundSize: "16px 16px",
+  },
+  hatch: {
+    id: "hatch",
+    label: "Diagonal Hatch",
+    backgroundImage:
+      "repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-foreground) 16%, transparent) 0px, color-mix(in oklab, var(--color-foreground) 16%, transparent) 1.5px, transparent 1.5px, transparent 5px)",
+  },
+  grid: {
+    id: "grid",
+    label: "Telemetry Grid",
+    backgroundImage:
+      "linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 10%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 10%, transparent) 1px, transparent 1px)",
+    backgroundSize: "24px 24px",
+  },
+};
+
+export const THEME_MOTIONS: Record<ThemeMotionId, MotionSpec> = {
+  tactile: {
+    id: "tactile",
+    label: "Tactile (Default)",
+    durationEnter: "160ms",
+    durationExit: "120ms",
+    durationInstant: "80ms",
+    durationFast: "150ms",
+    durationNormal: "220ms",
+    durationSlow: "350ms",
+    ease: "cubic-bezier(0.22, 1, 0.36, 1)",
+    easeMechanical: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    easeSnappy: "cubic-bezier(0.25, 1, 0.5, 1)",
+  },
+  crisp: {
+    id: "crisp",
+    label: "Crisp",
+    durationEnter: "120ms",
+    durationExit: "90ms",
+    durationInstant: "50ms",
+    durationFast: "100ms",
+    durationNormal: "160ms",
+    durationSlow: "240ms",
+    ease: "cubic-bezier(0.2, 0, 0, 1)",
+    easeMechanical: "cubic-bezier(0.2, 0.9, 0.2, 1)",
+    easeSnappy: "cubic-bezier(0.2, 1, 0.3, 1)",
+  },
+  minimal: {
+    id: "minimal",
+    label: "Minimal",
+    durationEnter: "90ms",
+    durationExit: "60ms",
+    durationInstant: "40ms",
+    durationFast: "80ms",
+    durationNormal: "120ms",
+    durationSlow: "180ms",
+    ease: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    easeMechanical: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    easeSnappy: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+  },
+  none: {
+    id: "none",
+    label: "None (0ms)",
+    durationEnter: "0ms",
+    durationExit: "0ms",
+    durationInstant: "0ms",
+    durationFast: "0ms",
+    durationNormal: "0ms",
+    durationSlow: "0ms",
+    ease: "linear",
+    easeMechanical: "linear",
+    easeSnappy: "linear",
+  },
+};
+
+const hasOwn = <T extends object>(obj: T, key: unknown): key is Extract<keyof T, string> =>
+  typeof key === "string" && Object.hasOwn(obj, key);
+
+const DEFAULT_DISPLAY_FONT: ThemeDisplayFontId = "inherit";
+const DEFAULT_BORDER_STYLE: ThemeBorderStyleId = "hairline";
+const DEFAULT_SURFACE_PATTERN: ThemeSurfacePatternId = "none";
+const DEFAULT_MOTION: ThemeMotionId = "tactile";
+
 export const NAMED_THEME_PRESETS: NamedThemePreset[] = [
   {
     id: "graphite",
@@ -529,6 +752,24 @@ export const NAMED_THEME_PRESETS: NamedThemePreset[] = [
     description:
       "Dual-polarity anodized chalk light and matte graphite dark with machined 6px corners and Signal Orange.",
     config: { ...DEFAULT_THEME_CONFIG },
+  },
+  {
+    id: "nothing",
+    label: "Nothing",
+    description:
+      "OLED pure black and crisp paper surfaces with Nothing Signal Red, stark 1px borders, dot-matrix display accents, and crisp motion.",
+    config: {
+      base: "nothing",
+      accent: "nothing-red",
+      radius: "md",
+      density: "default",
+      font: "inter",
+      defaultMode: "dark",
+      displayFont: "doto",
+      borderStyle: "stark",
+      surfacePattern: "dots",
+      motion: "crisp",
+    },
   },
   {
     id: "linear",
@@ -592,7 +833,16 @@ export function isValidHexColor(value: string): boolean {
 }
 
 function hexToRgbTuple(hex: string): [number, number, number] {
-  const clean = hex.trim().replace(/^#/, "");
+  let clean = hex.trim().replace(/^#/, "");
+  if (clean.length === 3 && /^[0-9a-fA-F]{3}$/.test(clean)) {
+    clean = clean
+      .split("")
+      .map((ch) => `${ch}${ch}`)
+      .join("");
+  }
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
+    throw new Error(`Invalid hex color: "${hex}"`);
+  }
   return [
     parseInt(clean.slice(0, 2), 16),
     parseInt(clean.slice(2, 4), 16),
@@ -621,6 +871,14 @@ export function contrastRatioHex(hexA: string, hexB: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/**
+ * Computes the WCAG 2.1 contrast ratio between two hex colors (3-digit or 6-digit).
+ * Returns a value in the range [1, 21].
+ */
+export function contrastRatio(hexA: string, hexB: string): number {
+  return contrastRatioHex(hexA, hexB);
+}
+
 function shiftHex(hex: string, targetHex: string, amount: number): string {
   const [r1, g1, b1] = hexToRgbTuple(hex);
   const [r2, g2, b2] = hexToRgbTuple(targetHex);
@@ -638,15 +896,16 @@ export function resolveAccentTokens(
   ring: string;
   contrast: number;
 } {
-  if (accent in THEME_ACCENTS) {
-    const spec = THEME_ACCENTS[accent as ThemeAccentId][mode];
+  if (hasOwn(THEME_ACCENTS, accent)) {
+    const spec = THEME_ACCENTS[accent][mode];
     return {
       ...spec,
       contrast: contrastRatioHex(spec.primaryForeground, spec.primary),
     };
   }
 
-  const normalized = isValidHexColor(accent) ? accent.trim().toLowerCase() : "#c83e0b";
+  const normalized =
+    typeof accent === "string" && isValidHexColor(accent) ? accent.trim().toLowerCase() : "#c83e0b";
   const whiteRatio = contrastRatioHex("#ffffff", normalized);
   const darkRatio = contrastRatioHex("#0e0e10", normalized);
   const primaryForeground = whiteRatio >= darkRatio ? "#ffffff" : "#0e0e10";
@@ -730,19 +989,49 @@ function hasCustomSemantics(semantic?: ThemeSemanticOverrides): boolean {
   );
 }
 
+function effectiveDisplayFont(config: ThemePresetConfig): ThemeDisplayFontId {
+  return hasOwn(THEME_DISPLAY_FONTS, config.displayFont)
+    ? config.displayFont
+    : DEFAULT_DISPLAY_FONT;
+}
+
+function effectiveBorderStyle(config: ThemePresetConfig): ThemeBorderStyleId {
+  return hasOwn(THEME_BORDER_STYLES, config.borderStyle)
+    ? config.borderStyle
+    : DEFAULT_BORDER_STYLE;
+}
+
+function effectiveSurfacePattern(config: ThemePresetConfig): ThemeSurfacePatternId {
+  return hasOwn(THEME_SURFACE_PATTERNS, config.surfacePattern)
+    ? config.surfacePattern
+    : DEFAULT_SURFACE_PATTERN;
+}
+
+function effectiveMotion(config: ThemePresetConfig): ThemeMotionId {
+  return hasOwn(THEME_MOTIONS, config.motion) ? config.motion : DEFAULT_MOTION;
+}
+
 export function buildScopedThemeVars(
   config: ThemePresetConfig,
   activeMode: ThemePolarity,
 ): Record<string, string> {
-  const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.graphite;
+  const baseSpec = hasOwn(THEME_BASES, config.base)
+    ? THEME_BASES[config.base]
+    : THEME_BASES.graphite;
   const surface = baseSpec[activeMode];
   const accent = resolveAccentTokens(config.accent, activeMode);
   const semantic = resolveSemanticTokens(config.semantic, activeMode, surface.canvas);
-  const radius = THEME_RADII[config.radius] ?? THEME_RADII.md;
-  const density = THEME_DENSITIES[config.density] ?? THEME_DENSITIES.default;
-  const font = THEME_FONTS[config.font] ?? THEME_FONTS.inter;
+  const radius = hasOwn(THEME_RADII, config.radius) ? THEME_RADII[config.radius] : THEME_RADII.md;
+  const density = hasOwn(THEME_DENSITIES, config.density)
+    ? THEME_DENSITIES[config.density]
+    : THEME_DENSITIES.default;
+  const font = hasOwn(THEME_FONTS, config.font) ? THEME_FONTS[config.font] : THEME_FONTS.inter;
+  const displayFont = effectiveDisplayFont(config);
+  const borderStyle = effectiveBorderStyle(config);
+  const surfacePattern = effectiveSurfacePattern(config);
+  const motion = effectiveMotion(config);
 
-  return {
+  const vars: Record<string, string> = {
     "--spacing": density.spacing,
     "--font-sans": font.stack,
     "--radius": `${radius.basePx}px`,
@@ -803,6 +1092,60 @@ export function buildScopedThemeVars(
     "--color-signal-teal": semantic.info,
     "--color-signal-teal-foreground": semantic.infoForeground,
   };
+
+  if (displayFont === "doto") {
+    vars["--font-display-dot"] = THEME_DISPLAY_FONTS.doto.stack;
+    vars["--font-display"] = THEME_DISPLAY_FONTS.doto.stack;
+  }
+
+  if (borderStyle === "crisp") {
+    vars["--color-border"] = surface.hairlineStrong;
+    vars["--color-sidebar-border"] = surface.hairlineStrong;
+    vars["--usalyt-border-style"] = "crisp";
+    vars["--shadow-sm"] =
+      activeMode === "dark"
+        ? "rgba(0, 0, 0, 0.5) 0px 1px 1px 0px"
+        : "rgba(0, 0, 0, 0.08) 0px 1px 1px 0px";
+    vars["--shadow-md"] =
+      activeMode === "dark"
+        ? `0px 0px 0px 1px ${surface.hairlineStrong}, rgba(0, 0, 0, 0.45) 0px 2px 4px 0px`
+        : `0px 0px 0px 1px ${surface.hairlineStrong}, rgba(0, 0, 0, 0.06) 0px 2px 4px 0px`;
+  } else if (borderStyle === "stark") {
+    vars["--color-border"] = surface.hairlineStrong;
+    vars["--color-input"] = surface.hairlineTertiary;
+    vars["--color-hairline"] = surface.hairlineStrong;
+    vars["--color-hairline-strong"] = surface.hairlineTertiary;
+    vars["--color-sidebar-border"] = surface.hairlineStrong;
+    vars["--usalyt-border-style"] = "stark";
+    vars["--shadow-sm"] = "none";
+    vars["--shadow-md"] = `0px 0px 0px 1px ${surface.hairlineStrong}`;
+    vars["--shadow-subtle"] = `0px 0px 0px 1px ${surface.hairline} inset`;
+    vars["--shadow-xl"] = `0px 0px 0px 1px ${surface.hairlineTertiary}`;
+  }
+
+  if (surfacePattern !== DEFAULT_SURFACE_PATTERN) {
+    const patternSpec = THEME_SURFACE_PATTERNS[surfacePattern];
+    vars["--usalyt-surface-pattern"] = patternSpec.id;
+    vars["--usalyt-surface-pattern-image"] = patternSpec.backgroundImage;
+    if (patternSpec.backgroundSize) {
+      vars["--usalyt-surface-pattern-size"] = patternSpec.backgroundSize;
+    }
+  }
+
+  if (motion !== DEFAULT_MOTION) {
+    const motionSpec = THEME_MOTIONS[motion];
+    vars["--transition-duration-enter"] = motionSpec.durationEnter;
+    vars["--transition-duration-exit"] = motionSpec.durationExit;
+    vars["--duration-instant"] = motionSpec.durationInstant;
+    vars["--duration-fast"] = motionSpec.durationFast;
+    vars["--duration-normal"] = motionSpec.durationNormal;
+    vars["--duration-slow"] = motionSpec.durationSlow;
+    vars["--ease-out-expo"] = motionSpec.ease;
+    vars["--ease-mechanical"] = motionSpec.easeMechanical;
+    vars["--ease-snappy"] = motionSpec.easeSnappy;
+  }
+
+  return vars;
 }
 
 export function isDefaultThemeConfig(config: ThemePresetConfig): boolean {
@@ -813,6 +1156,10 @@ export function isDefaultThemeConfig(config: ThemePresetConfig): boolean {
     config.density === DEFAULT_THEME_CONFIG.density &&
     config.font === DEFAULT_THEME_CONFIG.font &&
     config.defaultMode === DEFAULT_THEME_CONFIG.defaultMode &&
+    effectiveDisplayFont(config) === DEFAULT_DISPLAY_FONT &&
+    effectiveBorderStyle(config) === DEFAULT_BORDER_STYLE &&
+    effectiveSurfacePattern(config) === DEFAULT_SURFACE_PATTERN &&
+    effectiveMotion(config) === DEFAULT_MOTION &&
     !hasCustomSemantics(config.semantic)
   );
 }
@@ -827,7 +1174,11 @@ export function encodeThemePreset(config: ThemePresetConfig): string {
         preset.config.radius === config.radius &&
         preset.config.density === config.density &&
         preset.config.font === config.font &&
-        preset.config.defaultMode === config.defaultMode,
+        preset.config.defaultMode === config.defaultMode &&
+        effectiveDisplayFont(preset.config) === effectiveDisplayFont(config) &&
+        effectiveBorderStyle(preset.config) === effectiveBorderStyle(config) &&
+        effectiveSurfacePattern(preset.config) === effectiveSurfacePattern(config) &&
+        effectiveMotion(preset.config) === effectiveMotion(config),
     );
     if (matched) return matched.id;
   }
@@ -841,6 +1192,15 @@ export function encodeThemePreset(config: ThemePresetConfig): string {
   if (config.defaultMode !== DEFAULT_THEME_CONFIG.defaultMode) {
     params.set("mode", config.defaultMode);
   }
+  const displayFont = effectiveDisplayFont(config);
+  if (displayFont !== DEFAULT_DISPLAY_FONT) params.set("displayFont", displayFont);
+  const borderStyle = effectiveBorderStyle(config);
+  if (borderStyle !== DEFAULT_BORDER_STYLE) params.set("borderStyle", borderStyle);
+  const surfacePattern = effectiveSurfacePattern(config);
+  if (surfacePattern !== DEFAULT_SURFACE_PATTERN) params.set("surfacePattern", surfacePattern);
+  const motion = effectiveMotion(config);
+  if (motion !== DEFAULT_MOTION) params.set("motion", motion);
+
   if (config.semantic) {
     for (const key of ["success", "warning", "danger", "info"] as const) {
       const value = config.semantic[key];
@@ -849,7 +1209,7 @@ export function encodeThemePreset(config: ThemePresetConfig): string {
       }
     }
   }
-  return params.toString() || "graphite";
+  return params.toString() || DEFAULT_THEME_PRESET;
 }
 
 export function decodeThemePreset(input: string): ThemePresetConfig {
@@ -886,14 +1246,14 @@ export function decodeThemePreset(input: string): ThemePresetConfig {
   const base = params.get("base")?.toLowerCase();
   if (base === "rams") {
     resolved.base = "graphite";
-  } else if (base && base in THEME_BASES) {
-    resolved.base = base as ThemeBaseId;
+  } else if (hasOwn(THEME_BASES, base)) {
+    resolved.base = base;
   }
 
   const accent = params.get("accent");
   if (accent) {
-    if (accent in THEME_ACCENTS) {
-      resolved.accent = accent as ThemeAccentId;
+    if (hasOwn(THEME_ACCENTS, accent)) {
+      resolved.accent = accent;
     } else if (isValidHexColor(accent)) {
       resolved.accent = accent.toLowerCase();
     } else if (isValidHexColor(`#${accent}`)) {
@@ -902,23 +1262,61 @@ export function decodeThemePreset(input: string): ThemePresetConfig {
   }
 
   const radius = params.get("radius");
-  if (radius && radius in THEME_RADII) {
-    resolved.radius = radius as ThemeRadiusId;
+  if (hasOwn(THEME_RADII, radius)) {
+    resolved.radius = radius;
   }
 
   const density = params.get("density");
-  if (density && density in THEME_DENSITIES) {
-    resolved.density = density as ThemeDensityId;
+  if (hasOwn(THEME_DENSITIES, density)) {
+    resolved.density = density;
   }
 
   const font = params.get("font");
-  if (font && font in THEME_FONTS) {
-    resolved.font = font as ThemeFontId;
+  if (hasOwn(THEME_FONTS, font)) {
+    resolved.font = font;
   }
 
   const mode = params.get("mode");
   if (mode === "dark" || mode === "light") {
     resolved.defaultMode = mode;
+  }
+
+  const displayFont = (params.get("displayFont") ?? params.get("display-font"))?.toLowerCase();
+  if (hasOwn(THEME_DISPLAY_FONTS, displayFont)) {
+    if (displayFont === DEFAULT_DISPLAY_FONT) {
+      delete resolved.displayFont;
+    } else {
+      resolved.displayFont = displayFont;
+    }
+  }
+
+  const borderStyle = (params.get("borderStyle") ?? params.get("border-style"))?.toLowerCase();
+  if (hasOwn(THEME_BORDER_STYLES, borderStyle)) {
+    if (borderStyle === DEFAULT_BORDER_STYLE) {
+      delete resolved.borderStyle;
+    } else {
+      resolved.borderStyle = borderStyle;
+    }
+  }
+
+  const surfacePattern = (
+    params.get("surfacePattern") ?? params.get("surface-pattern")
+  )?.toLowerCase();
+  if (hasOwn(THEME_SURFACE_PATTERNS, surfacePattern)) {
+    if (surfacePattern === DEFAULT_SURFACE_PATTERN) {
+      delete resolved.surfacePattern;
+    } else {
+      resolved.surfacePattern = surfacePattern;
+    }
+  }
+
+  const motion = params.get("motion")?.toLowerCase();
+  if (hasOwn(THEME_MOTIONS, motion)) {
+    if (motion === DEFAULT_MOTION) {
+      delete resolved.motion;
+    } else {
+      resolved.motion = motion;
+    }
   }
 
   const semantic: ThemeSemanticOverrides = {};
@@ -933,6 +1331,85 @@ export function decodeThemePreset(input: string): ThemePresetConfig {
   }
   if (Object.keys(semantic).length > 0) {
     resolved.semantic = semantic;
+  }
+
+  return resolved;
+}
+
+/**
+ * Resolves a preset identifier, URL/query string, or partial configuration
+ * object into a normalized `ThemePresetConfig`.
+ */
+export function resolveThemePreset(input?: string | Partial<ThemePresetConfig>): ThemePresetConfig {
+  if (!input) {
+    return { ...DEFAULT_THEME_CONFIG };
+  }
+  if (typeof input === "string") {
+    return decodeThemePreset(input);
+  }
+
+  const resolved: ThemePresetConfig = {
+    ...DEFAULT_THEME_CONFIG,
+    ...input,
+  };
+
+  if (!hasOwn(THEME_BASES, resolved.base)) {
+    resolved.base = DEFAULT_THEME_CONFIG.base;
+  }
+  if (!hasOwn(THEME_ACCENTS, resolved.accent)) {
+    resolved.accent =
+      typeof resolved.accent === "string" && isValidHexColor(resolved.accent)
+        ? resolved.accent.trim().toLowerCase()
+        : DEFAULT_THEME_CONFIG.accent;
+  }
+  if (!hasOwn(THEME_RADII, resolved.radius)) {
+    resolved.radius = DEFAULT_THEME_CONFIG.radius;
+  }
+  if (!hasOwn(THEME_DENSITIES, resolved.density)) {
+    resolved.density = DEFAULT_THEME_CONFIG.density;
+  }
+  if (!hasOwn(THEME_FONTS, resolved.font)) {
+    resolved.font = DEFAULT_THEME_CONFIG.font;
+  }
+  if (resolved.defaultMode !== "light" && resolved.defaultMode !== "dark") {
+    resolved.defaultMode = DEFAULT_THEME_CONFIG.defaultMode;
+  }
+
+  if (
+    !hasOwn(THEME_DISPLAY_FONTS, resolved.displayFont) ||
+    resolved.displayFont === DEFAULT_DISPLAY_FONT
+  ) {
+    delete resolved.displayFont;
+  }
+  if (
+    !hasOwn(THEME_BORDER_STYLES, resolved.borderStyle) ||
+    resolved.borderStyle === DEFAULT_BORDER_STYLE
+  ) {
+    delete resolved.borderStyle;
+  }
+  if (
+    !hasOwn(THEME_SURFACE_PATTERNS, resolved.surfacePattern) ||
+    resolved.surfacePattern === DEFAULT_SURFACE_PATTERN
+  ) {
+    delete resolved.surfacePattern;
+  }
+  if (!hasOwn(THEME_MOTIONS, resolved.motion) || resolved.motion === DEFAULT_MOTION) {
+    delete resolved.motion;
+  }
+
+  if (resolved.semantic) {
+    const cleanSemantic: ThemeSemanticOverrides = {};
+    for (const key of ["success", "warning", "danger", "info"] as const) {
+      const value = resolved.semantic[key];
+      if (value && isValidHexColor(value)) {
+        cleanSemantic[key] = value.trim().toLowerCase();
+      }
+    }
+    if (Object.keys(cleanSemantic).length > 0) {
+      resolved.semantic = cleanSemantic;
+    } else {
+      delete resolved.semantic;
+    }
   }
 
   return resolved;
