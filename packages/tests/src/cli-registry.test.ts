@@ -55,12 +55,19 @@ describe("Registry distribution data", () => {
 
     const items = new Map<string, any>(registry.items.map((item: any) => [item.name, item]));
 
-    expect(items.size).toBe(78);
+    expect(items.size).toBe(112);
     expect(items.get("theme")).toBeDefined();
     expect(items.get("theme").files[0].path).toBe("styles/theme.css");
+    expect(items.get("motion")).toBeDefined();
+    expect(items.get("motion").files[0].path).toBe("styles/motion.css");
     expect(items.get("utils")).toBeDefined();
     expect(items.get("utils").files[0].path).toBe("lib/utils.ts");
+    expect(items.get("motion-utils")).toBeDefined();
+    expect(items.get("motion-utils").files[0].path).toBe("lib/motion-utils.ts");
     expect(items.get("color-swatch")).toBeDefined();
+    expect(items.get("field")).toBeDefined();
+    expect(items.get("widget-frame")).toBeDefined();
+    expect(items.get("nothing-widget-dashboard")).toBeDefined();
 
     const authForm = items.get("auth-form");
     expect(authForm).toBeDefined();

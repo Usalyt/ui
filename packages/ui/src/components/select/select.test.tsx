@@ -159,4 +159,25 @@ describe("Select Primitive Component", () => {
     // min-w stays as a floor for the anchor-width var to lift.
     expect(className).toContain("min-w-[8rem]");
   });
+
+  it("uses Base UI starting/ending style transitions on SelectContent", async () => {
+    const user = userEvent.setup();
+    render(
+      <Select>
+        <SelectTrigger aria-label="Animated Select">
+          <SelectValue placeholder="Choose" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="one">One</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+
+    await user.click(screen.getByRole("combobox", { name: /animated select/i }));
+    const popup = await screen.findByRole("listbox");
+    expect(popup.className).toContain("data-starting-style:opacity-0");
+    expect(popup.className).toContain("data-ending-style:opacity-0");
+    expect(popup.className).toContain("motion-reduce:transition-none");
+    expect(popup.className).not.toContain("animate-overlay-in");
+  });
 });

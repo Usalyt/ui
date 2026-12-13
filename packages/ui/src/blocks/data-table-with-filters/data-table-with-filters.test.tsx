@@ -32,7 +32,7 @@ describe("DataTableWithFilters Block Component", () => {
     const combobox = screen.getByRole("combobox");
     await user.click(combobox);
 
-    const evaluatorOption = screen.getByRole("option", { name: "Evaluator" });
+    const evaluatorOption = await screen.findByRole("option", { name: "Evaluator" });
     await user.click(evaluatorOption);
 
     expect(screen.getByText("Bob Smith")).toBeInTheDocument();

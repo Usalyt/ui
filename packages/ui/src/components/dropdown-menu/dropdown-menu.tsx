@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { cn } from "../../lib/utils";
@@ -15,11 +17,12 @@ export const DropdownMenuContent = React.forwardRef<
   }
 >(({ className, align = "start", sideOffset = 4, ...props }, ref) => (
   <DropdownMenuPortal>
-    <BaseMenu.Positioner align={align} sideOffset={sideOffset}>
+    <BaseMenu.Positioner className="z-50" align={align} sideOffset={sideOffset}>
       <BaseMenu.Popup
         ref={ref}
+        data-slot="dropdown-menu-content"
         className={cn(
-          "z-50 min-w-[10rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
+          "z-50 min-w-[10rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none",
           className,
         )}
         {...props}

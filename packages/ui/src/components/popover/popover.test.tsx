@@ -97,4 +97,22 @@ describe("Popover Primitive Component", () => {
     await screen.findByText("Ref Content");
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
   });
+
+  it("uses Base UI starting/ending style transitions on PopoverContent", async () => {
+    const ref = createRef<HTMLDivElement>();
+    const user = userEvent.setup();
+    render(
+      <Popover>
+        <PopoverTrigger render={<Button>Animated Popover</Button>} />
+        <PopoverContent ref={ref}>Animated Body</PopoverContent>
+      </Popover>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /animated popover/i }));
+    await screen.findByText("Animated Body");
+    expect(ref.current?.className).toContain("data-starting-style:opacity-0");
+    expect(ref.current?.className).toContain("data-ending-style:opacity-0");
+    expect(ref.current?.className).toContain("motion-reduce:transition-none");
+    expect(ref.current?.className).not.toContain("animate-overlay-in");
+  });
 });
