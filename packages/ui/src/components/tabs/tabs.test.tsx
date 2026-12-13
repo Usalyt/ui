@@ -2,7 +2,7 @@ import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
+import { Tabs, TabsList, TabsTrigger, TabsContent, TabsIndicator } from "./tabs";
 
 describe("Tabs Primitive Component", () => {
   it("renders tabs list and panel content", () => {
@@ -171,5 +171,65 @@ describe("Tabs Primitive Component", () => {
 
     expect(listRef.current).toBeInstanceOf(HTMLDivElement);
     expect(triggerRef.current).toBeInstanceOf(HTMLButtonElement);
+  });
+
+  it("renders a relative TabsList with a default sliding TabsIndicator", () => {
+    render(
+      <Tabs defaultValue="account">
+        <TabsList aria-label="Sliding Indicator">
+          <TabsTrigger value="account">Account</TabsTrigger>
+          <TabsTrigger value="security">Security</TabsTrigger>
+        </TabsList>
+        <TabsContent value="account">Account panel</TabsContent>
+        <TabsContent value="security">Security panel</TabsContent>
+      </Tabs>,
+    );
+
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveClass("relative");
+
+    const indicators = list.querySelectorAll('[data-slot="tabs-indicator"]');
+    expect(indicators).toHaveLength(1);
+
+    const indicator = indicators[0];
+    expect(indicator).toHaveClass("transition-[transform,width,height]");
+    expect(indicator.className).toContain("--active-tab-left");
+    expect(indicator.className).toContain("--active-tab-width");
+    expect(indicator).toHaveClass("bg-primary");
+  });
+
+  it("supports an explicit custom TabsIndicator with ref forwarding without duplicating the default", () => {
+    const indicatorRef = createRef<HTMLSpanElement>();
+    render(
+      <Tabs defaultValue="one">
+        <TabsList aria-label="Custom Indicator">
+          <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="two">Two</TabsTrigger>
+          <TabsIndicator ref={indicatorRef} className="custom-indicator" />
+        </TabsList>
+        <TabsContent value="one">One panel</TabsContent>
+        <TabsContent value="two">Two panel</TabsContent>
+      </Tabs>,
+    );
+
+    const list = screen.getByRole("tablist");
+    const indicators = list.querySelectorAll('[data-slot="tabs-indicator"]');
+    expect(indicators).toHaveLength(1);
+    expect(indicators[0]).toHaveClass("custom-indicator");
+    expect(indicatorRef.current).toBeInstanceOf(HTMLSpanElement);
+  });
+
+  it("allows disabling the default sliding indicator via showIndicator={false}", () => {
+    render(
+      <Tabs defaultValue="one">
+        <TabsList aria-label="No Indicator" showIndicator={false}>
+          <TabsTrigger value="one">One</TabsTrigger>
+        </TabsList>
+        <TabsContent value="one">One panel</TabsContent>
+      </Tabs>,
+    );
+
+    const list = screen.getByRole("tablist");
+    expect(list.querySelector('[data-slot="tabs-indicator"]')).toBeNull();
   });
 });
