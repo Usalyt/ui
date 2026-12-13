@@ -1,0 +1,82 @@
+---
+title: Meter
+description: Primitivo accesible Meter de Base UI v1.6 con etiqueta, lectura formateada, pista graduada y tonos semánticos.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { MeterDemo } from "../../../../components/demos/MeterDemo";
+
+Envuelve `@base-ui/react/meter` (`Meter`, `MeterLabel`, `MeterValue`, `MeterTrack`, `MeterIndicator`) para representar mediciones escalares acotadas como cuotas de almacenamiento, consumo de memoria o límites térmicos.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add meter" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add meter" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add meter" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="meter" title="Meter">
+  <MeterDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@usalyt/ui";
+
+export function MemoryMeter() {
+  return (
+    <Meter value={72} min={0} max={100}>
+      <div className="flex justify-between text-xs">
+        <MeterLabel>Uso de memoria</MeterLabel>
+        <MeterValue />
+      </div>
+      <MeterTrack size="md">
+        <MeterIndicator variant="default" />
+      </MeterTrack>
+    </Meter>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "—",
+      description: "Lectura escalar actual dentro del rango [min, max].",
+    },
+    {
+      name: "min / max",
+      type: "number",
+      defaultValue: "0 / 100",
+      description: "Límites numéricos inferior y superior del medidor.",
+    },
+    {
+      name: "MeterTrack.size",
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: "'md'",
+      description: "Grosor vertical de la pista del medidor.",
+    },
+    {
+      name: "MeterIndicator.variant",
+      type: "'default' | 'neutral' | 'success' | 'warning' | 'destructive'",
+      defaultValue: "'default'",
+      description: "Tono semántico de color del indicador activo.",
+    },
+  ]}
+/>

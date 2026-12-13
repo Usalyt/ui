@@ -3,7 +3,7 @@ title: Dashboard Header
 description: Dashboard top bar with search, configurable actions, optional notifications, and a user menu.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { DashboardHeaderDemo } from "../../../components/demos/DashboardHeaderDemo";
@@ -13,9 +13,15 @@ Dashboard top bar with breadcrumb title, search, an optional actions slot, an op
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add dashboard-header ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add dashboard-header ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add dashboard-header ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add dashboard-header" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add dashboard-header" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add dashboard-header" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview

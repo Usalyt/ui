@@ -1,0 +1,70 @@
+---
+title: Direction Provider
+description: Base UI v1.6 RTL/LTR direction context provider and useDirection hook for bidirectional interfaces.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { DirectionProviderDemo } from "../../../components/demos/DirectionProviderDemo";
+
+Re-exports `@base-ui/react/direction-provider` (`DirectionProvider` and `useDirection`) so all Base UI primitives (sliders, tabs, menus, toolbars, and popovers) automatically mirror keyboard navigation and positioning for right-to-left (`rtl`) locales.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add direction-provider" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add direction-provider" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add direction-provider" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="direction-provider" title="Direction Provider">
+  <DirectionProviderDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DirectionProvider, useDirection } from "@usalyt/ui";
+
+function ActiveDirectionBadge() {
+  const dir = useDirection();
+  return <span dir={dir}>Current direction: {dir}</span>;
+}
+
+export function RtlAppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <DirectionProvider direction="rtl">
+      <ActiveDirectionBadge />
+      {children}
+    </DirectionProvider>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "direction",
+      type: "'ltr' | 'rtl'",
+      defaultValue: "'ltr'",
+      description: "Reading direction exposed to nested Base UI primitives and useDirection().",
+    },
+    {
+      name: "children",
+      type: "React.ReactNode",
+      defaultValue: "—",
+      description: "Subtree wrapped by the direction context.",
+    },
+  ]}
+/>

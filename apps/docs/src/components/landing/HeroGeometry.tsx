@@ -118,7 +118,7 @@ const STACK_LAYERS = [
     baseY: 36,
     spreadY: -6,
     accent: false,
-    detail: "16 Operational Layouts",
+    detail: "20 Operational Layouts",
   },
   {
     id: "primitives",
@@ -126,7 +126,7 @@ const STACK_LAYERS = [
     baseY: 72,
     spreadY: 8,
     accent: false,
-    detail: "60 Accessible Parts",
+    detail: "88 Accessible Parts",
   },
   {
     id: "tokens",

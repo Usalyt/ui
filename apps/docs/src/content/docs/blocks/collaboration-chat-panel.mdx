@@ -3,7 +3,7 @@ title: Collaboration Chat Panel
 description: Project chat card with online presence, typing indicator, and finding attachments. Outgoing messages use a restrained secondary surface, the message feed is a `role="log"` live region, and typing state is announced through `role="status"`.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { CollaborationChatPanelDemo } from "../../../components/demos/CollaborationChatPanelDemo";
@@ -13,9 +13,15 @@ Project chat card with online presence, typing indicator, and finding attachment
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add collaboration-chat-panel ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add collaboration-chat-panel ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add collaboration-chat-panel ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add collaboration-chat-panel" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add collaboration-chat-panel" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add collaboration-chat-panel" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview

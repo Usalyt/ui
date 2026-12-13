@@ -1,0 +1,102 @@
+---
+title: Agent Trace
+description: Collapsible reasoning and tool-call inspector for AI agents with step statuses, timing readouts, and JSON input/output viewers.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { AgentTraceDemo } from "../../../components/demos/AgentTraceDemo";
+
+Structured execution trace primitive (`AgentTrace`, `AgentTraceHeader`, `AgentTraceStep`, `AgentTraceContent`, `AgentTraceToolCall`) powered by `Collapsible` for displaying multi-step agent reasoning, durations, and tool call payloads.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add agent-trace" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add agent-trace" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add agent-trace" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="agent-trace" title="Agent Trace">
+  <AgentTraceDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  AgentTrace,
+  AgentTraceContent,
+  AgentTraceHeader,
+  AgentTraceStep,
+  AgentTraceToolCall,
+} from "@usalyt/ui";
+
+export function TracePanel() {
+  return (
+    <AgentTrace>
+      <AgentTraceHeader
+        title="Apply Nothing preset"
+        status="complete"
+        duration="420ms"
+        stepCount={1}
+      />
+      <AgentTraceContent>
+        <AgentTraceStep
+          title="Generate theme tokens"
+          status="complete"
+          duration="280ms"
+          defaultOpen
+        >
+          <AgentTraceToolCall
+            name="generate_theme_css"
+            status="complete"
+            input={{ preset: "nothing" }}
+            output={{ contrastAA: true }}
+          />
+        </AgentTraceStep>
+      </AgentTraceContent>
+    </AgentTrace>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "AgentTraceHeader.status / Step.status / ToolCall.status",
+      type: "'pending' | 'running' | 'complete' | 'error'",
+      defaultValue: "'complete'",
+      description: "Semantic status badge and icon treatment.",
+    },
+    {
+      name: "duration",
+      type: "string | number",
+      defaultValue: "undefined",
+      description: "Tabular execution duration readout (e.g. '420ms').",
+    },
+    {
+      name: "AgentTraceHeader.stepCount",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Optional count badge summarizing total trace steps.",
+    },
+    {
+      name: "AgentTraceToolCall.input / output",
+      type: "unknown",
+      defaultValue: "undefined",
+      description: "Serializable JSON payloads formatted inside collapsible panels.",
+    },
+  ]}
+/>

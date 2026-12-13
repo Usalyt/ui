@@ -1,37 +1,65 @@
 ---
 title: Chart
-description: Chart primitive component built with Base UI and Tailwind v4.
+description: Reusable zero-dependency SVG telemetry charts — Sparkline, BarChart, RadialGauge, ChartContainer, ChartLegend, and ChartEmptyState.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { ChartDemo } from "../../../components/demos/ChartDemo";
 
-Chart primitive component built with Base UI and Tailwind v4.
+Reusable inline-SVG telemetry chart primitives built strictly on Usalyt semantic CSS tokens with zero external charting dependencies. Includes `ChartContainer`, `ChartLegend`, `ChartEmptyState`, `Sparkline`, `BarChart`, and `RadialGauge`.
 
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add chart ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add chart ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add chart ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add chart" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add chart" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add chart" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview
 
-<ComponentPreview title="Chart">
+<ComponentPreview name="chart" title="Chart">
   <ChartDemo client:load />
 </ComponentPreview>
 
 ## Usage
 
 ```tsx
-// components/ui/chart.tsx
-import { Chart } from "@usalyt/ui";
+import { BarChart, ChartContainer, ChartLegend, RadialGauge, Sparkline } from "@usalyt/ui";
 
-export function ChartExample() {
-  return <Chart />;
+export function TelemetryCharts() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <ChartContainer title="Edge Latency" description="p95 response time (ms)">
+        <Sparkline data={[38, 42, 36, 48, 44, 52, 41]} showArea showEndDot tone="primary" />
+        <ChartLegend items={[{ label: "p95 Latency", color: "var(--color-primary)" }]} />
+      </ChartContainer>
+
+      <ChartContainer title="Cluster Load">
+        <RadialGauge value={74} max={100} sublabel="CPU" tone="primary" />
+      </ChartContainer>
+
+      <ChartContainer title="Daily Requests" className="md:col-span-2">
+        <BarChart
+          data={[
+            { label: "Mon", value: 64 },
+            { label: "Tue", value: 78 },
+            { label: "Wed", value: 92, highlight: true },
+          ]}
+          showLabels
+          showValues
+        />
+      </ChartContainer>
+    </div>
+  );
 }
 ```
 
@@ -40,16 +68,53 @@ export function ChartExample() {
 <PropsTable
   props={[
     {
-      name: "title",
-      type: "string",
-      defaultValue: "undefined",
-      description: "Chart title header.",
+      name: "Sparkline.data",
+      type: "number[]",
+      defaultValue: "—",
+      description: "Ordered numeric telemetry series plotted as an SVG polyline.",
     },
     {
-      name: "description",
+      name: "Sparkline.showArea / showEndDot",
+      type: "boolean",
+      defaultValue: "true / true",
+      description:
+        "Render subtle semantic area fill beneath the curve and highlight the final point.",
+    },
+    {
+      name: "Sparkline.tone / RadialGauge.tone",
+      type: "'primary' | 'success' | 'warning' | 'danger' | 'default'",
+      defaultValue: "'primary'",
+      description: "Semantic token tone for strokes, fills, and active arcs.",
+    },
+    {
+      name: "BarChart.data",
+      type: "{ label: string; value: number; highlight?: boolean }[]",
+      defaultValue: "—",
+      description: "Categorical bars to plot with optional highlighted bar accent.",
+    },
+    {
+      name: "BarChart.showLabels / showValues",
+      type: "boolean",
+      defaultValue: "true / false",
+      description: "Toggle x-axis category labels and numeric readouts above each bar.",
+    },
+    {
+      name: "RadialGauge.value / max",
+      type: "number",
+      defaultValue: "— / 100",
+      description: "Current telemetry reading and maximum scale value for the circular arc.",
+    },
+    {
+      name: "RadialGauge.size / strokeWidth",
+      type: "number",
+      defaultValue: "128 / 10",
+      description: "Outer SVG diameter and ring stroke thickness in pixels.",
+    },
+    {
+      name: "ChartContainer.title / description",
       type: "string",
-      defaultValue: "undefined",
-      description: "Subheader text description.",
+      defaultValue: "'Chart' / undefined",
+      description: "Optional heading and subtitle rendered at the top of the chart frame.",
     },
   ]}
 />

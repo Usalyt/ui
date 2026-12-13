@@ -1,0 +1,99 @@
+---
+title: Widget Frame
+description: Container-query hardware widget chassis with 1x1/2x1/2x2/auto grids, inverted and dot-matrix surfaces, stark borders, and dot-matrix headings.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { WidgetFrameDemo } from "../../../components/demos/WidgetFrameDemo";
+
+Modular Nothing OS / Braun hardware card container (`WidgetFrame`, `WidgetFrameHeader`, `WidgetFrameTitle`, `WidgetFrameMeta`, `WidgetFrameContent`, `WidgetFrameFooter`) built with CSS container queries (`@container`), optional `cornerStatus` slots, and opt-in `Doto` dot-matrix titles.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add widget-frame" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add widget-frame" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add widget-frame" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="widget-frame" title="Widget Frame">
+  <WidgetFrameDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  DotMatrixDisplay,
+  LedIndicator,
+  WidgetFrame,
+  WidgetFrameContent,
+  WidgetFrameHeader,
+  WidgetFrameMeta,
+  WidgetFrameTitle,
+} from "@usalyt/ui";
+
+export function ClockWidget() {
+  return (
+    <WidgetFrame surface="inverted" border="stark" size="2x1">
+      <WidgetFrameHeader status={<LedIndicator tone="primary" />}>
+        <div>
+          <WidgetFrameTitle dotMatrix>SYSTEM CLOCK</WidgetFrameTitle>
+          <WidgetFrameMeta>UTC+00</WidgetFrameMeta>
+        </div>
+      </WidgetFrameHeader>
+      <WidgetFrameContent className="px-5 py-3">
+        <DotMatrixDisplay value="14:08" tone="primary" />
+      </WidgetFrameContent>
+    </WidgetFrame>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: "'1x1' | '2x1' | '2x2' | 'auto'",
+      defaultValue: "'auto'",
+      description: "Modular widget aspect ratio preset.",
+    },
+    {
+      name: "surface",
+      type: "'default' | 'inverted' | 'matrix'",
+      defaultValue: "'default'",
+      description:
+        "Surface substrate treatment including inverted OLED contrast and dot-matrix backdrop.",
+    },
+    {
+      name: "border",
+      type: "'hairline' | 'stark'",
+      defaultValue: "'hairline'",
+      description: "Border contrast weight around the widget perimeter.",
+    },
+    {
+      name: "cornerStatus",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description: "Optional node anchored in the top-right corner of the frame.",
+    },
+    {
+      name: "WidgetFrameTitle.dotMatrix",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Applies the --font-display-dot (Doto) display typeface to the widget title.",
+    },
+  ]}
+/>

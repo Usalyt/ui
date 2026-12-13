@@ -1,0 +1,80 @@
+---
+title: Code Block
+description: Zero-dependency code viewer with filename header, language badge, line numbers, lightweight syntax highlighting, and copy button.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { CodeBlockDemo } from "../../../components/demos/CodeBlockDemo";
+
+Composable source-code block (`CodeBlock`, `CodeBlockHeader`, `CodeBlockContent`, `CodeBlockCopyButton`) with zero third-party highlighter dependencies, built-in token-driven syntax coloring, optional line numbers, and one-click clipboard copy.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add code-block" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add code-block" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add code-block" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="code-block" title="Code Block">
+  <CodeBlockDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CodeBlock, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader } from "@usalyt/ui";
+
+export function SnippetCard() {
+  return (
+    <CodeBlock code={"npx usalyt theme apply --preset nothing"} language="bash" showLineNumbers>
+      <CodeBlockHeader filename="terminal" language="bash">
+        <CodeBlockCopyButton />
+      </CodeBlockHeader>
+      <CodeBlockContent />
+    </CodeBlock>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "code",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Source string shared via context to CodeBlockContent and CodeBlockCopyButton.",
+    },
+    {
+      name: "language",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Language tag used for header badge and lightweight syntax tokenization.",
+    },
+    {
+      name: "showLineNumbers",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Render tabular line numbers in a left gutter.",
+    },
+    {
+      name: "highlight",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "Enable zero-dependency syntax highlighting (set false for plain monospace output).",
+    },
+  ]}
+/>

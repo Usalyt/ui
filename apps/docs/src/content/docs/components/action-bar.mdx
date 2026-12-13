@@ -1,0 +1,101 @@
+---
+title: Action Bar
+description: Contextual floating or inline bulk-action toolbar with selection count, action slots, and Escape dismissal.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { ActionBarDemo } from "../../../components/demos/ActionBarDemo";
+
+Contextual bulk-action toolbar (`ActionBar`, `ActionBarSelection`, `ActionBarSeparator`, `ActionBarActions`, `ActionBarClose`) designed for multi-select tables, galleries, and triage queues with built-in `Escape` dismissal.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add action-bar" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add action-bar" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add action-bar" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="action-bar" title="Action Bar">
+  <ActionBarDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarClose,
+  ActionBarSelection,
+  ActionBarSeparator,
+  Button,
+} from "@usalyt/ui";
+
+export function BulkToolbar({ count, onClear }: { count: number; onClear: () => void }) {
+  return (
+    <ActionBar open={count > 0} onOpenChange={(open) => !open && onClear()}>
+      <ActionBarSelection count={count} />
+      <ActionBarSeparator />
+      <ActionBarActions>
+        <Button variant="ghost" size="sm">
+          Archive
+        </Button>
+        <Button variant="destructive" size="sm">
+          Delete
+        </Button>
+      </ActionBarActions>
+      <ActionBarSeparator />
+      <ActionBarClose />
+    </ActionBar>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Controls whether the action bar is rendered.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      defaultValue: "undefined",
+      description: "Called when the user clicks ActionBarClose or presses Escape.",
+    },
+    {
+      name: "floating",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "Positions the bar fixed and horizontally centered when true, or inline relative when false.",
+    },
+    {
+      name: "position",
+      type: "'bottom' | 'top'",
+      defaultValue: "'bottom'",
+      description: "Viewport edge anchoring when floating is true.",
+    },
+    {
+      name: "closeOnEscape",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Triggers onOpenChange(false) when pressing the Escape key.",
+    },
+  ]}
+/>

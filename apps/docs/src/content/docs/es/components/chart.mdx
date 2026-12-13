@@ -1,0 +1,119 @@
+---
+title: Chart
+description: Gráficos SVG de telemetría reutilizables sin dependencias — Sparkline, BarChart, RadialGauge, ChartContainer, ChartLegend y ChartEmptyState.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { ChartDemo } from "../../../../components/demos/ChartDemo";
+
+Primitivos reutilizables de gráficos de telemetría en SVG construidos exclusivamente sobre tokens CSS semánticos de Usalyt, sin dependencias externas de visualización. Incluye `ChartContainer`, `ChartLegend`, `ChartEmptyState`, `Sparkline`, `BarChart` y `RadialGauge`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add chart" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add chart" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add chart" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="chart" title="Chart">
+  <ChartDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { BarChart, ChartContainer, ChartLegend, RadialGauge, Sparkline } from "@usalyt/ui";
+
+export function TelemetryCharts() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <ChartContainer title="Latencia perimetral" description="Tiempo de respuesta p95 (ms)">
+        <Sparkline data={[38, 42, 36, 48, 44, 52, 41]} showArea showEndDot tone="primary" />
+        <ChartLegend items={[{ label: "Latencia p95", color: "var(--color-primary)" }]} />
+      </ChartContainer>
+
+      <ChartContainer title="Carga del clúster">
+        <RadialGauge value={74} max={100} sublabel="CPU" tone="primary" />
+      </ChartContainer>
+
+      <ChartContainer title="Solicitudes diarias" className="md:col-span-2">
+        <BarChart
+          data={[
+            { label: "Lun", value: 64 },
+            { label: "Mar", value: 78 },
+            { label: "Mié", value: 92, highlight: true },
+          ]}
+          showLabels
+          showValues
+        />
+      </ChartContainer>
+    </div>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "Sparkline.data",
+      type: "number[]",
+      defaultValue: "—",
+      description: "Serie numérica ordenada de telemetría renderizada como polilínea SVG.",
+    },
+    {
+      name: "Sparkline.showArea / showEndDot",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Muestra un relleno semántico sutil bajo la curva y destaca el último punto.",
+    },
+    {
+      name: "Sparkline.tone / RadialGauge.tone",
+      type: "'primary' | 'success' | 'warning' | 'danger' | 'default'",
+      defaultValue: "'primary'",
+      description: "Tono semántico aplicado al trazo, área y arco activo.",
+    },
+    {
+      name: "BarChart.data",
+      type: "{ label: string; value: number; highlight?: boolean }[]",
+      defaultValue: "—",
+      description: "Barras categóricas a graficar con opción de resaltar una barra.",
+    },
+    {
+      name: "BarChart.showLabels / showValues",
+      type: "boolean",
+      defaultValue: "true / false",
+      description: "Alterna las etiquetas del eje X y los valores numéricos sobre cada barra.",
+    },
+    {
+      name: "RadialGauge.value / max",
+      type: "number",
+      defaultValue: "— / 100",
+      description: "Lectura actual de telemetría y valor máximo de la escala radial.",
+    },
+    {
+      name: "RadialGauge.size / strokeWidth",
+      type: "number",
+      defaultValue: "96 / 8",
+      description: "Diámetro externo del SVG y grosor del anillo en píxeles.",
+    },
+    {
+      name: "ChartContainer.title / description",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Título y subtítulo opcionales en la cabecera del contenedor.",
+    },
+  ]}
+/>

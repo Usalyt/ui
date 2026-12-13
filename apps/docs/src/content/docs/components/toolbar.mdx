@@ -1,0 +1,83 @@
+---
+title: Toolbar
+description: Base UI v1.6 accessible roving-focus toolbar with groups, buttons, links, inputs, and separators.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { ToolbarDemo } from "../../../components/demos/ToolbarDemo";
+
+Wraps `@base-ui/react/toolbar` (`Toolbar`, `ToolbarGroup`, `ToolbarButton`, `ToolbarLink`, `ToolbarSeparator`, `ToolbarInput`) with single tab-stop roving arrow-key navigation across grouped actions and inputs.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add toolbar" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add toolbar" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add toolbar" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="toolbar" title="Toolbar">
+  <ToolbarDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarSeparator,
+} from "@usalyt/ui";
+
+export function FormattingToolbar() {
+  return (
+    <Toolbar aria-label="Editor formatting">
+      <ToolbarGroup aria-label="Text styles">
+        <ToolbarButton>Bold</ToolbarButton>
+        <ToolbarButton>Italic</ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarInput aria-label="Font size" defaultValue="14px" />
+      <ToolbarLink href="#usage">Docs</ToolbarLink>
+    </Toolbar>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Layout axis and arrow-key navigation direction.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables interactive items within Toolbar or ToolbarGroup.",
+    },
+    {
+      name: "loopFocus",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Wraps keyboard focus from the last item back to the first.",
+    },
+  ]}
+/>

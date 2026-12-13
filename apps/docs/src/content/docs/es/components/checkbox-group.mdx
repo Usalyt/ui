@@ -1,0 +1,86 @@
+---
+title: Checkbox Group
+description: Grupo de selección múltiple de Base UI v1.6 con soporte para arreglos controlados, casilla padre de selección total y orientación vertical u horizontal.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { CheckboxGroupDemo } from "../../../../components/demos/CheckboxGroupDemo";
+
+Envuelve `@base-ui/react/checkbox-group` para coordinar múltiples controles `Checkbox` bajo un único valor de arreglo, incluyendo estado indeterminado y casilla padre mediante `allValues` y `<Checkbox parent />`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add checkbox-group" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add checkbox-group" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add checkbox-group" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="checkbox-group" title="Checkbox Group">
+  <CheckboxGroupDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Checkbox, CheckboxGroup } from "@usalyt/ui";
+
+const ALL = ["deployments", "incidents", "security"];
+
+export function ChannelsGroup() {
+  return (
+    <CheckboxGroup defaultValue={["deployments"]} allValues={ALL}>
+      <label className="flex items-center gap-2">
+        <Checkbox parent /> Todos los canales
+      </label>
+      {ALL.map((id) => (
+        <label key={id} className="flex items-center gap-2">
+          <Checkbox value={id} /> {id}
+        </label>
+      ))}
+    </CheckboxGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "Arreglo controlado o inicial de valores seleccionados.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[], details: unknown) => void",
+      defaultValue: "undefined",
+      description: "Se invoca cuando cualquier casilla del grupo cambia de estado.",
+    },
+    {
+      name: "allValues",
+      type: "string[]",
+      defaultValue: "undefined",
+      description:
+        "Lista completa de valores hijos para habilitar la casilla padre e indeterminada.",
+    },
+    {
+      name: "orientation",
+      type: "'vertical' | 'horizontal'",
+      defaultValue: "'vertical'",
+      description: "Dirección flex de las casillas dentro del grupo.",
+    },
+  ]}
+/>

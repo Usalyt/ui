@@ -1,0 +1,99 @@
+---
+title: Item
+description: Structured list row primitive with media, title, description, trailing actions, footer, and separators.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { ItemDemo } from "../../../components/demos/ItemDemo";
+
+Flexible row composition system (`ItemGroup`, `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemFooter`, `ItemSeparator`) for settings lists, resource catalogs, and notifications.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add item" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add item" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add item" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="item" title="Item">
+  <ItemDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ShieldCheck } from "lucide-react";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@usalyt/ui";
+
+export function SettingsRow() {
+  return (
+    <ItemGroup>
+      <Item variant="outline">
+        <ItemMedia variant="icon">
+          <ShieldCheck className="h-4 w-4" />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>WCAG Contrast Gate</ItemTitle>
+          <ItemDescription>Verifies 4.5:1 ink contrast across both modes.</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <Button variant="outline" size="sm">
+            Configure
+          </Button>
+        </ItemActions>
+      </Item>
+    </ItemGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "Item.variant",
+      type: "'default' | 'outline' | 'muted'",
+      defaultValue: "'default'",
+      description: "Surface and border treatment for the item row.",
+    },
+    {
+      name: "Item.size",
+      type: "'default' | 'sm'",
+      defaultValue: "'default'",
+      description: "Internal padding and gap scale.",
+    },
+    {
+      name: "Item.asChild",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Merge Item styling onto a custom child element (such as an anchor tag).",
+    },
+    {
+      name: "ItemMedia.variant",
+      type: "'default' | 'icon' | 'image'",
+      defaultValue: "'default'",
+      description: "Presentation style for leading icons or thumbnails.",
+    },
+  ]}
+/>

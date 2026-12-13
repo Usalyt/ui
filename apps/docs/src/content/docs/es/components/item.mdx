@@ -1,0 +1,99 @@
+---
+title: Item
+description: Primitivo estructurado de fila para listas con elemento multimedia, título, descripción, acciones y separadores.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { ItemDemo } from "../../../../components/demos/ItemDemo";
+
+Sistema flexible de filas (`ItemGroup`, `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemFooter`, `ItemSeparator`) para listas de configuración, catálogos de recursos y notificaciones.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add item" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add item" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add item" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="item" title="Item">
+  <ItemDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { ShieldCheck } from "lucide-react";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@usalyt/ui";
+
+export function SettingsRow() {
+  return (
+    <ItemGroup>
+      <Item variant="outline">
+        <ItemMedia variant="icon">
+          <ShieldCheck className="h-4 w-4" />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>Control de contraste WCAG</ItemTitle>
+          <ItemDescription>Verifica un contraste mínimo de 4.5:1 en ambos modos.</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <Button variant="outline" size="sm">
+            Configurar
+          </Button>
+        </ItemActions>
+      </Item>
+    </ItemGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "Item.variant",
+      type: "'default' | 'outline' | 'muted'",
+      defaultValue: "'default'",
+      description: "Tratamiento visual de fondo y borde de la fila.",
+    },
+    {
+      name: "Item.size",
+      type: "'default' | 'sm'",
+      defaultValue: "'default'",
+      description: "Escala de relleno interno y separación entre columnas.",
+    },
+    {
+      name: "Item.asChild",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Aplica los estilos de Item directamente sobre un elemento hijo personalizado.",
+    },
+    {
+      name: "ItemMedia.variant",
+      type: "'default' | 'icon' | 'image'",
+      defaultValue: "'default'",
+      description: "Estilo visual para iconos iniciales o miniaturas de imagen.",
+    },
+  ]}
+/>

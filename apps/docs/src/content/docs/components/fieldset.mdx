@@ -1,0 +1,68 @@
+---
+title: Fieldset
+description: Accessible Base UI v1.6 fieldset and legend primitives for grouping related form fields.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { FieldsetDemo } from "../../../components/demos/FieldsetDemo";
+
+Wraps `@base-ui/react/fieldset` (`Fieldset`, `FieldsetLegend`) to group semantically related controls under an accessible legend with shared disabled propagation.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add fieldset" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add fieldset" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add fieldset" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="fieldset" title="Fieldset">
+  <FieldsetDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Field, FieldControl, FieldLabel, Fieldset, FieldsetLegend } from "@usalyt/ui";
+
+export function RegionFieldset() {
+  return (
+    <Fieldset>
+      <FieldsetLegend>Deployment Region</FieldsetLegend>
+      <Field name="cluster">
+        <FieldLabel>Primary cluster</FieldLabel>
+        <FieldControl defaultValue="eu-west-1" />
+      </Field>
+    </Fieldset>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables all nested controls inside the fieldset.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "Additional Tailwind classes merged onto Fieldset or FieldsetLegend.",
+    },
+  ]}
+/>
