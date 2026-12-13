@@ -11,27 +11,17 @@ describe("NumberField Primitive Component", () => {
       <div>
         <Label htmlFor="qty">Quantity</Label>
         <NumberField id="qty" defaultValue={1} min={1} max={10} />
-      </div>
+      </div>,
     );
     expect(screen.getByRole("textbox")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /increase/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /decrease/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /increase/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /decrease/i })).toBeInTheDocument();
   });
 
   it("increments value on increment button click", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(
-      <NumberField
-        defaultValue={1}
-        onValueChange={onValueChange}
-        aria-label="Amount"
-      />
-    );
+    render(<NumberField defaultValue={1} onValueChange={onValueChange} aria-label="Amount" />);
     const incBtn = screen.getByRole("button", { name: /increase/i });
     await user.click(incBtn);
     expect(onValueChange).toHaveBeenCalled();
@@ -40,13 +30,7 @@ describe("NumberField Primitive Component", () => {
   it("decrements value on decrement button click", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(
-      <NumberField
-        defaultValue={5}
-        onValueChange={onValueChange}
-        aria-label="Items"
-      />
-    );
+    render(<NumberField defaultValue={5} onValueChange={onValueChange} aria-label="Items" />);
     const decBtn = screen.getByRole("button", { name: /decrease/i });
     await user.click(decBtn);
     expect(onValueChange).toHaveBeenCalled();
@@ -61,7 +45,7 @@ describe("NumberField Primitive Component", () => {
 
   it("merges custom className without losing base container styles", () => {
     const { container } = render(
-      <NumberField defaultValue={1} className="my-custom-number-field" />
+      <NumberField defaultValue={1} className="my-custom-number-field" />,
     );
 
     expect(container.firstChild).toHaveClass("my-custom-number-field");

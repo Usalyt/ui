@@ -24,9 +24,7 @@ describe("ColorSwatch Primitive Component", () => {
   });
 
   it("accepts any valid CSS color string and keeps it verbatim", () => {
-    const { container } = render(
-      <ColorSwatch color="rgb(2, 184, 204)" />
-    );
+    const { container } = render(<ColorSwatch color="rgb(2, 184, 204)" />);
     const root = container.firstElementChild as HTMLElement;
 
     expect(screen.getByText("rgb(2, 184, 204)")).toBeInTheDocument();
@@ -44,7 +42,7 @@ describe("ColorSwatch Primitive Component", () => {
         className="custom-swatch"
         data-token="pulse-green"
         title="Pulse green token"
-      />
+      />,
     );
 
     const root = ref.current;

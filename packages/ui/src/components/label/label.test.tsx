@@ -17,7 +17,7 @@ describe("Label Primitive Component", () => {
       <div>
         <Label htmlFor="user-input">User Name</Label>
         <Input id="user-input" />
-      </div>
+      </div>,
     );
     await user.click(screen.getByText("User Name"));
     expect(screen.getByRole("textbox")).toHaveFocus();

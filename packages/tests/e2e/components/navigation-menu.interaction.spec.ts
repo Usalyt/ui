@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Primitives/NavigationMenu Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-navigationmenu--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-navigationmenu--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -23,13 +21,9 @@ test.describe("Primitives/NavigationMenu Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("caps the popup to the viewport while keeping keyboard focus behavior", async ({
-    page,
-  }) => {
+  test("caps the popup to the viewport while keeping keyboard focus behavior", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(
-      "/iframe.html?id=primitives-navigationmenu--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-navigationmenu--default&viewMode=story");
     const trigger = page.getByRole("button", { name: "Components" });
     await trigger.focus();
     await page.keyboard.press("Enter");
@@ -41,7 +35,7 @@ test.describe("Primitives/NavigationMenu Component E2E & A11y", () => {
 
     const metrics = await page.evaluate(() => {
       const popup = Array.from(
-        document.querySelectorAll<HTMLElement>('[data-open][role="dialog"]')
+        document.querySelectorAll<HTMLElement>('[data-open][role="dialog"]'),
       ).find((element) => (element.textContent ?? "").includes("Accordion"));
       if (!popup) return null;
       const rect = popup.getBoundingClientRect();
@@ -67,13 +61,9 @@ test.describe("Primitives/NavigationMenu Component E2E & A11y", () => {
     await expect(trigger).toBeFocused();
   });
 
-  test("keeps the preferred popup width when the viewport has room", async ({
-    page,
-  }) => {
+  test("keeps the preferred popup width when the viewport has room", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=primitives-navigationmenu--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-navigationmenu--default&viewMode=story");
     await page.getByRole("button", { name: "Components" }).click();
     const popup = page.getByRole("dialog");
     await expect(popup).toBeVisible();
@@ -81,7 +71,7 @@ test.describe("Primitives/NavigationMenu Component E2E & A11y", () => {
 
     const metrics = await page.evaluate(() => {
       const popup = Array.from(
-        document.querySelectorAll<HTMLElement>('[data-open][role="dialog"]')
+        document.querySelectorAll<HTMLElement>('[data-open][role="dialog"]'),
       ).find((element) => (element.textContent ?? "").includes("Accordion"));
       if (!popup) return null;
       const rect = popup.getBoundingClientRect();

@@ -300,7 +300,8 @@ starlight-menu-button button {
   background-color: var(--color-primary);
 }
 .sidebar-content a {
-  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
     color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Group labels (Primitive Components, UI Blocks, …): label scale, fog */
@@ -631,7 +632,8 @@ site-search dialog {
 #starlight__search .pagefind-ui__result-nested:hover {
   outline-color: var(--color-border);
 }
-#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
+#starlight__search
+  .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
 #starlight__search .pagefind-ui__result-nested:focus-within {
   background-color: var(--color-accent);
   outline-color: var(--color-ring);
@@ -672,7 +674,8 @@ site-search button[data-close-modal] {
   box-shadow: none;
   background-color: var(--color-card);
   color: var(--color-muted-foreground);
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }

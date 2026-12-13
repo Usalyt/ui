@@ -4,7 +4,7 @@ import path from "path";
 const compDir = path.resolve(process.cwd(), "src/components");
 
 const richStories: Record<string, string> = {
-  "select": `import * as React from "react";
+  select: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "./select";
 import { Label } from "../label";
@@ -40,7 +40,7 @@ export const Default: Story = {
   }
 };`,
 
-  "combobox": `import * as React from "react";
+  combobox: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Combobox, ComboboxInput, ComboboxContent, ComboboxItem } from "./combobox";
 import { Label } from "../label";
@@ -175,7 +175,7 @@ export const Default: Story = {
   )
 };`,
 
-  "tooltip": `import * as React from "react";
+  tooltip: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./tooltip";
 import { Button } from "../button";
@@ -207,7 +207,7 @@ export const Default: Story = {
   )
 };`,
 
-  "popover": `import * as React from "react";
+  popover: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Popover, PopoverTrigger, PopoverContent } from "./popover";
 import { Button } from "../button";
@@ -237,7 +237,7 @@ export const Default: Story = {
   )
 };`,
 
-  "sheet": `import * as React from "react";
+  sheet: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "./sheet";
 import { Button } from "../button";
@@ -269,7 +269,7 @@ export const Default: Story = {
   )
 };`,
 
-  "drawer": `import * as React from "react";
+  drawer: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from "./drawer";
 import { Button } from "../button";
@@ -301,7 +301,7 @@ export const Default: Story = {
   )
 };`,
 
-  "skeleton": `import * as React from "react";
+  skeleton: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Skeleton } from "./skeleton";
 
@@ -326,7 +326,7 @@ export const Default: Story = {
   )
 };`,
 
-  "spinner": `import * as React from "react";
+  spinner: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Spinner } from "./spinner";
 
@@ -349,7 +349,7 @@ export const Default: Story = {
   )
 };`,
 
-  "table": `import * as React from "react";
+  table: `import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "./table";
 
@@ -388,7 +388,7 @@ export const Default: Story = {
       </Table>
     </div>
   )
-};`
+};`,
 };
 
 Object.entries(richStories).forEach(([name, code]) => {

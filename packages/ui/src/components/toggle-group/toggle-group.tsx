@@ -7,11 +7,12 @@ import { toggleVariants } from "../toggle/toggle";
 
 const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariants>>({
   size: "md",
-  variant: "default"
+  variant: "default",
 });
 
 export interface ToggleGroupProps
-  extends React.ComponentPropsWithoutRef<typeof BaseToggleGroup>,
+  extends
+    React.ComponentPropsWithoutRef<typeof BaseToggleGroup>,
     VariantProps<typeof toggleVariants> {}
 
 export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
@@ -25,14 +26,13 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
         {children}
       </ToggleGroupContext.Provider>
     </BaseToggleGroup>
-  )
+  ),
 );
 
 ToggleGroup.displayName = "ToggleGroup";
 
 export interface ToggleGroupItemProps
-  extends React.ComponentPropsWithoutRef<typeof BaseToggle>,
-    VariantProps<typeof toggleVariants> {}
+  extends React.ComponentPropsWithoutRef<typeof BaseToggle>, VariantProps<typeof toggleVariants> {}
 
 export const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupItemProps>(
   ({ className, children, variant, size, ...props }, ref) => {
@@ -44,15 +44,15 @@ export const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupIt
           toggleVariants({
             variant: context.variant || variant,
             size: context.size || size,
-            className
-          })
+            className,
+          }),
         )}
         {...props}
       >
         {children}
       </BaseToggle>
     );
-  }
+  },
 );
 
 ToggleGroupItem.displayName = "ToggleGroupItem";

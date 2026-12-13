@@ -51,9 +51,7 @@ export const Interactive: Story = {
 
     const moveTask = (taskId: string, targetStatus: KanbanColumnId) => {
       setTasks((prev) =>
-        prev.map((task) =>
-          task.id === taskId ? { ...task, status: targetStatus } : task
-        )
+        prev.map((task) => (task.id === taskId ? { ...task, status: targetStatus } : task)),
       );
     };
 

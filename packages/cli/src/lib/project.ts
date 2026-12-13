@@ -113,7 +113,7 @@ export function detectTsconfigPathMapping(root: string): TsconfigPathMapping | n
     if (!existsSync(filePath)) continue;
     try {
       const parsed = JSON.parse(
-        stripJsonCommentsAndTrailingCommas(readFileSync(filePath, "utf8"))
+        stripJsonCommentsAndTrailingCommas(readFileSync(filePath, "utf8")),
       ) as {
         compilerOptions?: {
           baseUrl?: string;
@@ -202,11 +202,7 @@ export function injectThemeStylesheet(options: {
     }
   } else {
     mkdirSync(path.dirname(cssEntryAbs), { recursive: true });
-    writeFileSync(
-      cssEntryAbs,
-      `@import "tailwindcss";\n${importStatement}\n`,
-      "utf8"
-    );
+    writeFileSync(cssEntryAbs, `@import "tailwindcss";\n${importStatement}\n`, "utf8");
     cssUpdated = true;
   }
 

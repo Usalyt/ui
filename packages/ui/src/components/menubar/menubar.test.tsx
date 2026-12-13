@@ -8,7 +8,6 @@ import {
   MenubarTrigger,
   MenubarContent,
   MenubarItem,
-  MenubarSeparator,
   MenubarShortcut,
 } from "./menubar";
 
@@ -22,7 +21,7 @@ describe("Menubar Primitive Component", () => {
         <MenubarMenu>
           <MenubarTrigger>Edit</MenubarTrigger>
         </MenubarMenu>
-      </Menubar>
+      </Menubar>,
     );
 
     expect(screen.getByRole("menubar")).toBeInTheDocument();
@@ -41,7 +40,7 @@ describe("Menubar Primitive Component", () => {
             <MenubarItem>New Window</MenubarItem>
           </MenubarContent>
         </MenubarMenu>
-      </Menubar>
+      </Menubar>,
     );
 
     await user.click(screen.getByRole("menuitem", { name: "File" }));
@@ -59,7 +58,7 @@ describe("Menubar Primitive Component", () => {
             <MenubarItem onClick={onClick}>Undo</MenubarItem>
           </MenubarContent>
         </MenubarMenu>
-      </Menubar>
+      </Menubar>,
     );
 
     await user.click(screen.getByRole("menuitem", { name: "Edit" }));
@@ -80,7 +79,7 @@ describe("Menubar Primitive Component", () => {
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
-      </Menubar>
+      </Menubar>,
     );
 
     await user.click(screen.getByRole("menuitem", { name: "File" }));
@@ -94,7 +93,7 @@ describe("Menubar Primitive Component", () => {
         <MenubarMenu>
           <MenubarTrigger>Ref Test</MenubarTrigger>
         </MenubarMenu>
-      </Menubar>
+      </Menubar>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);

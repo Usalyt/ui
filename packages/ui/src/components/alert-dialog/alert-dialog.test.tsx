@@ -24,18 +24,14 @@ describe("AlertDialog Primitive Component", () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone.
-            </AlertDialogDescription>
+            <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel render={<Button variant="outline">Cancel</Button>} />
-            <AlertDialogAction
-              render={<Button variant="destructive">Delete</Button>}
-            />
+            <AlertDialogAction render={<Button variant="destructive">Delete</Button>} />
           </AlertDialogFooter>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     const trigger = screen.getByRole("button", { name: /delete account/i });
@@ -58,7 +54,7 @@ describe("AlertDialog Primitive Component", () => {
             <AlertDialogCancel render={<Button>Cancel</Button>} />
           </AlertDialogFooter>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open dialog/i }));
@@ -81,13 +77,10 @@ describe("AlertDialog Primitive Component", () => {
             <AlertDialogTitle>Confirm Proceed</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogAction
-              onClick={onConfirm}
-              render={<Button>Proceed</Button>}
-            />
+            <AlertDialogAction onClick={onConfirm} render={<Button>Proceed</Button>} />
           </AlertDialogFooter>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /confirm action/i }));
@@ -110,7 +103,7 @@ describe("AlertDialog Primitive Component", () => {
             <AlertDialogTitle>Escape Dialog Title</AlertDialogTitle>
           </AlertDialogHeader>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /escape test/i }));
@@ -131,7 +124,7 @@ describe("AlertDialog Primitive Component", () => {
             <AlertDialogTitle>Ref Dialog Title</AlertDialogTitle>
           </AlertDialogHeader>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /ref dialog/i }));
@@ -153,7 +146,7 @@ describe("AlertDialog overlay spacing and containment", () => {
             <Button>Confirm</Button>
           </AlertDialogFooter>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open spacing alert/i }));
@@ -174,7 +167,7 @@ describe("AlertDialog overlay spacing and containment", () => {
         <AlertDialogContent>
           <AlertDialogTitle>Bounded Alert</AlertDialogTitle>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open bounded alert/i }));

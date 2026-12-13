@@ -11,14 +11,16 @@ export function TreeViewDemo() {
         <TreeItem defaultExpanded>
           <TreeItemTrigger>
             <span className="flex items-center gap-2 text-sm text-foreground">
-              <Folder className="h-4 w-4 text-muted-foreground" />src
+              <Folder className="h-4 w-4 text-muted-foreground" />
+              src
             </span>
           </TreeItemTrigger>
           <TreeItemContent>
             <TreeItem defaultExpanded>
               <TreeItemTrigger>
                 <span className="flex items-center gap-2 text-sm text-foreground">
-                  <Folder className="h-4 w-4 text-muted-foreground" />components
+                  <Folder className="h-4 w-4 text-muted-foreground" />
+                  components
                 </span>
               </TreeItemTrigger>
               <TreeItemContent>
@@ -36,7 +38,8 @@ export function TreeViewDemo() {
             <TreeItem>
               <TreeItemTrigger>
                 <span className="flex items-center gap-2 text-sm text-foreground">
-                  <Folder className="h-4 w-4 text-muted-foreground" />lib
+                  <Folder className="h-4 w-4 text-muted-foreground" />
+                  lib
                 </span>
               </TreeItemTrigger>
               <TreeItemContent>

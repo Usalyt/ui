@@ -2,12 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-  InputOTPSeparator,
-} from "./input-otp";
+import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "./input-otp";
 
 describe("InputOTP Primitive Component", () => {
   it("renders group of 6 OTP slots with separator", () => {
@@ -24,7 +19,7 @@ describe("InputOTP Primitive Component", () => {
           <InputOTPSlot index={4} />
           <InputOTPSlot index={5} />
         </InputOTPGroup>
-      </InputOTP>
+      </InputOTP>,
     );
 
     const input = screen.getByRole("textbox");
@@ -42,7 +37,7 @@ describe("InputOTP Primitive Component", () => {
           <InputOTPSlot index={2} />
           <InputOTPSlot index={3} />
         </InputOTPGroup>
-      </InputOTP>
+      </InputOTP>,
     );
 
     const input = screen.getByRole("textbox");

@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
-import { User, Key, Bell, Shield } from "lucide-react";
+import { User, Bell, Shield } from "lucide-react";
 
 const meta: Meta<typeof Tabs> = {
   title: "Primitives/Tabs",
@@ -20,19 +20,13 @@ export const Default: Story = {
           <TabsTrigger value="account">Account</TabsTrigger>
           <TabsTrigger value="password">Password</TabsTrigger>
         </TabsList>
-        <TabsContent
-          value="account"
-          className="p-4 border rounded-lg mt-3 space-y-1"
-        >
+        <TabsContent value="account" className="p-4 border rounded-lg mt-3 space-y-1">
           <h4 className="text-sm font-semibold">Account Settings</h4>
           <p className="text-xs text-muted-foreground">
             Manage your account credentials and profile details.
           </p>
         </TabsContent>
-        <TabsContent
-          value="password"
-          className="p-4 border rounded-lg mt-3 space-y-1"
-        >
+        <TabsContent value="password" className="p-4 border rounded-lg mt-3 space-y-1">
           <h4 className="text-sm font-semibold">Password & Security</h4>
           <p className="text-xs text-muted-foreground">
             Change your password and enable 2-factor authentication.

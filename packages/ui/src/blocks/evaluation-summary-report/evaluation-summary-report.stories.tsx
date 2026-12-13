@@ -1,9 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  EvaluationSummaryReport,
-  type HeuristicScoreItem,
-} from "./evaluation-summary-report";
+import { EvaluationSummaryReport, type HeuristicScoreItem } from "./evaluation-summary-report";
 
 const meta: Meta<typeof EvaluationSummaryReport> = {
   title: "Blocks/EvaluationSummaryReport",

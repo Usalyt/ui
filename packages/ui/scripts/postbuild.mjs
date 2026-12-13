@@ -13,21 +13,12 @@
 // `dist/styles.css`, and ships the font's OFL license alongside them. Berkeley
 // Mono stays local()-only and is never copied.
 
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { entryExtensions, publicEntries, styleFiles } from "./public-entries.mjs";
 
-const packageRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
+const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const clientDirective = '"use client";';
 const distDir = path.join(packageRoot, "dist");
@@ -47,19 +38,13 @@ function assertExists(absolutePath, label) {
 assertExists(distDir, "dist directory");
 
 const compiledCss = path.join(packageRoot, styleFiles.compiled);
-assertExists(
-  compiledCss,
-  "compiled stylesheet (run the CSS build before this step)",
-);
+assertExists(compiledCss, "compiled stylesheet (run the CSS build before this step)");
 
 let updatedEntries = 0;
 
 for (const entry of publicEntries) {
   for (const extension of [entryExtensions.esm, entryExtensions.cjs]) {
-    const file = path.join(
-      packageRoot,
-      `${entry.distBase}.${extension}`,
-    );
+    const file = path.join(packageRoot, `${entry.distBase}.${extension}`);
     assertExists(file, `entry ${entry.subpath}`);
 
     const source = readFileSync(file, "utf8");
@@ -76,12 +61,7 @@ for (const entry of publicEntries) {
 // 2. Copy the font files referenced by the compiled stylesheet.
 // ---------------------------------------------------------------------------
 
-const fontSourceRoot = path.join(
-  packageRoot,
-  "node_modules",
-  "@fontsource-variable",
-  "inter",
-);
+const fontSourceRoot = path.join(packageRoot, "node_modules", "@fontsource-variable", "inter");
 
 const css = readFileSync(compiledCss, "utf8");
 const relativeUrls = [...css.matchAll(/url\(([^)]+)\)/g)]
@@ -95,9 +75,7 @@ for (const url of relativeUrls) {
   const destinationRelative = path.relative(distDir, destination);
 
   if (destinationRelative.startsWith("..") || path.isAbsolute(destinationRelative)) {
-    throw new Error(
-      `stylesheet URL escapes dist/: ${url}`,
-    );
+    throw new Error(`stylesheet URL escapes dist/: ${url}`);
   }
 
   if (existsSync(destination)) continue;
@@ -106,9 +84,7 @@ for (const url of relativeUrls) {
   const sourceRelative = path.relative(fontSourceRoot, source);
 
   if (sourceRelative.startsWith("..") || path.isAbsolute(sourceRelative)) {
-    throw new Error(
-      `stylesheet URL does not resolve inside @fontsource-variable/inter: ${url}`,
-    );
+    throw new Error(`stylesheet URL does not resolve inside @fontsource-variable/inter: ${url}`);
   }
 
   assertExists(source, `font referenced by ${styleFiles.compiled}`);

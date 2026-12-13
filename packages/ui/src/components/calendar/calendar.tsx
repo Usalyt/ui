@@ -5,8 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Button } from "../button";
 
-export interface CalendarProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
+export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
   selected?: Date | null;
   onSelect?: (date: Date) => void;
   minDate?: Date;
@@ -32,9 +31,7 @@ const DAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
   ({ selected, onSelect, minDate, maxDate, className, ...props }, ref) => {
-    const [currentDate, setCurrentDate] = React.useState(
-      selected ?? new Date()
-    );
+    const [currentDate, setCurrentDate] = React.useState(selected ?? new Date());
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
@@ -60,10 +57,8 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
     };
 
     const isDisabled = (date: Date) => {
-      if (minDate && date < new Date(minDate.setHours(0, 0, 0, 0)))
-        return true;
-      if (maxDate && date > new Date(maxDate.setHours(23, 59, 59, 999)))
-        return true;
+      if (minDate && date < new Date(minDate.setHours(0, 0, 0, 0))) return true;
+      if (maxDate && date > new Date(maxDate.setHours(23, 59, 59, 999))) return true;
       return false;
     };
 
@@ -82,7 +77,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         aria-label="Calendar"
         className={cn(
           "w-72 p-3 bg-background border border-border rounded-lg text-foreground backdrop-blur-md",
-          className
+          className,
         )}
         {...props}
       >
@@ -145,7 +140,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                   "h-8 w-8 rounded-md text-xs font-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40 disabled:cursor-not-allowed",
                   isSelected
                     ? "bg-primary text-primary-foreground font-semibold shadow-subtle-3"
-                    : "hover:bg-accent hover:text-accent-foreground text-foreground"
+                    : "hover:bg-accent hover:text-accent-foreground text-foreground",
                 )}
               >
                 {date.getDate()}
@@ -155,7 +150,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         </div>
       </div>
     );
-  }
+  },
 );
 
 Calendar.displayName = "Calendar";

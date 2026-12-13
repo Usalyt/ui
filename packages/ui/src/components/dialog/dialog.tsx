@@ -16,7 +16,7 @@ export const DialogBackdrop = React.forwardRef<
     ref={ref}
     className={cn(
       "fixed inset-0 z-50 bg-void/80 backdrop-blur-md data-open:animate-fade-in data-closed:animate-fade-out",
-      className
+      className,
     )}
     {...props}
   />
@@ -36,12 +36,15 @@ export const DialogContent = React.forwardRef<
       data-slot="dialog-content"
       className={cn(
         "fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5 overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover text-popover-foreground px-7 py-6 shadow-(--shadow-xl) data-open:animate-overlay-in data-closed:animate-overlay-out",
-        className
+        className,
       )}
       {...props}
     >
       {children}
-      <BaseDialog.Close aria-label={closeLabel} className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground opacity-80 ring-offset-background transition-[opacity,transform,color] duration-150 hover:opacity-100 hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
+      <BaseDialog.Close
+        aria-label={closeLabel}
+        className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground opacity-80 ring-offset-background transition-[opacity,transform,color] duration-150 hover:opacity-100 hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none"
+      >
         <X className="h-4 w-4" />
         <span className="sr-only">{closeLabel}</span>
       </BaseDialog.Close>
@@ -50,23 +53,17 @@ export const DialogContent = React.forwardRef<
 ));
 DialogContent.displayName = "DialogContent";
 
-export const DialogHeader = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn("flex flex-col space-y-2 text-center sm:text-left", className)}
-    {...props}
-  />
+export const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn("flex flex-col space-y-2 text-center sm:text-left", className)} {...props} />
 );
 DialogHeader.displayName = "DialogHeader";
 
-export const DialogFooter = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+export const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-3", className)}
+    className={cn(
+      "flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-3",
+      className,
+    )}
     {...props}
   />
 );
@@ -78,7 +75,10 @@ export const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDialog.Title
     ref={ref}
-    className={cn("text-lg font-semibold leading-none tracking-tight text-popover-foreground text-balance", className)}
+    className={cn(
+      "text-lg font-semibold leading-none tracking-tight text-popover-foreground text-balance",
+      className,
+    )}
     {...props}
   />
 ));
@@ -90,7 +90,10 @@ export const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDialog.Description
     ref={ref}
-    className={cn("text-sm text-muted-foreground leading-relaxed text-pretty font-normal", className)}
+    className={cn(
+      "text-sm text-muted-foreground leading-relaxed text-pretty font-normal",
+      className,
+    )}
     {...props}
   />
 ));

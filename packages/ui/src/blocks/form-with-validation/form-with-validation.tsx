@@ -15,7 +15,14 @@ import {
 } from "../../components/form";
 import { Input } from "../../components/input";
 import { Button } from "../../components/button";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../../components/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "../../components/card";
 
 export const profileFormSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters."),
@@ -53,9 +60,7 @@ export function FormWithValidation({
       await onSubmit?.(values);
     } catch (error) {
       setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "Unable to save the profile. Please try again."
+        error instanceof Error ? error.message : "Unable to save the profile. Please try again.",
       );
     } finally {
       setPending(false);
@@ -65,9 +70,7 @@ export function FormWithValidation({
   return (
     <Card className={className}>
       <CardHeader className="space-y-2 px-7 pt-7 pb-5">
-        <CardTitle className="text-base font-semibold">
-          User Profile Settings
-        </CardTitle>
+        <CardTitle className="text-base font-semibold">User Profile Settings</CardTitle>
         <CardDescription>
           Update your profile details for heuristic evaluation reports.
         </CardDescription>

@@ -3,9 +3,9 @@ title: Pagination
 description: Pagination navigation with active-page links, edge controls, and an ellipsis slot.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { PaginationDemo } from "../../../components/demos/PaginationDemo";
 
 Pagination navigation built from `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, and `PaginationEllipsis`. Links handle `aria-current` and variant switching via `isActive`.
@@ -13,21 +13,9 @@ Pagination navigation built from `Pagination`, `PaginationContent`, `PaginationI
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add pagination
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add pagination
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add pagination
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add pagination ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add pagination ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add pagination ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -40,7 +28,14 @@ bunx @usalyt/cli add pagination
 
 ```tsx
 // components/ui/pagination.tsx
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext } from "@usalyt/ui";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+} from "@usalyt/ui";
 
 export function ResultsPagination() {
   return (
@@ -50,7 +45,9 @@ export function ResultsPagination() {
           <PaginationPrevious href="/results?page=1" />
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="/results?page=1" isActive>1</PaginationLink>
+          <PaginationLink href="/results?page=1" isActive>
+            1
+          </PaginationLink>
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="/results?page=2">2</PaginationLink>
@@ -66,7 +63,20 @@ export function ResultsPagination() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "isActive", type: "boolean", defaultValue: "undefined", description: "Renders aria-current=\"page\" and the outline variant on a PaginationLink; Prefixes PaginationPrevious/PaginationNext too." },
-  { name: "size", type: "'sm' | 'md' | 'lg' | 'icon'", defaultValue: "'icon'", description: "Button size applied to PaginationLink; Previous/Next links ship with size md." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "isActive",
+      type: "boolean",
+      defaultValue: "undefined",
+      description:
+        'Renders aria-current="page" and the outline variant on a PaginationLink; Prefixes PaginationPrevious/PaginationNext too.',
+    },
+    {
+      name: "size",
+      type: "'sm' | 'md' | 'lg' | 'icon'",
+      defaultValue: "'icon'",
+      description: "Button size applied to PaginationLink; Previous/Next links ship with size md.",
+    },
+  ]}
+/>

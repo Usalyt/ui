@@ -18,13 +18,11 @@ describe("EmptyStateBlock Block", () => {
         secondaryActionLabel="Learn More"
         onAction={handleAction}
         onSecondaryAction={handleSecondary}
-      />
+      />,
     );
 
     expect(screen.getByText("No audits yet")).toBeInTheDocument();
-    expect(
-      screen.getByText("Run an evaluation to populate findings.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Run an evaluation to populate findings.")).toBeInTheDocument();
 
     const actionBtn = screen.getByRole("button", { name: /start evaluation/i });
     await user.click(actionBtn);
@@ -39,8 +37,7 @@ describe("EmptyStateBlock Block", () => {
     const user = userEvent.setup();
     const handleAction = vi.fn();
     const handleSecondary = vi.fn();
-    const primaryLabel =
-      "Launch the browser extension and start a new evaluation";
+    const primaryLabel = "Launch the browser extension and start a new evaluation";
     const secondaryLabel = "Read the evaluation methodology guide";
 
     render(
@@ -49,7 +46,7 @@ describe("EmptyStateBlock Block", () => {
         secondaryActionLabel={secondaryLabel}
         onAction={handleAction}
         onSecondaryAction={handleSecondary}
-      />
+      />,
     );
 
     const primary = screen.getByRole("button", { name: primaryLabel });

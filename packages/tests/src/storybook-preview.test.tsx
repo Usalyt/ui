@@ -25,10 +25,7 @@ function testModuleFilePath(): string {
 }
 
 const requireFromStorybook = createRequire(
-  resolve(
-    dirname(testModuleFilePath()),
-    "../../../apps/storybook/package.json"
-  )
+  resolve(dirname(testModuleFilePath()), "../../../apps/storybook/package.json"),
 );
 const previewApiEntry = requireFromStorybook.resolve("storybook/preview-api");
 
@@ -49,12 +46,10 @@ type DecoratorResult = {
 };
 
 // @ts-expect-error Vite provides import.meta.glob during the test transform.
-const previewModules = import.meta.glob(
+const previewModules = import.meta.glob("../../../apps/storybook/.storybook/preview.ts");
+const previewLoader = (previewModules as Record<string, () => Promise<unknown>>)[
   "../../../apps/storybook/.storybook/preview.ts"
-);
-const previewLoader = (
-  previewModules as Record<string, () => Promise<unknown>>
-)["../../../apps/storybook/.storybook/preview.ts"];
+];
 
 async function loadPreview(): Promise<Preview> {
   if (!previewLoader) {
@@ -67,16 +62,13 @@ async function loadPreview(): Promise<Preview> {
 }
 
 function getThemeDecorator(
-  preview: Preview
+  preview: Preview,
 ): (story: StoryFn, context: DecoratorContext) => DecoratorResult {
   const decorators = preview.decorators;
   if (!Array.isArray(decorators) || decorators.length !== 1) {
     throw new Error("Expected exactly one preview decorator");
   }
-  return decorators[0] as (
-    story: StoryFn,
-    context: DecoratorContext
-  ) => DecoratorResult;
+  return decorators[0] as (story: StoryFn, context: DecoratorContext) => DecoratorResult;
 }
 
 describe("Storybook preview theme decorator (wiring unit)", () => {
@@ -116,19 +108,14 @@ describe("Storybook preview theme decorator (wiring unit)", () => {
     const element = decorator(Story, { globals: {} });
 
     expect(useEffectMock).toHaveBeenCalledTimes(1);
-    const [effect, dependencies] = useEffectMock.mock.calls[0] as [
-      () => void,
-      string[],
-    ];
+    const [effect, dependencies] = useEffectMock.mock.calls[0] as [() => void, string[]];
     expect(dependencies).toEqual(["light"]);
 
     effect();
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(document.documentElement.classList.contains("dark")).toBe(false);
     expect(document.body.classList.contains("dark")).toBe(false);
-    expect(element.props.className).toBe(
-      " bg-background text-foreground"
-    );
+    expect(element.props.className).toBe(" bg-background text-foreground");
     expect(element.props.style).toEqual({
       padding: "2rem",
       minHeight: "100%",
@@ -143,19 +130,14 @@ describe("Storybook preview theme decorator (wiring unit)", () => {
     const element = decorator(Story, { globals: { theme: "dark" } });
 
     expect(useEffectMock).toHaveBeenCalledTimes(1);
-    const [effect, dependencies] = useEffectMock.mock.calls[0] as [
-      () => void,
-      string[],
-    ];
+    const [effect, dependencies] = useEffectMock.mock.calls[0] as [() => void, string[]];
     expect(dependencies).toEqual(["dark"]);
 
     effect();
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(document.body.classList.contains("dark")).toBe(true);
-    expect(element.props.className).toBe(
-      "dark bg-background text-foreground"
-    );
+    expect(element.props.className).toBe("dark bg-background text-foreground");
     expect(element.props.children.type).toBe(Story);
   });
 });

@@ -13,10 +13,10 @@ export const collections = {
             order: z.number().optional(),
             label: z.string().optional(),
             badge: z.any().optional(),
-            attrs: z.any().optional()
+            attrs: z.any().optional(),
           })
-          .default({ hidden: false })
-      })
-    })
-  })
+          .default({ hidden: false }),
+      }),
+    }),
+  }),
 };

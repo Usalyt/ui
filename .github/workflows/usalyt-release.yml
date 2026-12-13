@@ -16,16 +16,16 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type PUBLISH to authorize publication (ignored when dry_run is true)'
+        description: "Type PUBLISH to authorize publication (ignored when dry_run is true)"
         required: true
         type: string
       dry_run:
-        description: 'Pack and verify without publishing'
+        description: "Pack and verify without publishing"
         required: true
         type: boolean
         default: true
       provenance:
-        description: 'Request pnpm --provenance (verify npm trusted-publisher/OIDC compatibility first)'
+        description: "Request pnpm --provenance (verify npm trusted-publisher/OIDC compatibility first)"
         required: true
         type: boolean
         default: false

@@ -19,17 +19,9 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  buildExportsMap,
-  entryExtensions,
-  publicEntries,
-  styleFiles,
-} from "./public-entries.mjs";
+import { buildExportsMap, entryExtensions, publicEntries, styleFiles } from "./public-entries.mjs";
 
-const packageRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
+const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const strictManifest = process.argv.includes("--strict-manifest");
 const errors = [];
@@ -156,9 +148,7 @@ if (requireFile(styleFiles.compiled, "stylesheet")) {
     }
   }
 
-  if (
-    !fontUrls.some((url) => url.includes("inter-latin-wght-normal.woff2"))
-  ) {
+  if (!fontUrls.some((url) => url.includes("inter-latin-wght-normal.woff2"))) {
     fail("stylesheet: Inter Variable latin font is not referenced");
   }
 
@@ -186,9 +176,7 @@ if (existsSync(distDir)) {
     .filter((name) => typeof name === "string")
     .find((name) => /berkeley/i.test(name));
   if (berkeleyBinary) {
-    fail(
-      `stylesheet: Berkeley Mono file must not be shipped (${berkeleyBinary})`,
-    );
+    fail(`stylesheet: Berkeley Mono file must not be shipped (${berkeleyBinary})`);
   }
 }
 
@@ -198,18 +186,10 @@ if (existsSync(distDir)) {
 
 const manifest = readJson("package.json");
 
-for (const dependencyField of [
-  "dependencies",
-  "peerDependencies",
-  "optionalDependencies",
-]) {
-  for (const [name, version] of Object.entries(
-    manifest[dependencyField] ?? {},
-  )) {
+for (const dependencyField of ["dependencies", "peerDependencies", "optionalDependencies"]) {
+  for (const [name, version] of Object.entries(manifest[dependencyField] ?? {})) {
     if (String(version).startsWith("workspace:")) {
-      fail(
-        `manifest: ${dependencyField}.${name} still uses the workspace: protocol`,
-      );
+      fail(`manifest: ${dependencyField}.${name} still uses the workspace: protocol`);
     }
   }
 }
@@ -223,12 +203,10 @@ if (strictManifest) {
 
   if (JSON.stringify(expectedSubpaths) !== JSON.stringify(actualSubpaths)) {
     fail(
-      `manifest: exports subpaths differ from the public entry map\n  missing: ${expectedSubpaths
-        .filter((subpath) => !actualSubpaths.includes(subpath))
-        .join(", ") || "none"}\n  unexpected: ${
-        actualSubpaths
-          .filter((subpath) => !expectedSubpaths.includes(subpath))
-          .join(", ") || "none"
+      `manifest: exports subpaths differ from the public entry map\n  missing: ${
+        expectedSubpaths.filter((subpath) => !actualSubpaths.includes(subpath)).join(", ") || "none"
+      }\n  unexpected: ${
+        actualSubpaths.filter((subpath) => !expectedSubpaths.includes(subpath)).join(", ") || "none"
       }`,
     );
   }
@@ -241,17 +219,13 @@ if (strictManifest) {
 
     if (typeof target === "string") {
       if (actual !== target) {
-        fail(
-          `manifest: exports["${subpath}"] must be ${JSON.stringify(target)}`,
-        );
+        fail(`manifest: exports["${subpath}"] must be ${JSON.stringify(target)}`);
       }
       continue;
     }
 
     if (typeof actual !== "object") {
-      fail(
-        `manifest: exports["${subpath}"] is missing the required dual-format target`,
-      );
+      fail(`manifest: exports["${subpath}"] is missing the required dual-format target`);
       continue;
     }
 
@@ -308,13 +282,10 @@ if (strictManifest) {
   const sideEffects = manifest.sideEffects;
   const preservesCssImports =
     sideEffects === true ||
-    (Array.isArray(sideEffects) &&
-      sideEffects.some((pattern) => String(pattern).includes(".css")));
+    (Array.isArray(sideEffects) && sideEffects.some((pattern) => String(pattern).includes(".css")));
 
   if (!preservesCssImports) {
-    fail(
-      'manifest: sideEffects must preserve CSS imports (for example ["**/*.css"])',
-    );
+    fail('manifest: sideEffects must preserve CSS imports (for example ["**/*.css"])');
   }
 
   if (manifest.peerDependenciesMeta?.tailwindcss?.optional !== true) {

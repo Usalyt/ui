@@ -4,11 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const toastStory = (id: string, theme: "light" | "dark" = "light") =>
   `/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`;
 
-async function addToasts(
-  page: Page,
-  count: number,
-  options: { viaKeyboard?: boolean } = {}
-) {
+async function addToasts(page: Page, count: number, options: { viaKeyboard?: boolean } = {}) {
   const button = page.getByRole("button", { name: "Add toast" });
   for (let index = 0; index < count; index += 1) {
     if (options.viaKeyboard) {
@@ -25,9 +21,7 @@ async function addToasts(
 async function measureStack(page: Page, filterText?: string) {
   return page.evaluate((filterText) => {
     const viewports = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        '[role="region"][aria-label="Notifications"]'
-      )
+      document.querySelectorAll<HTMLElement>('[role="region"][aria-label="Notifications"]'),
     );
     const viewport = filterText
       ? viewports.find((element) => (element.textContent ?? "").includes(filterText))
@@ -36,14 +30,10 @@ async function measureStack(page: Page, filterText?: string) {
 
     const rect = viewport.getBoundingClientRect();
     const roots = Array.from(viewport.children).filter((element) =>
-      element.matches('[role="status"], [role="alert"], [data-limited]')
+      element.matches('[role="status"], [role="alert"], [data-limited]'),
     );
-    const visible = roots.filter(
-      (element) => !element.hasAttribute("data-limited")
-    );
-    const limited = roots.filter((element) =>
-      element.hasAttribute("data-limited")
-    );
+    const visible = roots.filter((element) => !element.hasAttribute("data-limited"));
+    const limited = roots.filter((element) => element.hasAttribute("data-limited"));
     const box = (element: Element) => {
       const value = element.getBoundingClientRect();
       return {
@@ -82,9 +72,7 @@ async function measureStack(page: Page, filterText?: string) {
 
 test.describe("Primitives/Toast Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-toast--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-toast--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -102,9 +90,7 @@ test.describe("Primitives/Toast Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("keeps the viewport bounded after repeated additions", async ({
-    page,
-  }) => {
+  test("keeps the viewport bounded after repeated additions", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(toastStory("primitives-toast--success-toast"));
     await page.getByRole("button", { name: "Add toast" }).waitFor();
@@ -161,9 +147,7 @@ test.describe("Primitives/Toast Component E2E & A11y", () => {
     }
   });
 
-  test("promotes a limited toast on close without growing the viewport", async ({
-    page,
-  }) => {
+  test("promotes a limited toast on close without growing the viewport", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(toastStory("primitives-toast--success-toast"));
     await page.getByRole("button", { name: "Add toast" }).waitFor();
@@ -178,9 +162,7 @@ test.describe("Primitives/Toast Component E2E & A11y", () => {
     expect(before!.viewport.height).toBeLessThanOrEqual(242);
 
     await page
-      .locator(
-        '[role="region"][aria-label="Notifications"] [role="status"]'
-      )
+      .locator('[role="region"][aria-label="Notifications"] [role="status"]')
       .first()
       .getByRole("button", { name: "Close" })
       .click();
@@ -201,9 +183,7 @@ test.describe("Primitives/Toast Component E2E & A11y", () => {
     }
   });
 
-  test("preserves hover, focus and leave expansion behavior", async ({
-    page,
-  }) => {
+  test("preserves hover, focus and leave expansion behavior", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(toastStory("primitives-toast--success-toast"));
     await page.getByRole("button", { name: "Add toast" }).waitFor();
@@ -211,9 +191,7 @@ test.describe("Primitives/Toast Component E2E & A11y", () => {
 
     await addToasts(page, 2);
     const firstToast = page
-      .locator(
-        '[role="region"][aria-label="Notifications"] [role="status"]'
-      )
+      .locator('[role="region"][aria-label="Notifications"] [role="status"]')
       .first();
 
     await firstToast.hover();
@@ -237,16 +215,10 @@ test.describe("Primitives/Toast Component E2E & A11y", () => {
       .toMatchObject({ viewport: { expanded: false, height: 241 } });
   });
 
-  test("keeps the pictured Docs Success story stack bounded", async ({
-    page,
-  }) => {
+  test("keeps the pictured Docs Success story stack bounded", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=primitives-toast--docs&viewMode=docs&globals=theme:light"
-    );
-    const anchor = page.locator(
-      "#anchor--primitives-toast--success-toast"
-    );
+    await page.goto("/iframe.html?id=primitives-toast--docs&viewMode=docs&globals=theme:light");
+    const anchor = page.locator("#anchor--primitives-toast--success-toast");
     await anchor.waitFor();
     const addButton = anchor.getByRole("button", { name: "Add toast" });
     for (let index = 0; index < 3; index += 1) {

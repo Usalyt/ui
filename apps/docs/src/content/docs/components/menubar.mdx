@@ -3,9 +3,9 @@ title: Menubar
 description: Menubar primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { MenubarDemo } from "../../../components/demos/MenubarDemo";
 
 Menubar primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Menubar primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add menubar
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add menubar
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add menubar
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add menubar ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add menubar ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add menubar ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -49,6 +37,13 @@ export function MenubarExample() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "value", type: "string", defaultValue: "undefined", description: "Active open menu item value." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Active open menu item value.",
+    },
+  ]}
+/>

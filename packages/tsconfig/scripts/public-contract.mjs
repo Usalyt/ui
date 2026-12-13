@@ -15,9 +15,9 @@ export const publishedFiles = [
   "CHANGELOG.md",
   "LICENSE",
   "NOTICE",
-  "THIRD_PARTY_NOTICES.md"
+  "THIRD_PARTY_NOTICES.md",
 ];
 
 export const publishedExports = Object.fromEntries(
-  presets.map((preset) => [`./${preset}.json`, `./${preset}.json`])
+  presets.map((preset) => [`./${preset}.json`, `./${preset}.json`]),
 );

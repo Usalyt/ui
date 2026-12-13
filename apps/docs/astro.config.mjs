@@ -18,7 +18,7 @@ export default defineConfig({
       // a warning-free build.
       disable404Route: true,
       social: {
-        github: "https://github.com/Usalyt/ui"
+        github: "https://github.com/Usalyt/ui",
       },
       // The theme control lives in the header's right group AND in the mobile
       // menu footer — both render `<ThemeSelect />` in Starlight 0.32.6, so the
@@ -27,7 +27,7 @@ export default defineConfig({
       components: {
         Header: "./src/components/overrides/Header.astro",
         SiteTitle: "./src/components/overrides/SiteTitle.astro",
-        ThemeSelect: "./src/components/overrides/ThemeSelect.astro"
+        ThemeSelect: "./src/components/overrides/ThemeSelect.astro",
       },
       expressiveCode: {
         // Palette-mapped themes: every syntax role references a shipped token
@@ -76,24 +76,24 @@ export default defineConfig({
             inlineButtonBorderOpacity: "1",
             frameBoxShadowCssValue: "none",
             tooltipSuccessBackground: "var(--color-foreground)",
-            tooltipSuccessForeground: "var(--color-background)"
-          }
-        }
+            tooltipSuccessForeground: "var(--color-background)",
+          },
+        },
       },
       head: [
         {
           tag: "link",
           attrs: {
             rel: "preconnect",
-            href: "https://rsms.me/"
-          }
+            href: "https://rsms.me/",
+          },
         },
         {
           tag: "link",
           attrs: {
             rel: "stylesheet",
-            href: "https://rsms.me/inter/inter.css"
-          }
+            href: "https://rsms.me/inter/inter.css",
+          },
         },
         {
           // Synchronize Starlight theme (starlight-theme) with Tailwind v4 (.dark class)
@@ -184,7 +184,7 @@ export default defineConfig({
       defaultLocale: "root",
       locales: {
         root: { label: "English", lang: "en" },
-        es: { label: "Español", lang: "es" }
+        es: { label: "Español", lang: "es" },
       },
       sidebar: [
         {
@@ -195,22 +195,22 @@ export default defineConfig({
             { slug: "getting-started/installation" },
             { slug: "themes", label: "Theme Studio", translations: { es: "Theme Studio" } },
             { slug: "getting-started/design-references" },
-            { slug: "getting-started/figma-kit" }
-          ]
+            { slug: "getting-started/figma-kit" },
+          ],
         },
         {
           label: "Primitive Components",
           translations: { es: "Componentes primitivos" },
-          autogenerate: { directory: "components" }
+          autogenerate: { directory: "components" },
         },
         {
           label: "UI Blocks",
           translations: { es: "Bloques de UI" },
-          autogenerate: { directory: "blocks" }
-        }
-      ]
+          autogenerate: { directory: "blocks" },
+        },
+      ],
     }),
-    react()
+    react(),
   ],
   vite: {
     plugins: [tailwindcss()],
@@ -228,8 +228,8 @@ export default defineConfig({
         "motion/react",
         "clsx",
         "tailwind-merge",
-        "react-hook-form"
-      ]
-    }
-  }
+        "react-hook-form",
+      ],
+    },
+  },
 });

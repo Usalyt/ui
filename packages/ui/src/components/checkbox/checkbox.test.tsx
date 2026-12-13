@@ -1,4 +1,4 @@
-import React, { createRef } from "react";
+import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -8,17 +8,13 @@ import { Label } from "../label";
 describe("Checkbox Primitive Component", () => {
   it("renders with correct checkbox role and label", () => {
     render(<Checkbox aria-label="Accept terms" />);
-    expect(
-      screen.getByRole("checkbox", { name: /accept terms/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /accept terms/i })).toBeInTheDocument();
   });
 
   it("toggles checked state on user click", async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
-    render(
-      <Checkbox onCheckedChange={onCheckedChange} aria-label="Toggle me" />
-    );
+    render(<Checkbox onCheckedChange={onCheckedChange} aria-label="Toggle me" />);
     const checkbox = screen.getByRole("checkbox");
     await user.click(checkbox);
     expect(onCheckedChange).toHaveBeenCalled();
@@ -76,12 +72,7 @@ describe("Checkbox Primitive Component", () => {
   it("is togglable with Space key when focused", async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
-    render(
-      <Checkbox
-        onCheckedChange={onCheckedChange}
-        aria-label="Keyboard checkbox"
-      />
-    );
+    render(<Checkbox onCheckedChange={onCheckedChange} aria-label="Keyboard checkbox" />);
     const checkbox = screen.getByRole("checkbox");
     checkbox.focus();
     expect(checkbox).toHaveFocus();
@@ -92,9 +83,7 @@ describe("Checkbox Primitive Component", () => {
   it("does NOT toggle when disabled", async () => {
     const user = userEvent.setup();
     const onCheckedChange = vi.fn();
-    render(
-      <Checkbox disabled onCheckedChange={onCheckedChange} aria-label="Disabled" />
-    );
+    render(<Checkbox disabled onCheckedChange={onCheckedChange} aria-label="Disabled" />);
     const checkbox = screen.getByRole("checkbox");
     expect(checkbox).toHaveAttribute("aria-disabled", "true");
     await user.click(checkbox);
@@ -108,7 +97,7 @@ describe("Checkbox Primitive Component", () => {
       <div className="flex items-center gap-2">
         <Checkbox id="terms" onCheckedChange={onCheckedChange} />
         <Label htmlFor="terms">I accept terms and conditions</Label>
-      </div>
+      </div>,
     );
 
     const label = screen.getByText("I accept terms and conditions");

@@ -15,7 +15,12 @@ export function AppShellLayoutDemo() {
         <AppShellLayout
           brandName="Usalyt Check"
           navItems={[
-            { title: "Overview", href: "#", icon: <LayoutDashboard className="h-4 w-4" />, isActive: true },
+            {
+              title: "Overview",
+              href: "#",
+              icon: <LayoutDashboard className="h-4 w-4" />,
+              isActive: true,
+            },
             { title: "Evaluations", href: "#", icon: <ClipboardList className="h-4 w-4" /> },
             { title: "Calendar", href: "#", icon: <Calendar className="h-4 w-4" /> },
             { title: "Team Members", href: "#", icon: <Users className="h-4 w-4" /> },
@@ -35,7 +40,10 @@ export function AppShellLayoutDemo() {
             </p>
             <div className="divide-y divide-border rounded-lg border border-border bg-card">
               {recentEvaluations.map((evaluation) => (
-                <div key={evaluation.id} className="flex items-center justify-between gap-4 px-4 py-3">
+                <div
+                  key={evaluation.id}
+                  className="flex items-center justify-between gap-4 px-4 py-3"
+                >
                   <span className="text-sm font-medium text-foreground">{evaluation.name}</span>
                   <span className="font-mono text-xs text-muted-foreground">{evaluation.meta}</span>
                 </div>

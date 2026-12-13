@@ -21,12 +21,7 @@ export const Default: Story = {
     const [checked, setChecked] = React.useState(false);
     return (
       <div className="flex items-center space-x-2">
-        <Switch
-          id="default-switch"
-          checked={checked}
-          onCheckedChange={setChecked}
-          {...args}
-        />
+        <Switch id="default-switch" checked={checked} onCheckedChange={setChecked} {...args} />
         <Label htmlFor="default-switch" className="cursor-pointer">
           Airplane Mode ({checked ? "On" : "Off"})
         </Label>
@@ -55,15 +50,9 @@ export const LabeledSettingRow: Story = {
           <Label htmlFor="push-notif" className="font-semibold cursor-pointer">
             Push Notifications
           </Label>
-          <p className="text-xs text-muted-foreground">
-            Receive real-time alerts on your device.
-          </p>
+          <p className="text-xs text-muted-foreground">Receive real-time alerts on your device.</p>
         </div>
-        <Switch
-          id="push-notif"
-          checked={notifications}
-          onCheckedChange={setNotifications}
-        />
+        <Switch id="push-notif" checked={notifications} onCheckedChange={setNotifications} />
       </div>
     );
   },

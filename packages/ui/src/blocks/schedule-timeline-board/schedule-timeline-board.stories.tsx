@@ -180,9 +180,7 @@ export const Unselected: Story = {
     <div className="mx-auto w-full max-w-6xl p-8 sm:p-12">
       <ScheduleTimelineBoard
         resources={SAMPLE_RESOURCES.slice(0, 4)}
-        events={SAMPLE_EVENTS.filter((e) =>
-          ["r1", "r2", "r3", "r4"].includes(e.resourceId)
-        )}
+        events={SAMPLE_EVENTS.filter((e) => ["r1", "r2", "r3", "r4"].includes(e.resourceId))}
         defaultSelectedEventId={null}
       />
     </div>
@@ -192,11 +190,7 @@ export const Unselected: Story = {
 export const Empty: Story = {
   render: () => (
     <div className="mx-auto w-full max-w-4xl p-8 sm:p-12">
-      <ScheduleTimelineBoard
-        resources={[]}
-        events={[]}
-        onPrimaryAction={() => {}}
-      />
+      <ScheduleTimelineBoard resources={[]} events={[]} onPrimaryAction={() => {}} />
     </div>
   ),
 };

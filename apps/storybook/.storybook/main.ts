@@ -6,14 +6,14 @@ import tailwindcss from "@tailwindcss/vite";
 const config: StorybookConfig = {
   stories: [
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-    "../../../packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+    "../../../packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
 
   addons: [getAbsolutePath("@storybook/addon-a11y"), getAbsolutePath("@storybook/addon-docs")],
 
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
-    options: {}
+    options: {},
   },
 
   viteFinal: async (config) => {
@@ -33,7 +33,7 @@ const config: StorybookConfig = {
         jsx: "automatic",
       },
     };
-  }
+  },
 };
 
 export default config;

@@ -70,7 +70,7 @@ describe("Badge Primitive Component", () => {
       <Badge variant="secondary">
         <Check data-testid="badge-icon" className="h-3 w-3" />
         Verified
-      </Badge>
+      </Badge>,
     );
 
     expect(screen.getByTestId("badge-icon")).toBeInTheDocument();

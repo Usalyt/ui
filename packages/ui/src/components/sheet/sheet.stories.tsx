@@ -30,9 +30,7 @@ export const RightSideSheet: Story = {
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle>Navigation Menu</SheetTitle>
-          <SheetDescription>
-            Access quick links and account settings.
-          </SheetDescription>
+          <SheetDescription>Access quick links and account settings.</SheetDescription>
         </SheetHeader>
         <div className="py-4 space-y-3">
           <p className="text-sm">Profile</p>
@@ -53,9 +51,7 @@ export const LeftSideSheet: Story = {
       <SheetContent side="left">
         <SheetHeader>
           <SheetTitle>Sidebar Navigation</SheetTitle>
-          <SheetDescription>
-            Project workspace navigation.
-          </SheetDescription>
+          <SheetDescription>Project workspace navigation.</SheetDescription>
         </SheetHeader>
         <div className="py-4 space-y-3">
           <p className="text-sm font-medium">Dashboard</p>
@@ -74,9 +70,7 @@ export const BottomSheet: Story = {
       <SheetContent side="bottom" className="max-h-[80vh]">
         <SheetHeader>
           <SheetTitle>Cookie Preferences</SheetTitle>
-          <SheetDescription>
-            Manage how we use cookies on this device.
-          </SheetDescription>
+          <SheetDescription>Manage how we use cookies on this device.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
           <SheetClose render={<Button variant="outline">Decline Optional</Button>} />

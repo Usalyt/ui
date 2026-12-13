@@ -9,9 +9,7 @@ describe("Button Primitive Component", () => {
   // ── 1. Role & Default Rendering ─────────────────────────────────────
   it("renders with correct role and accessible text", () => {
     render(<Button>Save Changes</Button>);
-    expect(
-      screen.getByRole("button", { name: /save changes/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /save changes/i })).toBeInTheDocument();
   });
 
   // ── 2. Variant CSS Assertions ───────────────────────────────────────
@@ -92,7 +90,7 @@ describe("Button Primitive Component", () => {
     render(
       <Button size="icon" aria-label="Send email">
         <Mail data-testid="mail-icon" />
-      </Button>
+      </Button>,
     );
     const button = screen.getByRole("button", { name: /send email/i });
     expect(button).toHaveClass("h-9");
@@ -115,7 +113,7 @@ describe("Button Primitive Component", () => {
     render(
       <Button disabled onClick={onClick}>
         Disabled
-      </Button>
+      </Button>,
     );
     const button = screen.getByRole("button");
     expect(button).toBeDisabled();
@@ -130,7 +128,7 @@ describe("Button Primitive Component", () => {
     render(
       <Button loading onClick={onClick}>
         Submitting
-      </Button>
+      </Button>,
     );
     const button = screen.getByRole("button");
     expect(button).toHaveAttribute("aria-busy", "true");
@@ -174,7 +172,7 @@ describe("Button Primitive Component", () => {
     render(
       <Button asChild>
         <a href="/target">Go Target</a>
-      </Button>
+      </Button>,
     );
     const link = screen.getByRole("link", { name: /go target/i });
     expect(link).toBeInTheDocument();

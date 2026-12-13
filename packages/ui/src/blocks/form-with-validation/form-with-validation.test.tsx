@@ -22,9 +22,7 @@ describe("FormWithValidation Block Component", () => {
 
     await user.click(screen.getByRole("button", { name: /save profile/i }));
 
-    expect(
-      await screen.findByText("Full name must be at least 2 characters.")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Full name must be at least 2 characters.")).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
@@ -55,7 +53,7 @@ describe("FormWithValidation Block Component", () => {
       () =>
         new Promise<void>((resolve) => {
           resolveSubmit = resolve;
-        })
+        }),
     );
 
     render(<FormWithValidation onSubmit={onSubmit} />);
@@ -85,11 +83,7 @@ describe("FormWithValidation Block Component", () => {
     await user.type(screen.getByLabelText(/organization/i), "NN/g Institute");
     await user.click(screen.getByRole("button", { name: /save profile/i }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Profile update failed"
-    );
-    expect(
-      screen.getByRole("button", { name: /save profile/i })
-    ).not.toBeDisabled();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Profile update failed");
+    expect(screen.getByRole("button", { name: /save profile/i })).not.toBeDisabled();
   });
 });

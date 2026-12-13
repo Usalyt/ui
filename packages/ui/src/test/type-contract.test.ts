@@ -24,18 +24,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const themeCss = readFileSync(
-  path.resolve(here, "../../styles/theme.css"),
-  "utf8",
-);
-const globalsCss = readFileSync(
-  path.resolve(here, "../../styles/globals.css"),
-  "utf8",
-);
-const packageJson = readFileSync(
-  path.resolve(here, "../../package.json"),
-  "utf8",
-);
+const themeCss = readFileSync(path.resolve(here, "../../styles/theme.css"), "utf8");
+const globalsCss = readFileSync(path.resolve(here, "../../styles/globals.css"), "utf8");
+const packageJson = readFileSync(path.resolve(here, "../../package.json"), "utf8");
 
 // ---------------------------------------------------------------------------
 // Minimal theme.css token parser (same contract as palette-contract).
@@ -60,7 +51,7 @@ function resolveValue(vars: VarMap, name: string): string {
     throw new Error(`Token --${name} not found in theme.css`);
   }
   const ref = raw.match(/^var\(--([a-z0-9-]+)\)$/);
-  return ref ? vars[ref[1]] ?? "" : raw;
+  return ref ? (vars[ref[1]] ?? "") : raw;
 }
 
 const vars = collectVars(themeCss);
@@ -172,10 +163,9 @@ describe("Inter Variable loading (task 12)", () => {
 
   it("references the Inter Variable family in the sans stacks", () => {
     for (const stack of ["font-sans", "font-inter-variable"]) {
-      expect(
-        vars[stack],
-        `--${stack} must keep "Inter Variable" as its first family`,
-      ).toMatch(/^"Inter Variable"/);
+      expect(vars[stack], `--${stack} must keep "Inter Variable" as its first family`).toMatch(
+        /^"Inter Variable"/,
+      );
     }
   });
 });
@@ -185,8 +175,8 @@ describe("Inter Variable loading (task 12)", () => {
 // ---------------------------------------------------------------------------
 
 function berkeleyMonoFontFace(css: string): string {
-  const at = css.indexOf('@font-face');
-  expect(at, 'theme.css must declare an @font-face for Berkeley Mono').toBeGreaterThanOrEqual(0);
+  const at = css.indexOf("@font-face");
+  expect(at, "theme.css must declare an @font-face for Berkeley Mono").toBeGreaterThanOrEqual(0);
   const start = css.indexOf("{", at);
   const end = css.indexOf("}", start);
   return css.slice(start + 1, end);
@@ -210,9 +200,7 @@ describe("Berkeley Mono substitution contract (task 12)", () => {
   it("falls back to JetBrains Mono then ui-monospace in the mono stacks", () => {
     for (const stack of ["font-mono", "font-berkeley-mono"]) {
       const value = vars[stack];
-      expect(value, `--${stack} must keep "Berkeley Mono" first`).toMatch(
-        /^"Berkeley Mono"/,
-      );
+      expect(value, `--${stack} must keep "Berkeley Mono" first`).toMatch(/^"Berkeley Mono"/);
       expect(
         value.indexOf('"JetBrains Mono"'),
         `--${stack} must list "JetBrains Mono" right after Berkeley Mono`,
@@ -227,8 +215,11 @@ describe("Berkeley Mono substitution contract (task 12)", () => {
   it("documents the substitution contract in a CSS comment", () => {
     const comments = themeCss.match(/\/\*[\s\S]*?\*\//g) ?? [];
     expect(
-      comments.some((c) =>
-        /Berkeley Mono/.test(c) && /JetBrains Mono/.test(c) && /never bundled|not bundled/.test(c),
+      comments.some(
+        (c) =>
+          /Berkeley Mono/.test(c) &&
+          /JetBrains Mono/.test(c) &&
+          /never bundled|not bundled/.test(c),
       ),
       "theme.css must carry a comment documenting the Berkeley Mono → JetBrains Mono → ui-monospace substitution contract",
     ).toBe(true);

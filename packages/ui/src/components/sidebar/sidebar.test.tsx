@@ -46,7 +46,7 @@ describe("Sidebar Primitive Component", () => {
           <SidebarTrigger />
           <main>Main Content</main>
         </SidebarInset>
-      </SidebarProvider>
+      </SidebarProvider>,
     );
 
     expect(screen.getByText("Usalyt Check")).toBeInTheDocument();
@@ -66,12 +66,12 @@ describe("Sidebar Primitive Component", () => {
         <SidebarInset>
           <SidebarTrigger />
         </SidebarInset>
-      </SidebarProvider>
+      </SidebarProvider>,
     );
 
     const trigger = screen.getByRole("button", { name: /toggle sidebar/i });
     await user.click(trigger);
-    const wrapper = document.querySelector('[data-state]');
+    const wrapper = document.querySelector("[data-state]");
     expect(wrapper).toHaveAttribute("data-state", "collapsed");
   });
 
@@ -91,18 +91,14 @@ describe("Sidebar Primitive Component", () => {
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
-      </SidebarProvider>
+      </SidebarProvider>,
     );
 
     const button = screen.getByRole("button", { name: "Evaluations" });
     expect(button).toHaveAttribute("data-active", "true");
     expect(button.className).toContain("group-data-[collapsible=icon]:size-8");
-    expect(button.className).toContain(
-      "group-data-[collapsible=icon]:justify-center"
-    );
-    expect(button.className).toContain(
-      "group-data-[collapsible=icon]:[&>span:last-child]:hidden"
-    );
+    expect(button.className).toContain("group-data-[collapsible=icon]:justify-center");
+    expect(button.className).toContain("group-data-[collapsible=icon]:[&>span:last-child]:hidden");
     expect(button.className).toContain("[&>span:last-child]:truncate");
   });
 });

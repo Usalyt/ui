@@ -12,10 +12,7 @@ import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const packageRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
+const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function listEntryDirectories(group) {
   const groupRoot = path.join(packageRoot, "src", group);
@@ -23,9 +20,7 @@ function listEntryDirectories(group) {
 
   return readdirSync(groupRoot, { withFileTypes: true })
     .filter(
-      (entry) =>
-        entry.isDirectory() &&
-        existsSync(path.join(groupRoot, entry.name, "index.ts")),
+      (entry) => entry.isDirectory() && existsSync(path.join(groupRoot, entry.name, "index.ts")),
     )
     .map((entry) => entry.name)
     .sort();
@@ -105,10 +100,7 @@ export function buildExportsMap() {
   return exportsMap;
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
-) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   process.stdout.write(
     `${JSON.stringify(
       {

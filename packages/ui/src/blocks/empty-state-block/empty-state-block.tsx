@@ -5,8 +5,7 @@ import { Plus, HelpCircle } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Button } from "../../components/button";
 
-export interface EmptyStateBlockProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface EmptyStateBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   icon?: React.ReactNode;
   title?: string;
   description?: string;
@@ -37,7 +36,7 @@ export function EmptyStateBlock({
       aria-describedby={descriptionId}
       className={cn(
         "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-secondary/40 px-8 py-12 text-center max-w-lg mx-auto",
-        className
+        className,
       )}
       {...props}
     >
@@ -48,7 +47,9 @@ export function EmptyStateBlock({
         {icon ?? <HelpCircle className="h-6 w-6" />}
       </div>
 
-      <h3 id={titleId} className="m-0 text-base font-semibold text-foreground mb-2">{title}</h3>
+      <h3 id={titleId} className="m-0 text-base font-semibold text-foreground mb-2">
+        {title}
+      </h3>
       <p
         id={descriptionId}
         className="m-0 text-sm text-muted-foreground max-w-sm mb-7 leading-relaxed"

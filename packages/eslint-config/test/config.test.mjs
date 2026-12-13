@@ -10,18 +10,13 @@ import {
   expectedPluginKeys,
   expectedRules,
   publishedExports,
-  publishedFiles
+  publishedFiles,
 } from "../scripts/public-contract.mjs";
-import {
-  runConsumerCheck,
-  runConsumerImportCheck
-} from "../scripts/consumer-check.mjs";
+import { runConsumerCheck, runConsumerImportCheck } from "../scripts/consumer-check.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const manifest = JSON.parse(
-  readFileSync(join(packageRoot, "package.json"), "utf8")
-);
+const manifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
 
 function exportTargets(value) {
   if (typeof value === "string") {
@@ -37,7 +32,7 @@ function normalizeConfig(config) {
   return config.map((entry) => ({
     files: entry.files,
     pluginKeys: Object.keys(entry.plugins).sort(),
-    rules: entry.rules
+    rules: entry.rules,
   }));
 }
 
@@ -55,13 +50,13 @@ test("declared manifest allowlist and export targets match real files", () => {
     for (const file of manifest.files) {
       assert.ok(
         existsSync(join(packageRoot, file)),
-        `package.json files entry does not exist: ${file}`
+        `package.json files entry does not exist: ${file}`,
       );
     }
     for (const file of publishedFiles) {
       assert.ok(
         manifest.files.includes(file),
-        `package.json files is missing the required published file: ${file}`
+        `package.json files is missing the required published file: ${file}`,
       );
     }
   }
@@ -70,18 +65,18 @@ test("declared manifest allowlist and export targets match real files", () => {
     for (const target of exportTargets(manifest.exports)) {
       assert.ok(
         existsSync(join(packageRoot, target)),
-        `package.json exports target does not exist: ${target}`
+        `package.json exports target does not exist: ${target}`,
       );
     }
     assert.equal(
       manifest.exports["."]?.import,
       publishedExports["."].import,
-      "ESM export must target ./index.mjs"
+      "ESM export must target ./index.mjs",
     );
     assert.equal(
       manifest.exports["."]?.require,
       publishedExports["."].require,
-      "CommonJS export must target ./index.js"
+      "CommonJS export must target ./index.js",
     );
   }
 });
@@ -112,7 +107,7 @@ test("consumer can import the package without module-syntax detection", () => {
   assert.equal(
     result.status,
     0,
-    `Consumer import failed (flags: ${result.flags.join(" ") || "none"}):\n${result.stderr}`
+    `Consumer import failed (flags: ${result.flags.join(" ") || "none"}):\n${result.stderr}`,
   );
   assert.match(result.stdout, /array=true/);
   assert.match(result.stdout, /entries=1/);
@@ -124,12 +119,12 @@ test("consumer lint pass and expected rule failure", () => {
   assert.equal(
     result.valid.status,
     0,
-    `valid.tsx should lint cleanly:\n${result.valid.stdout}\n${result.valid.stderr}`
+    `valid.tsx should lint cleanly:\n${result.valid.stdout}\n${result.valid.stderr}`,
   );
   assert.equal(
     result.invalid.status,
     1,
-    `invalid.tsx should fail:\n${result.invalid.stdout}\n${result.invalid.stderr}`
+    `invalid.tsx should fail:\n${result.invalid.stdout}\n${result.invalid.stderr}`,
   );
 
   const invalidOutput = `${result.invalid.stdout}\n${result.invalid.stderr}`;

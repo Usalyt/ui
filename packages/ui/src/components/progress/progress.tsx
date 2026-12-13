@@ -16,7 +16,7 @@ export const progressVariants = cva(
     defaultVariants: {
       size: "md",
     },
-  }
+  },
 );
 
 export const indicatorVariants = cva(
@@ -34,7 +34,7 @@ export const indicatorVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  }
+  },
 );
 
 const FILL_CLASSES: Record<NonNullable<ProgressProps["variant"]>, string> = {
@@ -46,7 +46,8 @@ const FILL_CLASSES: Record<NonNullable<ProgressProps["variant"]>, string> = {
 };
 
 export interface ProgressProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof BaseProgress.Root>, "value">,
+  extends
+    Omit<React.ComponentPropsWithoutRef<typeof BaseProgress.Root>, "value">,
     VariantProps<typeof progressVariants> {
   value?: number;
   variant?: "default" | "neutral" | "success" | "warning" | "destructive";
@@ -56,15 +57,8 @@ export interface ProgressProps
 
 export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
   (
-    {
-      className,
-      value = 0,
-      size = "md",
-      variant = "default",
-      pattern = "solid",
-      ...props
-    },
-    ref
+    { className, value = 0, size = "md", variant = "default", pattern = "solid", ...props },
+    ref,
   ) => {
     const clamped = Math.min(100, Math.max(0, value));
     const fillClass = FILL_CLASSES[variant];
@@ -88,7 +82,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
               aria-hidden="true"
               className={cn(
                 "h-full flex-1 rounded-[1px] transition-colors duration-200",
-                idx < activeTicks ? fillClass : "bg-foreground/15"
+                idx < activeTicks ? fillClass : "bg-foreground/15",
               )}
             />
           ))}
@@ -116,9 +110,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
               className={cn(
                 "rounded-full transition-colors duration-200",
                 dotSize,
-                idx < activeDots
-                  ? fillClass
-                  : "border border-border bg-graphite-hatch"
+                idx < activeDots ? fillClass : "border border-border bg-graphite-hatch",
               )}
             />
           ))}
@@ -135,22 +127,19 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
         className={cn(
           progressVariants({ size }),
           pattern === "hatched" && "border border-border bg-graphite-hatch",
-          className
+          className,
         )}
         {...props}
       >
         <BaseProgress.Track className="h-full w-full">
           <BaseProgress.Indicator
             data-slot="progress-indicator"
-            className={cn(
-              indicatorVariants({ variant }),
-              pattern === "hatched" && "rounded-full"
-            )}
+            className={cn(indicatorVariants({ variant }), pattern === "hatched" && "rounded-full")}
             style={{ transform: `translateX(-${100 - clamped}%)` }}
           />
         </BaseProgress.Track>
       </BaseProgress.Root>
     );
-  }
+  },
 );
 Progress.displayName = "Progress";

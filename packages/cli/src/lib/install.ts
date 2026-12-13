@@ -44,7 +44,7 @@ const USE_CLIENT_DIRECTIVE = /^\s*["']use client["'];?\r?\n\r?\n?/;
 
 function collectRegistryDependencies(
   targets: string[],
-  itemsByName: ReadonlyMap<string, RegistryItem>
+  itemsByName: ReadonlyMap<string, RegistryItem>,
 ): string[] {
   const planned = new Set<string>();
   const ordered: string[] = [];
@@ -118,9 +118,7 @@ export function buildInstallPlan(options: {
 }): InstallPlan {
   const { registry, config, root, targets, overwrite } = options;
   const tsconfigPaths =
-    options.tsconfigPaths !== undefined
-      ? options.tsconfigPaths
-      : detectTsconfigPathMapping(root);
+    options.tsconfigPaths !== undefined ? options.tsconfigPaths : detectTsconfigPathMapping(root);
   const requestedSet = new Set(targets);
   const itemsByName = new Map(registry.items.map((item) => [item.name, item]));
   const unknown = targets.filter((target) => !itemsByName.has(target));
@@ -133,7 +131,7 @@ export function buildInstallPlan(options: {
     root,
     config.aliases.components,
     "components",
-    tsconfigPaths
+    tsconfigPaths,
   );
   const blocksDir = config.aliases.blocks
     ? resolveAliasWithinRoot(root, config.aliases.blocks, "blocks", tsconfigPaths)
@@ -152,7 +150,7 @@ export function buildInstallPlan(options: {
     .replace(/^\.?\//, "");
   const themeDestination = path.join(
     path.dirname(path.resolve(root, cssEntryRelative)),
-    "usalyt-theme.css"
+    "usalyt-theme.css",
   );
 
   const sourceToDest = new Map<string, string>();
@@ -162,7 +160,7 @@ export function buildInstallPlan(options: {
     const item = itemsByName.get(name)!;
     if (!SAFE_ITEM_NAME.test(item.name)) {
       throw new UnsupportedItemError(
-        `Registry item "${item.name}" has an unsafe name and cannot be installed.`
+        `Registry item "${item.name}" has an unsafe name and cannot be installed.`,
       );
     }
 
@@ -170,7 +168,7 @@ export function buildInstallPlan(options: {
       const baseName = path.posix.basename(file.path);
       if (!SAFE_FILE_BASENAME.test(baseName) || baseName === "." || baseName === "..") {
         throw new UnsupportedItemError(
-          `Registry item "${item.name}" contains an unsafe file path: ${file.path}`
+          `Registry item "${item.name}" contains an unsafe file path: ${file.path}`,
         );
       }
 
@@ -178,7 +176,7 @@ export function buildInstallPlan(options: {
       if (file.path.startsWith("lib/")) {
         if (item.name !== "utils") {
           throw new UnsupportedItemError(
-            `Registry item "${item.name}" targets the shared lib directory, which is reserved for the "utils" item.`
+            `Registry item "${item.name}" targets the shared lib directory, which is reserved for the "utils" item.`,
           );
         }
         destination = utilsDestination;
@@ -195,7 +193,7 @@ export function buildInstallPlan(options: {
       const owner = destinationOwner.get(destination);
       if (owner !== undefined && owner.sourcePath !== file.path) {
         throw new UnsupportedItemError(
-          `Registry files "${owner.sourcePath}" and "${file.path}" resolve to the same destination: ${destination}`
+          `Registry files "${owner.sourcePath}" and "${file.path}" resolve to the same destination: ${destination}`,
         );
       }
       destinationOwner.set(destination, { sourcePath: file.path, itemName: item.name });
@@ -220,7 +218,7 @@ export function buildInstallPlan(options: {
         realDestination = realpathSync(destination);
       } catch {
         throw new UnsupportedItemError(
-          `Cannot write "${destination}" because it is a symbolic link with a missing target.`
+          `Cannot write "${destination}" because it is a symbolic link with a missing target.`,
         );
       }
       const realRoot = realpathSync(root);
@@ -228,14 +226,14 @@ export function buildInstallPlan(options: {
         throw new UnsafePathError(
           owner.sourcePath,
           destination,
-          `The destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`
+          `The destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`,
         );
       }
     }
 
     if (entry.isDirectory()) {
       throw new UnsupportedItemError(
-        `Cannot write "${destination}" because a directory already exists at that path.`
+        `Cannot write "${destination}" because a directory already exists at that path.`,
       );
     }
     if (!overwrite) {

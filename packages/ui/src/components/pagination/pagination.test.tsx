@@ -34,7 +34,7 @@ describe("Pagination Primitive Component", () => {
             <PaginationNext href="#" />
           </PaginationItem>
         </PaginationContent>
-      </Pagination>
+      </Pagination>,
     );
 
     const nav = screen.getByRole("navigation", { name: "pagination" });

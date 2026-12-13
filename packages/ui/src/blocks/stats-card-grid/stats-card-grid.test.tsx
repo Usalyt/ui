@@ -37,7 +37,7 @@ describe("StatsCardGrid Block Component", () => {
 
   it("applies responsive grid columns class based on columns prop", () => {
     const { container } = render(
-      <StatsCardGrid stats={mockStats} columns={4} className="my-stats-grid" />
+      <StatsCardGrid stats={mockStats} columns={4} className="my-stats-grid" />,
     );
 
     const gridEl = container.firstChild as HTMLElement;

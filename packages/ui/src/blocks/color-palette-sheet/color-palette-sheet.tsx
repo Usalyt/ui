@@ -66,10 +66,7 @@ export function ColorPaletteSheet({
     try {
       await navigator.clipboard.writeText(hex);
       setCopiedHex(hex);
-      window.setTimeout(
-        () => setCopiedHex((curr) => (curr === hex ? null : curr)),
-        1500
-      );
+      window.setTimeout(() => setCopiedHex((curr) => (curr === hex ? null : curr)), 1500);
     } catch {
       // Clipboard API unavailable in non-secure contexts.
     }
@@ -78,18 +75,13 @@ export function ColorPaletteSheet({
   return (
     <section
       aria-label="Theme specification and color palette"
-      className={cn(
-        "@container w-full border-y border-border py-10 sm:py-12",
-        className
-      )}
+      className={cn("@container w-full border-y border-border py-10 sm:py-12", className)}
     >
       {/* Top 3-Column Specification Breakdown (container-responsive) */}
       <div className="grid grid-cols-1 gap-10 pb-10 @[52rem]:grid-cols-3 @[52rem]:gap-0 @[52rem]:divide-x @[52rem]:divide-border">
         {/* Column 1: Surface Ladder */}
         <div className="flex flex-col gap-5 @[52rem]:pr-10">
-          <div className="text-xs font-medium text-muted-foreground">
-            Surface ladder
-          </div>
+          <div className="text-xs font-medium text-muted-foreground">Surface ladder</div>
           <div className="grid grid-cols-4 gap-3">
             {surfaceSteps.map((step) => (
               <div key={step.name} className="flex flex-col gap-2.5 text-center">
@@ -97,9 +89,7 @@ export function ColorPaletteSheet({
                   className="h-12 w-full rounded-md border border-border"
                   style={{ backgroundColor: step.hex }}
                 />
-                <div className="text-xs font-medium text-foreground">
-                  {step.name}
-                </div>
+                <div className="text-xs font-medium text-foreground">{step.name}</div>
               </div>
             ))}
           </div>
@@ -107,9 +97,7 @@ export function ColorPaletteSheet({
 
         {/* Column 2: Interaction States */}
         <div className="flex flex-col gap-5 @[52rem]:px-10">
-          <div className="text-xs font-medium text-muted-foreground">
-            Interaction states
-          </div>
+          <div className="text-xs font-medium text-muted-foreground">Interaction states</div>
           <div className="flex items-center justify-between gap-2.5 pt-1">
             {interactionStates.map((state, idx) => (
               <React.Fragment key={state.label}>
@@ -129,10 +117,7 @@ export function ColorPaletteSheet({
                   </span>
                 </div>
                 {idx < interactionStates.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="pb-6 text-xs text-muted-foreground"
-                  >
+                  <span aria-hidden="true" className="pb-6 text-xs text-muted-foreground">
                     →
                   </span>
                 )}
@@ -143,18 +128,14 @@ export function ColorPaletteSheet({
 
         {/* Column 3: Token Metrics */}
         <div className="flex flex-col gap-5 @[52rem]:pl-10">
-          <div className="text-xs font-medium text-muted-foreground">
-            Token metrics
-          </div>
+          <div className="text-xs font-medium text-muted-foreground">Token metrics</div>
           <div className="grid grid-cols-3 gap-4 pt-1 text-center">
             {metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col gap-1.5">
                 <div className="font-mono text-lg font-semibold text-foreground tabular-nums">
                   {metric.value}
                 </div>
-                <div className="text-xs text-muted-foreground">
-                  {metric.label}
-                </div>
+                <div className="text-xs text-muted-foreground">{metric.label}</div>
               </div>
             ))}
           </div>
@@ -165,9 +146,7 @@ export function ColorPaletteSheet({
       <div className="grid grid-cols-1 gap-10 border-t border-border pt-10 @[52rem]:grid-cols-12 @[52rem]:gap-0 @[52rem]:divide-x @[52rem]:divide-border">
         {/* Left: Spacing Density Gauge */}
         <div className="flex flex-col gap-5 @[52rem]:col-span-5 @[52rem]:pr-10">
-          <div className="text-xs font-medium text-muted-foreground">
-            Spacing density gauge
-          </div>
+          <div className="text-xs font-medium text-muted-foreground">Spacing density gauge</div>
           <div className="flex items-center justify-between gap-3 pt-2">
             {densityOptions.map((step, idx) => {
               const active = activeDensityId === step.id;
@@ -180,9 +159,7 @@ export function ColorPaletteSheet({
                     onClick={() => onDensityChange?.(step.id)}
                     className={cn(
                       "flex flex-1 flex-col items-center gap-3 rounded-lg p-2 transition-colors duration-150",
-                      onDensityChange
-                        ? "cursor-pointer hover:bg-accent/50"
-                        : "cursor-default"
+                      onDensityChange ? "cursor-pointer hover:bg-accent/50" : "cursor-default",
                     )}
                   >
                     <div className="h-3.5 w-full overflow-hidden rounded-full border border-border bg-secondary">
@@ -190,28 +167,21 @@ export function ColorPaletteSheet({
                         className="h-full rounded-full transition-[width,background-color] duration-200"
                         style={{
                           width: `${step.fillPercent}%`,
-                          backgroundColor: active
-                            ? accentColor
-                            : "var(--color-muted-foreground)",
+                          backgroundColor: active ? accentColor : "var(--color-muted-foreground)",
                         }}
                       />
                     </div>
                     <span
                       className={cn(
                         "font-mono text-xs tabular-nums",
-                        active
-                          ? "font-semibold text-foreground"
-                          : "text-muted-foreground"
+                        active ? "font-semibold text-foreground" : "text-muted-foreground",
                       )}
                     >
                       {step.label}
                     </span>
                   </button>
                   {idx < densityOptions.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="pb-6 text-xs text-muted-foreground"
-                    >
+                    <span aria-hidden="true" className="pb-6 text-xs text-muted-foreground">
                       →
                     </span>
                   )}
@@ -224,9 +194,7 @@ export function ColorPaletteSheet({
         {/* Right: Active Profile + Circular Color Palette with Hex Codes */}
         <div className="flex flex-col gap-8 @[52rem]:col-span-7 @[52rem]:pl-10">
           <div className="flex flex-col gap-3">
-            <div className="text-xs font-medium text-muted-foreground">
-              Active profile
-            </div>
+            <div className="text-xs font-medium text-muted-foreground">Active profile</div>
             <div className="flex flex-wrap items-center gap-2.5">
               {profileTags.map((tag) => (
                 <span
@@ -241,9 +209,7 @@ export function ColorPaletteSheet({
 
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted-foreground">
-                Color palette
-              </span>
+              <span className="text-xs font-medium text-muted-foreground">Color palette</span>
               <span className="text-xs text-muted-foreground">{copyHint}</span>
             </div>
 
@@ -272,9 +238,7 @@ export function ColorPaletteSheet({
                     <span className="font-mono text-xs font-medium uppercase tracking-wide text-foreground tabular-nums">
                       {isCopied ? "COPIED" : hexCode}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">
-                      {swatch.label}
-                    </span>
+                    <span className="text-[11px] text-muted-foreground">{swatch.label}</span>
                   </button>
                 );
               })}

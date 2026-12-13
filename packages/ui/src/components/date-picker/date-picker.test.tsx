@@ -25,14 +25,10 @@ describe("DatePicker Primitive Component", () => {
     render(<DatePicker value={testDate} onChange={onChange} />);
 
     await user.click(screen.getByRole("button"));
-    expect(
-      screen.getByRole("region", { name: /calendar/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /calendar/i })).toBeInTheDocument();
 
     const targetDay = new Date(2026, 6, 20);
-    await user.click(
-      screen.getByRole("button", { name: targetDay.toDateString() })
-    );
+    await user.click(screen.getByRole("button", { name: targetDay.toDateString() }));
     expect(onChange).toHaveBeenCalledWith(targetDay);
   });
 

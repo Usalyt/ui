@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
-} from "@usalyt/ui";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@usalyt/ui";
 
 export function ResizableDemo() {
   return (

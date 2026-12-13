@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Blocks/FormWithValidation Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=blocks-formwithvalidation--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-formwithvalidation--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 

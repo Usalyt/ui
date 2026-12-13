@@ -12,11 +12,11 @@ pnpm add @usalyt/ui
 
 Peer prerequisites:
 
-| Peer | Range | Required | Notes |
-| --- | --- | --- | --- |
-| `react` | `^18.0.0 \|\| ^19.0.0` | Yes | React 19 is exercised by this package's unit suite. The React 18 leg of the range is declared but is verified by the release coordinator's installed-consumer checks, not by this package's local tests. |
-| `react-dom` | `^18.0.0 \|\| ^19.0.0` | Yes | Same evidence boundary as React. |
-| `tailwindcss` | `^4.0.0` | Optional | Only needed when you compile the raw stylesheet yourself. The compiled `@usalyt/ui/styles.css` needs no Tailwind install in the consumer. |
+| Peer          | Range                  | Required | Notes                                                                                                                                                                                                    |
+| ------------- | ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `react`       | `^18.0.0 \|\| ^19.0.0` | Yes      | React 19 is exercised by this package's unit suite. The React 18 leg of the range is declared but is verified by the release coordinator's installed-consumer checks, not by this package's local tests. |
+| `react-dom`   | `^18.0.0 \|\| ^19.0.0` | Yes      | Same evidence boundary as React.                                                                                                                                                                         |
+| `tailwindcss` | `^4.0.0`               | Optional | Only needed when you compile the raw stylesheet yourself. The compiled `@usalyt/ui/styles.css` needs no Tailwind install in the consumer.                                                                |
 
 ## Imports
 
@@ -59,7 +59,10 @@ Because Preflight is intentionally absent, the stylesheet does not set a page ba
   background-color: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
-  font-feature-settings: "cv01" 1, "ss03" 1, "zero" 1;
+  font-feature-settings:
+    "cv01" 1,
+    "ss03" 1,
+    "zero" 1;
 }
 ```
 

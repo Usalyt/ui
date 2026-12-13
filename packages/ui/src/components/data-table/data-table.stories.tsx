@@ -24,10 +24,28 @@ interface User {
 const sampleUsers: User[] = [
   { id: "1", name: "Alice Johnson", email: "alice@example.com", role: "Admin", status: "active" },
   { id: "2", name: "Bob Smith", email: "bob@example.com", role: "Developer", status: "active" },
-  { id: "3", name: "Charlie Brown", email: "charlie@example.com", role: "Designer", status: "inactive" },
+  {
+    id: "3",
+    name: "Charlie Brown",
+    email: "charlie@example.com",
+    role: "Designer",
+    status: "inactive",
+  },
   { id: "4", name: "Diana Prince", email: "diana@example.com", role: "Manager", status: "active" },
-  { id: "5", name: "Edward Elric", email: "edward@example.com", role: "Evaluator", status: "active" },
-  { id: "6", name: "Fiona Gallagher", email: "fiona@example.com", role: "Tester", status: "inactive" },
+  {
+    id: "5",
+    name: "Edward Elric",
+    email: "edward@example.com",
+    role: "Evaluator",
+    status: "active",
+  },
+  {
+    id: "6",
+    name: "Fiona Gallagher",
+    email: "fiona@example.com",
+    role: "Tester",
+    status: "inactive",
+  },
 ];
 
 const columns: ColumnDef<User>[] = [
@@ -71,9 +89,27 @@ export const SmallPageSize: Story = {
 };
 
 const wideUsers: User[] = [
-  { id: "1", name: "Alexandria Catherine Montgomery", email: "alexandria.montgomery@international-ux-research-collective.example", role: "Principal Experience Architect", status: "active" },
-  { id: "2", name: "Maximilian Alexander Rodriguez", email: "maximilian.rodriguez@enterprise-design-systems.example", role: "Staff Design Technologist", status: "active" },
-  { id: "3", name: "Charlotte Isabella Whitmore", email: "charlotte.whitmore@accessibility-assurance.example", role: "Accessibility Program Lead", status: "inactive" },
+  {
+    id: "1",
+    name: "Alexandria Catherine Montgomery",
+    email: "alexandria.montgomery@international-ux-research-collective.example",
+    role: "Principal Experience Architect",
+    status: "active",
+  },
+  {
+    id: "2",
+    name: "Maximilian Alexander Rodriguez",
+    email: "maximilian.rodriguez@enterprise-design-systems.example",
+    role: "Staff Design Technologist",
+    status: "active",
+  },
+  {
+    id: "3",
+    name: "Charlotte Isabella Whitmore",
+    email: "charlotte.whitmore@accessibility-assurance.example",
+    role: "Accessibility Program Lead",
+    status: "inactive",
+  },
 ];
 
 export const WideRecords: Story = {

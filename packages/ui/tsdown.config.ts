@@ -13,22 +13,16 @@ function entryDirectories(group: string): string[] {
 
   return readdirSync(groupRoot, { withFileTypes: true })
     .filter(
-      (entry) =>
-        entry.isDirectory() &&
-        existsSync(path.join(groupRoot, entry.name, "index.ts")),
+      (entry) => entry.isDirectory() && existsSync(path.join(groupRoot, entry.name, "index.ts")),
     )
     .map((entry) => `src/${group}/${entry.name}/index.ts`)
     .sort();
 }
 
 export default defineConfig({
-  entry: [
-    "src/index.ts",
-    ...entryDirectories("components"),
-    ...entryDirectories("blocks"),
-  ],
+  entry: ["src/index.ts", ...entryDirectories("components"), ...entryDirectories("blocks")],
   format: ["esm", "cjs"],
   dts: true,
   clean: true,
-  external: ["react", "react-dom", "@base-ui/react"]
+  external: ["react", "react-dom", "@base-ui/react"],
 });

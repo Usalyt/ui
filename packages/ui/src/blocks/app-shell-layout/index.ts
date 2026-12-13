@@ -1,5 +1,1 @@
-export {
-  AppShellLayout,
-  type AppShellLayoutProps,
-  type NavItem,
-} from "./app-shell-layout";
+export { AppShellLayout, type AppShellLayoutProps, type NavItem } from "./app-shell-layout";

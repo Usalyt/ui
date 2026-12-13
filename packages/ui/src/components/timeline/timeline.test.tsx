@@ -28,7 +28,7 @@ describe("Timeline Primitive Component", () => {
             <TimelineTime>10:00 AM</TimelineTime>
           </TimelineContent>
         </TimelineItem>
-      </Timeline>
+      </Timeline>,
     );
 
     expect(screen.getByRole("list", { name: "timeline" })).toBeInTheDocument();

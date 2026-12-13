@@ -39,7 +39,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       disabled = false,
       className,
     },
-    ref
+    ref,
   ) => {
     const [open, setOpen] = React.useState(false);
     const [search, setSearch] = React.useState("");
@@ -56,11 +56,11 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
         if (typeof ref === "function") ref(node);
         else if (ref) ref.current = node;
       },
-      [ref]
+      [ref],
     );
 
     const filteredOptions = options.filter((o) =>
-      o.label.toLowerCase().includes(search.toLowerCase())
+      o.label.toLowerCase().includes(search.toLowerCase()),
     );
 
     const selectedOption = options.find((o) => o.value === value);
@@ -112,9 +112,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       closeCombobox(true);
     };
 
-    const handleInputKeyDown = (
-      event: React.KeyboardEvent<HTMLInputElement>
-    ) => {
+    const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
       switch (event.key) {
         case "ArrowDown":
           event.preventDefault();
@@ -147,8 +145,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       }
     };
 
-    const activeOption =
-      activeIndex >= 0 ? filteredOptions[activeIndex] : undefined;
+    const activeOption = activeIndex >= 0 ? filteredOptions[activeIndex] : undefined;
 
     return (
       <Popover
@@ -171,7 +168,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
               aria-label={selectedOption ? selectedOption.label : placeholder}
               className={cn(
                 "flex h-9 w-full items-center justify-between rounded-md border border-input bg-field px-3 py-2 text-sm text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50",
-                className
+                className,
               )}
             >
               <span className="line-clamp-1 text-left">
@@ -185,12 +182,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
           align="start"
           className="w-[var(--anchor-width)] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-(--shadow-xl) data-open:animate-overlay-in data-closed:animate-overlay-out"
         >
-          <span
-            className="sr-only"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
+          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {filteredOptions.length === 0
               ? "No options found."
               : `${filteredOptions.length} ${
@@ -207,9 +199,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
               aria-expanded={open}
               aria-controls={listboxId}
               aria-autocomplete="list"
-              aria-activedescendant={
-                activeOption ? optionId(activeIndex) : undefined
-              }
+              aria-activedescendant={activeOption ? optionId(activeIndex) : undefined}
               placeholder={searchPlaceholder}
               value={search}
               onChange={(event) => {
@@ -249,15 +239,12 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
                       "flex h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-caption text-muted-foreground transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-foreground",
                       option.disabled
                         ? "cursor-not-allowed opacity-50"
-                        : "hover:bg-accent hover:text-foreground"
+                        : "hover:bg-accent hover:text-foreground",
                     )}
                   >
                     <span className="flex-1 truncate">{option.label}</span>
                     {isSelected && (
-                      <Check
-                        className="h-3.5 w-3.5 shrink-0 text-foreground"
-                        aria-hidden="true"
-                      />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />
                     )}
                   </div>
                 );
@@ -267,7 +254,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
         </PopoverContent>
       </Popover>
     );
-  }
+  },
 );
 
 Combobox.displayName = "Combobox";

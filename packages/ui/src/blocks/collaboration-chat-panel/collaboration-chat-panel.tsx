@@ -3,13 +3,7 @@
 import * as React from "react";
 import { Send, Paperclip, MessageSquare } from "lucide-react";
 import { cn } from "../../lib/utils";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../../components/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../../components/card";
 import { Avatar, AvatarFallback, AvatarImage } from "../../components/avatar";
 import { Button } from "../../components/button";
 import { Input } from "../../components/input";
@@ -24,8 +18,7 @@ export interface ChatMessage {
   attachedFindingId?: string;
 }
 
-export interface CollaborationChatPanelProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface CollaborationChatPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   projectName?: string;
   onlineCount?: number;
   messages?: ChatMessage[];
@@ -57,7 +50,7 @@ export function CollaborationChatPanel({
     <Card
       className={cn(
         "flex flex-col h-[520px] border border-border bg-card overflow-hidden",
-        className
+        className,
       )}
       {...props}
     >
@@ -87,33 +80,22 @@ export function CollaborationChatPanel({
           messages.map((msg) => (
             <div
               key={msg.id}
-              className={cn(
-                "flex gap-3",
-                msg.isCurrentUser ? "flex-row-reverse" : "flex-row"
-              )}
+              className={cn("flex gap-3", msg.isCurrentUser ? "flex-row-reverse" : "flex-row")}
             >
               <Avatar className="h-7 w-7 mt-0.5">
-                {msg.senderAvatar && (
-                  <AvatarImage src={msg.senderAvatar} alt={msg.senderName} />
-                )}
-                <AvatarFallback>
-                  {msg.senderName.slice(0, 2).toUpperCase()}
-                </AvatarFallback>
+                {msg.senderAvatar && <AvatarImage src={msg.senderAvatar} alt={msg.senderName} />}
+                <AvatarFallback>{msg.senderName.slice(0, 2).toUpperCase()}</AvatarFallback>
               </Avatar>
 
               <div
                 className={cn(
                   "flex flex-col max-w-[75%]",
-                  msg.isCurrentUser ? "items-end" : "items-start"
+                  msg.isCurrentUser ? "items-end" : "items-start",
                 )}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-semibold text-foreground">
-                    {msg.senderName}
-                  </span>
-                  <span className="text-[10px] text-muted-foreground">
-                    {msg.timestamp}
-                  </span>
+                  <span className="text-xs font-semibold text-foreground">{msg.senderName}</span>
+                  <span className="text-[10px] text-muted-foreground">{msg.timestamp}</span>
                 </div>
 
                 <div
@@ -121,7 +103,7 @@ export function CollaborationChatPanel({
                     "rounded-lg px-4 py-2.5 text-sm leading-relaxed border border-border",
                     msg.isCurrentUser
                       ? "bg-secondary text-secondary-foreground rounded-tr-xs"
-                      : "bg-muted text-foreground rounded-tl-xs"
+                      : "bg-muted text-foreground rounded-tl-xs",
                   )}
                 >
                   <p>{msg.content}</p>
@@ -149,8 +131,7 @@ export function CollaborationChatPanel({
           aria-live="polite"
           className="px-4 py-1 text-[11px] text-muted-foreground italic bg-muted/10 border-t border-border/20"
         >
-          {typingUsers.join(", ")}{" "}
-          {typingUsers.length === 1 ? "is typing..." : "are typing..."}
+          {typingUsers.join(", ")} {typingUsers.length === 1 ? "is typing..." : "are typing..."}
         </div>
       )}
 

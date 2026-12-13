@@ -51,15 +51,11 @@ export const Default: Story = {
             <NavigationMenuContent className="w-[450px] grid grid-cols-2 gap-2">
               <NavigationMenuLink href="#">
                 <div className="text-xs font-semibold">Accordion</div>
-                <p className="text-[10px] text-muted-foreground">
-                  Stacked collapsible panels.
-                </p>
+                <p className="text-[10px] text-muted-foreground">Stacked collapsible panels.</p>
               </NavigationMenuLink>
               <NavigationMenuLink href="#">
                 <div className="text-xs font-semibold">Dialog</div>
-                <p className="text-[10px] text-muted-foreground">
-                  Modal dialog overlays.
-                </p>
+                <p className="text-[10px] text-muted-foreground">Modal dialog overlays.</p>
               </NavigationMenuLink>
               <NavigationMenuLink href="#">
                 <div className="text-xs font-semibold">Popover</div>
@@ -69,9 +65,7 @@ export const Default: Story = {
               </NavigationMenuLink>
               <NavigationMenuLink href="#">
                 <div className="text-xs font-semibold">Tooltip</div>
-                <p className="text-[10px] text-muted-foreground">
-                  Brief hover descriptions.
-                </p>
+                <p className="text-[10px] text-muted-foreground">Brief hover descriptions.</p>
               </NavigationMenuLink>
             </NavigationMenuContent>
           </BasePopover.Root>
@@ -98,15 +92,11 @@ export const Constrained: Story = {
               <NavigationMenuContent className="w-[450px] grid grid-cols-2 gap-2">
                 <NavigationMenuLink href="#">
                   <div className="text-xs font-semibold">Accordion</div>
-                  <p className="text-[10px] text-muted-foreground">
-                    Stacked collapsible panels.
-                  </p>
+                  <p className="text-[10px] text-muted-foreground">Stacked collapsible panels.</p>
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#">
                   <div className="text-xs font-semibold">Dialog</div>
-                  <p className="text-[10px] text-muted-foreground">
-                    Modal dialog overlays.
-                  </p>
+                  <p className="text-[10px] text-muted-foreground">Modal dialog overlays.</p>
                 </NavigationMenuLink>
               </NavigationMenuContent>
             </BasePopover.Root>

@@ -10,15 +10,7 @@
     {
       "type": "linked-versions",
       "groupName": "usalyt",
-      "components": [
-        "usalyt",
-        "ui",
-        "registry",
-        "cli",
-        "mcp-server",
-        "tsconfig",
-        "eslint-config"
-      ]
+      "components": ["usalyt", "ui", "registry", "cli", "mcp-server", "tsconfig", "eslint-config"]
     }
   ],
   "packages": {

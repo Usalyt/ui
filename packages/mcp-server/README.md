@@ -72,8 +72,8 @@ Returns the embedded source files for one registry item.
 
 - Arguments:
 
-  | Name   | Type     | Required | Description                          |
-  | ------ | -------- | -------- | ------------------------------------ |
+  | Name   | Type     | Required | Description                             |
+  | ------ | -------- | -------- | --------------------------------------- |
   | `name` | `string` | yes      | Non-empty component name, e.g. `button` |
 
 - Result: a text content block containing the item's `files` array as JSON. Each file has `path`, `type`, and `content`.
@@ -87,11 +87,11 @@ Returns the embedded source files for one registry item.
 
 ## Errors
 
-| Situation | Behavior |
-| --------- | -------- |
-| Unknown component name | Tool result with `isError: true`; process continues |
-| Missing, empty, or non-string `name` | Tool result with `isError: true`; process continues |
-| Unknown tool name | JSON-RPC error for that request; process continues |
+| Situation                            | Behavior                                                              |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| Unknown component name               | Tool result with `isError: true`; process continues                   |
+| Missing, empty, or non-string `name` | Tool result with `isError: true`; process continues                   |
+| Unknown tool name                    | JSON-RPC error for that request; process continues                    |
 | Missing or invalid packaged registry | stderr message naming `@usalyt/registry/registry.json`; non-zero exit |
 
 Registry failures name the expected package export and tell you to reinstall `@usalyt/mcp-server` or `@usalyt/registry`.

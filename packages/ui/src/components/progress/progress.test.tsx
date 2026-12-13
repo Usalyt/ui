@@ -24,37 +24,31 @@ describe("Progress Primitive Component", () => {
   });
 
   it("applies size variant classes (sm, md, lg)", () => {
-    const { unmount: u1 } = render(
-      <Progress size="sm" value={30} aria-label="Small" />
-    );
+    const { unmount: u1 } = render(<Progress size="sm" value={30} aria-label="Small" />);
     expect(screen.getByRole("progressbar")).toHaveClass("h-1.5");
     u1();
 
-    const { unmount: u2 } = render(
-      <Progress size="lg" value={30} aria-label="Large" />
-    );
+    const { unmount: u2 } = render(<Progress size="lg" value={30} aria-label="Large" />);
     expect(screen.getByRole("progressbar")).toHaveClass("h-5");
     u2();
   });
 
   it("applies color variant classes (success, warning, destructive)", () => {
     const { container } = render(
-      <Progress variant="success" value={80} aria-label="Success bar" />
+      <Progress variant="success" value={80} aria-label="Success bar" />,
     );
     const indicator = container.querySelector(".bg-pulse-green-foreground");
     expect(indicator).toBeInTheDocument();
   });
 
   it("keeps the primary indicator as the default behavior", () => {
-    const { container } = render(
-      <Progress value={50} aria-label="Default bar" />
-    );
+    const { container } = render(<Progress value={50} aria-label="Default bar" />);
     expect(container.querySelector(".bg-primary")).toBeInTheDocument();
   });
 
   it("renders an additive neutral indicator without changing defaults", () => {
     const { container } = render(
-      <Progress variant="neutral" value={70} aria-label="Neutral bar" />
+      <Progress variant="neutral" value={70} aria-label="Neutral bar" />,
     );
     expect(container.querySelector(".bg-muted-foreground")).toBeInTheDocument();
     expect(container.querySelector(".bg-primary")).not.toBeInTheDocument();

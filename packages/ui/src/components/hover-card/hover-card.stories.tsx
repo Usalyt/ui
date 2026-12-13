@@ -1,10 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent,
-} from "./hover-card";
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "./hover-card";
 import { Calendar } from "lucide-react";
 
 const meta: Meta<typeof HoverCard> = {
@@ -29,18 +25,13 @@ export const Default: Story = {
               NJ
             </div>
             <div className="min-w-0 space-y-1.5">
-              <h4 className="text-body-sm font-w510 text-foreground">
-                @nextjs
-              </h4>
+              <h4 className="text-body-sm font-w510 text-foreground">@nextjs</h4>
               <p className="text-caption leading-body-sm text-muted-foreground">
-                The React Framework for the Web – created and maintained by
-                Vercel.
+                The React Framework for the Web – created and maintained by Vercel.
               </p>
               <div className="flex items-center gap-1.5 pt-1">
                 <Calendar className="h-3.5 w-3.5 text-fog" aria-hidden="true" />
-                <span className="text-label text-muted-foreground">
-                  Joined December 2021
-                </span>
+                <span className="text-label text-muted-foreground">Joined December 2021</span>
               </div>
             </div>
           </div>
@@ -59,12 +50,10 @@ export const UserProfileCard: Story = {
         </HoverCardTrigger>
         <HoverCardContent>
           <div className="space-y-1.5">
-            <h4 className="text-body-sm font-w510 text-foreground">
-              Nielsen Heuristic Lead
-            </h4>
+            <h4 className="text-body-sm font-w510 text-foreground">Nielsen Heuristic Lead</h4>
             <p className="text-caption leading-body-sm text-muted-foreground">
-              Senior UX Architect leading automated accessibility &amp;
-              heuristic audits across client projects.
+              Senior UX Architect leading automated accessibility &amp; heuristic audits across
+              client projects.
             </p>
           </div>
         </HoverCardContent>

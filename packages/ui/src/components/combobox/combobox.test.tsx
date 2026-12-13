@@ -25,9 +25,7 @@ describe("Combobox Primitive Component", () => {
     render(<Combobox options={options} onChange={onChange} />);
 
     await user.click(screen.getByRole("combobox"));
-    expect(
-      screen.getByPlaceholderText("Search options...")
-    ).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Search options...")).toBeInTheDocument();
 
     await user.type(screen.getByPlaceholderText("Search options..."), "vue");
     expect(screen.getByText("Vue")).toBeInTheDocument();
@@ -87,8 +85,7 @@ describe("Combobox keyboard operation", () => {
     return { user, trigger, search };
   };
 
-  const optionId = (name: string) =>
-    screen.getByRole("option", { name }).id;
+  const optionId = (name: string) => screen.getByRole("option", { name }).id;
 
   it("ArrowDown highlights the first option and points aria-activedescendant at it", async () => {
     const { user, search } = await openCombobox();

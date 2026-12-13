@@ -8,17 +8,17 @@ describe("ScrollArea Primitive Component", () => {
     render(
       <ScrollArea className="h-40 w-40">
         <div>Scrollable Content Paragraph</div>
-      </ScrollArea>
+      </ScrollArea>,
     );
 
     expect(screen.getByText("Scrollable Content Paragraph")).toBeInTheDocument();
   });
 
   it("renders vertical scrollbar", () => {
-    const { container } = render(
+    render(
       <ScrollArea className="h-40 w-40">
         <ScrollBar orientation="vertical" data-testid="v-scrollbar" />
-      </ScrollArea>
+      </ScrollArea>,
     );
 
     const vScroll = screen.getByTestId("v-scrollbar");
@@ -30,7 +30,7 @@ describe("ScrollArea Primitive Component", () => {
     render(
       <ScrollArea className="h-40 w-40">
         <ScrollBar orientation="horizontal" data-testid="h-scrollbar" />
-      </ScrollArea>
+      </ScrollArea>,
     );
 
     const hScroll = screen.getByTestId("h-scrollbar");
@@ -43,7 +43,7 @@ describe("ScrollArea Primitive Component", () => {
     render(
       <ScrollArea ref={ref} className="h-40 w-40">
         <div>Ref Content</div>
-      </ScrollArea>
+      </ScrollArea>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);

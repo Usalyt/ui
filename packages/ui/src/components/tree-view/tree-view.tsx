@@ -14,7 +14,7 @@ export const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
       className={cn("flex flex-col gap-1 select-none text-sm text-foreground", className)}
       {...props}
     />
-  )
+  ),
 );
 TreeView.displayName = "TreeView";
 
@@ -35,7 +35,17 @@ const TreeItemContext = React.createContext<TreeItemContextType>({
 });
 
 export const TreeItem = React.forwardRef<HTMLLIElement, TreeItemProps>(
-  ({ defaultExpanded = false, expanded: expandedProp, onExpandedChange, className, children, ...props }, ref) => {
+  (
+    {
+      defaultExpanded = false,
+      expanded: expandedProp,
+      onExpandedChange,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
     const [_expanded, setExpanded] = React.useState(defaultExpanded);
     const isExpanded = expandedProp !== undefined ? expandedProp : _expanded;
 
@@ -61,7 +71,7 @@ export const TreeItem = React.forwardRef<HTMLLIElement, TreeItemProps>(
         </li>
       </TreeItemContext.Provider>
     );
-  }
+  },
 );
 TreeItem.displayName = "TreeItem";
 
@@ -80,14 +90,14 @@ export const TreeItemTrigger = React.forwardRef<
       }}
       className={cn(
         "flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-muted/70 cursor-pointer transition-colors",
-        className
+        className,
       )}
       {...props}
     >
       <ChevronRight
         className={cn(
           "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200",
-          isExpanded && "rotate-90"
+          isExpanded && "rotate-90",
         )}
       />
       {children}

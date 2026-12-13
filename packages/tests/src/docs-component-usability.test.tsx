@@ -17,10 +17,7 @@ const docsRoot = path.resolve(__dirname, "../../../apps/docs");
 afterEach(() => {
   cleanup();
 });
-const popoverDocsPath = path.join(
-  docsRoot,
-  "src/content/docs/components/popover.mdx"
-);
+const popoverDocsPath = path.join(docsRoot, "src/content/docs/components/popover.mdx");
 const astroConfigPath = path.join(docsRoot, "astro.config.mjs");
 
 describe("Documentation component usability", () => {
@@ -31,13 +28,11 @@ describe("Documentation component usability", () => {
     const next = screen.getByLabelText(/go to next page/i);
     for (const pageNumber of [2, 3, 4, 5, 6]) {
       await user.click(next);
-      expect(
-        await screen.findByText(`Page ${pageNumber} of 7`)
-      ).toBeInTheDocument();
+      expect(await screen.findByText(`Page ${pageNumber} of 7`)).toBeInTheDocument();
 
       const activeLinks = screen
         .getAllByRole("link")
-        .filter(link => link.getAttribute("aria-current") === "page");
+        .filter((link) => link.getAttribute("aria-current") === "page");
 
       if (pageNumber >= 4) {
         expect(activeLinks).toHaveLength(1);
@@ -50,23 +45,17 @@ describe("Documentation component usability", () => {
     const user = userEvent.setup();
     const { container } = render(<StepperDemo />);
 
-    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent(
-      "Scope"
-    );
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent("Scope");
     const next = screen.getByRole("button", { name: "Next" });
     const back = screen.getByRole("button", { name: "Back" });
     expect(back).toBeDisabled();
 
     await user.click(next);
-    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent(
-      "Evaluate"
-    );
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent("Evaluate");
     expect(back).toBeEnabled();
 
     await user.click(back);
-    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent(
-      "Scope"
-    );
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent("Scope");
   });
 
   it("uses readable native kbd chips without fake interaction roles", () => {
@@ -84,10 +73,7 @@ describe("Documentation component usability", () => {
 
   it("shows a complete public Popover usage example", () => {
     const docs = fs.readFileSync(popoverDocsPath, "utf8");
-    const usage = docs.slice(
-      docs.indexOf("## Usage"),
-      docs.indexOf("## Props")
-    );
+    const usage = docs.slice(docs.indexOf("## Usage"), docs.indexOf("## Props"));
 
     expect(usage).toContain("PopoverTrigger");
     expect(usage).toContain("PopoverContent");
@@ -96,11 +82,7 @@ describe("Documentation component usability", () => {
 
   it("does not paint the code-frame active marker as a primary action", () => {
     const config = fs.readFileSync(astroConfigPath, "utf8");
-    expect(config).toContain(
-      'editorActiveTabIndicatorTopColor: "var(--color-border)"'
-    );
-    expect(config).not.toContain(
-      'editorActiveTabIndicatorTopColor: "var(--color-primary)"'
-    );
+    expect(config).toContain('editorActiveTabIndicatorTopColor: "var(--color-border)"');
+    expect(config).not.toContain('editorActiveTabIndicatorTopColor: "var(--color-primary)"');
   });
 });

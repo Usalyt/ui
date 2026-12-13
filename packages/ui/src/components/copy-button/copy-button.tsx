@@ -23,7 +23,7 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
       children,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [hasCopied, setHasCopied] = React.useState(false);
 
@@ -66,6 +66,6 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
           ))}
       </Button>
     );
-  }
+  },
 );
 CopyButton.displayName = "CopyButton";

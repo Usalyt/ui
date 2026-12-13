@@ -3,9 +3,9 @@ title: Table
 description: Table primitives with a horizontally scrollable wrapper and token-based row and cell styling.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { TableDemo } from "../../../components/demos/TableDemo";
 
 Table primitives (`Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`) with a horizontally scrollable wrapper, hover row states, and token-based borders.
@@ -13,21 +13,9 @@ Table primitives (`Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add table
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add table
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add table
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add table ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add table ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add table ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -64,8 +52,28 @@ export function InvoiceTable() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "children (Table)", type: "React.ReactNode", defaultValue: "—", description: "Header, body, footer, and caption sections; the root wraps them in an overflow-auto container for narrow layouts." },
-  { name: "className (TableRow)", type: "string", defaultValue: "undefined", description: "Row styling helper — rows already ship border-b and hover:bg-muted states; data-[state=selected] adds the selected surface." },
-  { name: "className (TableHead)", type: "string", defaultValue: "undefined", description: "Cell alignment helpers (e.g. text-right) compose with the built-in h-10 px-3 muted header style." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "children (Table)",
+      type: "React.ReactNode",
+      defaultValue: "—",
+      description:
+        "Header, body, footer, and caption sections; the root wraps them in an overflow-auto container for narrow layouts.",
+    },
+    {
+      name: "className (TableRow)",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Row styling helper — rows already ship border-b and hover:bg-muted states; data-[state=selected] adds the selected surface.",
+    },
+    {
+      name: "className (TableHead)",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Cell alignment helpers (e.g. text-right) compose with the built-in h-10 px-3 muted header style.",
+    },
+  ]}
+/>

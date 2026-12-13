@@ -24,7 +24,7 @@ describe("AuthForm Block", () => {
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith({
         email: "user@example.com",
-        password: "secret123"
+        password: "secret123",
       });
     });
   });
@@ -36,7 +36,7 @@ describe("AuthForm Block", () => {
       () =>
         new Promise<void>((resolve) => {
           resolveSubmit = resolve;
-        })
+        }),
     );
 
     render(<AuthForm onSubmit={onSubmit} />);
@@ -45,7 +45,7 @@ describe("AuthForm Block", () => {
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     const submitButton = await screen.findByRole("button", {
-      name: /sign in/i
+      name: /sign in/i,
     });
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(submitButton).toBeDisabled();
@@ -64,9 +64,7 @@ describe("AuthForm Block", () => {
     await user.type(screen.getByLabelText(/password/i), "secret123");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Invalid credentials"
-    );
+    expect(await screen.findByRole("alert")).toHaveTextContent("Invalid credentials");
     expect(screen.getByRole("button", { name: /sign in/i })).not.toBeDisabled();
   });
 });

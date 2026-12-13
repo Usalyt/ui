@@ -32,7 +32,9 @@ export const Default: Story = {
             <TimelineTitle>Evaluation Created</TimelineTitle>
           </TimelineHeader>
           <TimelineContent>
-            <TimelineDescription>Initiated heuristic evaluation for checkout flow.</TimelineDescription>
+            <TimelineDescription>
+              Initiated heuristic evaluation for checkout flow.
+            </TimelineDescription>
             <TimelineTime>09:30 AM</TimelineTime>
           </TimelineContent>
         </TimelineItem>
@@ -43,7 +45,9 @@ export const Default: Story = {
             <TimelineTitle>Element Inspected</TimelineTitle>
           </TimelineHeader>
           <TimelineContent>
-            <TimelineDescription>Captured submit button with missing focus indicators.</TimelineDescription>
+            <TimelineDescription>
+              Captured submit button with missing focus indicators.
+            </TimelineDescription>
             <TimelineTime>10:15 AM</TimelineTime>
           </TimelineContent>
         </TimelineItem>
@@ -73,7 +77,9 @@ export const Horizontal: Story = {
             <TimelineTitle>Evaluation Created</TimelineTitle>
           </TimelineHeader>
           <TimelineContent>
-            <TimelineDescription>Initiated heuristic evaluation for checkout flow.</TimelineDescription>
+            <TimelineDescription>
+              Initiated heuristic evaluation for checkout flow.
+            </TimelineDescription>
             <TimelineTime>09:30 AM</TimelineTime>
           </TimelineContent>
         </TimelineItem>
@@ -84,7 +90,9 @@ export const Horizontal: Story = {
             <TimelineTitle>Element Inspected</TimelineTitle>
           </TimelineHeader>
           <TimelineContent>
-            <TimelineDescription>Captured submit button with missing focus indicators.</TimelineDescription>
+            <TimelineDescription>
+              Captured submit button with missing focus indicators.
+            </TimelineDescription>
             <TimelineTime>10:15 AM</TimelineTime>
           </TimelineContent>
         </TimelineItem>

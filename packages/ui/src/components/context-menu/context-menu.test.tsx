@@ -16,7 +16,7 @@ describe("ContextMenu Primitive Component", () => {
     render(
       <ContextMenu>
         <ContextMenuTrigger>Right-click area</ContextMenuTrigger>
-      </ContextMenu>
+      </ContextMenu>,
     );
 
     expect(screen.getByText("Right-click area")).toBeInTheDocument();
@@ -35,7 +35,7 @@ describe("ContextMenu Primitive Component", () => {
             <ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuContent>
-      </ContextMenu>
+      </ContextMenu>,
     );
 
     expect(screen.getByRole("menuitem", { name: /back/i })).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe("ContextMenu Primitive Component", () => {
         <ContextMenuContent>
           <ContextMenuItem onClick={onClick}>Inspect Element</ContextMenuItem>
         </ContextMenuContent>
-      </ContextMenu>
+      </ContextMenu>,
     );
 
     const item = screen.getByRole("menuitem", { name: "Inspect Element" });
@@ -71,7 +71,7 @@ describe("ContextMenu Primitive Component", () => {
             Paste (Disabled)
           </ContextMenuItem>
         </ContextMenuContent>
-      </ContextMenu>
+      </ContextMenu>,
     );
 
     const disabledItem = screen.getByRole("menuitem", { name: /paste/i });
@@ -85,7 +85,7 @@ describe("ContextMenu Primitive Component", () => {
     render(
       <ContextMenu>
         <ContextMenuTrigger ref={ref}>Ref Area</ContextMenuTrigger>
-      </ContextMenu>
+      </ContextMenu>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);

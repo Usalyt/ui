@@ -6,11 +6,7 @@ export const ScrollArea = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root>
 >(({ className, children, ...props }, ref) => (
-  <BaseScrollArea.Root
-    ref={ref}
-    className={cn("relative overflow-hidden", className)}
-    {...props}
-  >
+  <BaseScrollArea.Root ref={ref} className={cn("relative overflow-hidden", className)} {...props}>
     <BaseScrollArea.Viewport className="h-full w-full rounded-[inherit]">
       {children}
     </BaseScrollArea.Viewport>
@@ -32,11 +28,9 @@ export const ScrollBar = React.forwardRef<
     keepMounted={keepMounted}
     className={cn(
       "flex select-none touch-none transition-colors duration-150 p-0.5 bg-transparent hover:bg-muted/50",
-      orientation === "vertical" &&
-        "h-full w-2.5 border-l border-l-transparent",
-      orientation === "horizontal" &&
-        "h-2.5 w-full flex-col border-t border-t-transparent",
-      className
+      orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent",
+      orientation === "horizontal" && "h-2.5 w-full flex-col border-t border-t-transparent",
+      className,
     )}
     {...props}
   >

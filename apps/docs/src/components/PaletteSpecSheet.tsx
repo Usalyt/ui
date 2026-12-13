@@ -24,24 +24,20 @@ interface PaletteSpecSheetProps {
  * custom semantic telemetry overrides) directly to `@usalyt/ui`'s
  * `ColorPaletteSheet` block.
  */
-export function PaletteSpecSheet({
-  config,
-  previewMode,
-  onDensityChange,
-}: PaletteSpecSheetProps) {
+export function PaletteSpecSheet({ config, previewMode, onDensityChange }: PaletteSpecSheetProps) {
   const vars = React.useMemo(
     () => buildScopedThemeVars(config, previewMode),
-    [config, previewMode]
+    [config, previewMode],
   );
   const accent = React.useMemo(
     () => resolveAccentTokens(config.accent, previewMode),
-    [config.accent, previewMode]
+    [config.accent, previewMode],
   );
   const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.graphite;
   const surface = baseSpec[previewMode];
   const semantic = React.useMemo(
     () => resolveSemanticTokens(config.semantic, previewMode, surface.canvas),
-    [config.semantic, previewMode, surface.canvas]
+    [config.semantic, previewMode, surface.canvas],
   );
   const radiusSpec = THEME_RADII[config.radius] ?? THEME_RADII.md;
   const densitySpec = THEME_DENSITIES[config.density] ?? THEME_DENSITIES.default;
@@ -88,9 +84,7 @@ export function PaletteSpecSheet({
         ]}
         activeDensityId={config.density}
         onDensityChange={
-          onDensityChange
-            ? (id) => onDensityChange(id as ThemeDensityId)
-            : undefined
+          onDensityChange ? (id) => onDensityChange(id as ThemeDensityId) : undefined
         }
         profileTags={[
           baseSpec.label,
@@ -113,9 +107,7 @@ export function PaletteSpecSheet({
 
       {/* Semantic Telemetry Swatch Strip */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6 text-xs">
-        <span className="font-medium text-muted-foreground">
-          Semantic telemetry tokens
-        </span>
+        <span className="font-medium text-muted-foreground">Semantic telemetry tokens</span>
         <div className="flex flex-wrap items-center gap-6">
           {[
             { label: "Success", hex: semantic.success },

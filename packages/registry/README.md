@@ -17,12 +17,8 @@ files:
 
 ```ts
 import registry from "@usalyt/registry/registry.json" with { type: "json" };
-import schema from "@usalyt/registry/schema/registry.schema.json" with {
-  type: "json",
-};
-import packageMetadata from "@usalyt/registry/package.json" with {
-  type: "json",
-};
+import schema from "@usalyt/registry/schema/registry.schema.json" with { type: "json" };
+import packageMetadata from "@usalyt/registry/package.json" with { type: "json" };
 ```
 
 Synchronous CommonJS consumers can load the same files with `require`. The
@@ -34,15 +30,15 @@ engine range lives in `package.json`.
 
 Root fields:
 
-| Field                | Value                                                        |
-| -------------------- | ------------------------------------------------------------ |
-| `$schema`            | `./schema/registry.schema.json` (local, packaged reference)  |
-| `name`               | `usalyt`                                                     |
-| `version`            | `0.0.1`                                                      |
-| `license`            | `MIT`                                                        |
-| `repository`         | `{ type, url, directory }` for this package                  |
-| `dependencyLicenses` | audited license for every direct `@usalyt/ui` dependency     |
-| `items`              | sorted registry items                                        |
+| Field                | Value                                                       |
+| -------------------- | ----------------------------------------------------------- |
+| `$schema`            | `./schema/registry.schema.json` (local, packaged reference) |
+| `name`               | `usalyt`                                                    |
+| `version`            | `0.0.1`                                                     |
+| `license`            | `MIT`                                                       |
+| `repository`         | `{ type, url, directory }` for this package                 |
+| `dependencyLicenses` | audited license for every direct `@usalyt/ui` dependency    |
+| `items`              | sorted registry items                                       |
 
 Every item declares `name`, `type` (`registry:ui`, `registry:block`, or
 `registry:lib`), `title`, `description`, `license`, `dependencies`,

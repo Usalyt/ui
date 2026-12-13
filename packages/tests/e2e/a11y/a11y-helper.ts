@@ -10,9 +10,7 @@ import AxeBuilder from "@axe-core/playwright";
  */
 export async function auditStoryA11y(page: Page, storyId: string) {
   for (const theme of ["light", "dark"] as const) {
-    await page.goto(
-      `/iframe.html?id=${storyId}&viewMode=story&globals=theme:${theme}`,
-    );
+    await page.goto(`/iframe.html?id=${storyId}&viewMode=story&globals=theme:${theme}`);
     await page.waitForLoadState("domcontentloaded");
     // Wait for the story to actually mount before auditing: an empty
     // #storybook-root would make axe report zero violations without auditing
@@ -44,7 +42,10 @@ export async function auditStoryA11y(page: Page, storyId: string) {
  * Storybook a11y addon or a previous partial may still hold the lock).
  * Wait for any in-flight run, then retry once if the race still hits.
  */
-async function runAxe(page: Page, attempt = 0): Promise<Awaited<ReturnType<AxeBuilder["analyze"]>>> {
+async function runAxe(
+  page: Page,
+  attempt = 0,
+): Promise<Awaited<ReturnType<AxeBuilder["analyze"]>>> {
   await page
     .waitForFunction(() => {
       const axe = (window as unknown as { axe?: { _running?: boolean } }).axe;

@@ -52,14 +52,18 @@ function readReleaseManifests() {
     try {
       raw = fs.readFileSync(manifestPath, "utf8");
     } catch (error) {
-      abort(`Cannot read ${manifestPath}: ${error instanceof Error ? error.message : String(error)}`);
+      abort(
+        `Cannot read ${manifestPath}: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
 
     let manifest;
     try {
       manifest = JSON.parse(raw);
     } catch (error) {
-      abort(`${manifestPath} is not valid JSON: ${error instanceof Error ? error.message : String(error)}`);
+      abort(
+        `${manifestPath} is not valid JSON: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
 
     if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
@@ -163,4 +167,6 @@ for (const manifest of manifests) {
   published += 1;
 }
 
-console.log(`${dryRun ? "Dry run" : "Release"} complete: ${published} to publish, ${skipped} already present.`);
+console.log(
+  `${dryRun ? "Dry run" : "Release"} complete: ${published} to publish, ${skipped} already present.`,
+);

@@ -1,5 +1,11 @@
 import React from "react";
-import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent } from "@usalyt/ui";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionHeader,
+  AccordionTrigger,
+  AccordionContent,
+} from "@usalyt/ui";
 
 export function AccordionDemo() {
   return (

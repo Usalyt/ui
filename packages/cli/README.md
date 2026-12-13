@@ -86,12 +86,12 @@ usalyt add --all
 
 Flags:
 
-| Flag              | Behavior                                                                 |
-| ----------------- | ------------------------------------------------------------------------ |
-| `--all`, `-a`     | Install every registry item.                                              |
+| Flag                | Behavior                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--all`, `-a`       | Install every registry item.                                                                                                                                   |
 | `--overwrite`, `-o` | Replace existing destination files. Without it, existing transitive dependencies are skipped while conflicts on directly requested items abort before writing. |
-| `--install`       | Install missing npm dependencies using the detected package manager (`pnpm`, `npm`, `yarn`, or `bun`) after confirming consent. |
-| `--yes`, `-y`     | Confirm dependency installation without an interactive prompt.            |
+| `--install`         | Install missing npm dependencies using the detected package manager (`pnpm`, `npm`, `yarn`, or `bun`) after confirming consent.                                |
+| `--yes`, `-y`       | Confirm dependency installation without an interactive prompt.                                                                                                 |
 
 ### `usalyt diff`
 

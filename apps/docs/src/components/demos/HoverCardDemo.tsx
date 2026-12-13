@@ -1,5 +1,12 @@
 import React from "react";
-import { HoverCard, HoverCardTrigger, HoverCardContent, Avatar, AvatarImage, AvatarFallback } from "@usalyt/ui";
+import {
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "@usalyt/ui";
 
 export function HoverCardDemo() {
   const [mounted, setMounted] = React.useState(false);
@@ -14,7 +21,9 @@ export function HoverCardDemo() {
 
   return (
     <HoverCard>
-      <HoverCardTrigger render={<span className="text-sm font-semibold underline cursor-pointer">@nextjs</span>} />
+      <HoverCardTrigger
+        render={<span className="text-sm font-semibold underline cursor-pointer">@nextjs</span>}
+      />
       <HoverCardContent className="w-80 p-4 space-y-2">
         <div className="flex justify-between space-x-4">
           <Avatar>
@@ -23,7 +32,9 @@ export function HoverCardDemo() {
           </Avatar>
           <div className="space-y-1 text-xs">
             <h4 className="font-semibold text-sm">Next.js</h4>
-            <p className="text-muted-foreground">The React Framework for the Web – created and maintained by @vercel.</p>
+            <p className="text-muted-foreground">
+              The React Framework for the Web – created and maintained by @vercel.
+            </p>
           </div>
         </div>
       </HoverCardContent>

@@ -3,9 +3,9 @@ title: Heuristic Finding Card
 description: Finding record card with severity badge, selector copy, explicit numeric severity, and edit/delete actions.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { HeuristicFindingCardDemo } from "../../../components/demos/HeuristicFindingCardDemo";
 
 Finding record card with severity badge, selector copy, explicit numeric severity, and edit/delete actions.
@@ -13,21 +13,9 @@ Finding record card with severity badge, selector copy, explicit numeric severit
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add heuristic-finding-card
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add heuristic-finding-card
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add heuristic-finding-card
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add heuristic-finding-card ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add heuristic-finding-card ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add heuristic-finding-card ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -62,9 +50,32 @@ export function FindingRecord() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "finding", type: "HeuristicFinding", defaultValue: "—", description: "Finding payload ({ id, heuristicId, heuristicTitle, severity, rating, selector, description, screenshotUrl?, createdAt?, evaluatorName? }). Required." },
-  { name: "onEdit", type: "(finding: HeuristicFinding) => void", defaultValue: "—", description: "Renders the edit header action and handles clicks." },
-  { name: "onDelete", type: "(id: string) => void", defaultValue: "—", description: "Renders the delete header action and handles clicks." },
-  { name: "onViewScreenshot", type: "(finding: HeuristicFinding) => void", defaultValue: "—", description: "Renders the Expand overlay over the captured screenshot." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "finding",
+      type: "HeuristicFinding",
+      defaultValue: "—",
+      description:
+        "Finding payload ({ id, heuristicId, heuristicTitle, severity, rating, selector, description, screenshotUrl?, createdAt?, evaluatorName? }). Required.",
+    },
+    {
+      name: "onEdit",
+      type: "(finding: HeuristicFinding) => void",
+      defaultValue: "—",
+      description: "Renders the edit header action and handles clicks.",
+    },
+    {
+      name: "onDelete",
+      type: "(id: string) => void",
+      defaultValue: "—",
+      description: "Renders the delete header action and handles clicks.",
+    },
+    {
+      name: "onViewScreenshot",
+      type: "(finding: HeuristicFinding) => void",
+      defaultValue: "—",
+      description: "Renders the Expand overlay over the captured screenshot.",
+    },
+  ]}
+/>

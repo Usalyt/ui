@@ -23,12 +23,10 @@ describe("Dialog Primitive Component", () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit Profile</DialogTitle>
-            <DialogDescription>
-              Make changes to your profile here.
-            </DialogDescription>
+            <DialogDescription>Make changes to your profile here.</DialogDescription>
           </DialogHeader>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     const trigger = screen.getByRole("button", { name: /open dialog/i });
@@ -48,21 +46,17 @@ describe("Dialog Primitive Component", () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Account Settings</DialogTitle>
-            <DialogDescription>
-              Manage your security credentials.
-            </DialogDescription>
+            <DialogDescription>Manage your security credentials.</DialogDescription>
           </DialogHeader>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open modal/i }));
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toBeInTheDocument();
     expect(screen.getByText("Account Settings")).toBeInTheDocument();
-    expect(
-      screen.getByText("Manage your security credentials.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Manage your security credentials.")).toBeInTheDocument();
   });
 
   it("renders DialogFooter with action buttons inside dialog", async () => {
@@ -79,7 +73,7 @@ describe("Dialog Primitive Component", () => {
             <Button variant="destructive">Delete</Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /confirm action/i }));
@@ -98,12 +92,10 @@ describe("Dialog Primitive Component", () => {
             <DialogTitle>Dismissable Modal</DialogTitle>
           </DialogHeader>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /open dismissable/i })
-    );
+    await user.click(screen.getByRole("button", { name: /open dismissable/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
     const closeBtn = screen.getByRole("button", { name: "Close" });
@@ -122,7 +114,7 @@ describe("Dialog Primitive Component", () => {
             <DialogTitle>Keyboard Modal</DialogTitle>
           </DialogHeader>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open modal/i }));
@@ -141,7 +133,7 @@ describe("Dialog Primitive Component", () => {
         <DialogContent ref={ref}>
           <DialogTitle>Ref Dialog</DialogTitle>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open ref modal/i }));
@@ -163,7 +155,7 @@ describe("Dialog overlay spacing and containment", () => {
             <Button>Save</Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open spacing dialog/i }));
@@ -184,7 +176,7 @@ describe("Dialog overlay spacing and containment", () => {
         <DialogContent>
           <DialogTitle>Bounded Dialog</DialogTitle>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
 
     await user.click(screen.getByRole("button", { name: /open bounded dialog/i }));

@@ -3,10 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-  PACKAGE_LICENSE_CONTRACTS,
-  validatePackageLicense,
-} from "../package-licenses.mjs";
+import { PACKAGE_LICENSE_CONTRACTS, validatePackageLicense } from "../package-licenses.mjs";
 
 const testDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(testDir, "../..");
@@ -43,11 +40,7 @@ test("every public package requires MIT", () => {
 test("packages reject the previous GPL-3.0-only declaration", () => {
   for (const name of Object.keys(PACKAGE_LICENSE_CONTRACTS)) {
     const { licenseText } = readPackage(name);
-    assert.notDeepEqual(
-      validatePackageLicense(name, "GPL-3.0-only", licenseText),
-      [],
-      name,
-    );
+    assert.notDeepEqual(validatePackageLicense(name, "GPL-3.0-only", licenseText), [], name);
   }
 });
 
@@ -72,10 +65,7 @@ test("packages reject incomplete MIT legal text", () => {
     licenseText.slice(0, warrantyIndex),
   ];
   for (const text of incomplete) {
-    assert.notDeepEqual(
-      validatePackageLicense("@usalyt/ui", "MIT", text),
-      [],
-    );
+    assert.notDeepEqual(validatePackageLicense("@usalyt/ui", "MIT", text), []);
   }
 
   const formatted = licenseText

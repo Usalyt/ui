@@ -2,8 +2,7 @@ import * as React from "react";
 import { Star } from "lucide-react";
 import { cn } from "../../lib/utils";
 
-export interface RatingProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
   value?: number;
   defaultValue?: number;
   max?: number;
@@ -23,7 +22,7 @@ export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
       onKeyDown,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [hoverValue, setHoverValue] = React.useState<number | null>(null);
     const [internalValue, setInternalValue] = React.useState(defaultValue);
@@ -113,7 +112,7 @@ export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
                 "rounded-xs p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                 readOnly
                   ? "cursor-default pointer-events-none"
-                  : "cursor-pointer hover:scale-110 transition-transform"
+                  : "cursor-pointer hover:scale-110 transition-transform",
               )}
             >
               <Star
@@ -121,7 +120,7 @@ export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
                   "h-4 w-4 transition-colors",
                   isFilled
                     ? "fill-pulse-green-foreground text-pulse-green-foreground"
-                    : "fill-transparent text-muted-foreground/40"
+                    : "fill-transparent text-muted-foreground/40",
                 )}
               />
             </button>
@@ -129,6 +128,6 @@ export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
         })}
       </div>
     );
-  }
+  },
 );
 Rating.displayName = "Rating";

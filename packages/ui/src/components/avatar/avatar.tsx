@@ -17,21 +17,18 @@ export const avatarVariants = cva(
     defaultVariants: {
       size: "md",
     },
-  }
+  },
 );
 
 export interface AvatarProps
-  extends React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
+  extends
+    React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
     VariantProps<typeof avatarVariants> {}
 
 export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
   ({ className, size, ...props }, ref) => (
-    <BaseAvatar.Root
-      ref={ref}
-      className={cn(avatarVariants({ size }), className)}
-      {...props}
-    />
-  )
+    <BaseAvatar.Root ref={ref} className={cn(avatarVariants({ size }), className)} {...props} />
+  ),
 );
 Avatar.displayName = "Avatar";
 
@@ -55,7 +52,7 @@ export const AvatarFallback = React.forwardRef<
     ref={ref}
     className={cn(
       "flex h-full w-full items-center justify-center rounded-full bg-secondary text-secondary-foreground font-semibold select-none",
-      className
+      className,
     )}
     {...props}
   />

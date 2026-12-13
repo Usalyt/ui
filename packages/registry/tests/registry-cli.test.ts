@@ -19,12 +19,7 @@ const explicitPath = path.join(runRoot, "explicit.json");
 let explicitRaw = "";
 
 before(() => {
-  const result = runGenerator([
-    "--source",
-    uiSourceRoot,
-    "--out",
-    explicitPath,
-  ]);
+  const result = runGenerator(["--source", uiSourceRoot, "--out", explicitPath]);
   assert.equal(result.status, 0, result.stderr);
   explicitRaw = fs.readFileSync(explicitPath, "utf8");
 });
@@ -67,12 +62,7 @@ test("a missing source root fails without writing output", () => {
   const missingSource = path.join(runRoot, "does-not-exist");
   const outPath = path.join(runRoot, "missing-source-output.json");
 
-  const result = runGenerator([
-    "--source",
-    missingSource,
-    "--out",
-    outPath,
-  ]);
+  const result = runGenerator(["--source", missingSource, "--out", outPath]);
 
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /source/i);
@@ -106,10 +96,9 @@ test("USALYT_SOURCE_ROOT supplies the source default and --source wins", () => {
   assert.equal(fs.readFileSync(envOut, "utf8"), explicitRaw);
 
   const flagOut = path.join(runRoot, "flag-wins.json");
-  const flagWins = runGenerator(
-    ["--source", uiSourceRoot, "--out", flagOut],
-    { env: { USALYT_SOURCE_ROOT: path.join(runRoot, "missing-env-source") } }
-  );
+  const flagWins = runGenerator(["--source", uiSourceRoot, "--out", flagOut], {
+    env: { USALYT_SOURCE_ROOT: path.join(runRoot, "missing-env-source") },
+  });
 
   assert.equal(flagWins.status, 0, flagWins.stderr);
   assert.equal(fs.readFileSync(flagOut, "utf8"), explicitRaw);
@@ -122,20 +111,14 @@ test("a copied standalone source fixture generates the same valid registry", () 
     recursive: true,
     force: true,
   });
-  fs.cpSync(
-    path.resolve(uiSourceRoot, "..", "styles"),
-    path.join(fixtureRoot, "styles"),
-    { recursive: true, force: true }
-  );
+  fs.cpSync(path.resolve(uiSourceRoot, "..", "styles"), path.join(fixtureRoot, "styles"), {
+    recursive: true,
+    force: true,
+  });
   fs.copyFileSync(uiPackageJsonPath, path.join(fixtureRoot, "package.json"));
 
   const fixtureOut = path.join(fixtureRoot, "registry.json");
-  const result = runGenerator([
-    "--source",
-    path.join(fixtureRoot, "src"),
-    "--out",
-    fixtureOut,
-  ]);
+  const result = runGenerator(["--source", path.join(fixtureRoot, "src"), "--out", fixtureOut]);
 
   assert.equal(result.status, 0, result.stderr);
 

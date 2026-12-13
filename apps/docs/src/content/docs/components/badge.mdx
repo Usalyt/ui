@@ -3,9 +3,9 @@ title: Badge
 description: Badge primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { BadgeDemo } from "../../../components/demos/BadgeDemo";
 
 Badge primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Badge primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add badge
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add badge
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add badge
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add badge ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add badge ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add badge ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -49,6 +37,13 @@ export function BadgeExample() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "variant", type: "'default' | 'secondary' | 'destructive' | 'outline' | 'pulse-green' | 'coral-red' | 'signal-teal' | 'iris-violet' | 'lavender' | 'acid-lime' | 'neutral'", defaultValue: "'default'", description: "Visual style variant of the badge." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "variant",
+      type: "'default' | 'secondary' | 'destructive' | 'outline' | 'pulse-green' | 'coral-red' | 'signal-teal' | 'iris-violet' | 'lavender' | 'acid-lime' | 'neutral'",
+      defaultValue: "'default'",
+      description: "Visual style variant of the badge.",
+    },
+  ]}
+/>

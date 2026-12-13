@@ -24,59 +24,53 @@ const sheetVariants = cva(
     defaultVariants: {
       side: "right",
     },
-  }
+  },
 );
 
 interface SheetContentProps
-  extends React.ComponentPropsWithoutRef<typeof BaseDialog.Popup>,
+  extends
+    React.ComponentPropsWithoutRef<typeof BaseDialog.Popup>,
     VariantProps<typeof sheetVariants> {
   closeLabel?: string;
 }
 
-const SheetContent = React.forwardRef<
-  React.ElementRef<typeof BaseDialog.Popup>,
-  SheetContentProps
->(({ side = "right", className, children, closeLabel = "Close", ...props }, ref) => (
-  <BaseDialog.Portal>
-    <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-void/80 backdrop-blur-md transition-opacity duration-200" />
-    <BaseDialog.Popup
-      ref={ref}
-      data-slot="sheet-content"
-      className={cn(sheetVariants({ side }), className)}
-      {...props}
-    >
-      {children}
-      <BaseDialog.Close aria-label={closeLabel} className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-muted-foreground hover:text-foreground">
-        <X className="h-4 w-4" />
-        <span className="sr-only">{closeLabel}</span>
-      </BaseDialog.Close>
-    </BaseDialog.Popup>
-  </BaseDialog.Portal>
-));
+const SheetContent = React.forwardRef<React.ElementRef<typeof BaseDialog.Popup>, SheetContentProps>(
+  ({ side = "right", className, children, closeLabel = "Close", ...props }, ref) => (
+    <BaseDialog.Portal>
+      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-void/80 backdrop-blur-md transition-opacity duration-200" />
+      <BaseDialog.Popup
+        ref={ref}
+        data-slot="sheet-content"
+        className={cn(sheetVariants({ side }), className)}
+        {...props}
+      >
+        {children}
+        <BaseDialog.Close
+          aria-label={closeLabel}
+          className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-muted-foreground hover:text-foreground"
+        >
+          <X className="h-4 w-4" />
+          <span className="sr-only">{closeLabel}</span>
+        </BaseDialog.Close>
+      </BaseDialog.Popup>
+    </BaseDialog.Portal>
+  ),
+);
 SheetContent.displayName = "SheetContent";
 
-const SheetHeader = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "flex flex-col space-y-2 text-center sm:text-left mb-5",
-      className
-    )}
+    className={cn("flex flex-col space-y-2 text-center sm:text-left mb-5", className)}
     {...props}
   />
 );
 SheetHeader.displayName = "SheetHeader";
 
-const SheetFooter = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+const SheetFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
       "flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-3 mt-6",
-      className
+      className,
     )}
     {...props}
   />

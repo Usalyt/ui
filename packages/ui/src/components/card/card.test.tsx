@@ -2,14 +2,7 @@ import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "./card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./card";
 import { Button } from "../button";
 
 describe("Card Component", () => {
@@ -26,24 +19,20 @@ describe("Card Component", () => {
         <CardFooter>
           <Button>Mark all as read</Button>
         </CardFooter>
-      </Card>
+      </Card>,
     );
 
     expect(screen.getByText("Notifications")).toBeInTheDocument();
-    expect(
-      screen.getByText("You have 3 unread messages.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("You have 3 unread messages.")).toBeInTheDocument();
     expect(screen.getByText("Card Content Body")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /mark all as read/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /mark all as read/i })).toBeInTheDocument();
   });
 
   it("applies custom className to Card root", () => {
     const { container } = render(
       <Card className="my-custom-card shadow-lg bg-primary">
         <CardContent>Body</CardContent>
-      </Card>
+      </Card>,
     );
 
     const card = container.firstChild as HTMLElement;
@@ -56,7 +45,7 @@ describe("Card Component", () => {
     const { container } = render(
       <Card variant="subtle">
         <CardContent>Subtle Content</CardContent>
-      </Card>
+      </Card>,
     );
 
     const card = container.firstChild as HTMLElement;
@@ -72,7 +61,7 @@ describe("Card Component", () => {
         <CardHeader>
           <CardTitle ref={titleRef}>Ref Title</CardTitle>
         </CardHeader>
-      </Card>
+      </Card>,
     );
 
     expect(cardRef.current).toBeInstanceOf(HTMLDivElement);
@@ -87,7 +76,7 @@ describe("Card Component", () => {
         <CardHeader>
           <CardTitle>Clickable Card</CardTitle>
         </CardHeader>
-      </Card>
+      </Card>,
     );
 
     await user.click(screen.getByText("Clickable Card"));
@@ -103,7 +92,7 @@ describe("Card Component", () => {
         <CardFooter>
           <Button onClick={onAction}>Action Button</Button>
         </CardFooter>
-      </Card>
+      </Card>,
     );
 
     const btn = screen.getByRole("button", { name: "Action Button" });

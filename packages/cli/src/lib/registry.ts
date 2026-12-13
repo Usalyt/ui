@@ -59,7 +59,7 @@ export function resolveRegistryPath(): string {
     }
     throw new RegistryLoadError(
       "Could not locate the packaged @usalyt/registry/registry.json. " +
-        "Reinstall @usalyt/cli so its @usalyt/registry dependency is present, then retry."
+        "Reinstall @usalyt/cli so its @usalyt/registry dependency is present, then retry.",
     );
   }
 }
@@ -103,7 +103,7 @@ export function loadRegistry(): { registry: Registry; registryPath: string } {
     raw = readFileSync(registryPath, "utf8");
   } catch (error) {
     throw new RegistryLoadError(
-      `Could not read the packaged registry at ${registryPath}: ${(error as Error).message}`
+      `Could not read the packaged registry at ${registryPath}: ${(error as Error).message}`,
     );
   }
 
@@ -112,7 +112,7 @@ export function loadRegistry(): { registry: Registry; registryPath: string } {
     parsed = JSON.parse(raw);
   } catch (error) {
     throw new RegistryLoadError(
-      `The packaged registry at ${registryPath} is not valid JSON: ${(error as Error).message}`
+      `The packaged registry at ${registryPath} is not valid JSON: ${(error as Error).message}`,
     );
   }
 

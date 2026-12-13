@@ -4,15 +4,9 @@ import { fileURLToPath } from "node:url";
 
 import Ajv2020 from "ajv/dist/2020.js";
 
-import {
-  buildRegistry,
-  type Registry,
-} from "../src/registry-builder.ts";
+import { buildRegistry, type Registry } from "../src/registry-builder.ts";
 
-const PACKAGE_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  ".."
-);
+const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_SOURCE_ROOT = path.resolve(PACKAGE_ROOT, "../ui/src");
 const DEFAULT_OUT = path.join(PACKAGE_ROOT, "registry.json");
 const SCHEMA_PATH = path.join(PACKAGE_ROOT, "schema/registry.schema.json");
@@ -144,7 +138,7 @@ async function main(): Promise<void> {
   if (options.check) {
     if (!(await fs.pathExists(options.outPath))) {
       process.stderr.write(
-        `Registry is missing: ${options.outPath}. Run the build command to generate it.\n`
+        `Registry is missing: ${options.outPath}. Run the build command to generate it.\n`,
       );
       process.exitCode = 1;
       return;
@@ -153,7 +147,7 @@ async function main(): Promise<void> {
     const current = await fs.readFile(options.outPath, "utf8");
     if (current !== result.json) {
       process.stderr.write(
-        `Registry is out of date: ${options.outPath}. Run the build command to regenerate it.\n`
+        `Registry is out of date: ${options.outPath}. Run the build command to regenerate it.\n`,
       );
       process.exitCode = 1;
       return;
@@ -166,7 +160,7 @@ async function main(): Promise<void> {
   await fs.outputFile(options.outPath, result.json);
   const { primitives, blocks, libraries, styles, items } = result.stats;
   process.stdout.write(
-    `Registry written to ${options.outPath} (${primitives} primitives, ${blocks} blocks, ${libraries} shared library, ${styles} style, ${items} items).\n`
+    `Registry written to ${options.outPath} (${primitives} primitives, ${blocks} blocks, ${libraries} shared library, ${styles} style, ${items} items).\n`,
   );
 }
 

@@ -15,9 +15,7 @@ type PageItem = number | "ellipsis";
 
 function getPageItems(current: number, total: number): PageItem[] {
   const pages = new Set([1, total, current - 1, current, current + 1]);
-  const sorted = [...pages]
-    .filter((page) => page >= 1 && page <= total)
-    .sort((a, b) => a - b);
+  const sorted = [...pages].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
 
   const items: PageItem[] = [];
   sorted.forEach((page, index) => {
@@ -67,7 +65,7 @@ export function PaginationDemo() {
                   {item}
                 </PaginationLink>
               </PaginationItem>
-            )
+            ),
           )}
 
           <PaginationItem>

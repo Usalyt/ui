@@ -11,20 +11,15 @@ describe("Chart Component", () => {
     ];
 
     render(
-      <ChartContainer
-        title="Quarterly Financials"
-        description="Q1-Q4 breakdown"
-      >
+      <ChartContainer title="Quarterly Financials" description="Q1-Q4 breakdown">
         <svg height="100" width="100">
           <circle cx="50" cy="50" r="40" fill="green" />
         </svg>
         <ChartLegend items={legendItems} />
-      </ChartContainer>
+      </ChartContainer>,
     );
 
-    expect(
-      screen.getByRole("img", { name: "Quarterly Financials" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Quarterly Financials" })).toBeInTheDocument();
     expect(screen.getByText("Q1-Q4 breakdown")).toBeInTheDocument();
     expect(screen.getByText("Revenue")).toBeInTheDocument();
     expect(screen.getByText("Expenses")).toBeInTheDocument();
@@ -32,16 +27,14 @@ describe("Chart Component", () => {
 
   it("renders ChartEmptyState message when no data is present", () => {
     render(<ChartEmptyState message="No sales data found for this range" />);
-    expect(
-      screen.getByText("No sales data found for this range")
-    ).toBeInTheDocument();
+    expect(screen.getByText("No sales data found for this range")).toBeInTheDocument();
   });
 
   it("applies custom className to ChartContainer root", () => {
     const { container } = render(
       <ChartContainer className="my-custom-chart p-8">
         <div>Chart Mock</div>
-      </ChartContainer>
+      </ChartContainer>,
     );
 
     const el = container.firstChild as HTMLElement;
@@ -65,7 +58,7 @@ describe("Chart Component", () => {
     render(
       <ChartContainer ref={containerRef} title="Ref Chart">
         <ChartLegend ref={legendRef} items={[{ label: "Val", color: "#000" }]} />
-      </ChartContainer>
+      </ChartContainer>,
     );
 
     expect(containerRef.current).toBeInstanceOf(HTMLDivElement);

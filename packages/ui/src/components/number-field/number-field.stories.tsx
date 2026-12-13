@@ -24,13 +24,7 @@ export const Default: Story = {
     return (
       <div className="w-full max-w-xs space-y-2">
         <Label id="quantity-label">Quantity</Label>
-        <NumberField
-          aria-label="Quantity"
-          value={val}
-          onValueChange={setVal}
-          min={1}
-          max={20}
-        />
+        <NumberField aria-label="Quantity" value={val} onValueChange={setVal} min={1} max={20} />
       </div>
     );
   },
@@ -59,11 +53,7 @@ export const DisabledNumberField: Story = {
   render: () => (
     <div className="w-full max-w-xs space-y-2">
       <Label id="locked-quantity-label">Locked Quantity</Label>
-      <NumberField
-        aria-label="Locked Quantity"
-        disabled
-        defaultValue={5}
-      />
+      <NumberField aria-label="Locked Quantity" disabled defaultValue={5} />
     </div>
   ),
 };

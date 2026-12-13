@@ -14,9 +14,7 @@ interface User {
 const columns: ColumnDef<User>[] = [
   {
     accessorKey: "name",
-    header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
-    ),
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Name" />,
   },
   {
     accessorKey: "role",
@@ -44,13 +42,7 @@ describe("DataTable Primitive Component", () => {
 
   it("filters rows based on user input", async () => {
     const user = userEvent.setup();
-    render(
-      <DataTable
-        columns={columns}
-        data={mockData}
-        filterPlaceholder="Search users..."
-      />
-    );
+    render(<DataTable columns={columns} data={mockData} filterPlaceholder="Search users..." />);
 
     await user.type(screen.getByPlaceholderText("Search users..."), "Bob");
     expect(screen.getByText("Bob Smith")).toBeInTheDocument();
@@ -67,18 +59,9 @@ describe("DataTable Primitive Component", () => {
 
   it("renders empty state message when search yields no matches", async () => {
     const user = userEvent.setup();
-    render(
-      <DataTable
-        columns={columns}
-        data={mockData}
-        filterPlaceholder="Search..."
-      />
-    );
+    render(<DataTable columns={columns} data={mockData} filterPlaceholder="Search..." />);
 
-    await user.type(
-      screen.getByPlaceholderText("Search..."),
-      "non-existent-user-query"
-    );
+    await user.type(screen.getByPlaceholderText("Search..."), "non-existent-user-query");
     expect(screen.getByText("No results found.")).toBeInTheDocument();
   });
 
@@ -95,20 +78,14 @@ describe("DataTable Primitive Component", () => {
 
   it("applies custom className to wrapper container", () => {
     const { container } = render(
-      <DataTable
-        columns={columns}
-        data={mockData}
-        className="my-custom-data-table"
-      />
+      <DataTable columns={columns} data={mockData} className="my-custom-data-table" />,
     );
 
     expect(container.firstChild).toHaveClass("my-custom-data-table");
   });
 
   it("owns horizontal overflow on the table frame", () => {
-    const { container } = render(
-      <DataTable columns={columns} data={mockData} />
-    );
+    const { container } = render(<DataTable columns={columns} data={mockData} />);
 
     const frame = container.querySelector("table")?.parentElement;
     expect(frame).toHaveClass("overflow-x-auto");

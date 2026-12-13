@@ -109,10 +109,7 @@ export interface FontSpec {
   stack: string;
 }
 
-export const DEFAULT_SEMANTIC_COLORS: Record<
-  ThemePolarity,
-  Record<ThemeSemanticKey, string>
-> = {
+export const DEFAULT_SEMANTIC_COLORS: Record<ThemePolarity, Record<ThemeSemanticKey, string>> = {
   light: {
     success: "#1e8e3e",
     warning: "#d97706",
@@ -515,8 +512,7 @@ export const THEME_FONTS: Record<ThemeFontId, FontSpec> = {
   geist: {
     id: "geist",
     label: "Geist Sans",
-    stack:
-      '"Geist", "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif',
+    stack: '"Geist", "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif',
   },
   jakarta: {
     id: "jakarta",
@@ -606,12 +602,7 @@ function hexToRgbTuple(hex: string): [number, number, number] {
 
 function rgbTupleToHex(r: number, g: number, b: number): string {
   const clamp = (n: number) => Math.min(255, Math.max(0, Math.round(n)));
-  return (
-    "#" +
-    [clamp(r), clamp(g), clamp(b)]
-      .map((n) => n.toString(16).padStart(2, "0"))
-      .join("")
-  );
+  return "#" + [clamp(r), clamp(g), clamp(b)].map((n) => n.toString(16).padStart(2, "0")).join("");
 }
 
 function relativeLuminance(hex: string): number {
@@ -633,16 +624,12 @@ export function contrastRatioHex(hexA: string, hexB: string): number {
 function shiftHex(hex: string, targetHex: string, amount: number): string {
   const [r1, g1, b1] = hexToRgbTuple(hex);
   const [r2, g2, b2] = hexToRgbTuple(targetHex);
-  return rgbTupleToHex(
-    r1 + (r2 - r1) * amount,
-    g1 + (g2 - g1) * amount,
-    b1 + (b2 - b1) * amount
-  );
+  return rgbTupleToHex(r1 + (r2 - r1) * amount, g1 + (g2 - g1) * amount, b1 + (b2 - b1) * amount);
 }
 
 export function resolveAccentTokens(
   accent: ThemeAccentId | string,
-  mode: ThemePolarity
+  mode: ThemePolarity,
 ): {
   primary: string;
   primaryForeground: string;
@@ -694,7 +681,7 @@ function calibrateSemanticInk(hueHex: string, canvasHex: string, mode: ThemePola
 export function resolveSemanticTokens(
   overrides: ThemeSemanticOverrides | undefined,
   mode: ThemePolarity,
-  canvasHex: string
+  canvasHex: string,
 ): {
   success: string;
   successForeground: string;
@@ -737,15 +724,15 @@ function hasCustomSemantics(semantic?: ThemeSemanticOverrides): boolean {
   if (!semantic) return false;
   return Boolean(
     (semantic.success && isValidHexColor(semantic.success)) ||
-      (semantic.warning && isValidHexColor(semantic.warning)) ||
-      (semantic.danger && isValidHexColor(semantic.danger)) ||
-      (semantic.info && isValidHexColor(semantic.info))
+    (semantic.warning && isValidHexColor(semantic.warning)) ||
+    (semantic.danger && isValidHexColor(semantic.danger)) ||
+    (semantic.info && isValidHexColor(semantic.info)),
   );
 }
 
 export function buildScopedThemeVars(
   config: ThemePresetConfig,
-  activeMode: ThemePolarity
+  activeMode: ThemePolarity,
 ): Record<string, string> {
   const baseSpec = THEME_BASES[config.base] ?? THEME_BASES.graphite;
   const surface = baseSpec[activeMode];
@@ -773,8 +760,7 @@ export function buildScopedThemeVars(
     "--color-popover": activeMode === "dark" ? surface.surface3 : surface.surface1,
     "--color-popover-foreground": surface.ink,
     "--color-secondary": surface.surface2,
-    "--color-secondary-foreground":
-      activeMode === "dark" ? surface.inkMuted : surface.ink,
+    "--color-secondary-foreground": activeMode === "dark" ? surface.inkMuted : surface.ink,
     "--color-muted": surface.surface2,
     "--color-muted-foreground": surface.inkSubtle,
     "--color-accent": surface.surface3,
@@ -789,8 +775,7 @@ export function buildScopedThemeVars(
 
     "--color-surface-base": surface.canvas,
     "--color-surface-raised": surface.surface1,
-    "--color-surface-overlay":
-      activeMode === "dark" ? surface.surface3 : surface.surface1,
+    "--color-surface-overlay": activeMode === "dark" ? surface.surface3 : surface.surface1,
     "--color-surface-inset": surface.surface2,
 
     "--color-sidebar": activeMode === "dark" ? surface.surface1 : surface.surface2,
@@ -842,7 +827,7 @@ export function encodeThemePreset(config: ThemePresetConfig): string {
         preset.config.radius === config.radius &&
         preset.config.density === config.density &&
         preset.config.font === config.font &&
-        preset.config.defaultMode === config.defaultMode
+        preset.config.defaultMode === config.defaultMode,
     );
     if (matched) return matched.id;
   }
@@ -877,9 +862,7 @@ export function decodeThemePreset(input: string): ThemePresetConfig {
     return { ...DEFAULT_THEME_CONFIG, defaultMode: "dark" };
   }
 
-  const named = NAMED_THEME_PRESETS.find(
-    (preset) => preset.id.toLowerCase() === lower
-  );
+  const named = NAMED_THEME_PRESETS.find((preset) => preset.id.toLowerCase() === lower);
   if (named) return { ...named.config };
 
   let queryString = trimmed;
@@ -1004,14 +987,11 @@ export function renderThemeOverrideCss(config: ThemePresetConfig): string {
  * Combine the base `theme.css` from the registry with a calibrated preset block.
  * Idempotent: re-applying replaces any prior `usalyt:theme-preset` block.
  */
-export function applyThemePresetToCss(
-  baseThemeCss: string,
-  config: ThemePresetConfig
-): string {
+export function applyThemePresetToCss(baseThemeCss: string, config: ThemePresetConfig): string {
   const stripped = baseThemeCss
     .replace(
       /\n*\/\* usalyt:theme-preset:start \*\/[\s\S]*?\/\* usalyt:theme-preset:end \*\/\n*/g,
-      "\n"
+      "\n",
     )
     .trimEnd();
 

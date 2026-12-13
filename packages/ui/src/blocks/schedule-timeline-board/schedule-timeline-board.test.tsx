@@ -43,11 +43,7 @@ describe("ScheduleTimelineBoard", () => {
   it("renders resources, schedule blocks, and updates the inspector on selection", () => {
     const onOpenDetail = vi.fn();
     render(
-      <ScheduleTimelineBoard
-        resources={RESOURCES}
-        events={EVENTS}
-        onOpenDetail={onOpenDetail}
-      />
+      <ScheduleTimelineBoard resources={RESOURCES} events={EVENTS} onOpenDetail={onOpenDetail} />,
     );
 
     expect(screen.getByText("Marisol Quintanar")).toBeInTheDocument();

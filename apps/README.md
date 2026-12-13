@@ -4,10 +4,10 @@ Este directorio contiene las aplicaciones web y entornos de visualización de **
 
 ## Contenido
 
-| Aplicación | Stack | Propósito | README |
-| --- | --- | --- | --- |
-| **`docs`** | Astro 5.18 + Starlight + React 19 + Tailwind v4 | Sitio oficial de documentación interactiva de componentes y guías de uso. | [`apps/docs/README.md`](./docs/README.md) |
-| **`storybook`** | Storybook 10 + Vite 6 + React 19 + Tailwind v4 | Catálogo visual interactivo, pruebas de accesibilidad y sandbox de componentes. | [`apps/storybook/README.md`](./storybook/README.md) |
+| Aplicación      | Stack                                           | Propósito                                                                       | README                                              |
+| --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------- |
+| **`docs`**      | Astro 5.18 + Starlight + React 19 + Tailwind v4 | Sitio oficial de documentación interactiva de componentes y guías de uso.       | [`apps/docs/README.md`](./docs/README.md)           |
+| **`storybook`** | Storybook 10 + Vite 6 + React 19 + Tailwind v4  | Catálogo visual interactivo, pruebas de accesibilidad y sandbox de componentes. | [`apps/storybook/README.md`](./storybook/README.md) |
 
 ## Comandos Generales
 

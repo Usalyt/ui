@@ -2,10 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import {
-  CollaborationChatPanel,
-  type ChatMessage,
-} from "./collaboration-chat-panel";
+import { CollaborationChatPanel, type ChatMessage } from "./collaboration-chat-panel";
 
 const sampleMessages: ChatMessage[] = [
   {
@@ -31,19 +28,17 @@ describe("CollaborationChatPanel Block", () => {
         projectName="Checkout Evaluation"
         onlineCount={4}
         messages={sampleMessages}
-      />
+      />,
     );
 
     expect(screen.getByText("Checkout Evaluation")).toBeInTheDocument();
     expect(screen.getByText("4 online")).toBeInTheDocument();
     expect(screen.getByText("Carlos Dev")).toBeInTheDocument();
     expect(
-      screen.getByText("Found an issue with error prevention on payment.")
+      screen.getByText("Found an issue with error prevention on payment."),
     ).toBeInTheDocument();
     expect(screen.getByText("H5-02")).toBeInTheDocument();
-    expect(
-      screen.getByText("Confirmed, adding to the report now.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Confirmed, adding to the report now.")).toBeInTheDocument();
   });
 
   it("submits message on send", async () => {
@@ -75,25 +70,17 @@ describe("CollaborationChatPanel Block", () => {
   });
 
   it("announces the message log and typing status", () => {
-    render(
-      <CollaborationChatPanel
-        messages={sampleMessages}
-        typingUsers={["Sofia"]}
-      />
-    );
+    render(<CollaborationChatPanel messages={sampleMessages} typingUsers={["Sofia"]} />);
 
-    expect(
-      screen.getByRole("log", { name: /project chat messages/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("log", { name: /project chat messages/i })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(/sofia is typing/i);
   });
 
   it("keeps outgoing messages on a restrained surface instead of the primary accent", () => {
     render(<CollaborationChatPanel messages={sampleMessages} />);
 
-    const outgoing = screen.getByText(
-      "Confirmed, adding to the report now."
-    ).parentElement as HTMLElement;
+    const outgoing = screen.getByText("Confirmed, adding to the report now.")
+      .parentElement as HTMLElement;
 
     expect(outgoing.className).not.toContain("bg-primary");
     expect(outgoing.className).toContain("bg-secondary");

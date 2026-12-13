@@ -3,9 +3,9 @@ title: Context Menu
 description: Context Menu primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { ContextMenuDemo } from "../../../components/demos/ContextMenuDemo";
 
 Context Menu primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Context Menu primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add context-menu
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add context-menu
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add context-menu
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add context-menu ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add context-menu ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add context-menu ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -49,7 +37,19 @@ export function ContextMenuExample() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "modal", type: "boolean", defaultValue: "true", description: "Whether menu prevents interaction outside." },
-  { name: "onOpenChange", type: "(open: boolean) => void", defaultValue: "undefined", description: "Callback called when menu open state changes." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "modal",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Whether menu prevents interaction outside.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      defaultValue: "undefined",
+      description: "Callback called when menu open state changes.",
+    },
+  ]}
+/>

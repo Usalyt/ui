@@ -57,9 +57,7 @@ export function applyThemeVarsToRoot(vars: Record<string, string> | null): void 
  * Reads the persisted docs preset from `localStorage`.
  * Automatically clears and resets to default once older than 1 hour.
  */
-export function readStoredDocsThemePreset(
-  now = Date.now()
-): StoredDocsThemePreset | null {
+export function readStoredDocsThemePreset(now = Date.now()): StoredDocsThemePreset | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(DOCS_PRESET_STORAGE_KEY);

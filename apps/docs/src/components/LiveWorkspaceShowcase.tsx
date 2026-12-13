@@ -224,9 +224,7 @@ export function LiveWorkspaceShowcase({
                 <div className="truncate text-sm font-semibold text-sidebar-foreground">
                   Usalyt Studio
                 </div>
-                <div className="truncate text-xs text-muted-foreground">
-                  Design Operations
-                </div>
+                <div className="truncate text-xs text-muted-foreground">Design Operations</div>
               </div>
             </div>
 
@@ -243,13 +241,16 @@ export function LiveWorkspaceShowcase({
 
             {/* Primary Nav */}
             <div className="flex flex-col gap-2.5">
-              <div className="px-2.5 text-xs font-medium text-muted-foreground">
-                Operations
-              </div>
+              <div className="px-2.5 text-xs font-medium text-muted-foreground">Operations</div>
               <div className="flex flex-col gap-1">
                 {[
                   { id: "schedule" as const, label: "Schedule", icon: Calendar, badge: null },
-                  { id: "audits" as const, label: "Audit report", icon: ClipboardCheck, badge: null },
+                  {
+                    id: "audits" as const,
+                    label: "Audit report",
+                    icon: ClipboardCheck,
+                    badge: null,
+                  },
                   { id: "findings" as const, label: "Findings", icon: FileText, badge: "4" },
                   { id: "auth" as const, label: "Access", icon: ShieldCheck, badge: null },
                 ].map((item) => {
@@ -284,9 +285,7 @@ export function LiveWorkspaceShowcase({
             {/* Workspaces list */}
             {!compact && (
               <div className="flex flex-col gap-2.5 border-t border-sidebar-border pt-6">
-                <div className="px-2.5 text-xs font-medium text-muted-foreground">
-                  Workspaces
-                </div>
+                <div className="px-2.5 text-xs font-medium text-muted-foreground">Workspaces</div>
                 <div className="flex flex-col gap-1">
                   {[
                     { name: "Core Primitives", count: 60 },
@@ -302,9 +301,7 @@ export function LiveWorkspaceShowcase({
                         <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
                         <span className="truncate">{area.name}</span>
                       </span>
-                      <span className="font-mono text-[11px] tabular-nums">
-                        {area.count}
-                      </span>
+                      <span className="font-mono text-[11px] tabular-nums">{area.count}</span>
                     </div>
                   ))}
                 </div>
@@ -329,12 +326,8 @@ export function LiveWorkspaceShowcase({
                 NR
               </span>
               <div className="flex min-w-0 flex-col gap-0.5">
-                <div className="truncate text-xs font-medium text-sidebar-foreground">
-                  Nizam R.
-                </div>
-                <div className="truncate text-[11px] text-muted-foreground">
-                  Design coordinator
-                </div>
+                <div className="truncate text-xs font-medium text-sidebar-foreground">Nizam R.</div>
+                <div className="truncate text-[11px] text-muted-foreground">Design coordinator</div>
               </div>
             </div>
           </div>

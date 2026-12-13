@@ -5,7 +5,9 @@ export function ButtonDemo() {
   return (
     <div className="flex flex-col gap-6 w-full max-w-xl">
       <div className="space-y-2">
-        <p className="text-label font-semibold text-muted-foreground uppercase tracking-wider">Variants</p>
+        <p className="text-label font-semibold text-muted-foreground uppercase tracking-wider">
+          Variants
+        </p>
         <div className="flex flex-wrap gap-3 items-center">
           <Button variant="default">CTA (Acid Lime)</Button>
           <Button variant="pill">Pill</Button>
@@ -18,7 +20,9 @@ export function ButtonDemo() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-label font-semibold text-muted-foreground uppercase tracking-wider">Sizes</p>
+        <p className="text-label font-semibold text-muted-foreground uppercase tracking-wider">
+          Sizes
+        </p>
         <div className="flex flex-wrap gap-3 items-center">
           <Button size="sm">Small</Button>
           <Button size="md">Medium</Button>
@@ -27,10 +31,14 @@ export function ButtonDemo() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-label font-semibold text-muted-foreground uppercase tracking-wider">States</p>
+        <p className="text-label font-semibold text-muted-foreground uppercase tracking-wider">
+          States
+        </p>
         <div className="flex flex-wrap gap-3 items-center">
           <Button disabled>Disabled</Button>
-          <Button variant="outline" disabled>Outline Disabled</Button>
+          <Button variant="outline" disabled>
+            Outline Disabled
+          </Button>
         </div>
       </div>
     </div>

@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=blocks-dashboardheader--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-dashboardheader--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 
@@ -23,13 +21,9 @@ test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("aligns desktop visual order with the semantic tab order", async ({
-    page,
-  }) => {
+  test("aligns desktop visual order with the semantic tab order", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(
-      "/iframe.html?id=blocks-dashboardheader--with-actions&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-dashboardheader--with-actions&viewMode=story");
 
     const custom = page.getByRole("button", { name: "Invite teammate" });
     const notifications = page.getByRole("button", { name: /notifications/i });
@@ -52,9 +46,7 @@ test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
 
     // The visual order must agree with that same semantic order.
     const boxes = await Promise.all(
-      [custom, notifications, userMenu, search].map((locator) =>
-        locator.boundingBox()
-      )
+      [custom, notifications, userMenu, search].map((locator) => locator.boundingBox()),
     );
     expect(boxes.every((box) => box !== null)).toBe(true);
     const [customBox, notificationsBox, userMenuBox, searchBox] = boxes as {
@@ -70,9 +62,7 @@ test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
 
   test("preserves the old mobile containment", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(
-      "/iframe.html?id=blocks-dashboardheader--with-actions&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=blocks-dashboardheader--with-actions&viewMode=story");
 
     const header = page.locator("#storybook-root header");
     const search = page.getByLabel("Search dashboard");
@@ -81,14 +71,9 @@ test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
     await expect(search).toBeVisible();
 
     const metrics = await page.evaluate(() => {
-      const header = document.querySelector<HTMLElement>(
-        "#storybook-root header"
-      );
-      const search = document.querySelector<HTMLElement>(
-        'input[aria-label="Search dashboard"]'
-      );
+      const header = document.querySelector<HTMLElement>("#storybook-root header");
+      const search = document.querySelector<HTMLElement>('input[aria-label="Search dashboard"]');
       if (!header || !search) return null;
-      const headerRect = header.getBoundingClientRect();
       const searchRect = search.getBoundingClientRect();
       return {
         headerScrollWidth: header.scrollWidth,
@@ -100,9 +85,7 @@ test.describe("Blocks/DashboardHeader Component E2E & A11y", () => {
     });
 
     expect(metrics).not.toBeNull();
-    expect(metrics!.headerScrollWidth).toBeLessThanOrEqual(
-      metrics!.headerClientWidth + 1
-    );
+    expect(metrics!.headerScrollWidth).toBeLessThanOrEqual(metrics!.headerClientWidth + 1);
     expect(metrics!.searchLeft).toBeGreaterThanOrEqual(0);
     expect(metrics!.searchRight).toBeLessThanOrEqual(metrics!.viewportWidth);
   });

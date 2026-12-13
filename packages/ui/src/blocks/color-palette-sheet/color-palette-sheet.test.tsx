@@ -33,7 +33,7 @@ describe("ColorPaletteSheet", () => {
           { label: "Canvas", hex: "#010102" },
           { label: "Accent", hex: "#5e6ad2" },
         ]}
-      />
+      />,
     );
 
     expect(screen.getByText("010102")).toBeInTheDocument();

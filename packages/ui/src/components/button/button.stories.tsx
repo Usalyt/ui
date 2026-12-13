@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./button";
-import { Mail, ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const meta: Meta<typeof Button> = {
   title: "Primitives/Button",
@@ -10,15 +10,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "default",
-        "secondary",
-        "outline",
-        "destructive",
-        "ghost",
-        "link",
-        "pill",
-      ],
+      options: ["default", "secondary", "outline", "destructive", "ghost", "link", "pill"],
     },
     size: {
       control: "select",

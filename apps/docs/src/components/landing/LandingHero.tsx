@@ -45,17 +45,15 @@ export function LandingHero({
 
   const accent = React.useMemo(
     () => resolveAccentTokens(activeConfig.accent, sitePolarity),
-    [activeConfig.accent, sitePolarity]
+    [activeConfig.accent, sitePolarity],
   );
 
   const previewAccent = React.useMemo(
     () => resolveAccentTokens(activeConfig.accent, previewMode),
-    [activeConfig.accent, previewMode]
+    [activeConfig.accent, previewMode],
   );
 
-  const previewSurface = (THEME_BASES[activeConfig.base] ?? THEME_BASES.graphite)[
-    previewMode
-  ];
+  const previewSurface = (THEME_BASES[activeConfig.base] ?? THEME_BASES.graphite)[previewMode];
   const radiusSpec = THEME_RADII[activeConfig.radius] ?? THEME_RADII.md;
   const densitySpec = THEME_DENSITIES[activeConfig.density] ?? THEME_DENSITIES.default;
   const aaRatio = previewAccent.contrast.toFixed(1);
@@ -68,7 +66,7 @@ export function LandingHero({
         "--color-primary-foreground": accent.primaryForeground,
         "--color-ring": accent.primaryFocus,
       }) as React.CSSProperties,
-    [accent]
+    [accent],
   );
 
   return (
@@ -101,9 +99,8 @@ export function LandingHero({
               transition={{ duration: 0.48, delay: 0.06, ease: EASE_OUT }}
               className="m-0 max-w-[46ch] text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              Accessible Base UI components and Tailwind v4 tokens. Tune
-              surfaces, semantic colors, and spacing density live, then own
-              every line.
+              Accessible Base UI components and Tailwind v4 tokens. Tune surfaces, semantic colors,
+              and spacing density live, then own every line.
             </motion.p>
 
             <motion.div
@@ -145,9 +142,7 @@ export function LandingHero({
             {/* Inverted Halftone Sphere Cell */}
             <div className="flex min-h-[168px] items-center justify-between gap-4 rounded-2xl bg-foreground p-5 text-background sm:col-span-4 sm:flex-col sm:items-start sm:justify-between">
               <div className="flex items-center gap-2.5 sm:w-full sm:justify-between">
-                <span className="font-mono text-xs text-background/75">
-                  Token field
-                </span>
+                <span className="font-mono text-xs text-background/75">Token field</span>
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 rounded-full"
@@ -167,12 +162,9 @@ export function LandingHero({
             <div className="usalyt-glass-panel flex min-h-[168px] flex-col justify-between gap-5 rounded-2xl p-5 sm:col-span-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-medium text-foreground">
-                    {activePresetLabel}
-                  </span>
+                  <span className="text-sm font-medium text-foreground">{activePresetLabel}</span>
                   <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                    {previewSurface.canvas.toUpperCase()} ·{" "}
-                    {previewAccent.primary.toUpperCase()}
+                    {previewSurface.canvas.toUpperCase()} · {previewAccent.primary.toUpperCase()}
                   </span>
                 </div>
                 <StarburstFan className="h-10 w-10 shrink-0 text-foreground" />
@@ -228,9 +220,7 @@ export function LandingHero({
           {/* Stage Header */}
           <div className="relative z-10 flex items-center justify-between gap-3 px-6 pt-6 sm:px-7 sm:pt-7">
             <div className="flex flex-col gap-0.5">
-              <span className="text-sm font-medium text-foreground">
-                Modular architecture
-              </span>
+              <span className="text-sm font-medium text-foreground">Modular architecture</span>
               <span className="font-mono text-xs text-muted-foreground">
                 Hover stack to inspect layers
               </span>
@@ -248,12 +238,9 @@ export function LandingHero({
           {/* Bottom Frosted Spec Bar */}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-border/80 bg-background/55 px-6 py-4 backdrop-blur-md sm:px-7">
             <div className="flex flex-col gap-0.5">
-              <span className="text-xs text-muted-foreground">
-                Active token profile
-              </span>
+              <span className="text-xs text-muted-foreground">Active token profile</span>
               <span className="font-mono text-xs font-medium text-foreground tabular-nums">
-                {previewAccent.primary.toUpperCase()} · {radiusSpec.basePx}px ·{" "}
-                {densitySpec.label}
+                {previewAccent.primary.toUpperCase()} · {radiusSpec.basePx}px · {densitySpec.label}
               </span>
             </div>
 

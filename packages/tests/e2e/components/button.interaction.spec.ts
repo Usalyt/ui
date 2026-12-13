@@ -3,9 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("Primitives/Button Component E2E & A11y", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(
-      "/iframe.html?id=primitives-button--default&viewMode=story"
-    );
+    await page.goto("/iframe.html?id=primitives-button--default&viewMode=story");
     await page.waitForLoadState("domcontentloaded");
   });
 

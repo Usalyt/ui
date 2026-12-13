@@ -71,14 +71,10 @@ export function SidebarDemo() {
           <SidebarInset className="min-h-[360px]">
             <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
               <SidebarTrigger />
-              <span className="text-sm font-medium text-foreground">
-                Checkout flow evaluation
-              </span>
+              <span className="text-sm font-medium text-foreground">Checkout flow evaluation</span>
             </header>
             <div className="flex flex-1 flex-col items-center justify-center gap-1 p-6 text-center">
-              <p className="text-sm font-medium text-foreground">
-                No findings yet
-              </p>
+              <p className="text-sm font-medium text-foreground">No findings yet</p>
               <p className="text-xs text-muted-foreground">
                 Heuristic results appear here once the evaluation starts.
               </p>
@@ -87,8 +83,8 @@ export function SidebarDemo() {
         </SidebarProvider>
       </div>
       <p className="text-center text-xs text-muted-foreground">
-        Press <span className="font-mono">⌘B</span> / <span className="font-mono">Ctrl+B</span>{" "}
-        or use the trigger to collapse the sidebar to an icon rail.
+        Press <span className="font-mono">⌘B</span> / <span className="font-mono">Ctrl+B</span> or
+        use the trigger to collapse the sidebar to an icon rail.
       </p>
     </div>
   );

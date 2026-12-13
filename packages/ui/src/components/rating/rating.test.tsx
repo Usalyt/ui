@@ -87,9 +87,7 @@ describe("Rating Primitive Component", () => {
   it("preserves controlled value behavior", async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
-    const { rerender } = render(
-      <Rating value={2} onChange={handleChange} />
-    );
+    const { rerender } = render(<Rating value={2} onChange={handleChange} />);
 
     const radiogroup = screen.getByRole("radiogroup", { name: "Rating" });
     await user.click(screen.getByRole("radio", { name: "4 of 5 stars" }));

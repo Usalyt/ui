@@ -3,9 +3,9 @@ title: Schedule Timeline Board
 description: Operational coordinator timeline with live time marker, coverage banner, and non-occluding block inspector.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { ScheduleTimelineBoardDemo } from "../../../components/demos/ScheduleTimelineBoardDemo";
 
 Operational schedule grid with segmented range controls, coordinator tracks, live time hairline, status color coding, and a spacious inspector panel below the grid so events remain unobstructed.
@@ -13,21 +13,9 @@ Operational schedule grid with segmented range controls, coordinator tracks, liv
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add schedule-timeline-board
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add schedule-timeline-board
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add schedule-timeline-board
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add schedule-timeline-board ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add schedule-timeline-board ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add schedule-timeline-board ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -39,11 +27,7 @@ bunx @usalyt/cli add schedule-timeline-board
 ## Usage
 
 ```tsx
-import {
-  ScheduleTimelineBoard,
-  type ScheduleEventItem,
-  type ScheduleResource,
-} from "@usalyt/ui";
+import { ScheduleTimelineBoard, type ScheduleEventItem, type ScheduleResource } from "@usalyt/ui";
 
 const resources: ScheduleResource[] = [
   { id: "r1", name: "Marisol Quintanar", meta: "Lead · 7.5 h", initials: "MQ" },
@@ -71,12 +55,52 @@ export function OperationsSchedule() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "resources", type: "ScheduleResource[]", defaultValue: "[]", description: "Coordinator or project rows shown along the left track. An empty array renders an explicit empty state." },
-  { name: "events", type: "ScheduleEventItem[]", defaultValue: "[]", description: "Scheduled blocks placed across the hourly columns with status and verification metadata." },
-  { name: "hours", type: "string[]", defaultValue: "7 AM .. 6 PM", description: "Column headers for the horizontal time axis." },
-  { name: "currentTimeHour", type: "string", defaultValue: "\"1 PM\"", description: "Header column highlighted with the currentTimeLabel pill." },
-  { name: "coverageNotice", type: "string", defaultValue: "\"All covered · ...\"", description: "Optional status confirmation banner displayed above the timeline grid." },
-  { name: "onOpenDetail", type: "(event: ScheduleEventItem) => void", defaultValue: "—", description: "Callback fired from the primary action button inside the selected block inspector." },
-  { name: "className", type: "string", defaultValue: "—", description: "Additional classes merged onto the outer board container." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "resources",
+      type: "ScheduleResource[]",
+      defaultValue: "[]",
+      description:
+        "Coordinator or project rows shown along the left track. An empty array renders an explicit empty state.",
+    },
+    {
+      name: "events",
+      type: "ScheduleEventItem[]",
+      defaultValue: "[]",
+      description:
+        "Scheduled blocks placed across the hourly columns with status and verification metadata.",
+    },
+    {
+      name: "hours",
+      type: "string[]",
+      defaultValue: "7 AM .. 6 PM",
+      description: "Column headers for the horizontal time axis.",
+    },
+    {
+      name: "currentTimeHour",
+      type: "string",
+      defaultValue: '"1 PM"',
+      description: "Header column highlighted with the currentTimeLabel pill.",
+    },
+    {
+      name: "coverageNotice",
+      type: "string",
+      defaultValue: '"All covered · ..."',
+      description: "Optional status confirmation banner displayed above the timeline grid.",
+    },
+    {
+      name: "onOpenDetail",
+      type: "(event: ScheduleEventItem) => void",
+      defaultValue: "—",
+      description:
+        "Callback fired from the primary action button inside the selected block inspector.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "Additional classes merged onto the outer board container.",
+    },
+  ]}
+/>

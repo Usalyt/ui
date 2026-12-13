@@ -2,10 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import {
-  TeamMembersTable,
-  type TeamMember,
-} from "./team-members-table";
+import { TeamMembersTable, type TeamMember } from "./team-members-table";
 
 const sampleMembers: TeamMember[] = [
   { id: "u-1", name: "Alice Owner", email: "alice@example.com", role: "owner" },
@@ -27,9 +24,7 @@ describe("TeamMembersTable Block", () => {
 
     expect(screen.getByText("Bob Evaluator")).toBeInTheDocument();
     expect(screen.getByText("bob@example.com")).toBeInTheDocument();
-    expect(
-      screen.getByLabelText(/change role for bob evaluator/i)
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/change role for bob evaluator/i)).toBeInTheDocument();
   });
 
   it("handles role change and member removal", async () => {
@@ -42,7 +37,7 @@ describe("TeamMembersTable Block", () => {
         members={sampleMembers}
         onRoleChange={handleRoleChange}
         onRemoveMember={handleRemove}
-      />
+      />,
     );
 
     const roleSelect = screen.getByLabelText(/change role for bob evaluator/i);

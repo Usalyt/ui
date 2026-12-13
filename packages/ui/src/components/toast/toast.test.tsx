@@ -41,7 +41,7 @@ describe("Toast Primitive Component", () => {
         <ToastViewport>
           <ToastViewportList />
         </ToastViewport>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     // Base UI v1.6.0 Viewport renders a region landmark labelled "Notifications".
@@ -67,13 +67,11 @@ describe("Toast Primitive Component", () => {
             <ToastDescription>Your event has been scheduled.</ToastDescription>
           </div>
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     expect(screen.getByText("Event Created")).toBeInTheDocument();
-    expect(
-      screen.getByText("Your event has been scheduled.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Your event has been scheduled.")).toBeInTheDocument();
   });
 
   it("renders success variant styling", () => {
@@ -82,7 +80,7 @@ describe("Toast Primitive Component", () => {
         <Toast toast={dummyToast} variant="success">
           <ToastTitle>Saved Successfully</ToastTitle>
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     const title = screen.getByText("Saved Successfully");
@@ -95,7 +93,7 @@ describe("Toast Primitive Component", () => {
         <Toast toast={dummyToast} variant="destructive">
           <ToastTitle>Connection Failed</ToastTitle>
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     const title = screen.getByText("Connection Failed");
@@ -109,7 +107,7 @@ describe("Toast Primitive Component", () => {
           <ToastTitle>Dismissable Toast</ToastTitle>
           <ToastClose />
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     const closeBtn = container.querySelector("button");
@@ -123,7 +121,7 @@ describe("Toast Primitive Component", () => {
         <Toast ref={ref} toast={dummyToast}>
           <ToastTitle>Ref Toast</ToastTitle>
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
@@ -135,7 +133,7 @@ describe("Toast Primitive Component", () => {
         <Toast toast={dummyToast}>
           <ToastTitle>Default Toast</ToastTitle>
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     const toastRoot = screen.getByRole("status");
@@ -149,7 +147,7 @@ describe("Toast Primitive Component", () => {
         <Toast toast={dummyToast} variant="destructive">
           <ToastTitle>Error Toast</ToastTitle>
         </Toast>
-      </ToastProvider>
+      </ToastProvider>,
     );
 
     const toastRoot = screen.getByRole("alert");

@@ -9,9 +9,7 @@ describe("DashboardHeader Block", () => {
 
     expect(screen.getByText("Analytics Overview")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Search dashboard...")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: /notifications/i })
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /notifications/i })).not.toBeInTheDocument();
   });
 
   it("handles search queries", async () => {
@@ -38,38 +36,24 @@ describe("DashboardHeader Block", () => {
         onTeamManagement={onTeamManagement}
         onLogout={onLogout}
         actions={<button type="button">Custom action</button>}
-      />
+      />,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /custom action/i })
-    );
-    expect(
-      screen.getByRole("button", { name: /custom action/i })
-    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /custom action/i }));
+    expect(screen.getByRole("button", { name: /custom action/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /notifications/i }));
     expect(onNotificationsClick).toHaveBeenCalledOnce();
 
-    await user.click(
-      screen.getByRole("button", { name: /user menu for test user/i })
-    );
-    await user.click(
-      await screen.findByRole("menuitem", { name: /profile settings/i })
-    );
+    await user.click(screen.getByRole("button", { name: /user menu for test user/i }));
+    await user.click(await screen.findByRole("menuitem", { name: /profile settings/i }));
     expect(onProfileSettings).toHaveBeenCalledOnce();
 
-    await user.click(
-      screen.getByRole("button", { name: /user menu for test user/i })
-    );
-    await user.click(
-      await screen.findByRole("menuitem", { name: /team management/i })
-    );
+    await user.click(screen.getByRole("button", { name: /user menu for test user/i }));
+    await user.click(await screen.findByRole("menuitem", { name: /team management/i }));
     expect(onTeamManagement).toHaveBeenCalledOnce();
 
-    await user.click(
-      screen.getByRole("button", { name: /user menu for test user/i })
-    );
+    await user.click(screen.getByRole("button", { name: /user menu for test user/i }));
     await user.click(await screen.findByRole("menuitem", { name: /log out/i }));
     expect(onLogout).toHaveBeenCalledOnce();
   });

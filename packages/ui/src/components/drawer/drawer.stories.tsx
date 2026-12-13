@@ -30,9 +30,7 @@ export const BottomDrawer: Story = {
       <DrawerContent side="bottom">
         <DrawerHeader>
           <DrawerTitle>Bottom Action Drawer</DrawerTitle>
-          <DrawerDescription>
-            Quick options for mobile and responsive layouts.
-          </DrawerDescription>
+          <DrawerDescription>Quick options for mobile and responsive layouts.</DrawerDescription>
         </DrawerHeader>
         <div className="py-4 space-y-2">
           <Button variant="ghost" className="w-full justify-start">
@@ -62,9 +60,7 @@ export const RightDrawer: Story = {
       <DrawerContent side="right">
         <DrawerHeader>
           <DrawerTitle>Notification Center</DrawerTitle>
-          <DrawerDescription>
-            Recent updates and system alerts.
-          </DrawerDescription>
+          <DrawerDescription>Recent updates and system alerts.</DrawerDescription>
         </DrawerHeader>
         <div className="py-4 space-y-3">
           <div className="p-3 border rounded-lg bg-accent/40 text-xs">
@@ -88,9 +84,7 @@ export const WithFormInputs: Story = {
       <DrawerContent side="right">
         <DrawerHeader>
           <DrawerTitle>Create New Project</DrawerTitle>
-          <DrawerDescription>
-            Enter details for your new project workspace.
-          </DrawerDescription>
+          <DrawerDescription>Enter details for your new project workspace.</DrawerDescription>
         </DrawerHeader>
         <div className="py-4 space-y-4">
           <div className="space-y-1.5">

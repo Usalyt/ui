@@ -122,7 +122,7 @@ test("add button writes the component and utils, rewrites imports, and reports d
 
   assert.match(
     result.stdout,
-    /pnpm add @base-ui\/react class-variance-authority clsx lucide-react tailwind-merge/
+    /pnpm add @base-ui\/react class-variance-authority clsx lucide-react tailwind-merge/,
   );
   assert.match(result.stdout, /not installed/i);
   assert.equal(fs.existsSync(path.join(consumer, "node_modules")), false);
@@ -147,7 +147,7 @@ test("add auth-form installs the block and its transitive registry dependencies"
   assert.match(block, /from "\.\.\/\.\.\/\.\.\/lib\/utils"/);
   assert.match(
     result.stdout,
-    /pnpm add @base-ui\/react @hookform\/resolvers class-variance-authority clsx lucide-react react-hook-form tailwind-merge zod/
+    /pnpm add @base-ui\/react @hookform\/resolvers class-variance-authority clsx lucide-react react-hook-form tailwind-merge zod/,
   );
 });
 
@@ -222,12 +222,8 @@ test("add accepts multiple component names in one invocation", () => {
 
   const result = runCli(["add", "button", "badge"], { cwd: consumer });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-  assert.ok(
-    fs.existsSync(path.join(consumer, "src", "components", "ui", "button", "button.tsx"))
-  );
-  assert.ok(
-    fs.existsSync(path.join(consumer, "src", "components", "ui", "badge", "badge.tsx"))
-  );
+  assert.ok(fs.existsSync(path.join(consumer, "src", "components", "ui", "button", "button.tsx")));
+  assert.ok(fs.existsSync(path.join(consumer, "src", "components", "ui", "badge", "badge.tsx")));
 });
 
 test("list --json prints the packaged registry item names", () => {
@@ -243,7 +239,7 @@ test("list --json prints the packaged registry item names", () => {
   const parsed = JSON.parse(result.stdout);
   assert.deepEqual(
     parsed.items.map((item) => item.name),
-    readRegistryNames()
+    readRegistryNames(),
   );
   assert.equal(parsed.count, parsed.items.length);
   assert.ok(parsed.items.every((item) => typeof item.description === "string"));
@@ -266,7 +262,7 @@ test("the built executable works from an isolated consumer with no sibling regis
   const parsed = JSON.parse(result.stdout);
   assert.deepEqual(
     parsed.items.map((item) => item.name),
-    readRegistryNames()
+    readRegistryNames(),
   );
 
   const add = runCli(["add", "button"], { cwd: consumer, entry: copiedEntry });
@@ -307,7 +303,7 @@ test("add skips already-installed transitive registry dependencies without overw
   assert.equal(second.status, 0, `${second.stdout}\n${second.stderr}`);
   assert.match(second.stdout, /Skipped/i);
   assert.ok(
-    fs.existsSync(path.join(consumer, "src", "components", "ui", "auth-form", "auth-form.tsx"))
+    fs.existsSync(path.join(consumer, "src", "components", "ui", "auth-form", "auth-form.tsx")),
   );
   assert.equal(sha256(buttonPath), buttonHash, "existing transitive button was modified");
   assert.equal(sha256(utilsPath), utilsHash, "existing transitive utils was modified");
@@ -321,7 +317,7 @@ test("add detects package manager, filters installed npm deps, uses tsconfig pat
     JSON.stringify({
       name: "demo",
       dependencies: { clsx: "^2.1.1", "tailwind-merge": "^3.0.2" },
-    })
+    }),
   );
   fs.writeFileSync(
     path.join(consumer, "tsconfig.json"),
@@ -330,7 +326,7 @@ test("add detects package manager, filters installed npm deps, uses tsconfig pat
         baseUrl: ".",
         paths: { "@/*": ["./src/*"] },
       },
-    })
+    }),
   );
 
   runInit(consumer);
@@ -403,7 +399,18 @@ test("theme list and theme apply update usalyt-theme.css idempotently without to
   assert.ok(parsed.presets.some((p) => p.id === "console-dense"));
 
   const applied = runCli(
-    ["theme", "apply", "--base", "stone", "--accent", "emerald", "--radius", "lg", "--density", "comfortable"],
+    [
+      "theme",
+      "apply",
+      "--base",
+      "stone",
+      "--accent",
+      "emerald",
+      "--radius",
+      "lg",
+      "--density",
+      "comfortable",
+    ],
     { cwd: consumer },
   );
   assert.equal(applied.status, 0, `${applied.stdout}\n${applied.stderr}`);
@@ -416,7 +423,12 @@ test("theme list and theme apply update usalyt-theme.css idempotently without to
 
   // Re-applying with a URL preset replaces the prior marker block cleanly (no duplicates).
   const reapplied = runCli(
-    ["theme", "apply", "--preset", "https://usalyt.dev/themes?base=zinc&accent=%237c3aed&radius=none&density=compact"],
+    [
+      "theme",
+      "apply",
+      "--preset",
+      "https://usalyt.dev/themes?base=zinc&accent=%237c3aed&radius=none&density=compact",
+    ],
     { cwd: consumer },
   );
   assert.equal(reapplied.status, 0, `${reapplied.stdout}\n${reapplied.stderr}`);

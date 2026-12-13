@@ -23,9 +23,8 @@ export function SonnerDemo() {
         Show a toast
       </Button>
       <p className="text-xs text-muted-foreground">
-        Render <code className="font-mono">&lt;Toaster /&gt;</code> once near the
-        root, then trigger <code className="font-mono">toast()</code> from
-        anywhere.
+        Render <code className="font-mono">&lt;Toaster /&gt;</code> once near the root, then trigger{" "}
+        <code className="font-mono">toast()</code> from anywhere.
       </p>
     </div>
   );

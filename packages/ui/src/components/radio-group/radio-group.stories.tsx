@@ -52,31 +52,20 @@ export const CardStyle: Story = {
     const [plan, setPlan] = React.useState("pro");
 
     const cardClass = (value: string) =>
-      plan === value
-        ? "border-primary bg-primary/5"
-        : "border-border bg-card hover:border-fog";
+      plan === value ? "border-primary bg-primary/5" : "border-border bg-card hover:border-fog";
 
     return (
       <div className="flex w-full max-w-md flex-col gap-3">
-        <h4 className="text-body-sm font-w510 text-foreground">
-          Subscription Plan
-        </h4>
-        <RadioGroup
-          value={plan}
-          onValueChange={(val) => setPlan(val as string)}
-          className="gap-3"
-        >
+        <h4 className="text-body-sm font-w510 text-foreground">Subscription Plan</h4>
+        <RadioGroup value={plan} onValueChange={(val) => setPlan(val as string)} className="gap-3">
           <div
             className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${cardClass(
-              "starter"
+              "starter",
             )}`}
           >
             <RadioGroupItem value="starter" id="card-starter" />
             <div>
-              <Label
-                htmlFor="card-starter"
-                className="cursor-pointer font-w510"
-              >
+              <Label htmlFor="card-starter" className="cursor-pointer font-w510">
                 Free Starter
               </Label>
               <p className="text-caption text-muted-foreground">
@@ -86,7 +75,7 @@ export const CardStyle: Story = {
           </div>
           <div
             className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${cardClass(
-              "pro"
+              "pro",
             )}`}
           >
             <RadioGroupItem value="pro" id="card-pro" />

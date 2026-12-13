@@ -8,18 +8,21 @@ describe("Avatar Component", () => {
     render(
       <Avatar>
         <AvatarFallback>AR</AvatarFallback>
-      </Avatar>
+      </Avatar>,
     );
 
     expect(screen.getByText("AR")).toBeInTheDocument();
   });
 
   it("renders AvatarFallback and AvatarImage component", () => {
-    const { container } = render(
+    render(
       <Avatar>
-        <AvatarImage src="https://images.unsplash.com/photo-1534528741775-53994a69daeb" alt="Alex Rivera" />
+        <AvatarImage
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb"
+          alt="Alex Rivera"
+        />
         <AvatarFallback>AR</AvatarFallback>
-      </Avatar>
+      </Avatar>,
     );
 
     // Base UI Avatar renders fallback or image based on status
@@ -30,7 +33,7 @@ describe("Avatar Component", () => {
     const { unmount: u1 } = render(
       <Avatar size="sm">
         <AvatarFallback>SM</AvatarFallback>
-      </Avatar>
+      </Avatar>,
     );
     expect(screen.getByText("SM").parentElement).toHaveClass("h-8");
     u1();
@@ -38,7 +41,7 @@ describe("Avatar Component", () => {
     const { unmount: u2 } = render(
       <Avatar size="lg">
         <AvatarFallback>LG</AvatarFallback>
-      </Avatar>
+      </Avatar>,
     );
     expect(screen.getByText("LG").parentElement).toHaveClass("h-14");
     u2();
@@ -49,7 +52,7 @@ describe("Avatar Component", () => {
     render(
       <Avatar ref={ref}>
         <AvatarFallback>REF</AvatarFallback>
-      </Avatar>
+      </Avatar>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLElement);
@@ -59,10 +62,8 @@ describe("Avatar Component", () => {
   it("merges custom className on root and fallback without overriding default classes", () => {
     render(
       <Avatar className="border-4 border-primary">
-        <AvatarFallback className="bg-destructive text-white">
-          AB
-        </AvatarFallback>
-      </Avatar>
+        <AvatarFallback className="bg-destructive text-white">AB</AvatarFallback>
+      </Avatar>,
     );
 
     const fallback = screen.getByText("AB");

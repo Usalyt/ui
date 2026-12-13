@@ -61,9 +61,7 @@ export const diffCommand = defineCommand({
       ? (args._ as unknown[]).map((v) => String(v).trim()).filter(Boolean)
       : [];
     const targets =
-      positionals.length > 0
-        ? [...new Set(positionals)]
-        : registry.items.map((item) => item.name);
+      positionals.length > 0 ? [...new Set(positionals)] : registry.items.map((item) => item.name);
 
     let plan;
     try {

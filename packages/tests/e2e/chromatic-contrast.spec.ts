@@ -95,9 +95,7 @@ const measureSelf = (locator: Locator) =>
       const toGamma = (c: number) => {
         const clamped = Math.min(1, Math.max(0, c));
         const enc =
-          clamped <= 0.0031308
-            ? 12.92 * clamped
-            : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+          clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
         return Math.round(255 * enc);
       };
       return [
@@ -124,46 +122,33 @@ const measureSelf = (locator: Locator) =>
       backdrop = layers[layers.length - 1].rgb;
       for (let i = layers.length - 2; i >= 0; i--) {
         const { rgb, alpha } = layers[i];
-        backdrop = backdrop.map(
-          (c, i2) => rgb[i2] * alpha + c * (1 - alpha),
-        ) as RGB;
+        backdrop = backdrop.map((c, i2) => rgb[i2] * alpha + c * (1 - alpha)) as RGB;
       }
     }
 
     const style = window.getComputedStyle(el);
     const own = parseColor(style.backgroundColor);
-    const painted = own.rgb.map(
-      (c, i) => c * own.alpha + backdrop[i] * (1 - own.alpha),
-    ) as RGB;
+    const painted = own.rgb.map((c, i) => c * own.alpha + backdrop[i] * (1 - own.alpha)) as RGB;
 
     // SVG ink = computed fill; HTML ink = computed color.
     const inkSource = el instanceof SVGElement ? style.fill : style.color;
     const textColor = parseColor(inkSource);
     const opacity = parseFloat(style.opacity || "1");
-    const ink = textColor.rgb.map(
-      (c, i) => c * opacity + painted[i] * (1 - opacity),
-    ) as RGB;
+    const ink = textColor.rgb.map((c, i) => c * opacity + painted[i] * (1 - opacity)) as RGB;
 
     return {
       text: ink,
       bg: painted,
       colorRaw: style.color,
       bgRaw: style.backgroundColor,
-      ratio: (Math.max(
-        relativeLuminance(ink),
-        relativeLuminance(painted),
-      ) +
-        0.05) /
+      ratio:
+        (Math.max(relativeLuminance(ink), relativeLuminance(painted)) + 0.05) /
         (Math.min(relativeLuminance(ink), relativeLuminance(painted)) + 0.05),
       // Non-text elements separate against their backdrop (painted fill vs
       // the composited ancestor backdrop) — WCAG 1.4.11 non-text contrast.
-      fillRatio: (Math.max(
-        relativeLuminance(painted),
-        relativeLuminance(backdrop),
-      ) +
-        0.05) /
-        (Math.min(relativeLuminance(painted), relativeLuminance(backdrop)) +
-          0.05),
+      fillRatio:
+        (Math.max(relativeLuminance(painted), relativeLuminance(backdrop)) + 0.05) /
+        (Math.min(relativeLuminance(painted), relativeLuminance(backdrop)) + 0.05),
     };
 
     function relativeLuminance([r, g, b]: RGB): number {
@@ -175,11 +160,7 @@ const measureSelf = (locator: Locator) =>
     }
   });
 
-async function expectRatio(
-  locator: Locator,
-  floor: number,
-  label: string,
-): Promise<number> {
+async function expectRatio(locator: Locator, floor: number, label: string): Promise<number> {
   const m = await measureSelf(locator);
   console.log(
     `[chromatic-contrast] ${label}: ${fmt(m.text)} on ${fmt(m.bg)} (raw: ${m.colorRaw} / ${m.bgRaw}) -> ${m.ratio.toFixed(2)}:1`,
@@ -278,9 +259,7 @@ test.describe("Chromatic surfaces — both-theme contrast floor", () => {
       await page.goto(storyUrl("primitives-progress--warning-variant", theme));
       await page.waitForLoadState("domcontentloaded");
       await forceTheme(page, theme);
-      const indicator = page
-        .locator("[role='progressbar'] [data-progressing]")
-        .last();
+      const indicator = page.locator("[role='progressbar'] [data-progressing]").last();
       await expect(indicator).toBeVisible();
       const m = await measureSelf(indicator);
       console.log(
@@ -296,9 +275,7 @@ test.describe("Chromatic surfaces — both-theme contrast floor", () => {
   test.describe("Theme gate: light theme on a dark-OS host", () => {
     test.use({ colorScheme: "dark" });
 
-    test("alert success keeps its light palette when the OS prefers dark", async ({
-      page,
-    }) => {
+    test("alert success keeps its light palette when the OS prefers dark", async ({ page }) => {
       await page.goto(storyUrl("primitives-alert--success", "light"));
       await page.waitForLoadState("domcontentloaded");
       await forceTheme(page, "light");
@@ -330,10 +307,9 @@ test.describe("Chromatic surfaces — both-theme contrast floor", () => {
       console.log(
         `[chromatic-contrast] input value (light theme, dark-OS): ${fmt(m.text)} on ${fmt(m.bg)} -> ${m.ratio.toFixed(2)}:1`,
       );
-      expect(
-        m.ratio,
-        `input typed value: ${m.ratio.toFixed(2)}:1 < 4.5:1`,
-      ).toBeGreaterThanOrEqual(4.5);
+      expect(m.ratio, `input typed value: ${m.ratio.toFixed(2)}:1 < 4.5:1`).toBeGreaterThanOrEqual(
+        4.5,
+      );
     });
   });
 });

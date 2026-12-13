@@ -40,11 +40,7 @@ async function confirmInstall(command: string): Promise<boolean> {
   }
 }
 
-function runPackageInstall(
-  root: string,
-  pm: PackageManager,
-  dependencies: string[]
-): void {
+function runPackageInstall(root: string, pm: PackageManager, dependencies: string[]): void {
   const result = spawnSync(pm, formatInstallArgs(pm, dependencies), {
     cwd: root,
     stdio: "inherit",
@@ -106,9 +102,7 @@ export const addCommand = defineCommand({
       : normalizePositionals(positionals);
 
     if (targets.length === 0) {
-      printError(
-        "no components specified. Pass one or more component names or --all."
-      );
+      printError("no components specified. Pass one or more component names or --all.");
       return;
     }
 
@@ -160,19 +154,19 @@ export const addCommand = defineCommand({
       }
     } catch (error) {
       printError(
-        `could not write the planned files: ${(error as Error).message}. Some files may already have been written.`
+        `could not write the planned files: ${(error as Error).message}. Some files may already have been written.`,
       );
       return;
     }
 
     const installedItems = new Set(plan.writes.map((write) => write.item)).size;
     const requestedInstalled = targets.filter((t) =>
-      plan.writes.some((write) => write.item === t)
+      plan.writes.some((write) => write.item === t),
     ).length;
     const dependencyCount = Math.max(0, installedItems - requestedInstalled);
 
     console.log(
-      `Installed ${installedItems} item(s) (${requestedInstalled} requested, ${dependencyCount} registry dependencies):`
+      `Installed ${installedItems} item(s) (${requestedInstalled} requested, ${dependencyCount} registry dependencies):`,
     );
     for (const write of plan.writes) {
       console.log(`  + ${write.relativeDestination}`);
@@ -185,15 +179,13 @@ export const addCommand = defineCommand({
     }
 
     const installedPackages = readInstalledDependencies(root);
-    const missingDependencies = plan.dependencies.filter(
-      (dep) => !installedPackages.has(dep)
-    );
+    const missingDependencies = plan.dependencies.filter((dep) => !installedPackages.has(dep));
 
     if (missingDependencies.length === 0) {
       console.log(
         plan.dependencies.length === 0
           ? "No npm dependencies required."
-          : "All required npm dependencies are already installed."
+          : "All required npm dependencies are already installed.",
       );
       return;
     }
@@ -204,7 +196,7 @@ export const addCommand = defineCommand({
 
     if (!args.install) {
       console.log(
-        "Dependencies were not installed. Run the command above, or pass --install --yes to execute it."
+        "Dependencies were not installed. Run the command above, or pass --install --yes to execute it.",
       );
       return;
     }
@@ -218,7 +210,7 @@ export const addCommand = defineCommand({
         }
       } else {
         console.log(
-          "Dependencies were not installed because consent was not confirmed. Pass --yes to execute the printed command."
+          "Dependencies were not installed because consent was not confirmed. Pass --yes to execute the printed command.",
         );
       }
       return;

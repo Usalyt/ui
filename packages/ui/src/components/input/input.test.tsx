@@ -43,7 +43,7 @@ describe("Input Primitive Component", () => {
       <>
         <Label htmlFor="email-input">Email Address</Label>
         <Input id="email-input" type="email" />
-      </>
+      </>,
     );
 
     const input = screen.getByLabelText("Email Address");
@@ -52,15 +52,11 @@ describe("Input Primitive Component", () => {
   });
 
   it("applies size variant classes (sm, md, lg)", () => {
-    const { unmount: u1 } = render(
-      <Input inputSize="sm" placeholder="Small" />
-    );
+    const { unmount: u1 } = render(<Input inputSize="sm" placeholder="Small" />);
     expect(screen.getByPlaceholderText("Small")).toHaveClass("h-8");
     u1();
 
-    const { unmount: u2 } = render(
-      <Input inputSize="lg" placeholder="Large" />
-    );
+    const { unmount: u2 } = render(<Input inputSize="lg" placeholder="Large" />);
     expect(screen.getByPlaceholderText("Large")).toHaveClass("h-10");
     u2();
   });

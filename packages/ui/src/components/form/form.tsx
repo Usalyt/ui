@@ -16,18 +16,16 @@ const Form = FormProvider;
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > = {
   name: TName;
 };
 
-const FormFieldContext = React.createContext<FormFieldContextValue>(
-  {} as FormFieldContextValue
-);
+const FormFieldContext = React.createContext<FormFieldContextValue>({} as FormFieldContextValue);
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
   ...props
 }: ControllerProps<TFieldValues, TName>) => {
@@ -65,39 +63,35 @@ type FormItemContextValue = {
   id: string;
 };
 
-const FormItemContext = React.createContext<FormItemContextValue>(
-  {} as FormItemContextValue
+const FormItemContext = React.createContext<FormItemContextValue>({} as FormItemContextValue);
+
+const FormItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => {
+    const id = React.useId();
+
+    return (
+      <FormItemContext.Provider value={{ id }}>
+        <div ref={ref} className={cn("space-y-2", className)} {...props} />
+      </FormItemContext.Provider>
+    );
+  },
 );
-
-const FormItem = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
-  const id = React.useId();
-
-  return (
-    <FormItemContext.Provider value={{ id }}>
-      <div ref={ref} className={cn("space-y-2", className)} {...props} />
-    </FormItemContext.Provider>
-  );
-});
 FormItem.displayName = "FormItem";
 
-const FormLabel = React.forwardRef<
-  HTMLLabelElement,
-  React.ComponentPropsWithoutRef<typeof Label>
->(({ className, ...props }, ref) => {
-  const { error, formItemId } = useFormField();
+const FormLabel = React.forwardRef<HTMLLabelElement, React.ComponentPropsWithoutRef<typeof Label>>(
+  ({ className, ...props }, ref) => {
+    const { error, formItemId } = useFormField();
 
-  return (
-    <Label
-      ref={ref}
-      className={cn(error && "text-destructive font-medium", className)}
-      htmlFor={formItemId}
-      {...props}
-    />
-  );
-});
+    return (
+      <Label
+        ref={ref}
+        className={cn(error && "text-destructive font-medium", className)}
+        htmlFor={formItemId}
+        {...props}
+      />
+    );
+  },
+);
 FormLabel.displayName = "FormLabel";
 
 function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
@@ -108,53 +102,49 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
   }
 }
 
-function composeRefs<T>(
-  ...refs: Array<React.Ref<T> | undefined>
-): React.RefCallback<T> {
+function composeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallback<T> {
   return (node) => {
     refs.forEach((ref) => assignRef(ref, node));
   };
 }
 
-const FormControl = React.forwardRef<
-  HTMLElement,
-  React.HTMLAttributes<HTMLElement>
->(({ children, ...props }, ref) => {
-  const { error, formItemId, formDescriptionId, formMessageId } =
-    useFormField();
+const FormControl = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
+  ({ children, ...props }, ref) => {
+    const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
 
-  const ariaDescribedBy = !error
-    ? `${formDescriptionId}`
-    : `${formDescriptionId} ${formMessageId}`;
+    const ariaDescribedBy = !error
+      ? `${formDescriptionId}`
+      : `${formDescriptionId} ${formMessageId}`;
 
-  if (React.isValidElement(children)) {
-    const childRef =
-      (children.props as { ref?: React.Ref<HTMLElement> }).ref ??
-      (React.version.startsWith("19")
-        ? undefined
-        : (children as unknown as { ref?: React.Ref<HTMLElement> }).ref);
+    if (React.isValidElement(children)) {
+      const childRef =
+        (children.props as { ref?: React.Ref<HTMLElement> }).ref ??
+        (React.version.startsWith("19")
+          ? undefined
+          : (children as unknown as { ref?: React.Ref<HTMLElement> }).ref);
 
-    return React.cloneElement(children as React.ReactElement<any>, {
-      ref: composeRefs(ref, childRef),
-      id: formItemId,
-      "aria-describedby": ariaDescribedBy,
-      "aria-invalid": !!error,
-      ...props,
-    });
-  }
+      return React.cloneElement(children as React.ReactElement<any>, {
+        ref: composeRefs(ref, childRef),
+        id: formItemId,
+        "aria-describedby": ariaDescribedBy,
+        "aria-invalid": !!error,
+        ...props,
+      });
+    }
 
-  return (
-    <div
-      ref={ref as any}
-      id={formItemId}
-      aria-describedby={ariaDescribedBy}
-      aria-invalid={!!error}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-});
+    return (
+      <div
+        ref={ref as any}
+        id={formItemId}
+        aria-describedby={ariaDescribedBy}
+        aria-invalid={!!error}
+        {...props}
+      >
+        {children}
+      </div>
+    );
+  },
+);
 FormControl.displayName = "FormControl";
 
 const FormDescription = React.forwardRef<

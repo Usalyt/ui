@@ -2,12 +2,7 @@ import React, { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverClose,
-} from "./popover";
+import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "./popover";
 import { Button } from "../button";
 
 describe("Popover Primitive Component", () => {
@@ -19,7 +14,7 @@ describe("Popover Primitive Component", () => {
         <PopoverContent>
           <div>Popover Body Information</div>
         </PopoverContent>
-      </Popover>
+      </Popover>,
     );
 
     const trigger = screen.getByRole("button", { name: /open popover/i });
@@ -27,9 +22,7 @@ describe("Popover Primitive Component", () => {
     expect(screen.queryByText("Popover Body Information")).not.toBeInTheDocument();
 
     await user.click(trigger);
-    expect(
-      await screen.findByText("Popover Body Information")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Popover Body Information")).toBeInTheDocument();
   });
 
   it("closes popover when Escape key is pressed", async () => {
@@ -40,12 +33,10 @@ describe("Popover Primitive Component", () => {
         <PopoverContent>
           <div>Keyboard Content</div>
         </PopoverContent>
-      </Popover>
+      </Popover>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /keyboard popover/i })
-    );
+    await user.click(screen.getByRole("button", { name: /keyboard popover/i }));
     expect(await screen.findByText("Keyboard Content")).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
@@ -61,7 +52,7 @@ describe("Popover Primitive Component", () => {
           <div>Content to close</div>
           <PopoverClose render={<Button size="sm">Close Popover</Button>} />
         </PopoverContent>
-      </Popover>
+      </Popover>,
     );
 
     await user.click(screen.getByRole("button", { name: /open popover/i }));
@@ -81,12 +72,10 @@ describe("Popover Primitive Component", () => {
         <PopoverContent className="my-custom-popover w-96">
           <div>Custom Class Content</div>
         </PopoverContent>
-      </Popover>
+      </Popover>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /custom class popover/i })
-    );
+    await user.click(screen.getByRole("button", { name: /custom class popover/i }));
     const content = await screen.findByText("Custom Class Content");
     expect(content.parentElement).toHaveClass("my-custom-popover");
     expect(content.parentElement).toHaveClass("w-96");
@@ -101,7 +90,7 @@ describe("Popover Primitive Component", () => {
         <PopoverContent ref={ref}>
           <div>Ref Content</div>
         </PopoverContent>
-      </Popover>
+      </Popover>,
     );
 
     await user.click(screen.getByRole("button", { name: /ref popover/i }));

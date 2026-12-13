@@ -20,7 +20,7 @@ export const DropdownMenuContent = React.forwardRef<
         ref={ref}
         className={cn(
           "z-50 min-w-[10rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
-          className
+          className,
         )}
         {...props}
       />
@@ -37,7 +37,7 @@ export const DropdownMenuItem = React.forwardRef<
     ref={ref}
     className={cn(
       "relative flex cursor-default select-none items-center justify-between gap-2 rounded-sm px-3 py-2 text-sm outline-none transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
+      className,
     )}
     {...props}
   />
@@ -48,11 +48,7 @@ export const DropdownMenuSeparator = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof BaseMenu.Separator>
 >(({ className, ...props }, ref) => (
-  <BaseMenu.Separator
-    ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-border", className)}
-    {...props}
-  />
+  <BaseMenu.Separator ref={ref} className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
 ));
 DropdownMenuSeparator.displayName = "DropdownMenuSeparator";
 
@@ -62,10 +58,7 @@ export const DropdownMenuLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseMenu.GroupLabel
     ref={ref}
-    className={cn(
-      "px-3 py-2 text-xs font-medium text-muted-foreground",
-      className
-    )}
+    className={cn("px-3 py-2 text-xs font-medium text-muted-foreground", className)}
     {...props}
   />
 ));
@@ -77,10 +70,7 @@ export const DropdownMenuShortcut = ({
 }: React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground font-mono",
-        className
-      )}
+      className={cn("ml-auto text-xs tracking-widest text-muted-foreground font-mono", className)}
       {...props}
     />
   );

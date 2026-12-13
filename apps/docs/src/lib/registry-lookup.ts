@@ -36,9 +36,7 @@ function loadRegistryIndex(): Map<string, DocsRegistryEntry> {
 
   if (registryPath) {
     try {
-      const parsed = JSON.parse(
-        fs.readFileSync(registryPath, "utf-8")
-      ) as RawRegistryPayload;
+      const parsed = JSON.parse(fs.readFileSync(registryPath, "utf-8")) as RawRegistryPayload;
       for (const item of parsed.items ?? []) {
         map.set(item.name, item);
       }
@@ -57,7 +55,7 @@ function loadRegistryIndex(): Map<string, DocsRegistryEntry> {
  */
 export function resolveRegistryEntry(
   pathname: string,
-  explicitName?: string
+  explicitName?: string,
 ): DocsRegistryEntry | null {
   const index = loadRegistryIndex();
 

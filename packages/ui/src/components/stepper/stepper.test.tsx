@@ -1,14 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import {
-  Stepper,
-  Step,
-  StepIndicator,
-  StepTitle,
-  StepDescription,
-  StepSeparator,
-} from "./stepper";
+import { Stepper, Step, StepIndicator, StepTitle, StepDescription, StepSeparator } from "./stepper";
 
 describe("Stepper Primitive Component", () => {
   it("renders horizontal stepper with active and completed steps", () => {
@@ -37,7 +30,7 @@ describe("Stepper Primitive Component", () => {
             <StepDescription>Pending details</StepDescription>
           </div>
         </Step>
-      </Stepper>
+      </Stepper>,
     );
 
     expect(screen.getByText("Step 1")).toBeInTheDocument();

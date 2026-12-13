@@ -75,9 +75,7 @@ const applyThemeCommand = defineCommand({
     }
 
     if (!config) {
-      printError(
-        `No ${CONFIG_FILE} found in ${root}. Run \`usalyt init\` first.`
-      );
+      printError(`No ${CONFIG_FILE} found in ${root}. Run \`usalyt init\` first.`);
       return;
     }
 
@@ -93,7 +91,7 @@ const applyThemeCommand = defineCommand({
 
     if (!hasThemeFlags(flags)) {
       printError(
-        "Pass --preset <name|query|url> or at least one token flag (--base, --accent, --radius, --density, --font, --mode)."
+        "Pass --preset <name|query|url> or at least one token flag (--base, --accent, --radius, --density, --font, --mode).",
       );
       return;
     }

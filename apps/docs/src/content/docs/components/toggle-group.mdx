@@ -3,9 +3,9 @@ title: Toggle Group
 description: Toggle Group primitive component built with Base UI and Tailwind v4.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import ComponentPreview from '../../../components/ComponentPreview.astro';
-import { PropsTable } from '../../../components/PropsTable';
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
 import { ToggleGroupDemo } from "../../../components/demos/ToggleGroupDemo";
 
 Toggle Group primitive component built with Base UI and Tailwind v4.
@@ -13,21 +13,9 @@ Toggle Group primitive component built with Base UI and Tailwind v4.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">
-```bash
-pnpm dlx @usalyt/cli add toggle-group
-```
-  </TabItem>
-  <TabItem label="npx">
-```bash
-npx @usalyt/cli add toggle-group
-```
-  </TabItem>
-  <TabItem label="bunx">
-```bash
-bunx @usalyt/cli add toggle-group
-```
-  </TabItem>
+  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add toggle-group ```</TabItem>
+  <TabItem label="npx">```bash npx @usalyt/cli add toggle-group ```</TabItem>
+  <TabItem label="bunx">```bash bunx @usalyt/cli add toggle-group ```</TabItem>
 </Tabs>
 
 ## Preview
@@ -49,6 +37,13 @@ export function ToggleGroupExample() {
 
 ## Props
 
-<PropsTable props={[
-  { name: "type", type: "'single' | 'multiple'", defaultValue: "'single'", description: "Allows single or multiple item selection." },
-]} />
+<PropsTable
+  props={[
+    {
+      name: "type",
+      type: "'single' | 'multiple'",
+      defaultValue: "'single'",
+      description: "Allows single or multiple item selection.",
+    },
+  ]}
+/>

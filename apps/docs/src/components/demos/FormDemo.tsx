@@ -1,6 +1,14 @@
 import React from "react";
 import { useForm, FormProvider } from "react-hook-form";
-import { FormField, FormItem, FormLabel, FormControl, FormMessage, Input, Button } from "@usalyt/ui";
+import {
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+  Input,
+  Button,
+} from "@usalyt/ui";
 
 export function FormDemo() {
   const methods = useForm({
@@ -12,7 +20,10 @@ export function FormDemo() {
   return (
     <div className="w-full max-w-xs">
       <FormProvider {...methods}>
-        <form onSubmit={methods.handleSubmit((data) => alert(JSON.stringify(data)))} className="space-y-4">
+        <form
+          onSubmit={methods.handleSubmit((data) => alert(JSON.stringify(data)))}
+          className="space-y-4"
+        >
           <FormField
             control={methods.control}
             name="username"
@@ -26,7 +37,9 @@ export function FormDemo() {
               </FormItem>
             )}
           />
-          <Button type="submit" size="sm">Submit</Button>
+          <Button type="submit" size="sm">
+            Submit
+          </Button>
         </form>
       </FormProvider>
     </div>

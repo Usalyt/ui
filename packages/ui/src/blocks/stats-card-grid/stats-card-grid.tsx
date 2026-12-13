@@ -1,12 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-} from "../../components/card";
+import { Card, CardHeader, CardTitle, CardContent } from "../../components/card";
 import { Badge } from "../../components/badge";
 import { cn } from "../../lib/utils";
 
@@ -28,11 +23,7 @@ export interface StatsCardGridProps {
   className?: string;
 }
 
-export function StatsCardGrid({
-  stats,
-  columns = 3,
-  className,
-}: StatsCardGridProps) {
+export function StatsCardGrid({ stats, columns = 3, className }: StatsCardGridProps) {
   const gridColsClass =
     columns === 2
       ? "grid-cols-1 md:grid-cols-2"
@@ -45,12 +36,10 @@ export function StatsCardGrid({
       <div
         className={cn(
           "flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-border bg-secondary/40 px-8 py-12 text-center",
-          className
+          className,
         )}
       >
-        <p className="text-sm font-medium text-foreground">
-          No metrics available
-        </p>
+        <p className="text-sm font-medium text-foreground">No metrics available</p>
         <p className="mt-2 text-xs text-muted-foreground">
           Stats will appear once evaluation activity is recorded.
         </p>
@@ -70,7 +59,7 @@ export function StatsCardGrid({
             <CardTitle
               className={cn(
                 "text-xs font-medium",
-                stat.highlighted ? "text-background/75" : "text-muted-foreground"
+                stat.highlighted ? "text-background/75" : "text-muted-foreground",
               )}
             >
               {stat.title}
@@ -79,7 +68,7 @@ export function StatsCardGrid({
               <div
                 className={cn(
                   "h-4 w-4 shrink-0",
-                  stat.highlighted ? "text-background/75" : "text-muted-foreground"
+                  stat.highlighted ? "text-background/75" : "text-muted-foreground",
                 )}
               >
                 {stat.icon}
@@ -90,7 +79,7 @@ export function StatsCardGrid({
             <div
               className={cn(
                 "text-2xl font-semibold tracking-tight font-mono tabular-nums",
-                stat.highlighted ? "text-background" : "text-foreground"
+                stat.highlighted ? "text-background" : "text-foreground",
               )}
             >
               {stat.value}
@@ -99,7 +88,7 @@ export function StatsCardGrid({
               <div
                 className={cn(
                   "flex flex-wrap items-center gap-2.5 text-xs",
-                  stat.highlighted ? "text-background/75" : "text-muted-foreground"
+                  stat.highlighted ? "text-background/75" : "text-muted-foreground",
                 )}
               >
                 {stat.change && (

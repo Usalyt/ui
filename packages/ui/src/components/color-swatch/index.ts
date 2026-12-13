@@ -1,5 +1,1 @@
-export {
-  ColorSwatch,
-  colorSwatchVariants,
-  type ColorSwatchProps,
-} from "./color-swatch";
+export { ColorSwatch, colorSwatchVariants, type ColorSwatchProps } from "./color-swatch";

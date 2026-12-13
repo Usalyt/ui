@@ -94,13 +94,7 @@ export const GraphiteDark: Story = {
         ]}
         densityOptions={DENSITY_OPTIONS}
         activeDensityId="default"
-        profileTags={[
-          "Graphite",
-          "Dark canvas",
-          "6px radius",
-          "100% density",
-          "Inter Variable",
-        ]}
+        profileTags={["Graphite", "Dark canvas", "6px radius", "100% density", "Inter Variable"]}
         swatches={[
           { label: "Canvas", hex: "#0e0e10" },
           { label: "Surface", hex: "#161618" },
@@ -138,13 +132,7 @@ export const LinearDark: Story = {
         ]}
         densityOptions={DENSITY_OPTIONS}
         activeDensityId="default"
-        profileTags={[
-          "Linear",
-          "Dark canvas",
-          "10px radius",
-          "100% density",
-          "Inter Variable",
-        ]}
+        profileTags={["Linear", "Dark canvas", "10px radius", "100% density", "Inter Variable"]}
         swatches={[
           { label: "Canvas", hex: "#010102" },
           { label: "Surface", hex: "#0f1011" },

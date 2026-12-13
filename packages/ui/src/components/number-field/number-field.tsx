@@ -3,9 +3,7 @@ import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "../../lib/utils";
 
-export type NumberFieldProps = React.ComponentPropsWithoutRef<
-  typeof BaseNumberField.Root
->;
+export type NumberFieldProps = React.ComponentPropsWithoutRef<typeof BaseNumberField.Root>;
 
 export const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
   ({ className, children, "aria-label": ariaLabel, ...props }, ref) => (
@@ -14,7 +12,7 @@ export const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
       aria-label={ariaLabel}
       className={cn(
         "inline-flex items-center rounded-md border border-border bg-background",
-        className
+        className,
       )}
       {...props}
     >
@@ -39,7 +37,7 @@ export const NumberField = React.forwardRef<HTMLDivElement, NumberFieldProps>(
         </>
       )}
     </BaseNumberField.Root>
-  )
+  ),
 );
 NumberField.displayName = "NumberField";
 

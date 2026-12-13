@@ -16,7 +16,7 @@ export const SelectTrigger = React.forwardRef<
     data-slot="select-trigger"
     className={cn(
       "box-border flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-field px-3.5 py-2 text-sm text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
-      className
+      className,
     )}
     {...props}
   >
@@ -45,7 +45,7 @@ export const SelectContent = React.forwardRef<
           // floating element (utils/useAnchorPositioning), and the popup
           // inherits it. Same mechanism Combobox uses.
           "relative z-50 w-[var(--anchor-width)] min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out p-1.5",
-          className
+          className,
         )}
         {...props}
       />
@@ -76,7 +76,7 @@ export const SelectItem = React.forwardRef<
     ref={ref}
     className={cn(
       "relative flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-sm px-3 py-2 text-xs outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[selected]:font-semibold",
-      className
+      className,
     )}
     {...props}
   >

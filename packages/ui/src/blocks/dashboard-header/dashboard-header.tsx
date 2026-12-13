@@ -3,9 +3,22 @@
 import * as React from "react";
 import { Bell, Search } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "../../components/avatar";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "../../components/breadcrumb";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from "../../components/breadcrumb";
 import { Button } from "../../components/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../../components/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../../components/dropdown-menu";
 import { Input } from "../../components/input";
 import { cn } from "../../lib/utils";
 
@@ -34,10 +47,15 @@ export function DashboardHeader({
   onProfileSettings,
   onTeamManagement,
   onLogout,
-  className
+  className,
 }: DashboardHeaderProps) {
   return (
-    <header className={cn("flex min-h-16 w-full flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-5 py-3 text-foreground sm:h-16 sm:flex-nowrap sm:gap-5 sm:px-7 sm:py-0", className)}>
+    <header
+      className={cn(
+        "flex min-h-16 w-full flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-5 py-3 text-foreground sm:h-16 sm:flex-nowrap sm:gap-5 sm:px-7 sm:py-0",
+        className,
+      )}
+    >
       <Breadcrumb className="min-w-0 shrink">
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -76,7 +94,11 @@ export function DashboardHeader({
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="ghost" aria-label={`User menu for ${userName}`} className="h-9 w-9 shrink-0 rounded-full p-0">
+              <Button
+                variant="ghost"
+                aria-label={`User menu for ${userName}`}
+                className="h-9 w-9 shrink-0 rounded-full p-0"
+              >
                 <Avatar className="h-9 w-9">
                   <AvatarImage src={userAvatarUrl} alt={userName} />
                   <AvatarFallback>{userName.charAt(0)}</AvatarFallback>
@@ -88,14 +110,10 @@ export function DashboardHeader({
             <DropdownMenuGroup>
               <DropdownMenuLabel>{userName}</DropdownMenuLabel>
               {onProfileSettings && (
-                <DropdownMenuItem onClick={onProfileSettings}>
-                  Profile Settings
-                </DropdownMenuItem>
+                <DropdownMenuItem onClick={onProfileSettings}>Profile Settings</DropdownMenuItem>
               )}
               {onTeamManagement && (
-                <DropdownMenuItem onClick={onTeamManagement}>
-                  Team Management
-                </DropdownMenuItem>
+                <DropdownMenuItem onClick={onTeamManagement}>Team Management</DropdownMenuItem>
               )}
             </DropdownMenuGroup>
             {onLogout && (

@@ -28,7 +28,7 @@ export const AccordionTrigger = React.forwardRef<
       ref={ref}
       className={cn(
         "flex flex-1 items-center justify-between gap-4 px-1 py-4.5 text-sm font-medium transition-[color,transform] duration-200 ease-out hover:underline active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm [&[data-panel-open]>svg]:rotate-180",
-        className
+        className,
       )}
       {...props}
     >
@@ -47,11 +47,13 @@ export const AccordionContent = React.forwardRef<
     ref={ref}
     className={cn(
       "h-(--accordion-panel-height) overflow-hidden text-sm transition-[height] duration-enter ease-out-expo data-starting-style:h-0 data-ending-style:h-0",
-      className
+      className,
     )}
     {...props}
   >
-    <div className="px-1 pb-5 pt-1 text-muted-foreground leading-relaxed text-pretty">{children}</div>
+    <div className="px-1 pb-5 pt-1 text-muted-foreground leading-relaxed text-pretty">
+      {children}
+    </div>
   </BaseAccordion.Panel>
 ));
 AccordionContent.displayName = "AccordionContent";

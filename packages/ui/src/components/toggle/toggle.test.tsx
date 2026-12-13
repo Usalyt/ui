@@ -10,7 +10,7 @@ describe("Toggle Primitive Component", () => {
     render(
       <Toggle aria-label="Toggle bold">
         <Bold className="h-4 w-4" />
-      </Toggle>
+      </Toggle>,
     );
     const toggle = screen.getByRole("button", { name: /toggle bold/i });
     expect(toggle).toBeInTheDocument();
@@ -23,7 +23,7 @@ describe("Toggle Primitive Component", () => {
     render(
       <Toggle onPressedChange={onPressedChange} aria-label="Toggle italic">
         Italic
-      </Toggle>
+      </Toggle>,
     );
 
     const toggle = screen.getByRole("button", { name: /toggle italic/i });
@@ -35,7 +35,7 @@ describe("Toggle Primitive Component", () => {
     render(
       <Toggle variant="outline" aria-label="Outline toggle">
         Outline
-      </Toggle>
+      </Toggle>,
     );
     const toggle = screen.getByRole("button", { name: /outline toggle/i });
     expect(toggle).toHaveClass("border");
@@ -45,7 +45,7 @@ describe("Toggle Primitive Component", () => {
     const { unmount: u1 } = render(
       <Toggle size="sm" aria-label="Small">
         Sm
-      </Toggle>
+      </Toggle>,
     );
     expect(screen.getByRole("button")).toHaveClass("h-8");
     u1();
@@ -53,7 +53,7 @@ describe("Toggle Primitive Component", () => {
     const { unmount: u2 } = render(
       <Toggle size="lg" aria-label="Large">
         Lg
-      </Toggle>
+      </Toggle>,
     );
     expect(screen.getByRole("button")).toHaveClass("h-10");
     u2();
@@ -65,7 +65,7 @@ describe("Toggle Primitive Component", () => {
     render(
       <Toggle disabled onPressedChange={onPressedChange} aria-label="Disabled">
         Off
-      </Toggle>
+      </Toggle>,
     );
 
     const toggle = screen.getByRole("button", { name: /disabled/i });
@@ -79,7 +79,7 @@ describe("Toggle Primitive Component", () => {
     render(
       <Toggle ref={ref} aria-label="Ref Toggle">
         Ref
-      </Toggle>
+      </Toggle>,
     );
 
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);

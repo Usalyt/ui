@@ -16,11 +16,11 @@ export const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
         orientation === "horizontal"
           ? "flex-row items-center justify-between"
           : "flex-col items-start gap-4",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  ),
 );
 Stepper.displayName = "Stepper";
 
@@ -30,20 +30,20 @@ export interface StepProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Step = React.forwardRef<HTMLDivElement, StepProps>(
-  ({ className, status = "inactive", stepNumber, children, ...props }, ref) => (
+  ({ className, status = "inactive", stepNumber: _stepNumber, children, ...props }, ref) => (
     <div
       ref={ref}
       aria-current={status === "active" ? "step" : undefined}
       className={cn(
         "flex items-center gap-3",
         status === "disabled" && "opacity-50 pointer-events-none",
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </div>
-  )
+  ),
 );
 Step.displayName = "Step";
 
@@ -62,33 +62,28 @@ const stepIndicatorVariants = cva(
     defaultVariants: {
       status: "inactive",
     },
-  }
+  },
 );
 
 export interface StepIndicatorProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof stepIndicatorVariants> {
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof stepIndicatorVariants> {
   stepNumber?: number;
 }
 
 export const StepIndicator = React.forwardRef<HTMLDivElement, StepIndicatorProps>(
   ({ className, status = "inactive", stepNumber, children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={cn(stepIndicatorVariants({ status }), className)}
-        {...props}
-      >
+      <div ref={ref} className={cn(stepIndicatorVariants({ status }), className)} {...props}>
         {status === "completed" ? (
           <Check className="h-4 w-4" />
         ) : status === "error" ? (
           <AlertCircle className="h-4 w-4" />
         ) : (
-          children ?? stepNumber
+          (children ?? stepNumber)
         )}
       </div>
     );
-  }
+  },
 );
 StepIndicator.displayName = "StepIndicator";
 
@@ -96,11 +91,7 @@ export const StepTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, ...props }, ref) => (
-  <h4
-    ref={ref}
-    className={cn("text-sm font-medium text-foreground", className)}
-    {...props}
-  />
+  <h4 ref={ref} className={cn("text-sm font-medium text-foreground", className)} {...props} />
 ));
 StepTitle.displayName = "StepTitle";
 
@@ -108,22 +99,13 @@ export const StepDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn("text-xs text-muted-foreground", className)}
-    {...props}
-  />
+  <p ref={ref} className={cn("text-xs text-muted-foreground", className)} {...props} />
 ));
 StepDescription.displayName = "StepDescription";
 
-export const StepSeparator = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn("h-[2px] flex-1 bg-border mx-2 min-w-4", className)}
-    {...props}
-  />
-));
+export const StepSeparator = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("h-[2px] flex-1 bg-border mx-2 min-w-4", className)} {...props} />
+  ),
+);
 StepSeparator.displayName = "StepSeparator";

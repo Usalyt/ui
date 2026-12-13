@@ -1,9 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  HeuristicFindingCard,
-  type HeuristicFinding,
-} from "./heuristic-finding-card";
+import { HeuristicFindingCard, type HeuristicFinding } from "./heuristic-finding-card";
 
 const meta: Meta<typeof HeuristicFindingCard> = {
   title: "Blocks/HeuristicFindingCard",
