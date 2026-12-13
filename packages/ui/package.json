@@ -27,6 +27,26 @@
         "default": "./dist/components/accordion/index.cjs"
       }
     },
+    "./action-bar": {
+      "import": {
+        "types": "./dist/components/action-bar/index.d.mts",
+        "default": "./dist/components/action-bar/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/action-bar/index.d.cts",
+        "default": "./dist/components/action-bar/index.cjs"
+      }
+    },
+    "./agent-trace": {
+      "import": {
+        "types": "./dist/components/agent-trace/index.d.mts",
+        "default": "./dist/components/agent-trace/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/agent-trace/index.d.cts",
+        "default": "./dist/components/agent-trace/index.cjs"
+      }
+    },
     "./alert": {
       "import": {
         "types": "./dist/components/alert/index.d.mts",
@@ -45,6 +65,16 @@
       "require": {
         "types": "./dist/components/alert-dialog/index.d.cts",
         "default": "./dist/components/alert-dialog/index.cjs"
+      }
+    },
+    "./animated-number": {
+      "import": {
+        "types": "./dist/components/animated-number/index.d.mts",
+        "default": "./dist/components/animated-number/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/animated-number/index.d.cts",
+        "default": "./dist/components/animated-number/index.cjs"
       }
     },
     "./aspect-ratio": {
@@ -97,6 +127,16 @@
         "default": "./dist/components/button/index.cjs"
       }
     },
+    "./button-group": {
+      "import": {
+        "types": "./dist/components/button-group/index.d.mts",
+        "default": "./dist/components/button-group/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/button-group/index.d.cts",
+        "default": "./dist/components/button-group/index.cjs"
+      }
+    },
     "./calendar": {
       "import": {
         "types": "./dist/components/calendar/index.d.mts",
@@ -147,6 +187,16 @@
         "default": "./dist/components/checkbox/index.cjs"
       }
     },
+    "./code-block": {
+      "import": {
+        "types": "./dist/components/code-block/index.d.mts",
+        "default": "./dist/components/code-block/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/code-block/index.d.cts",
+        "default": "./dist/components/code-block/index.cjs"
+      }
+    },
     "./collapsible": {
       "import": {
         "types": "./dist/components/collapsible/index.d.mts",
@@ -155,6 +205,16 @@
       "require": {
         "types": "./dist/components/collapsible/index.d.cts",
         "default": "./dist/components/collapsible/index.cjs"
+      }
+    },
+    "./color-picker": {
+      "import": {
+        "types": "./dist/components/color-picker/index.d.mts",
+        "default": "./dist/components/color-picker/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/color-picker/index.d.cts",
+        "default": "./dist/components/color-picker/index.cjs"
       }
     },
     "./color-swatch": {
@@ -237,6 +297,16 @@
         "default": "./dist/components/dialog/index.cjs"
       }
     },
+    "./dock": {
+      "import": {
+        "types": "./dist/components/dock/index.d.mts",
+        "default": "./dist/components/dock/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/dock/index.d.cts",
+        "default": "./dist/components/dock/index.cjs"
+      }
+    },
     "./drawer": {
       "import": {
         "types": "./dist/components/drawer/index.d.mts",
@@ -255,6 +325,16 @@
       "require": {
         "types": "./dist/components/dropdown-menu/index.d.cts",
         "default": "./dist/components/dropdown-menu/index.cjs"
+      }
+    },
+    "./empty": {
+      "import": {
+        "types": "./dist/components/empty/index.d.mts",
+        "default": "./dist/components/empty/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/empty/index.d.cts",
+        "default": "./dist/components/empty/index.cjs"
       }
     },
     "./file-input": {
@@ -297,6 +377,16 @@
         "default": "./dist/components/input/index.cjs"
       }
     },
+    "./input-group": {
+      "import": {
+        "types": "./dist/components/input-group/index.d.mts",
+        "default": "./dist/components/input-group/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/input-group/index.d.cts",
+        "default": "./dist/components/input-group/index.cjs"
+      }
+    },
     "./input-otp": {
       "import": {
         "types": "./dist/components/input-otp/index.d.mts",
@@ -305,6 +395,16 @@
       "require": {
         "types": "./dist/components/input-otp/index.d.cts",
         "default": "./dist/components/input-otp/index.cjs"
+      }
+    },
+    "./item": {
+      "import": {
+        "types": "./dist/components/item/index.d.mts",
+        "default": "./dist/components/item/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/item/index.d.cts",
+        "default": "./dist/components/item/index.cjs"
       }
     },
     "./kbd": {
@@ -327,6 +427,16 @@
         "default": "./dist/components/label/index.cjs"
       }
     },
+    "./matrix-text": {
+      "import": {
+        "types": "./dist/components/matrix-text/index.d.mts",
+        "default": "./dist/components/matrix-text/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/matrix-text/index.d.cts",
+        "default": "./dist/components/matrix-text/index.cjs"
+      }
+    },
     "./menubar": {
       "import": {
         "types": "./dist/components/menubar/index.d.mts",
@@ -335,6 +445,16 @@
       "require": {
         "types": "./dist/components/menubar/index.d.cts",
         "default": "./dist/components/menubar/index.cjs"
+      }
+    },
+    "./native-select": {
+      "import": {
+        "types": "./dist/components/native-select/index.d.mts",
+        "default": "./dist/components/native-select/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/native-select/index.d.cts",
+        "default": "./dist/components/native-select/index.cjs"
       }
     },
     "./navigation-menu": {
@@ -387,6 +507,16 @@
         "default": "./dist/components/progress/index.cjs"
       }
     },
+    "./prompt-input": {
+      "import": {
+        "types": "./dist/components/prompt-input/index.d.mts",
+        "default": "./dist/components/prompt-input/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/prompt-input/index.d.cts",
+        "default": "./dist/components/prompt-input/index.cjs"
+      }
+    },
     "./radio-group": {
       "import": {
         "types": "./dist/components/radio-group/index.d.mts",
@@ -415,6 +545,16 @@
       "require": {
         "types": "./dist/components/resizable/index.d.cts",
         "default": "./dist/components/resizable/index.cjs"
+      }
+    },
+    "./reveal": {
+      "import": {
+        "types": "./dist/components/reveal/index.d.mts",
+        "default": "./dist/components/reveal/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/reveal/index.d.cts",
+        "default": "./dist/components/reveal/index.cjs"
       }
     },
     "./scroll-area": {
@@ -545,6 +685,16 @@
       "require": {
         "types": "./dist/components/tabs/index.d.cts",
         "default": "./dist/components/tabs/index.cjs"
+      }
+    },
+    "./tag-input": {
+      "import": {
+        "types": "./dist/components/tag-input/index.d.mts",
+        "default": "./dist/components/tag-input/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/tag-input/index.d.cts",
+        "default": "./dist/components/tag-input/index.cjs"
       }
     },
     "./textarea": {
