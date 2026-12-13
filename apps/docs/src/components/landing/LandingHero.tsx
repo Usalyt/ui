@@ -32,7 +32,7 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * - Zero background color gradients; frosted hardware glassmorphism blur over
  *   crisp blueprint geometry
  * - Monumental headline + primary CTA + restored 3 interlocking modules
- *   (`Token field` dot-sphere, active preset readout, `Library 76` tile)
+ *   (`Token field` dot-sphere, active preset readout, `Library 108` tile)
  * - Clean right-hand `Modular architecture` glass stage with S7 isometric stack
  */
 export function LandingHero({
@@ -194,10 +194,10 @@ export function LandingHero({
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="font-mono text-3xl font-semibold tracking-tight tabular-nums">
-                  76
+                  108
                 </span>
                 <span className="text-xs text-muted-foreground transition-colors duration-200 group-hover:text-background/80 group-focus-visible:text-background/80">
-                  Primitives &amp; blocks
+                  88 primitives &amp; 20 blocks
                 </span>
               </div>
             </motion.a>

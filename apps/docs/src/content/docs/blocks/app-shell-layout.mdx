@@ -3,7 +3,7 @@ title: App Shell Layout
 description: Application shell with collapsible sidebar, header breadcrumbs, and user footer.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { AppShellLayoutDemo } from "../../../components/demos/AppShellLayoutDemo";
@@ -13,9 +13,15 @@ Application shell with collapsible sidebar, header breadcrumbs, and user footer.
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add app-shell-layout ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add app-shell-layout ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add app-shell-layout ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add app-shell-layout" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add app-shell-layout" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add app-shell-layout" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview

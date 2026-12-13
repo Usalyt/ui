@@ -1,0 +1,101 @@
+---
+title: Action Bar
+description: Barra contextual flotante o en línea para acciones masivas con contador de selección, acciones y cierre mediante Escape.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { ActionBarDemo } from "../../../../components/demos/ActionBarDemo";
+
+Barra contextual para acciones en lote (`ActionBar`, `ActionBarSelection`, `ActionBarSeparator`, `ActionBarActions`, `ActionBarClose`) pensada para tablas con selección múltiple, galerías y colas de revisión, con cierre integrado mediante la tecla `Escape`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add action-bar" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add action-bar" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add action-bar" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="action-bar" title="Action Bar">
+  <ActionBarDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import {
+  ActionBar,
+  ActionBarActions,
+  ActionBarClose,
+  ActionBarSelection,
+  ActionBarSeparator,
+  Button,
+} from "@usalyt/ui";
+
+export function BulkToolbar({ count, onClear }: { count: number; onClear: () => void }) {
+  return (
+    <ActionBar open={count > 0} onOpenChange={(open) => !open && onClear()}>
+      <ActionBarSelection count={count} />
+      <ActionBarSeparator />
+      <ActionBarActions>
+        <Button variant="ghost" size="sm">
+          Archivar
+        </Button>
+        <Button variant="destructive" size="sm">
+          Eliminar
+        </Button>
+      </ActionBarActions>
+      <ActionBarSeparator />
+      <ActionBarClose />
+    </ActionBar>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Controla si la barra de acciones se muestra.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      defaultValue: "undefined",
+      description: "Se invoca al pulsar ActionBarClose o la tecla Escape.",
+    },
+    {
+      name: "floating",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "Posiciona la barra de forma fija centrada si es true, o relativa en línea si es false.",
+    },
+    {
+      name: "position",
+      type: "'bottom' | 'top'",
+      defaultValue: "'bottom'",
+      description: "Borde de anclaje del viewport cuando floating es true.",
+    },
+    {
+      name: "closeOnEscape",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Dispara onOpenChange(false) al pulsar la tecla Escape.",
+    },
+  ]}
+/>

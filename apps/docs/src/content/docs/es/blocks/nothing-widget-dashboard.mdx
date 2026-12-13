@@ -1,0 +1,97 @@
+---
+title: Nothing Widget Dashboard
+description: Panel modular de telemetría estilo hardware Braun y Nothing OS con pantallas dot-matrix, dial rotativo, medidores segmentados, sparklines e interruptores.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { NothingWidgetDashboardDemo } from "../../../../components/demos/NothingWidgetDashboardDemo";
+
+Panel modular de telemetría inspirado en instrumentos de hardware que combina `WidgetFrame`, `DotMatrixDisplay`, `SegmentedMeter`, `RotaryDial`, `LedIndicator`, `AnimatedNumber`, `Sparkline`, `Ticker` y controles `Switch`. Se adapta automáticamente tanto al preset `Graphite` predeterminado como al preset de alto contraste `Nothing`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add nothing-widget-dashboard" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add nothing-widget-dashboard" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add nothing-widget-dashboard" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview
+  name="nothing-widget-dashboard"
+  title="Nothing Widget Dashboard"
+  className="p-4 sm:p-6"
+>
+  <NothingWidgetDashboardDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { NothingWidgetDashboard } from "@usalyt/ui";
+
+export function HardwareTelemetryPage() {
+  return (
+    <NothingWidgetDashboard
+      clockValue="14:08"
+      uptimeLabel="UPTIME 42D · 09H"
+      cpuLoad={68}
+      memoryLoad={54}
+      thermalLoad={41}
+      initialGain={72}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "clockValue",
+      type: "string",
+      defaultValue: "'09:42'",
+      description: "Hora o tiempo activo mostrado en el widget invertido de matriz de puntos.",
+    },
+    {
+      name: "uptimeLabel",
+      type: "string",
+      defaultValue: "'UPTIME 99.98% · UTC'",
+      description: "Subtítulo de metadatos debajo de la lectura dot-matrix.",
+    },
+    {
+      name: "cpuLoad / memoryLoad / thermalLoad",
+      type: "number",
+      defaultValue: "64 / 78 / 48",
+      description: "Porcentajes iniciales (0–100) representados por los medidores segmentados.",
+    },
+    {
+      name: "initialGain",
+      type: "number",
+      defaultValue: "62",
+      description: "Valor inicial (0–100) del dial rotativo interactivo de ganancia.",
+    },
+    {
+      name: "telemetrySeries",
+      type: "number[]",
+      defaultValue: "Serie predeterminada",
+      description: "Valores numéricos de telemetría graficados en el sparkline integrado.",
+    },
+    {
+      name: "initialSwitches",
+      type: "HardwareDeckSwitch[]",
+      defaultValue: "Panel predeterminado",
+      description: "Estados iniciales y tonos LED de la consola de interruptores.",
+    },
+  ]}
+/>

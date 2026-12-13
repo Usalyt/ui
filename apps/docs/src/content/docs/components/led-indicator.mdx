@@ -1,0 +1,73 @@
+---
+title: LED Indicator
+description: Hardware status LED indicator with steady, pulse, blink, and off states plus semantic tones and optional mono status label.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { LedIndicatorDemo } from "../../../components/demos/LedIndicatorDemo";
+
+Compact hardware-grade status lamp supporting `steady`, `pulse` (CSS ripple halo), `blink`, and `off` states, automatically setting `role="status"` when labeled or `aria-hidden="true"` when purely decorative.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add led-indicator" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add led-indicator" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add led-indicator" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="led-indicator" title="LED Indicator">
+  <LedIndicatorDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { LedIndicator } from "@usalyt/ui";
+
+export function SystemHealth() {
+  return <LedIndicator tone="success" state="pulse" size="sm" label="ONLINE" />;
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "tone",
+      type: "'primary' | 'signal' | 'success' | 'warning' | 'danger' | 'muted'",
+      defaultValue: "'primary'",
+      description: "Semantic LED color token.",
+    },
+    {
+      name: "state",
+      type: "'steady' | 'pulse' | 'blink' | 'off'",
+      defaultValue: "'steady'",
+      description:
+        "Illumination and CSS animation mode (animations pause under prefers-reduced-motion).",
+    },
+    {
+      name: "size",
+      type: "'xs' | 'sm' | 'md'",
+      defaultValue: "'sm'",
+      description: "Diameter of the LED dot.",
+    },
+    {
+      name: "label",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description: "Optional uppercase monospace status label rendered alongside the lamp.",
+    },
+  ]}
+/>

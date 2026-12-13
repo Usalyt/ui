@@ -1,0 +1,86 @@
+---
+title: Checkbox Group
+description: Base UI v1.6 multi-selection checkbox group supporting controlled arrays, parent select-all checkboxes, and vertical/horizontal orientation.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { CheckboxGroupDemo } from "../../../components/demos/CheckboxGroupDemo";
+
+Wraps `@base-ui/react/checkbox-group` to coordinate multiple `Checkbox` controls under a single array value, including indeterminate parent select-all behavior via `allValues` and `<Checkbox parent />`.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add checkbox-group" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add checkbox-group" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add checkbox-group" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="checkbox-group" title="Checkbox Group">
+  <CheckboxGroupDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Checkbox, CheckboxGroup } from "@usalyt/ui";
+
+const ALL = ["deployments", "incidents", "security"];
+
+export function ChannelsGroup() {
+  return (
+    <CheckboxGroup defaultValue={["deployments"]} allValues={ALL}>
+      <label className="flex items-center gap-2">
+        <Checkbox parent /> All channels
+      </label>
+      {ALL.map((id) => (
+        <label key={id} className="flex items-center gap-2">
+          <Checkbox value={id} /> {id}
+        </label>
+      ))}
+    </CheckboxGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "Controlled or initial array of checked checkbox values.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[], details: unknown) => void",
+      defaultValue: "undefined",
+      description: "Called whenever any checkbox in the group changes state.",
+    },
+    {
+      name: "allValues",
+      type: "string[]",
+      defaultValue: "undefined",
+      description:
+        "Complete list of child values enabling parent select-all and indeterminate state.",
+    },
+    {
+      name: "orientation",
+      type: "'vertical' | 'horizontal'",
+      defaultValue: "'vertical'",
+      description: "Flex direction of checkboxes inside the group.",
+    },
+  ]}
+/>

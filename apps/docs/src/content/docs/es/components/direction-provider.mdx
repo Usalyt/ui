@@ -1,0 +1,70 @@
+---
+title: Direction Provider
+description: Proveedor de contexto de dirección RTL/LTR y hook useDirection de Base UI v1.6 para interfaces bidireccionales.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { DirectionProviderDemo } from "../../../../components/demos/DirectionProviderDemo";
+
+Reexporta `@base-ui/react/direction-provider` (`DirectionProvider` y `useDirection`) para que todos los primitivos Base UI (sliders, pestañas, menús, barras de herramientas y popovers) adapten automáticamente el posicionamiento y las teclas de navegación en idiomas de derecha a izquierda (`rtl`).
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add direction-provider" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add direction-provider" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add direction-provider" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="direction-provider" title="Direction Provider">
+  <DirectionProviderDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { DirectionProvider, useDirection } from "@usalyt/ui";
+
+function ActiveDirectionBadge() {
+  const dir = useDirection();
+  return <span dir={dir}>Dirección activa: {dir}</span>;
+}
+
+export function RtlAppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <DirectionProvider direction="rtl">
+      <ActiveDirectionBadge />
+      {children}
+    </DirectionProvider>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "direction",
+      type: "'ltr' | 'rtl'",
+      defaultValue: "'ltr'",
+      description: "Dirección de lectura expuesta a primitivos Base UI y a useDirection().",
+    },
+    {
+      name: "children",
+      type: "React.ReactNode",
+      defaultValue: "—",
+      description: "Subárbol envuelto por el contexto de dirección.",
+    },
+  ]}
+/>

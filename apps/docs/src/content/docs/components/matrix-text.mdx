@@ -1,0 +1,84 @@
+---
+title: Matrix Text
+description: Dot-matrix character scramble text reveal with mount, hover, and manual triggers plus screen-reader safe output.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { MatrixTextDemo } from "../../../components/demos/MatrixTextDemo";
+
+Industrial character-decode animation inspired by Nothing OS and Braun dot-matrix readouts. Resolves cleanly on mount, hover, or manual trigger while exposing the exact final string to assistive technology and skipping scramble frames under `prefers-reduced-motion`.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add matrix-text" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add matrix-text" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add matrix-text" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="matrix-text" title="Matrix Text">
+  <MatrixTextDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MatrixText } from "@usalyt/ui";
+
+export function StatusHeading() {
+  return <MatrixText as="h2" text="USALYT OS // READY" trigger="hover" duration={700} />;
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "text",
+      type: "string",
+      defaultValue: "—",
+      description: "Final resolved text rendered visually and exposed to screen readers.",
+    },
+    {
+      name: "trigger",
+      type: "'mount' | 'hover' | 'manual'",
+      defaultValue: "'mount'",
+      description: "Event mode controlling when the scramble sequence starts.",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      defaultValue: "false",
+      description: "When trigger='manual', runs the scramble whenever active transitions to true.",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "700",
+      description: "Decode duration in milliseconds.",
+    },
+    {
+      name: "as",
+      type: "'span' | 'p' | 'h1' | 'h2' | 'h3'",
+      defaultValue: "'span'",
+      description: "Semantic HTML element rendered as the root container.",
+    },
+    {
+      name: "charset / onComplete",
+      type: "string / () => void",
+      defaultValue: "DEFAULT_MATRIX_CHARSET / undefined",
+      description: "Glyph alphabet for unresolved characters and completion callback.",
+    },
+  ]}
+/>

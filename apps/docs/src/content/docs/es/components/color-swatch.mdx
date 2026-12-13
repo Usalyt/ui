@@ -3,7 +3,7 @@ title: ColorSwatch
 description: Muestra de color de solo lectura con el valor CSS visible y sin saltos de línea.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../../components/PropsTable";
 import { ColorSwatchDemo } from "../../../../components/demos/ColorSwatchDemo";
@@ -13,9 +13,15 @@ Referencia de color de solo lectura: una muestra pintada con el color indicado y
 ## Instalación
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add color-swatch ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add color-swatch ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add color-swatch ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add color-swatch" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add color-swatch" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add color-swatch" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Vista previa

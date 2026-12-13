@@ -1,0 +1,82 @@
+---
+title: Empty
+description: Structured empty-state container with icon/media slot, heading, description, and action area.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { EmptyDemo } from "../../../components/demos/EmptyDemo";
+
+Composable empty-state primitive (`Empty`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`) for zero-data views, filtered tables, and unconfigured panels.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add empty" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add empty" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add empty" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="empty" title="Empty">
+  <EmptyDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Inbox } from "lucide-react";
+import {
+  Button,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@usalyt/ui";
+
+export function NoStreams() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Inbox className="h-5 w-5" />
+        </EmptyMedia>
+        <EmptyTitle>No telemetry streams</EmptyTitle>
+        <EmptyDescription>Connect a source to start observing live signals.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm">Create stream</Button>
+      </EmptyContent>
+    </Empty>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "EmptyMedia.variant",
+      type: "'default' | 'icon'",
+      defaultValue: "'default'",
+      description: "Visual framing for the media slot; 'icon' renders a framed hardware badge.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "Additional classes merged onto any Empty subcomponent.",
+    },
+  ]}
+/>

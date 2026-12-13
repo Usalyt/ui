@@ -1,0 +1,72 @@
+---
+title: LED Indicator
+description: Indicador LED de estado de hardware con modos steady, pulse, blink y off, tonos semánticos y etiqueta monoespaciada opcional.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { LedIndicatorDemo } from "../../../../components/demos/LedIndicatorDemo";
+
+Indicador luminoso compacto de grado hardware con estados `steady`, `pulse` (halo CSS expansivo), `blink` y `off`. Configura automáticamente `role="status"` cuando tiene etiqueta o `aria-hidden="true"` cuando es puramente decorativo.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add led-indicator" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add led-indicator" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add led-indicator" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="led-indicator" title="LED Indicator">
+  <LedIndicatorDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { LedIndicator } from "@usalyt/ui";
+
+export function SystemHealth() {
+  return <LedIndicator tone="success" state="pulse" size="sm" label="ONLINE" />;
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "tone",
+      type: "'primary' | 'signal' | 'success' | 'warning' | 'danger' | 'muted'",
+      defaultValue: "'primary'",
+      description: "Token de color semántico del LED.",
+    },
+    {
+      name: "state",
+      type: "'steady' | 'pulse' | 'blink' | 'off'",
+      defaultValue: "'steady'",
+      description: "Modo de iluminación y animación CSS (se detiene bajo prefers-reduced-motion).",
+    },
+    {
+      name: "size",
+      type: "'xs' | 'sm' | 'md'",
+      defaultValue: "'sm'",
+      description: "Diámetro del punto LED.",
+    },
+    {
+      name: "label",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description: "Etiqueta monoespaciada en mayúsculas opcional junto al indicador.",
+    },
+  ]}
+/>

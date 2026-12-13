@@ -1,0 +1,99 @@
+---
+title: Widget Frame
+description: Contenedor modular de widget estilo hardware con container queries, cuadrículas 1x1/2x1/2x2/auto, superficies invertidas y dot-matrix, y títulos Doto opcionales.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { WidgetFrameDemo } from "../../../../components/demos/WidgetFrameDemo";
+
+Contenedor modular estilo Nothing OS / Braun (`WidgetFrame`, `WidgetFrameHeader`, `WidgetFrameTitle`, `WidgetFrameMeta`, `WidgetFrameContent`, `WidgetFrameFooter`) construido con CSS container queries (`@container`), ranura opcional `cornerStatus` y titulares dot-matrix `Doto`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add widget-frame" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add widget-frame" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add widget-frame" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="widget-frame" title="Widget Frame">
+  <WidgetFrameDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import {
+  DotMatrixDisplay,
+  LedIndicator,
+  WidgetFrame,
+  WidgetFrameContent,
+  WidgetFrameHeader,
+  WidgetFrameMeta,
+  WidgetFrameTitle,
+} from "@usalyt/ui";
+
+export function ClockWidget() {
+  return (
+    <WidgetFrame surface="inverted" border="stark" size="2x1">
+      <WidgetFrameHeader status={<LedIndicator tone="primary" />}>
+        <div>
+          <WidgetFrameTitle dotMatrix>SYSTEM CLOCK</WidgetFrameTitle>
+          <WidgetFrameMeta>UTC+00</WidgetFrameMeta>
+        </div>
+      </WidgetFrameHeader>
+      <WidgetFrameContent className="px-5 py-3">
+        <DotMatrixDisplay value="14:08" tone="primary" />
+      </WidgetFrameContent>
+    </WidgetFrame>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: "'1x1' | '2x1' | '2x2' | 'auto'",
+      defaultValue: "'auto'",
+      description: "Proporción modular predefinida del widget.",
+    },
+    {
+      name: "surface",
+      type: "'default' | 'inverted' | 'matrix'",
+      defaultValue: "'default'",
+      description:
+        "Tratamiento de superficie incluyendo contraste OLED invertido y fondo de puntos.",
+    },
+    {
+      name: "border",
+      type: "'hairline' | 'stark'",
+      defaultValue: "'hairline'",
+      description: "Grosor y contraste del borde exterior del marco.",
+    },
+    {
+      name: "cornerStatus",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description: "Elemento de estado opcional anclado en la esquina superior derecha.",
+    },
+    {
+      name: "WidgetFrameTitle.dotMatrix",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Aplica la fuente de titulares --font-display-dot (Doto) al título.",
+    },
+  ]}
+/>

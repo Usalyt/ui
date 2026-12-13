@@ -1,0 +1,88 @@
+---
+title: Animated Number
+description: Contador numérico sin dependencias que interpola valores suavemente con requestAnimationFrame y respeta prefers-reduced-motion.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { AnimatedNumberDemo } from "../../../../components/demos/AnimatedNumberDemo";
+
+Primitivo ligero de transición numérica tabular basado en `motion-utils`, sin librerías externas de animación. Interpola valores con formato regional `Intl.NumberFormat` y actualización inmediata bajo `prefers-reduced-motion`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add animated-number" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add animated-number" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add animated-number" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="animated-number" title="Animated Number">
+  <AnimatedNumberDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { AnimatedNumber } from "@usalyt/ui";
+
+export function RevenueMetric({ total }: { total: number }) {
+  return (
+    <span className="font-mono text-3xl font-semibold tabular-nums">
+      <AnimatedNumber value={total} decimals={1} prefix="$" suffix="K" duration={450} />
+    </span>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "—",
+      description: "Valor numérico destino hacia el cual se interpola.",
+    },
+    {
+      name: "from",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Valor inicial opcional utilizado para la transición de montaje.",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "450",
+      description: "Duración de la transición en milisegundos (0 para cambio inmediato).",
+    },
+    {
+      name: "decimals / locale",
+      type: "number / string",
+      defaultValue: "0 / undefined",
+      description: "Cantidad de decimales y configuración regional BCP 47 para Intl.NumberFormat.",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      defaultValue: "undefined",
+      description: "Formateador personalizado que reemplaza decimals y locale.",
+    },
+    {
+      name: "prefix / suffix",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description: "Contenido estático antes o después del número formateado.",
+    },
+  ]}
+/>

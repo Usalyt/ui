@@ -1,0 +1,82 @@
+---
+title: Code Block
+description: Visor de código sin dependencias externas con cabecera de archivo, insignia de lenguaje, numeración de líneas, resaltado ligero y botón de copiado.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { CodeBlockDemo } from "../../../../components/demos/CodeBlockDemo";
+
+Bloque de código fuente componible (`CodeBlock`, `CodeBlockHeader`, `CodeBlockContent`, `CodeBlockCopyButton`) sin dependencias de resaltadores externos, con coloreado basado en tokens, numeración de líneas opcional y copiado al portapapeles en un clic.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add code-block" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add code-block" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add code-block" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="code-block" title="Code Block">
+  <CodeBlockDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { CodeBlock, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader } from "@usalyt/ui";
+
+export function SnippetCard() {
+  return (
+    <CodeBlock code={"npx usalyt theme apply --preset nothing"} language="bash" showLineNumbers>
+      <CodeBlockHeader filename="terminal" language="bash">
+        <CodeBlockCopyButton />
+      </CodeBlockHeader>
+      <CodeBlockContent />
+    </CodeBlock>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "code",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Cadena de código compartida por contexto a CodeBlockContent y CodeBlockCopyButton.",
+    },
+    {
+      name: "language",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Etiqueta de lenguaje usada en la insignia de cabecera y en la tokenización ligera.",
+    },
+    {
+      name: "showLineNumbers",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Muestra números de línea tabulares en el margen izquierdo.",
+    },
+    {
+      name: "highlight",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "Activa el resaltado sintáctico sin dependencias (desactívalo para salida sin formato).",
+    },
+  ]}
+/>

@@ -1,0 +1,82 @@
+---
+title: Meter
+description: Base UI v1.6 accessible meter primitive with label, formatted value readout, sized track, and semantic indicator tones.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { MeterDemo } from "../../../components/demos/MeterDemo";
+
+Wraps `@base-ui/react/meter` (`Meter`, `MeterLabel`, `MeterValue`, `MeterTrack`, `MeterIndicator`) for displaying bounded scalar measurements such as storage quotas, memory usage, and thermal limits.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add meter" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add meter" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add meter" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="meter" title="Meter">
+  <MeterDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@usalyt/ui";
+
+export function MemoryMeter() {
+  return (
+    <Meter value={72} min={0} max={100}>
+      <div className="flex justify-between text-xs">
+        <MeterLabel>Memory usage</MeterLabel>
+        <MeterValue />
+      </div>
+      <MeterTrack size="md">
+        <MeterIndicator variant="default" />
+      </MeterTrack>
+    </Meter>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "—",
+      description: "Current scalar reading within the [min, max] range.",
+    },
+    {
+      name: "min / max",
+      type: "number",
+      defaultValue: "0 / 100",
+      description: "Lower and upper numeric bounds of the meter.",
+    },
+    {
+      name: "MeterTrack.size",
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: "'md'",
+      description: "Vertical thickness of the meter bar track.",
+    },
+    {
+      name: "MeterIndicator.variant",
+      type: "'default' | 'neutral' | 'success' | 'warning' | 'destructive'",
+      defaultValue: "'default'",
+      description: "Semantic token tone of the filled meter indicator.",
+    },
+  ]}
+/>

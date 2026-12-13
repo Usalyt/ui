@@ -1,0 +1,101 @@
+---
+title: Prompt Input
+description: Auto-growing AI prompt composer with attachment chips, Enter-to-submit handling, toolbar slots, and streaming stop state.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { PromptInputDemo } from "../../../components/demos/PromptInputDemo";
+
+Composable prompt composer (`PromptInput`, `PromptInputTextarea`, `PromptInputToolbar`, `PromptInputTools`, `PromptInputSubmit`, `PromptInputAttachment`) built for chat interfaces and coding agents, with auto-growing height, `Enter` submission (`Shift+Enter` newline), and streaming cancellation (`onStop`).
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add prompt-input" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add prompt-input" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add prompt-input" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="prompt-input" title="Prompt Input">
+  <PromptInputDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  PromptInput,
+  PromptInputAttachment,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputToolbar,
+  PromptInputTools,
+} from "@usalyt/ui";
+
+export function ChatComposer() {
+  return (
+    <PromptInput clearOnSubmit onSubmit={(value) => console.log(value)}>
+      <PromptInputTextarea placeholder="Ask Usalyt MCP..." aria-label="Prompt message" />
+      <PromptInputToolbar>
+        <PromptInputTools>
+          <PromptInputAttachment name="usalyt.json" meta="1.1 KB" />
+        </PromptInputTools>
+        <PromptInputSubmit />
+      </PromptInputToolbar>
+    </PromptInput>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string",
+      defaultValue: "undefined / ''",
+      description: "Controlled or initial prompt string.",
+    },
+    {
+      name: "onSubmit",
+      type: "(value: string, event: FormEvent) => void",
+      defaultValue: "undefined",
+      description: "Fired when the prompt form submits.",
+    },
+    {
+      name: "status",
+      type: "'ready' | 'streaming' | 'disabled'",
+      defaultValue: "'ready'",
+      description: "Controls submit button state (renders a stop action when 'streaming').",
+    },
+    {
+      name: "onStop",
+      type: "() => void",
+      defaultValue: "undefined",
+      description: "Callback invoked when clicking the stop button while status is 'streaming'.",
+    },
+    {
+      name: "clearOnSubmit",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Clears uncontrolled textarea content after submission.",
+    },
+    {
+      name: "PromptInputTextarea.submitOnEnter",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Submits the parent form on Enter without Shift.",
+    },
+  ]}
+/>

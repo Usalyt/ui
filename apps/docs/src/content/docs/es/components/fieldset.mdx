@@ -1,0 +1,68 @@
+---
+title: Fieldset
+description: Primitivos accesibles fieldset y legend de Base UI v1.6 para agrupar campos de formulario relacionados.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { FieldsetDemo } from "../../../../components/demos/FieldsetDemo";
+
+Envuelve `@base-ui/react/fieldset` (`Fieldset`, `FieldsetLegend`) para agrupar controles semánticamente relacionados bajo una leyenda accesible con propagación del estado deshabilitado.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add fieldset" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add fieldset" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add fieldset" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="fieldset" title="Fieldset">
+  <FieldsetDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Field, FieldControl, FieldLabel, Fieldset, FieldsetLegend } from "@usalyt/ui";
+
+export function RegionFieldset() {
+  return (
+    <Fieldset>
+      <FieldsetLegend>Región de despliegue</FieldsetLegend>
+      <Field name="cluster">
+        <FieldLabel>Clúster principal</FieldLabel>
+        <FieldControl defaultValue="eu-west-1" />
+      </Field>
+    </Fieldset>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Deshabilita todos los controles anidados dentro del fieldset.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "Clases Tailwind adicionales aplicadas a Fieldset o FieldsetLegend.",
+    },
+  ]}
+/>

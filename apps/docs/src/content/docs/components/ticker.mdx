@@ -1,0 +1,72 @@
+---
+title: Ticker
+description: Seamless CSS-only horizontal telemetry marquee with speed presets, direction control, pause-on-hover, and reduced-motion wrapping.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { TickerDemo } from "../../../components/demos/TickerDemo";
+
+Zero-JS-loop horizontal telemetry ribbon (`Ticker` and `TickerItem`) driven purely by CSS keyframes, supporting `slow`/`normal`/`fast` speeds, left/right flow, `pauseOnHover`, and clean static layout fallback under `prefers-reduced-motion`.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add ticker" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add ticker" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add ticker" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="ticker" title="Ticker">
+  <TickerDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Ticker, TickerItem } from "@usalyt/ui";
+
+export function StatusRibbon() {
+  return (
+    <Ticker speed="normal" pauseOnHover>
+      <TickerItem>EU-WEST-1 · 18ms</TickerItem>
+      <TickerItem>US-EAST-1 · 24ms</TickerItem>
+      <TickerItem>AP-SOUTH-1 · 61ms</TickerItem>
+    </Ticker>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "speed",
+      type: "'slow' | 'normal' | 'fast'",
+      defaultValue: "'normal'",
+      description: "Scroll velocity preset for the continuous marquee track.",
+    },
+    {
+      name: "direction",
+      type: "'left' | 'right'",
+      defaultValue: "'left'",
+      description: "Horizontal travel direction of the ticker items.",
+    },
+    {
+      name: "pauseOnHover",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Pauses the CSS animation while the pointer hovers over the ribbon.",
+    },
+  ]}
+/>
