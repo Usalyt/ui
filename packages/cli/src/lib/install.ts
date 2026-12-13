@@ -1,4 +1,4 @@
-import { lstatSync, realpathSync } from "node:fs";
+import { lstatSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import type { UsalytConfig } from "./config";
 import { rewriteRelativeImports } from "./imports";
@@ -34,6 +34,8 @@ export interface InstallPlan {
   writes: PlannedWrite[];
   skipped: PlannedWrite[];
   dependencies: string[];
+  devDependencies: string[];
+  dependencyVersions: Record<string, string>;
   conflicts: string[];
 }
 
@@ -42,7 +44,7 @@ const SAFE_FILE_BASENAME = /^[A-Za-z0-9._-]+$/;
 const REWRITE_EXTENSIONS = /\.(tsx?|jsx?|mts?|cts?)$/;
 const USE_CLIENT_DIRECTIVE = /^\s*["']use client["'];?\r?\n\r?\n?/;
 
-function collectRegistryDependencies(
+export function collectRegistryDependencies(
   targets: string[],
   itemsByName: ReadonlyMap<string, RegistryItem>,
 ): string[] {
@@ -58,7 +60,7 @@ function collectRegistryDependencies(
       return;
     }
     planned.add(name);
-    for (const dependency of [...item.registryDependencies].sort()) {
+    for (const dependency of [...(item.registryDependencies ?? [])].sort()) {
       visit(dependency);
     }
     ordered.push(name);
@@ -76,6 +78,20 @@ function relativeDisplayPath(root: string, destination: string): string {
 
 function extensionOf(alias: string): string {
   return path.extname(alias);
+}
+
+export function resolveUtilsDestination(
+  root: string,
+  utilsAlias: string,
+  tsconfigPaths?: TsconfigPathMapping | null,
+): string {
+  let utilsDestination = resolveAliasWithinRoot(root, utilsAlias, "utils", tsconfigPaths);
+  const utilsExtension = extensionOf(utilsAlias);
+  if (utilsExtension === "") {
+    utilsDestination = `${utilsDestination}.ts`;
+    assertWithinRoot(root, utilsDestination, "utils");
+  }
+  return utilsDestination;
 }
 
 function transformSourceContent(options: {
@@ -137,13 +153,7 @@ export function buildInstallPlan(options: {
     ? resolveAliasWithinRoot(root, config.aliases.blocks, "blocks", tsconfigPaths)
     : componentsDir;
 
-  const utilsAlias = config.aliases.utils;
-  let utilsDestination = resolveAliasWithinRoot(root, utilsAlias, "utils", tsconfigPaths);
-  const utilsExtension = extensionOf(utilsAlias);
-  if (utilsExtension === "") {
-    utilsDestination = `${utilsDestination}.ts`;
-    assertWithinRoot(root, utilsDestination, "utils");
-  }
+  const utilsDestination = resolveUtilsDestination(root, config.aliases.utils, tsconfigPaths);
 
   const cssEntryRelative = (config.tailwind?.css || "src/styles/globals.css")
     .replace(/\\/g, "/")
@@ -174,14 +184,26 @@ export function buildInstallPlan(options: {
 
       let destination: string;
       if (file.path.startsWith("lib/")) {
-        if (item.name !== "utils") {
+        if (item.name === "utils") {
+          destination = utilsDestination;
+        } else if (item.type === "registry:lib") {
+          destination = path.join(path.dirname(utilsDestination), baseName);
+        } else {
           throw new UnsupportedItemError(
-            `Registry item "${item.name}" targets the shared lib directory, which is reserved for the "utils" item.`,
+            `Registry item "${item.name}" targets the shared lib directory, which is reserved for registry:lib items.`,
           );
         }
-        destination = utilsDestination;
       } else if (file.path.startsWith("styles/")) {
-        destination = themeDestination;
+        if (item.name === "theme" || baseName === "theme.css") {
+          destination = themeDestination;
+        } else if (item.type === "registry:style") {
+          const styleFileName = baseName.startsWith("usalyt-") ? baseName : `usalyt-${baseName}`;
+          destination = path.join(path.dirname(themeDestination), styleFileName);
+        } else {
+          throw new UnsupportedItemError(
+            `Registry item "${item.name}" targets the styles directory, which is reserved for registry:style items.`,
+          );
+        }
       } else if (item.type === "registry:block") {
         destination = path.join(blocksDir, item.name, baseName);
       } else {
@@ -227,6 +249,11 @@ export function buildInstallPlan(options: {
           owner.sourcePath,
           destination,
           `The destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`,
+        );
+      }
+      if (statSync(realDestination).isDirectory()) {
+        throw new UnsupportedItemError(
+          `Cannot write "${destination}" because it is a symbolic link to a directory.`,
         );
       }
     }
@@ -279,17 +306,47 @@ export function buildInstallPlan(options: {
   }
 
   const dependencies = new Set<string>();
+  const devDependencies = new Set<string>();
+  const versionMap = new Map<string, string>();
+
   for (const name of plannedNames) {
     const item = itemsByName.get(name)!;
-    for (const dependency of item.dependencies) {
+    for (const dependency of item.dependencies ?? []) {
       dependencies.add(dependency);
+    }
+    for (const devDependency of item.devDependencies ?? []) {
+      devDependencies.add(devDependency);
+    }
+    if (item.dependencyVersions && typeof item.dependencyVersions === "object") {
+      for (const [pkg, version] of Object.entries(item.dependencyVersions)) {
+        if (typeof version === "string" && version.trim() !== "" && !versionMap.has(pkg)) {
+          versionMap.set(pkg, version.trim());
+        }
+      }
+    }
+  }
+
+  // Runtime dependencies take precedence over devDependencies.
+  for (const dep of dependencies) {
+    devDependencies.delete(dep);
+  }
+
+  const sortedDeps = [...dependencies].sort();
+  const sortedDevDeps = [...devDependencies].sort();
+  const dependencyVersions: Record<string, string> = {};
+  for (const pkg of [...sortedDeps, ...sortedDevDeps].sort()) {
+    const version = versionMap.get(pkg);
+    if (version) {
+      dependencyVersions[pkg] = version;
     }
   }
 
   return {
     writes,
     skipped,
-    dependencies: [...dependencies].sort(),
+    dependencies: sortedDeps,
+    devDependencies: sortedDevDeps,
+    dependencyVersions,
     conflicts: conflicts.sort(),
   };
 }
