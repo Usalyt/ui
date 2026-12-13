@@ -93,4 +93,23 @@ describe("Tooltip Primitive Component", () => {
     await screen.findByRole("tooltip");
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
   });
+
+  it("uses Base UI starting/ending style transitions on TooltipContent", async () => {
+    const user = userEvent.setup();
+    render(
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger render={<Button>Animated Tip</Button>} />
+          <TooltipContent>Tooltip copy</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+
+    await user.hover(screen.getByRole("button", { name: /animated tip/i }));
+    const tooltip = await screen.findByRole("tooltip");
+    expect(tooltip.className).toContain("data-starting-style:opacity-0");
+    expect(tooltip.className).toContain("data-ending-style:opacity-0");
+    expect(tooltip.className).toContain("motion-reduce:transition-none");
+    expect(tooltip.className).not.toContain("animate-overlay-in");
+  });
 });

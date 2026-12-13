@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
@@ -14,8 +16,9 @@ export const DialogBackdrop = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseDialog.Backdrop
     ref={ref}
+    data-slot="dialog-backdrop"
     className={cn(
-      "fixed inset-0 z-50 bg-void/80 backdrop-blur-md data-open:animate-fade-in data-closed:animate-fade-out",
+      "fixed inset-0 z-50 bg-void/80 backdrop-blur-md transition-opacity duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none",
       className,
     )}
     {...props}
@@ -35,7 +38,7 @@ export const DialogContent = React.forwardRef<
       ref={ref}
       data-slot="dialog-content"
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5 overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover text-popover-foreground px-7 py-6 shadow-(--shadow-xl) data-open:animate-overlay-in data-closed:animate-overlay-out",
+        "fixed left-[50%] top-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5 overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover text-popover-foreground px-7 py-6 shadow-(--shadow-xl) transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none",
         className,
       )}
       {...props}

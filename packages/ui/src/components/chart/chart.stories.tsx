@@ -1,6 +1,13 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChartContainer, ChartLegend, ChartEmptyState } from "./chart";
+import {
+  BarChart,
+  ChartContainer,
+  ChartEmptyState,
+  ChartLegend,
+  RadialGauge,
+  Sparkline,
+} from "./chart";
 
 const meta: Meta<typeof ChartContainer> = {
   title: "Primitives/Chart",
@@ -15,18 +22,22 @@ export const Default: Story = {
   render: () => (
     <div className="w-full max-w-md">
       <ChartContainer
-        title="Monthly Revenue Overview"
-        description="Comparing Q1 vs Q2 recurring revenue stream."
+        title="Throughput Sparkline"
+        description="Real-time request velocity sampled every 5 seconds."
       >
-        <div className="h-40 w-full flex items-center justify-center border border-dashed rounded-lg text-xs text-muted-foreground">
-          [SVG Chart Area]
+        <div className="w-full space-y-3">
+          <Sparkline
+            data={[18, 26, 22, 39, 34, 52, 48, 66, 61, 78]}
+            height={80}
+            label="Request throughput"
+          />
+          <ChartLegend
+            items={[
+              { label: "Active Stream", color: "var(--color-primary)" },
+              { label: "Baseline", color: "var(--color-border)" },
+            ]}
+          />
         </div>
-        <ChartLegend
-          items={[
-            { label: "Q1 Revenue", color: "#3b82f6" },
-            { label: "Q2 Revenue", color: "#10b981" },
-          ]}
-        />
       </ChartContainer>
     </div>
   ),
@@ -36,23 +47,33 @@ export const BarChartExample: Story = {
   render: () => (
     <div className="w-full max-w-md">
       <ChartContainer
-        title="Active User Conversion"
-        description="Daily active signups per channel."
+        title="Weekly Deployments"
+        description="Production releases per weekday with peak highlight."
       >
-        <div className="h-40 w-full flex items-end justify-around p-4 border border-dashed rounded-lg">
-          <div className="w-8 bg-primary rounded-t-md h-24" />
-          <div className="w-8 bg-pulse-green rounded-t-md h-32" />
-          <div className="w-8 bg-signal-teal rounded-t-md h-16" />
-          <div className="w-8 bg-iris-violet rounded-t-md h-28" />
-        </div>
-        <ChartLegend
-          items={[
-            { label: "Organic Search", color: "#3b82f6" },
-            { label: "Referrals", color: "#10b981" },
-            { label: "Social", color: "#f59e0b" },
+        <BarChart
+          data={[
+            { label: "Mon", value: 14 },
+            { label: "Tue", value: 22 },
+            { label: "Wed", value: 36, highlight: true },
+            { label: "Thu", value: 28 },
+            { label: "Fri", value: 19 },
           ]}
+          height={150}
+          showLabels
+          showValues
+          label="Weekly deployments"
         />
       </ChartContainer>
+    </div>
+  ),
+};
+
+export const RadialGaugeExample: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-6">
+      <RadialGauge value={84} label="84%" sublabel="HEALTH" tone="success" />
+      <RadialGauge value={62} label="62%" sublabel="LOAD" tone="primary" />
+      <RadialGauge value={91} label="91%" sublabel="THERMAL" tone="danger" />
     </div>
   ),
 };

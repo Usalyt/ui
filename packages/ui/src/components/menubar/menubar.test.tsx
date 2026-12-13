@@ -99,4 +99,38 @@ describe("Menubar Primitive Component", () => {
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(ref.current).toHaveAttribute("role", "menubar");
   });
+
+  it("navigates across menubar triggers with ArrowRight/ArrowLeft and uses starting/ending transitions", async () => {
+    const user = userEvent.setup();
+    render(
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>Open</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+        <MenubarMenu>
+          <MenubarTrigger>Edit</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>Copy</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>,
+    );
+
+    const fileTrigger = screen.getByRole("menuitem", { name: "File" });
+    const editTrigger = screen.getByRole("menuitem", { name: "Edit" });
+
+    fileTrigger.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(editTrigger).toHaveFocus();
+
+    await user.click(fileTrigger);
+    const menu = await screen.findByRole("menu");
+    expect(menu.className).toContain("data-starting-style:opacity-0");
+    expect(menu.className).toContain("data-ending-style:opacity-0");
+    expect(menu.className).toContain("motion-reduce:transition-none");
+    expect(menu.className).not.toContain("animate-overlay-in");
+  });
 });

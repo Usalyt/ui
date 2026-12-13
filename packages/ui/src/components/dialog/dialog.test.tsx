@@ -186,4 +186,30 @@ describe("Dialog overlay spacing and containment", () => {
     expect(dialog).toHaveClass("overflow-y-auto");
     expect(dialog).toHaveClass("overscroll-contain");
   });
+
+  it("uses Base UI starting/ending style transitions on popup and backdrop", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <DialogTrigger render={<Button>Open Animated Dialog</Button>} />
+        <DialogContent>
+          <DialogTitle>Animated Dialog</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /open animated dialog/i }));
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.className).toContain("data-starting-style:opacity-0");
+    expect(dialog.className).toContain("data-ending-style:opacity-0");
+    expect(dialog.className).toContain("motion-reduce:transition-none");
+    expect(dialog.className).not.toContain("animate-overlay-in");
+
+    const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');
+    expect(backdrop).not.toBeNull();
+    expect(backdrop?.className).toContain("data-starting-style:opacity-0");
+    expect(backdrop?.className).toContain("data-ending-style:opacity-0");
+    expect(backdrop?.className).toContain("motion-reduce:transition-none");
+    expect(backdrop?.className).not.toContain("animate-fade-in");
+  });
 });

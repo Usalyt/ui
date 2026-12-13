@@ -77,4 +77,36 @@ describe("NavigationMenu Primitive Component", () => {
     expect(ref.current).toBeInstanceOf(HTMLElement);
     expect(ref.current).toHaveAttribute("aria-label", "Main Navigation");
   });
+
+  it("opens native Base UI navigation panel without external popover wrapper and uses starting/ending transitions", async () => {
+    const user = userEvent.setup();
+    render(
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="/start">Quickstart</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>API</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="/tokens">Tokens</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /guides/i }));
+    expect(await screen.findByRole("link", { name: "Quickstart" })).toBeInTheDocument();
+
+    const popup = document.querySelector('[data-slot="navigation-menu-popup"]');
+    expect(popup).not.toBeNull();
+    expect(popup?.className).toContain("data-starting-style:opacity-0");
+    expect(popup?.className).toContain("data-ending-style:opacity-0");
+    expect(popup?.className).toContain("motion-reduce:transition-none");
+    expect(popup?.className).not.toContain("animate-overlay-in");
+  });
 });
