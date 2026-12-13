@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "build": "tsdown",
-    "test": "pnpm build && node --test tests/cli.test.mjs"
+    "test": "pnpm build && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "citty": "^0.2.2",

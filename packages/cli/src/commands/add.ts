@@ -11,11 +11,15 @@ import {
   type InstallPlan,
 } from "../lib/install";
 import { printError } from "../lib/output";
-import { UnsafePathError } from "../lib/paths";
+import { resolveCwd, UnsafePathError } from "../lib/paths";
 import {
   detectPackageManager,
+  formatDevInstallArgs,
+  formatDevInstallCommand,
   formatInstallArgs,
   formatInstallCommand,
+  formatVersionedSpec,
+  formatVersionHints,
   readInstalledDependencies,
   type PackageManager,
 } from "../lib/project";
@@ -24,34 +28,55 @@ import { loadRegistry, RegistryLoadError, type Registry } from "../lib/registry"
 function normalizePositionals(values: unknown[]): string[] {
   const names = values
     .map((value) => String(value))
-    .flatMap((value) => value.split(/\s+/))
+    .flatMap((value) => value.split(/[\s,]+/))
     .map((value) => value.trim())
     .filter(Boolean);
   return [...new Set(names)];
 }
 
-async function confirmInstall(command: string): Promise<boolean> {
+async function promptForComponents(registry: Registry): Promise<string[]> {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await rl.question(`Run "${command}" now? (y/N): `);
+    console.log("Available Usalyt components and blocks:");
+    for (const item of registry.items) {
+      if (item.type === "registry:ui" || item.type === "registry:block") {
+        console.log(`  - ${item.name} (${item.type})`);
+      }
+    }
+    const answer = await rl.question(
+      "Enter component name(s) separated by spaces or commas (leave blank to cancel): ",
+    );
+    return normalizePositionals([answer]);
+  } finally {
+    rl.close();
+  }
+}
+
+async function confirmInstall(commands: string[]): Promise<boolean> {
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const label = commands.join(" && ");
+    const answer = await rl.question(`Run "${label}" now? (y/N): `);
     return /^y(es)?$/i.test(answer.trim());
   } finally {
     rl.close();
   }
 }
 
-function runPackageInstall(root: string, pm: PackageManager, dependencies: string[]): void {
-  const result = spawnSync(pm, formatInstallArgs(pm, dependencies), {
+function runPackageInstall(root: string, pm: PackageManager, args: string[]): boolean {
+  const result = spawnSync(pm, args, {
     cwd: root,
     stdio: "inherit",
   });
   if (result.error) {
     printError(`could not run ${pm}: ${result.error.message}`);
-    return;
+    return false;
   }
   if (result.status !== 0) {
     printError(`${pm} exited with status ${String(result.status)}.`);
+    return false;
   }
+  return true;
 }
 
 export const addCommand = defineCommand({
@@ -80,13 +105,27 @@ export const addCommand = defineCommand({
       description: "Replace existing files",
       alias: "o",
     },
+    "dry-run": {
+      type: "boolean",
+      description: "Preview planned file writes and dependencies without modifying disk",
+    },
+    cwd: {
+      type: "string",
+      description: "Target project directory (defaults to current working directory)",
+    },
     install: {
       type: "boolean",
       description: "Install missing npm dependencies using the detected package manager",
     },
   },
   async run({ args }) {
-    const root = process.cwd();
+    let root: string;
+    try {
+      root = resolveCwd(args.cwd);
+    } catch (error) {
+      printError((error as Error).message);
+      return;
+    }
 
     let registry: Registry;
     try {
@@ -97,13 +136,23 @@ export const addCommand = defineCommand({
     }
 
     const positionals = Array.isArray(args._) ? (args._ as unknown[]) : [];
-    const targets = args.all
+    let targets = args.all
       ? [...registry.items.map((item) => item.name)].sort()
       : normalizePositionals(positionals);
 
     if (targets.length === 0) {
-      printError("no components specified. Pass one or more component names or --all.");
-      return;
+      const interactive =
+        !args.yes && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
+      if (interactive) {
+        targets = await promptForComponents(registry);
+        if (targets.length === 0) {
+          console.log("Cancelled. No files were written.");
+          return;
+        }
+      } else {
+        printError("no components specified. Pass one or more component names or --all.");
+        return;
+      }
     }
 
     let config: UsalytConfig;
@@ -147,6 +196,66 @@ export const addCommand = defineCommand({
       return;
     }
 
+    const installedItems = new Set(plan.writes.map((write) => write.item)).size;
+    const requestedInstalled = targets.filter((t) =>
+      plan.writes.some((write) => write.item === t),
+    ).length;
+    const dependencyCount = Math.max(0, installedItems - requestedInstalled);
+
+    const installedPackages = readInstalledDependencies(root);
+    const missingDependencies = plan.dependencies.filter((dep) => !installedPackages.has(dep));
+    const missingDevDependencies = plan.devDependencies.filter(
+      (dep) => !installedPackages.has(dep),
+    );
+    const hasMissingAny = missingDependencies.length > 0 || missingDevDependencies.length > 0;
+    const hasDeclaredAny = plan.dependencies.length > 0 || plan.devDependencies.length > 0;
+
+    const pm = detectPackageManager(root);
+    const runtimeCommand =
+      missingDependencies.length > 0 ? formatInstallCommand(pm, missingDependencies) : null;
+    const devCommand =
+      missingDevDependencies.length > 0
+        ? formatDevInstallCommand(pm, missingDevDependencies)
+        : null;
+    const versionHints = formatVersionHints(
+      [...missingDependencies, ...missingDevDependencies],
+      plan.dependencyVersions,
+    );
+
+    if (args["dry-run"]) {
+      console.log("Dry run — no files were written.");
+      console.log(
+        `Planned writes (${installedItems} item(s): ${requestedInstalled} requested, ${dependencyCount} registry dependencies):`,
+      );
+      for (const write of plan.writes) {
+        console.log(`  + ${write.relativeDestination}`);
+      }
+      if (plan.skipped.length > 0) {
+        console.log(`Planned skips (${plan.skipped.length} existing dependency file(s)):`);
+        for (const skipped of plan.skipped) {
+          console.log(`  = ${skipped.relativeDestination}`);
+        }
+      }
+      if (!hasMissingAny) {
+        console.log(
+          !hasDeclaredAny
+            ? "No npm dependencies required."
+            : "All required npm dependencies are already installed.",
+        );
+      } else {
+        if (runtimeCommand) {
+          console.log(`Dependencies: ${runtimeCommand}`);
+        }
+        if (devCommand) {
+          console.log(`Dev dependencies: ${devCommand}`);
+        }
+        if (versionHints.length > 0) {
+          console.log(`Versions: ${versionHints.join(" ")}`);
+        }
+      }
+      return;
+    }
+
     try {
       for (const write of plan.writes) {
         mkdirSync(path.dirname(write.destination), { recursive: true });
@@ -158,12 +267,6 @@ export const addCommand = defineCommand({
       );
       return;
     }
-
-    const installedItems = new Set(plan.writes.map((write) => write.item)).size;
-    const requestedInstalled = targets.filter((t) =>
-      plan.writes.some((write) => write.item === t),
-    ).length;
-    const dependencyCount = Math.max(0, installedItems - requestedInstalled);
 
     console.log(
       `Installed ${installedItems} item(s) (${requestedInstalled} requested, ${dependencyCount} registry dependencies):`,
@@ -178,21 +281,24 @@ export const addCommand = defineCommand({
       }
     }
 
-    const installedPackages = readInstalledDependencies(root);
-    const missingDependencies = plan.dependencies.filter((dep) => !installedPackages.has(dep));
-
-    if (missingDependencies.length === 0) {
+    if (!hasMissingAny) {
       console.log(
-        plan.dependencies.length === 0
+        !hasDeclaredAny
           ? "No npm dependencies required."
           : "All required npm dependencies are already installed.",
       );
       return;
     }
 
-    const pm = detectPackageManager(root);
-    const installCommand = formatInstallCommand(pm, missingDependencies);
-    console.log(`Dependencies: ${installCommand}`);
+    if (runtimeCommand) {
+      console.log(`Dependencies: ${runtimeCommand}`);
+    }
+    if (devCommand) {
+      console.log(`Dev dependencies: ${devCommand}`);
+    }
+    if (versionHints.length > 0) {
+      console.log(`Versions: ${versionHints.join(" ")}`);
+    }
 
     if (!args.install) {
       console.log(
@@ -201,21 +307,46 @@ export const addCommand = defineCommand({
       return;
     }
 
+    const runtimeSpecs = missingDependencies.map((dep) =>
+      formatVersionedSpec(dep, plan.dependencyVersions),
+    );
+    const devSpecs = missingDevDependencies.map((dep) =>
+      formatVersionedSpec(dep, plan.dependencyVersions),
+    );
+
+    const installRuns: Array<{ display: string; args: string[] }> = [];
+    if (runtimeSpecs.length > 0) {
+      installRuns.push({
+        display: formatInstallCommand(pm, runtimeSpecs),
+        args: formatInstallArgs(pm, runtimeSpecs),
+      });
+    }
+    if (devSpecs.length > 0) {
+      installRuns.push({
+        display: formatDevInstallCommand(pm, devSpecs),
+        args: formatDevInstallArgs(pm, devSpecs),
+      });
+    }
+
     if (!args.yes) {
       if (process.stdin.isTTY && process.stdout.isTTY) {
-        if (await confirmInstall(installCommand)) {
-          runPackageInstall(root, pm, missingDependencies);
-        } else {
+        const confirmed = await confirmInstall(installRuns.map((entry) => entry.display));
+        if (!confirmed) {
           console.log("Dependencies were not installed.");
+          return;
         }
       } else {
         console.log(
           "Dependencies were not installed because consent was not confirmed. Pass --yes to execute the printed command.",
         );
+        return;
       }
-      return;
     }
 
-    runPackageInstall(root, pm, missingDependencies);
+    for (const entry of installRuns) {
+      if (!runPackageInstall(root, pm, entry.args)) {
+        return;
+      }
+    }
   },
 });

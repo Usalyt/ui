@@ -1,4 +1,5 @@
-import { existsSync, lstatSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { defineCommand } from "citty";
 import {
@@ -8,10 +9,17 @@ import {
   serializeConfig,
   type UsalytConfig,
 } from "../lib/config";
+import { resolveUtilsDestination } from "../lib/install";
 import { printError } from "../lib/output";
-import { UnsafePathError } from "../lib/paths";
+import {
+  assertSafeWritableFile,
+  resolveAliasWithinRoot,
+  resolveCwd,
+  UnsafePathError,
+} from "../lib/paths";
 import {
   detectCssEntry,
+  detectFramework,
   detectTsconfigPathMapping,
   injectThemeStylesheet,
   type TsconfigPathMapping,
@@ -90,7 +98,7 @@ async function promptForConfig(
 export const initCommand = defineCommand({
   meta: {
     name: "init",
-    description: "Create usalyt.json and set up the Usalyt Tailwind v4 theme tokens",
+    description: "Create usalyt.json, lib/utils.ts, and Usalyt Tailwind v4 theme tokens",
   },
   args: {
     yes: {
@@ -100,8 +108,12 @@ export const initCommand = defineCommand({
     },
     overwrite: {
       type: "boolean",
-      description: "Replace an existing usalyt.json and theme stylesheet",
+      description: "Replace an existing usalyt.json, utils file, and theme stylesheet",
       alias: "o",
+    },
+    cwd: {
+      type: "string",
+      description: "Target project directory (defaults to current working directory)",
     },
     "no-theme": {
       type: "boolean",
@@ -110,16 +122,16 @@ export const initCommand = defineCommand({
     preset: {
       type: "string",
       description:
-        "Named theme preset (e.g. linear, console-dense, minimal-light) or Theme Studio URL/query",
+        "Named theme preset (e.g. graphite, nothing, linear, console-dense, minimal-light, editorial-stone) or Theme Studio URL/query",
     },
     base: {
       type: "string",
-      description: "Surface base palette (linear, zinc, slate, stone)",
+      description: "Surface base palette (graphite, nothing, linear, zinc, slate, stone)",
     },
     accent: {
       type: "string",
       description:
-        "Primary accent (lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
+        "Primary accent (signal-orange, nothing-red, lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
     },
     radius: {
       type: "string",
@@ -137,22 +149,50 @@ export const initCommand = defineCommand({
       type: "string",
       description: "Default theme polarity (dark, light)",
     },
+    "display-font": {
+      type: "string",
+      description: "Display font override (inherit, doto)",
+    },
+    "border-style": {
+      type: "string",
+      description: "Border and elevation style (hairline, crisp, stark)",
+    },
+    "surface-pattern": {
+      type: "string",
+      description: "Background surface texture pattern (none, dots, hatch, grid)",
+    },
+    motion: {
+      type: "string",
+      description: "Motion curve and duration profile (tactile, crisp, minimal, none)",
+    },
   },
   async run({ args }) {
-    const root = process.cwd();
+    let root: string;
+    try {
+      root = resolveCwd(args.cwd);
+    } catch (error) {
+      printError((error as Error).message);
+      return;
+    }
+
     const configPath = configPathFor(root);
+    const themeFlags = {
+      preset: args.preset,
+      base: args.base,
+      accent: args.accent,
+      radius: args.radius,
+      density: args.density,
+      font: args.font,
+      mode: args.mode,
+      displayFont: args["display-font"],
+      borderStyle: args["border-style"],
+      surfacePattern: args["surface-pattern"],
+      motion: args.motion,
+    };
 
     let resolvedTheme: ThemePresetConfig;
     try {
-      resolvedTheme = resolveThemeFromFlags({
-        preset: args.preset,
-        base: args.base,
-        accent: args.accent,
-        radius: args.radius,
-        density: args.density,
-        font: args.font,
-        mode: args.mode,
-      });
+      resolvedTheme = resolveThemeFromFlags(themeFlags);
     } catch (error) {
       if (error instanceof ThemeOptionError) {
         printError(error.message);
@@ -177,21 +217,16 @@ export const initCommand = defineCommand({
       // The configuration file does not exist yet.
     }
 
-    const defaults = defaultConfig();
-    const detectedCss = detectCssEntry(root);
+    const frameworkInfo = detectFramework(root);
+    const defaults: UsalytConfig = {
+      ...defaultConfig(),
+      rsc: frameworkInfo.rsc,
+    };
+    const detectedCss = detectCssEntry(root, frameworkInfo);
     const tsconfigPaths = detectTsconfigPathMapping(root);
     const interactive = !args.yes && Boolean(process.stdin.isTTY) && Boolean(process.stdout.isTTY);
 
-    const themeCustomized =
-      hasThemeFlags({
-        preset: args.preset,
-        base: args.base,
-        accent: args.accent,
-        radius: args.radius,
-        density: args.density,
-        font: args.font,
-        mode: args.mode,
-      }) || !isDefaultThemeConfig(resolvedTheme);
+    const themeCustomized = hasThemeFlags(themeFlags) || !isDefaultThemeConfig(resolvedTheme);
 
     const baseConfig: UsalytConfig = {
       ...defaults,
@@ -223,6 +258,38 @@ export const initCommand = defineCommand({
         }
       : promptedConfig;
 
+    // Validate all destination paths for root/symlink containment before writing any files.
+    let utilsDestination: string;
+    try {
+      resolveAliasWithinRoot(root, config.aliases.components, "components", tsconfigPaths);
+      if (config.aliases.blocks) {
+        resolveAliasWithinRoot(root, config.aliases.blocks, "blocks", tsconfigPaths);
+      }
+      utilsDestination = resolveUtilsDestination(root, config.aliases.utils, tsconfigPaths);
+      assertSafeWritableFile(root, utilsDestination, "utils");
+      if (!args["no-theme"] && config.tailwind?.css) {
+        const normalizedCss = config.tailwind.css.replace(/\\/g, "/").replace(/^\.?\//, "");
+        const cssAbs = path.resolve(root, normalizedCss);
+        assertSafeWritableFile(root, cssAbs, "tailwind.css");
+        assertSafeWritableFile(
+          root,
+          path.join(path.dirname(cssAbs), "usalyt-theme.css"),
+          "theme stylesheet",
+        );
+      }
+    } catch (error) {
+      printError((error as Error).message);
+      return;
+    }
+
+    let registry;
+    try {
+      ({ registry } = loadRegistry());
+    } catch (error) {
+      printError((error as Error).message);
+      return;
+    }
+
     try {
       writeFileSync(configPath, serializeConfig(config), "utf8");
     } catch (error) {
@@ -230,6 +297,9 @@ export const initCommand = defineCommand({
       return;
     }
     console.log(`Created ${CONFIG_FILE} at ${configPath}`);
+    if (frameworkInfo.framework !== "unknown") {
+      console.log(`  framework: ${frameworkInfo.framework} (rsc: ${String(config.rsc)})`);
+    }
     console.log(`  components: ${config.aliases.components}`);
     console.log(`  utils: ${config.aliases.utils}`);
     if (config.tailwind?.css) {
@@ -239,12 +309,29 @@ export const initCommand = defineCommand({
       console.log(`  preset: ${encodeThemePreset(resolvedTheme)}`);
     }
 
+    // Copy lib/utils.ts from the packaged registry unless it already exists (without --overwrite).
+    const utilsItem = registry.items.find((item) => item.name === "utils");
+    const utilsContent = utilsItem?.files[0]?.content;
+    if (utilsContent) {
+      const utilsExisted = existsSync(utilsDestination);
+      if (!utilsExisted || args.overwrite) {
+        try {
+          mkdirSync(path.dirname(utilsDestination), { recursive: true });
+          writeFileSync(utilsDestination, utilsContent, "utf8");
+          const relUtils = path.relative(root, utilsDestination).split(path.sep).join("/");
+          console.log(`  utils-file: ${relUtils}`);
+        } catch (error) {
+          printError(`could not write utils file: ${(error as Error).message}`);
+          return;
+        }
+      }
+    }
+
     if (args["no-theme"]) {
       return;
     }
 
     try {
-      const { registry } = loadRegistry();
       const themeItem = registry.items.find((item) => item.name === "theme");
       const themeContent = themeItem?.files[0]?.content;
       if (themeContent && config.tailwind?.css) {

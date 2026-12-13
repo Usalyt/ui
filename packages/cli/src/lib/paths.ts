@@ -1,4 +1,4 @@
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import type { TsconfigPathMapping } from "./project";
 
@@ -79,16 +79,37 @@ export function isWithinRoot(root: string, destination: string): boolean {
 function realpathAllowMissing(target: string): string {
   let current = target;
   const missing: string[] = [];
-  while (!existsSync(current)) {
-    const parent = path.dirname(current);
-    if (parent === current) {
-      break;
+  while (true) {
+    let stat;
+    try {
+      stat = lstatSync(current);
+    } catch {
+      const parent = path.dirname(current);
+      if (parent === current) {
+        break;
+      }
+      missing.unshift(path.basename(current));
+      current = parent;
+      continue;
     }
-    missing.unshift(path.basename(current));
-    current = parent;
+
+    if (stat.isSymbolicLink()) {
+      try {
+        const base = realpathSync(current);
+        return path.join(base, ...missing);
+      } catch {
+        throw new UnsafePathError(
+          current,
+          target,
+          `Path "${target}" traverses a dangling symbolic link at "${current}".`,
+        );
+      }
+    }
+
+    const base = realpathSync(current);
+    return path.join(base, ...missing);
   }
-  const base = existsSync(current) ? realpathSync(current) : current;
-  return path.join(base, ...missing);
+  return path.join(current, ...missing);
 }
 
 export function assertWithinRoot(root: string, destination: string, label: string): void {
@@ -122,4 +143,69 @@ export function resolveAliasWithinRoot(
   const destination = path.resolve(root, relative);
   assertWithinRoot(root, destination, label);
   return destination;
+}
+
+/**
+ * Resolve a target working directory (`--cwd`) and verify it is an existing
+ * directory. Defaults to `process.cwd()` when omitted.
+ */
+export function resolveCwd(cwdArg?: string): string {
+  if (!cwdArg || cwdArg.trim() === "") {
+    return process.cwd();
+  }
+  const resolved = path.resolve(process.cwd(), cwdArg);
+  if (!existsSync(resolved)) {
+    throw new Error(`Directory does not exist: ${resolved}`);
+  }
+  if (!statSync(resolved).isDirectory()) {
+    throw new Error(`Path is not a directory: ${resolved}`);
+  }
+  return resolved;
+}
+
+/**
+ * Verify that `destination` is contained inside `root`, does not traverse or
+ * point through an escaping or dangling symbolic link, and is not a directory.
+ */
+export function assertSafeWritableFile(root: string, destination: string, label: string): void {
+  assertWithinRoot(root, destination, label);
+
+  let entry;
+  try {
+    entry = lstatSync(destination);
+  } catch {
+    return;
+  }
+
+  if (entry.isSymbolicLink()) {
+    let realDestination: string;
+    try {
+      realDestination = realpathSync(destination);
+    } catch {
+      throw new UnsafePathError(
+        label,
+        destination,
+        `Cannot write "${destination}" because it is a symbolic link with a missing target.`,
+      );
+    }
+    const realRoot = realpathSync(root);
+    if (!isWithinRoot(realRoot, realDestination)) {
+      throw new UnsafePathError(
+        label,
+        destination,
+        `The ${label} destination "${destination}" resolves outside the consumer root ${root} through a symbolic link.`,
+      );
+    }
+    if (statSync(realDestination).isDirectory()) {
+      throw new Error(
+        `Cannot write "${destination}" because it is a symbolic link to a directory.`,
+      );
+    }
+  }
+
+  if (entry.isDirectory()) {
+    throw new Error(
+      `Cannot write "${destination}" because a directory already exists at that path.`,
+    );
+  }
 }
