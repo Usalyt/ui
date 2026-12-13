@@ -44,4 +44,29 @@ describe("InputOTP Primitive Component", () => {
     await user.type(input, "1234");
     expect(input).toHaveValue("1234");
   });
+
+  it("renders a blinking fake caret with animate-caret-blink when an empty slot is focused", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <InputOTP maxLength={4}>
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>,
+    );
+
+    const input = screen.getByRole("textbox");
+    await user.click(input);
+
+    const caret = container.querySelector('[data-slot="input-otp-caret"]');
+    expect(caret).not.toBeNull();
+    expect(caret).toHaveClass("animate-caret-blink");
+    expect(caret).toHaveClass("bg-foreground");
+
+    await user.type(input, "9");
+    expect(screen.getByText("9")).toBeInTheDocument();
+  });
 });

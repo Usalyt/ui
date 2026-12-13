@@ -6,6 +6,7 @@ import {
   Sheet,
   SheetTrigger,
   SheetClose,
+  SheetOverlay,
   SheetContent,
   SheetHeader,
   SheetFooter,
@@ -180,4 +181,65 @@ describe("Sheet overlay spacing and containment", () => {
     expect(dialog).toHaveClass("overscroll-contain");
     expect(dialog).toHaveClass("p-0");
   });
+});
+
+describe("Sheet motion transitions", () => {
+  it("exports SheetOverlay and applies Base UI starting/ending opacity transition classes", async () => {
+    expect(SheetOverlay).toBeDefined();
+
+    const user = userEvent.setup();
+    render(
+      <Sheet>
+        <SheetTrigger render={<Button>Open Animated Sheet</Button>} />
+        <SheetContent side="right">
+          <SheetTitle>Animated Sheet</SheetTitle>
+        </SheetContent>
+      </Sheet>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /open animated sheet/i }));
+    await screen.findByRole("dialog");
+
+    const overlay = document.querySelector('[data-slot="sheet-overlay"]');
+    expect(overlay).not.toBeNull();
+    expect(overlay).toHaveClass("transition-opacity");
+    expect(overlay).toHaveClass("duration-enter");
+    expect(overlay).toHaveClass("ease-out-expo");
+    expect(overlay).toHaveClass("data-closed:duration-exit");
+    expect(overlay).toHaveClass("data-starting-style:opacity-0");
+    expect(overlay).toHaveClass("data-ending-style:opacity-0");
+  });
+
+  it.each([
+    ["top", "data-starting-style:-translate-y-full", "data-ending-style:-translate-y-full"],
+    ["bottom", "data-starting-style:translate-y-full", "data-ending-style:translate-y-full"],
+    ["left", "data-starting-style:-translate-x-full", "data-ending-style:-translate-x-full"],
+    ["right", "data-starting-style:translate-x-full", "data-ending-style:translate-x-full"],
+  ] as const)(
+    "applies directional Base UI starting/ending slide transitions for side='%s'",
+    async (side, startingClass, endingClass) => {
+      const user = userEvent.setup();
+      render(
+        <Sheet>
+          <SheetTrigger render={<Button>{`Open ${side} animated`}</Button>} />
+          <SheetContent side={side}>
+            <SheetTitle>{`${side} panel`}</SheetTitle>
+          </SheetContent>
+        </Sheet>,
+      );
+
+      await user.click(
+        screen.getByRole("button", { name: new RegExp(`open ${side} animated`, "i") }),
+      );
+      const dialog = await screen.findByRole("dialog");
+
+      expect(dialog).toHaveAttribute("data-side", side);
+      expect(dialog).toHaveClass("transition-[translate]");
+      expect(dialog).toHaveClass("duration-enter");
+      expect(dialog).toHaveClass("ease-out-expo");
+      expect(dialog).toHaveClass("data-closed:duration-exit");
+      expect(dialog).toHaveClass(startingClass);
+      expect(dialog).toHaveClass(endingClass);
+    },
+  );
 });
