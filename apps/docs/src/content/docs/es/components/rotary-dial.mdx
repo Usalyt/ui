@@ -1,0 +1,80 @@
+---
+title: Rotary Dial
+description: Perilla radial interactiva inspirada en Braun con arrastre táctil, control por teclado, marcas radiales y semántica WAI-ARIA slider.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { RotaryDialDemo } from "../../../../components/demos/RotaryDialDemo";
+
+Control rotativo táctil de 270 grados que implementa semántica `role="slider"`, seguimiento de ángulo al arrastrar con puntero, incrementos por teclado (`ArrowUp/Right/Down/Left`, `PageUp/PageDown`, `Home/End`), marcas radiales y lectura tabular central.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add rotary-dial" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add rotary-dial" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add rotary-dial" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="rotary-dial" title="Rotary Dial">
+  <RotaryDialDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { RotaryDial } from "@usalyt/ui";
+
+export function GainControl() {
+  return (
+    <RotaryDial defaultValue={64} min={0} max={100} step={2} label="GAIN" unit="%" size="md" />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "number",
+      defaultValue: "undefined / min",
+      description: "Valor numérico controlado o inicial del dial.",
+    },
+    {
+      name: "min / max / step / largeStep",
+      type: "number",
+      defaultValue: "0 / 100 / 1 / step * 10",
+      description: "Límites de rango e incrementos para teclado y puntero.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number) => void",
+      defaultValue: "undefined",
+      description: "Callback invocado cada vez que cambia el valor del dial.",
+    },
+    {
+      name: "label / unit / formatValue",
+      type: "string / string / (value: number) => string",
+      defaultValue: "undefined",
+      description: "Etiqueta visible, sufijo de unidad y formateador personalizado.",
+    },
+    {
+      name: "size / ticks / disabled",
+      type: "'sm' | 'md' | 'lg' / number / boolean",
+      defaultValue: "'md' / 24 / false",
+      description: "Diámetro del dial, cantidad de marcas radiales y estado deshabilitado.",
+    },
+  ]}
+/>

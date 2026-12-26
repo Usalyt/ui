@@ -1,0 +1,72 @@
+---
+title: Ticker
+description: Cinta horizontal continua de telemetría solo con CSS, velocidades configurables, dirección, pausa al pasar el cursor y soporte de movimiento reducido.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { TickerDemo } from "../../../../components/demos/TickerDemo";
+
+Cinta horizontal continua de telemetría (`Ticker` y `TickerItem`) impulsada únicamente por keyframes CSS sin bucles JavaScript, con velocidades `slow`/`normal`/`fast`, dirección izquierda/derecha, `pauseOnHover` y presentación estática bajo `prefers-reduced-motion`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add ticker" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add ticker" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add ticker" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="ticker" title="Ticker">
+  <TickerDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Ticker, TickerItem } from "@usalyt/ui";
+
+export function StatusRibbon() {
+  return (
+    <Ticker speed="normal" pauseOnHover>
+      <TickerItem>EU-WEST-1 · 18ms</TickerItem>
+      <TickerItem>US-EAST-1 · 24ms</TickerItem>
+      <TickerItem>AP-SOUTH-1 · 61ms</TickerItem>
+    </Ticker>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "speed",
+      type: "'slow' | 'normal' | 'fast'",
+      defaultValue: "'normal'",
+      description: "Velocidad predefinida de desplazamiento de la pista continua.",
+    },
+    {
+      name: "direction",
+      type: "'left' | 'right'",
+      defaultValue: "'left'",
+      description: "Dirección horizontal de desplazamiento de los elementos.",
+    },
+    {
+      name: "pauseOnHover",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Pausa la animación CSS mientras el puntero está sobre la cinta.",
+    },
+  ]}
+/>

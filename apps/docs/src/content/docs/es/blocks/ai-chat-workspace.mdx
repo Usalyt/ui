@@ -1,0 +1,78 @@
+---
+title: AI Chat Workspace
+description: Espacio de trabajo conversacional para agentes IA que combina PromptInput, trazas plegables AgentTrace, fragmentos CodeBlock y barra de estado de telemetría.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { AiChatWorkspaceDemo } from "../../../../components/demos/AiChatWorkspaceDemo";
+
+Espacio de trabajo conversacional completo para agentes IA compuesto con `PromptInput`, `AgentTrace`, `CodeBlock`, `Empty`, `NativeSelect`, `SegmentedMeter` y `LedIndicator`. Permite inspeccionar trazas de herramientas paso a paso, artefactos de código con resaltado y envío interactivo de prompts.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add ai-chat-workspace" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add ai-chat-workspace" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add ai-chat-workspace" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="ai-chat-workspace" title="AI Chat Workspace" className="p-4 sm:p-6">
+  <AiChatWorkspaceDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { AiChatWorkspace } from "@usalyt/ui";
+
+export function AgentStudioPage() {
+  return (
+    <AiChatWorkspace
+      title="Consola de agentes Usalyt"
+      defaultModel="usalyt-architect-v2"
+      onSendMessage={(prompt, model) => console.log({ prompt, model })}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "title",
+      type: "string",
+      defaultValue: "'Usalyt Agent Workspace'",
+      description: "Título del espacio de trabajo mostrado en la barra superior.",
+    },
+    {
+      name: "initialMessages",
+      type: "AiChatMessage[]",
+      defaultValue: "Conversación inicial de ejemplo",
+      description: "Mensajes, trazas de razonamiento y bloques de código iniciales.",
+    },
+    {
+      name: "defaultModel",
+      type: "string",
+      defaultValue: "'claude-sonnet-4'",
+      description: "Identificador del modelo seleccionado por defecto.",
+    },
+    {
+      name: "onSendMessage",
+      type: "(prompt: string, model: string) => void",
+      defaultValue: "undefined",
+      description: "Callback ejecutado cuando el usuario envía un prompt.",
+    },
+  ]}
+/>

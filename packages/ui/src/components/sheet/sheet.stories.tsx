@@ -63,6 +63,23 @@ export const LeftSideSheet: Story = {
   ),
 };
 
+export const TopSideSheet: Story = {
+  render: () => (
+    <Sheet>
+      <SheetTrigger render={<Button variant="outline">Open Top Sheet</Button>} />
+      <SheetContent side="top">
+        <SheetHeader>
+          <SheetTitle>Quick Command Bar</SheetTitle>
+          <SheetDescription>Slide-down panel anchored to the top viewport edge.</SheetDescription>
+        </SheetHeader>
+        <SheetFooter>
+          <SheetClose render={<Button variant="outline">Dismiss</Button>} />
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  ),
+};
+
 export const BottomSheet: Story = {
   render: () => (
     <Sheet>

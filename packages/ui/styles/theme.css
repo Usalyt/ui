@@ -439,19 +439,34 @@
 }
 
 /* ─── Motion Layer ─────────────────────────────────────────────────────────
- * Calibrated mechanical detent curve: 160ms enter / 120ms exit, wired to
- * Base UI data-open / data-closed and data-starting-style / data-ending-style.
+ * Calibrated mechanical detent curves & industrial telemetry keyframes,
+ * wired to Base UI data-open / data-closed and data-starting-style /
+ * data-ending-style. All durations & animations degrade cleanly under
+ * prefers-reduced-motion: reduce.
  * ────────────────────────────────────────────────────────────────────────── */
-@theme {
+@theme static {
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-mechanical: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snappy: cubic-bezier(0.25, 1, 0.5, 1);
+
   --transition-duration-enter: 160ms;
   --transition-duration-exit: 120ms;
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 350ms;
 
   --animate-overlay-in: overlay-in var(--transition-duration-enter) var(--ease-out-expo) both;
   --animate-overlay-out: overlay-out var(--transition-duration-exit) var(--ease-out-expo) both;
 
   --animate-fade-in: fade-in var(--transition-duration-enter) var(--ease-out-expo) both;
   --animate-fade-out: fade-out var(--transition-duration-exit) var(--ease-out-expo) both;
+
+  --animate-caret-blink: caret-blink 1s step-end infinite;
+  --animate-led-pulse: led-pulse 2s var(--ease-mechanical) infinite;
+  --animate-dot-ripple: dot-ripple 1.6s var(--ease-out-expo) infinite;
+  --animate-dot-wave: dot-wave 1.2s var(--ease-mechanical) infinite;
+  --animate-shimmer-scan: shimmer-scan 1.8s linear infinite;
 
   @keyframes overlay-in {
     from {
@@ -478,12 +493,75 @@
       opacity: 0;
     }
   }
+
+  @keyframes caret-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes led-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes dot-ripple {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.85;
+    }
+    70%,
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes dot-wave {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateY(-25%) scale(1.12);
+      opacity: 1;
+    }
+  }
+
+  @keyframes shimmer-scan {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition-duration-enter: 0ms;
     --transition-duration-exit: 0ms;
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --animate-caret-blink: none;
+    --animate-led-pulse: none;
+    --animate-dot-ripple: none;
+    --animate-dot-wave: none;
+    --animate-shimmer-scan: none;
   }
 
   *,

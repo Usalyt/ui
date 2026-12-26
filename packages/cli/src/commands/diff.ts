@@ -2,28 +2,36 @@ import { existsSync, readFileSync } from "node:fs";
 import { defineCommand } from "citty";
 import pc from "picocolors";
 import { defaultConfig, readConfig, type UsalytConfig } from "../lib/config";
+import { computeUnifiedDiff, type UnifiedHunk } from "../lib/diff";
 import { buildInstallPlan, UnknownItemsError } from "../lib/install";
 import { printError } from "../lib/output";
+import { resolveCwd } from "../lib/paths";
 import { loadRegistry, RegistryLoadError, type Registry } from "../lib/registry";
+import { applyThemePresetToCss, resolveConfigTheme } from "../lib/theme";
 
-function renderLineDiff(localText: string, registryText: string): string[] {
-  const localLines = localText.split(/\r?\n/);
-  const registryLines = registryText.split(/\r?\n/);
-  const max = Math.max(localLines.length, registryLines.length);
-  const diff: string[] = [];
+const DEFAULT_DIFF_LINE_LIMIT = 40;
 
-  for (let i = 0; i < max; i += 1) {
-    const localLine = localLines[i];
-    const registryLine = registryLines[i];
-    if (localLine === registryLine) continue;
-    if (localLine !== undefined) {
-      diff.push(pc.red(`- L${i + 1}: ${localLine}`));
-    }
-    if (registryLine !== undefined) {
-      diff.push(pc.green(`+ L${i + 1}: ${registryLine}`));
-    }
+interface DiffFileReport {
+  item: string;
+  path: string;
+  status: "up-to-date" | "modified" | "missing";
+  additions: number;
+  deletions: number;
+  hunks: UnifiedHunk[];
+  patch: string;
+}
+
+function colorizeDiffLine(line: string): string {
+  if (line.startsWith("@@")) {
+    return pc.cyan(line);
   }
-  return diff;
+  if (line.startsWith("-")) {
+    return pc.red(line);
+  }
+  if (line.startsWith("+")) {
+    return pc.green(line);
+  }
+  return pc.dim(line);
 }
 
 export const diffCommand = defineCommand({
@@ -37,9 +45,31 @@ export const diffCommand = defineCommand({
       description: "Component name(s) to compare (defaults to all installed items)",
       required: false,
     },
+    full: {
+      type: "boolean",
+      description: "Show all diff lines without truncating long patches",
+    },
+    "exit-code": {
+      type: "boolean",
+      description: "Exit with code 1 when differences or missing files are detected",
+    },
+    json: {
+      type: "boolean",
+      description: "Print a structured machine-readable JSON diff report",
+    },
+    cwd: {
+      type: "string",
+      description: "Target project directory (defaults to current working directory)",
+    },
   },
   run({ args }) {
-    const root = process.cwd();
+    let root: string;
+    try {
+      root = resolveCwd(args.cwd);
+    } catch (error) {
+      printError((error as Error).message);
+      return;
+    }
 
     let registry: Registry;
     try {
@@ -83,46 +113,113 @@ export const diffCommand = defineCommand({
 
     const targetSet = new Set(targets);
     const inspected = plan.writes.filter((entry) => targetSet.has(entry.item));
+    const configuredTheme = resolveConfigTheme(config);
 
     let checked = 0;
     let changed = 0;
+    let upToDate = 0;
+    let modified = 0;
+    let missing = 0;
+    const reports: DiffFileReport[] = [];
 
     for (const file of inspected) {
       if (!existsSync(file.destination)) {
         if (positionals.length > 0) {
-          console.log(`${pc.yellow("missing")} ${file.relativeDestination}`);
+          missing += 1;
           changed += 1;
+          reports.push({
+            item: file.item,
+            path: file.relativeDestination,
+            status: "missing",
+            additions: 0,
+            deletions: 0,
+            hunks: [],
+            patch: "",
+          });
+          if (!args.json) {
+            console.log(`${pc.yellow("missing")} ${file.relativeDestination}`);
+          }
         }
         continue;
       }
 
       checked += 1;
       const localContent = readFileSync(file.destination, "utf8");
-      if (localContent === file.content) {
-        if (positionals.length > 0) {
+      const expectedContent =
+        file.item === "theme" && configuredTheme
+          ? applyThemePresetToCss(file.content, configuredTheme)
+          : file.content;
+
+      if (localContent === expectedContent) {
+        upToDate += 1;
+        reports.push({
+          item: file.item,
+          path: file.relativeDestination,
+          status: "up-to-date",
+          additions: 0,
+          deletions: 0,
+          hunks: [],
+          patch: "",
+        });
+        if (!args.json && positionals.length > 0) {
           console.log(`${pc.green("up to date")} ${file.relativeDestination}`);
         }
         continue;
       }
 
+      modified += 1;
       changed += 1;
-      console.log(`${pc.yellow("modified")} ${file.relativeDestination}`);
-      const lines = renderLineDiff(localContent, file.content);
-      for (const line of lines.slice(0, 40)) {
-        console.log(`  ${line}`);
-      }
-      if (lines.length > 40) {
-        console.log(`  ... (${lines.length - 40} more diff lines)`);
+      const diff = computeUnifiedDiff(localContent, expectedContent, {
+        filePath: file.relativeDestination,
+      });
+      reports.push({
+        item: file.item,
+        path: file.relativeDestination,
+        status: "modified",
+        additions: diff.additions,
+        deletions: diff.deletions,
+        hunks: diff.hunks,
+        patch: diff.patch,
+      });
+
+      if (!args.json) {
+        console.log(`${pc.yellow("modified")} ${file.relativeDestination}`);
+        const linesToRender = args.full ? diff.lines : diff.lines.slice(0, DEFAULT_DIFF_LINE_LIMIT);
+        for (const line of linesToRender) {
+          console.log(`  ${colorizeDiffLine(line)}`);
+        }
+        if (!args.full && diff.lines.length > DEFAULT_DIFF_LINE_LIMIT) {
+          console.log(
+            `  ... (${diff.lines.length - DEFAULT_DIFF_LINE_LIMIT} more diff lines; pass --full to show all)`,
+          );
+        }
       }
     }
 
-    if (checked === 0 && positionals.length === 0) {
+    if (args.json) {
+      process.stdout.write(
+        `${JSON.stringify(
+          {
+            cwd: root,
+            checked,
+            changed,
+            upToDate,
+            modified,
+            missing,
+            files: reports,
+          },
+          null,
+          2,
+        )}\n`,
+      );
+    } else if (checked === 0 && positionals.length === 0) {
       console.log("No installed Usalyt registry files found.");
-      return;
+    } else if (changed === 0) {
+      console.log(`All ${checked} checked file(s) are up to date.`);
     }
 
-    if (changed === 0) {
-      console.log(`All ${checked} checked file(s) are up to date.`);
+    if (args["exit-code"] && changed > 0) {
+      process.exitCode = 1;
     }
   },
 });

@@ -1,0 +1,85 @@
+---
+title: Dot Matrix Display
+description: Pantalla de matriz de puntos 5x7 en SVG puro para dígitos, horas, texto de telemetría y miniglifos de hardware integrados.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { DotMatrixDisplayDemo } from "../../../../components/demos/DotMatrixDisplayDemo";
+
+Renderizador SVG 5×7 de matriz de puntos sin dependencias externas para dígitos, texto ASCII en mayúsculas, signos y glifos de hardware integrados (`pulse`, `signal`, `arrow-up`, `arrow-down`, `battery`, `clock`) con animación de onda opcional en CSS y lectura accesible para lectores de pantalla.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add dot-matrix-display" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add dot-matrix-display" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add dot-matrix-display" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="dot-matrix-display" title="Dot Matrix Display">
+  <DotMatrixDisplayDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { DotMatrixDisplay } from "@usalyt/ui";
+
+export function ClockReadout() {
+  return <DotMatrixDisplay glyph="pulse" value="98%" tone="primary" dotShape="circle" wave />;
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "string | number",
+      defaultValue: "undefined",
+      description: "Texto, dígitos, hora o telemetría renderizada en glifos de matriz 5x7.",
+    },
+    {
+      name: "glyph",
+      type: "'pulse' | 'signal' | 'arrow-up' | 'arrow-down' | 'battery' | 'clock'",
+      defaultValue: "undefined",
+      description: "Icono de hardware 5x7 integrado renderizado solo o antes de value.",
+    },
+    {
+      name: "tone",
+      type: "'default' | 'primary' | 'success' | 'warning' | 'danger'",
+      defaultValue: "'default'",
+      description: "Token de color semántico aplicado a los puntos encendidos.",
+    },
+    {
+      name: "dotShape",
+      type: "'circle' | 'square'",
+      defaultValue: "'circle'",
+      description: "Geometría de cada punto individual de la matriz.",
+    },
+    {
+      name: "wave",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "Activa una animación CSS sutil por columna (pausada bajo prefers-reduced-motion).",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: "Derivado de value/glyph",
+      description: "Texto accesible personalizado para tecnologías de asistencia.",
+    },
+  ]}
+/>

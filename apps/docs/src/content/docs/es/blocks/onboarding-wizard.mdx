@@ -1,0 +1,66 @@
+---
+title: Onboarding Wizard
+description: Flujo guiado de configuración inicial paso a paso con Stepper, validación, selección de preset de tema y confirmación final.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { OnboardingWizardDemo } from "../../../../components/demos/OnboardingWizardDemo";
+
+Asistente guiado de configuración multipaso construido con `Stepper`, `Progress`, `Card`, `Input`, `NativeSelect`, `Switch` y `LedIndicator`. Recoge la identidad del espacio de trabajo, el preset visual (`Graphite`, `Nothing`, `Linear`), opciones de telemetría/MCP y el resumen final.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add onboarding-wizard" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add onboarding-wizard" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add onboarding-wizard" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="onboarding-wizard" title="Onboarding Wizard" className="p-4 sm:p-6">
+  <OnboardingWizardDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { OnboardingWizard } from "@usalyt/ui";
+
+export function NewWorkspacePage() {
+  return (
+    <OnboardingWizard
+      initialData={{ preset: "nothing", enableMcp: true }}
+      onComplete={(data) => console.log("Espacio configurado:", data)}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "initialData",
+      type: "Partial<OnboardingData>",
+      defaultValue: "undefined",
+      description:
+        "Datos iniciales opcionales para nombre, slug, tamaño de equipo, preset y opciones.",
+    },
+    {
+      name: "onComplete",
+      type: "(data: OnboardingData) => void",
+      defaultValue: "undefined",
+      description: "Callback invocado al completar el último paso del asistente.",
+    },
+  ]}
+/>

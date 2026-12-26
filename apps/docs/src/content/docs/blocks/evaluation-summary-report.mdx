@@ -3,7 +3,7 @@ title: Evaluation Summary Report
 description: Executive report card with overall score, severity counters, and per-heuristic progress.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { EvaluationSummaryReportDemo } from "../../../components/demos/EvaluationSummaryReportDemo";
@@ -13,9 +13,15 @@ Executive report card with overall score, severity counters, per-heuristic progr
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add evaluation-summary-report ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add evaluation-summary-report ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add evaluation-summary-report ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add evaluation-summary-report" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add evaluation-summary-report" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add evaluation-summary-report" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview

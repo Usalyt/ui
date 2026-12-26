@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";
+import { Tabs, TabsList, TabsTrigger, TabsContent, TabsIndicator } from "./tabs";
 import { User, Bell, Shield } from "lucide-react";
 
 const meta: Meta<typeof Tabs> = {
@@ -82,6 +82,30 @@ export const DisabledTab: Story = {
         </TabsContent>
         <TabsContent value="billing" className="p-4 border rounded-lg mt-3">
           <p className="text-sm">Invoices and payment methods.</p>
+        </TabsContent>
+      </Tabs>
+    </div>
+  ),
+};
+
+export const CustomIndicator: Story = {
+  render: () => (
+    <div className="w-full max-w-md">
+      <Tabs defaultValue="telemetry">
+        <TabsList className="w-full">
+          <TabsTrigger value="telemetry">Telemetry</TabsTrigger>
+          <TabsTrigger value="signals">Signals</TabsTrigger>
+          <TabsTrigger value="hardware">Hardware</TabsTrigger>
+          <TabsIndicator className="h-[3px] bg-signal-orange" />
+        </TabsList>
+        <TabsContent value="telemetry" className="p-4 border rounded-lg mt-3">
+          <p className="text-sm">Live system telemetry stream.</p>
+        </TabsContent>
+        <TabsContent value="signals" className="p-4 border rounded-lg mt-3">
+          <p className="text-sm">Configured threshold signals and alerts.</p>
+        </TabsContent>
+        <TabsContent value="hardware" className="p-4 border rounded-lg mt-3">
+          <p className="text-sm">Connected industrial sensor modules.</p>
         </TabsContent>
       </Tabs>
     </div>

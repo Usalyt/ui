@@ -1,0 +1,84 @@
+---
+title: Matrix Text
+description: Revelado de texto con efecto de matriz de puntos activable al montar, al pasar el cursor o de forma manual, accesible para lectores de pantalla.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { MatrixTextDemo } from "../../../../components/demos/MatrixTextDemo";
+
+Animación industrial de decodificación de caracteres inspirada en pantallas dot-matrix de Nothing OS y Braun. Se activa al montar, al pasar el cursor o mediante control manual, exponiendo siempre el texto final exacto a las tecnologías de asistencia y omitiendo cuadros intermedios bajo `prefers-reduced-motion`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add matrix-text" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add matrix-text" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add matrix-text" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="matrix-text" title="Matrix Text">
+  <MatrixTextDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { MatrixText } from "@usalyt/ui";
+
+export function StatusHeading() {
+  return <MatrixText as="h2" text="USALYT OS // READY" trigger="hover" duration={700} />;
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "text",
+      type: "string",
+      defaultValue: "—",
+      description: "Cadena final mostrada visualmente y expuesta a lectores de pantalla.",
+    },
+    {
+      name: "trigger",
+      type: "'mount' | 'hover' | 'manual'",
+      defaultValue: "'mount'",
+      description: "Modo de disparo de la animación de decodificación.",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Cuando trigger='manual', ejecuta el efecto al cambiar a true.",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "700",
+      description: "Duración total de la decodificación en milisegundos.",
+    },
+    {
+      name: "as",
+      type: "'span' | 'p' | 'h1' | 'h2' | 'h3'",
+      defaultValue: "'span'",
+      description: "Elemento HTML semántico utilizado como contenedor raíz.",
+    },
+    {
+      name: "charset / onComplete",
+      type: "string / () => void",
+      defaultValue: "DEFAULT_MATRIX_CHARSET / undefined",
+      description: "Conjunto de glifos intermedios y callback al completar la resolución.",
+    },
+  ]}
+/>

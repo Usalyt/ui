@@ -116,10 +116,43 @@ function isItemSourceFile(fileName: string): boolean {
   return fileName.endsWith(".ts") || fileName.endsWith(".tsx");
 }
 
+function isLibSourceFile(fileName: string): boolean {
+  if (
+    fileName.endsWith(".d.ts") ||
+    fileName.includes(".test.") ||
+    fileName.includes(".spec.") ||
+    fileName.includes(".stories.")
+  ) {
+    return false;
+  }
+  return fileName.endsWith(".ts");
+}
+
+const EXCLUDED_STYLESHEETS = new Set(["compiled.css", "globals.css"]);
+
 async function listItemDirectories(root: string): Promise<string[]> {
   const entries = await fs.readdir(root, { withFileTypes: true });
   return entries
     .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+async function listLibFiles(libDir: string): Promise<string[]> {
+  const entries = await fs.readdir(libDir, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile() && isLibSourceFile(entry.name))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+async function listStyleFiles(stylesDir: string): Promise<string[]> {
+  const entries = await fs.readdir(stylesDir, { withFileTypes: true });
+  return entries
+    .filter(
+      (entry) =>
+        entry.isFile() && entry.name.endsWith(".css") && !EXCLUDED_STYLESHEETS.has(entry.name),
+    )
     .map((entry) => entry.name)
     .sort();
 }
@@ -234,13 +267,10 @@ function buildDependencyLicenses(
   return sortedRecord(entries);
 }
 
-async function resolveThemeCssPath(sourceRoot: string): Promise<string> {
-  const candidates = [
-    path.resolve(sourceRoot, "..", "styles", "theme.css"),
-    path.resolve(sourceRoot, "styles", "theme.css"),
-  ];
+async function resolveStylesDir(sourceRoot: string): Promise<string> {
+  const candidates = [path.resolve(sourceRoot, "..", "styles"), path.resolve(sourceRoot, "styles")];
   for (const candidate of candidates) {
-    if (await fs.pathExists(candidate)) {
+    if (await fs.pathExists(path.join(candidate, "theme.css"))) {
       return candidate;
     }
   }
@@ -249,15 +279,16 @@ async function resolveThemeCssPath(sourceRoot: string): Promise<string> {
 
 /**
  * Builds the registry data from an explicit UI source root. The function only
- * reads files below `sourceRoot` (plus its sibling `styles/theme.css`) and the
+ * reads files below `sourceRoot` (plus its sibling opt-in `styles/*.css`) and the
  * package-local notices file, and it never records absolute paths or timestamps.
  */
 export async function buildRegistry(options: RegistryBuildOptions): Promise<RegistryBuildResult> {
   const sourceRoot = path.resolve(options.sourceRoot);
   const componentsDir = path.join(sourceRoot, "components");
   const blocksDir = path.join(sourceRoot, "blocks");
-  const utilsPath = path.join(sourceRoot, "lib", "utils.ts");
-  const themeCssPath = await resolveThemeCssPath(sourceRoot);
+  const libDir = path.join(sourceRoot, "lib");
+  const utilsPath = path.join(libDir, "utils.ts");
+  const stylesDir = await resolveStylesDir(sourceRoot);
 
   if (!(await fs.pathExists(componentsDir))) {
     throw new Error(`UI source root not found or incomplete: ${sourceRoot}`);
@@ -277,6 +308,8 @@ export async function buildRegistry(options: RegistryBuildOptions): Promise<Regi
 
   const primitiveNames = await listItemDirectories(componentsDir);
   const blockNames = await listItemDirectories(blocksDir);
+  const libFileNames = await listLibFiles(libDir);
+  const styleFileNames = await listStyleFiles(stylesDir);
 
   const sourceIndex = new Map<string, string>();
   for (const name of primitiveNames) {
@@ -293,7 +326,10 @@ export async function buildRegistry(options: RegistryBuildOptions): Promise<Regi
       }
     }
   }
-  sourceIndex.set("lib/utils.ts", "utils");
+  for (const fileName of libFileNames) {
+    const libName = path.basename(fileName, ".ts");
+    sourceIndex.set(`lib/${fileName}`, libName);
+  }
 
   const knownPaths = new Set(sourceIndex.keys());
 
@@ -385,47 +421,72 @@ export async function buildRegistry(options: RegistryBuildOptions): Promise<Regi
     });
   }
 
-  const utilsFiles: RegistryFile[] = [
-    {
-      path: "lib/utils.ts",
-      type: "registry:lib",
-      content: await fs.readFile(utilsPath, "utf-8"),
-    },
-  ];
-  const utilsDependencies = dependencyVersionsFor("utils", utilsFiles);
-
-  items.push({
-    name: "utils",
-    type: "registry:lib",
-    title: "Utils",
-    description: "Shared cn() class merge utility for Usalyt components.",
-    license: REGISTRY_LICENSE,
-    dependencies: utilsDependencies.dependencies,
-    devDependencies: [],
-    registryDependencies: registryDependenciesFor("utils", utilsFiles),
-    dependencyVersions: utilsDependencies.dependencyVersions,
-    files: utilsFiles,
-  });
-
-  items.push({
-    name: "theme",
-    type: "registry:style",
-    title: "Theme",
-    description:
-      "Usalyt Tailwind CSS v4 @theme tokens, dark/light surfaces, and motion primitives.",
-    license: REGISTRY_LICENSE,
-    dependencies: [],
-    devDependencies: [],
-    registryDependencies: [],
-    dependencyVersions: {},
-    files: [
+  for (const fileName of libFileNames) {
+    const libName = path.basename(fileName, ".ts");
+    const libFiles: RegistryFile[] = [
       {
-        path: "styles/theme.css",
-        type: "registry:style",
-        content: await fs.readFile(themeCssPath, "utf-8"),
+        path: `lib/${fileName}`,
+        type: "registry:lib",
+        content: await fs.readFile(path.join(libDir, fileName), "utf-8"),
       },
-    ],
-  });
+    ];
+    const libDependencies = dependencyVersionsFor(libName, libFiles);
+    const isUtils = libName === "utils";
+    const title = isUtils ? "Utils" : toTitle(libName);
+
+    items.push({
+      name: libName,
+      type: "registry:lib",
+      title,
+      description: isUtils
+        ? "Shared cn() class merge utility for Usalyt components."
+        : `Shared ${title} utility module for Usalyt components.`,
+      license: REGISTRY_LICENSE,
+      dependencies: libDependencies.dependencies,
+      devDependencies: [],
+      registryDependencies: registryDependenciesFor(libName, libFiles),
+      dependencyVersions: libDependencies.dependencyVersions,
+      files: libFiles,
+    });
+  }
+
+  for (const fileName of styleFileNames) {
+    const styleName = path.basename(fileName, ".css");
+    const isTheme = styleName === "theme";
+    const title = isTheme ? "Theme" : toTitle(styleName);
+
+    items.push({
+      name: styleName,
+      type: "registry:style",
+      title,
+      description: isTheme
+        ? "Usalyt Tailwind CSS v4 @theme tokens, dark/light surfaces, and motion primitives."
+        : `Opt-in Usalyt Tailwind CSS v4 ${title} stylesheet.`,
+      license: REGISTRY_LICENSE,
+      dependencies: [],
+      devDependencies: [],
+      registryDependencies: [],
+      dependencyVersions: {},
+      files: [
+        {
+          path: `styles/${fileName}`,
+          type: "registry:style",
+          content: await fs.readFile(path.join(stylesDir, fileName), "utf-8"),
+        },
+      ],
+    });
+  }
+
+  const seenNames = new Map<string, string>();
+  for (const item of items) {
+    const existingType = seenNames.get(item.name);
+    if (existingType) {
+      throw new Error(
+        `Duplicate registry item name "${item.name}" (${existingType} collides with ${item.type})`,
+      );
+    }
+    seenNames.set(item.name, item.type);
+  }
 
   items.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
 
@@ -459,8 +520,8 @@ export async function buildRegistry(options: RegistryBuildOptions): Promise<Regi
     stats: {
       primitives: primitiveNames.length,
       blocks: blockNames.length,
-      libraries: 1,
-      styles: 1,
+      libraries: libFileNames.length,
+      styles: styleFileNames.length,
       items: items.length,
     },
   };

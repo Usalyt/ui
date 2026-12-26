@@ -1,0 +1,85 @@
+---
+title: Empty
+description: Contenedor estructurado para estados vacíos con espacio multimedia/icono, título, descripción y acciones.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { EmptyDemo } from "../../../../components/demos/EmptyDemo";
+
+Primitivo componible de estado vacío (`Empty`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`) para vistas sin datos, tablas filtradas y paneles aún sin configurar.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add empty" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add empty" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add empty" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="empty" title="Empty">
+  <EmptyDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Inbox } from "lucide-react";
+import {
+  Button,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@usalyt/ui";
+
+export function NoStreams() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Inbox className="h-5 w-5" />
+        </EmptyMedia>
+        <EmptyTitle>Sin flujos de telemetría</EmptyTitle>
+        <EmptyDescription>
+          Conecta una fuente para comenzar a recibir señales en vivo.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm">Crear flujo</Button>
+      </EmptyContent>
+    </Empty>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "EmptyMedia.variant",
+      type: "'default' | 'icon'",
+      defaultValue: "'default'",
+      description:
+        "Estilo de presentación del contenedor multimedia; 'icon' muestra un marco compacto.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "—",
+      description: "Clases adicionales combinadas en cualquiera de los subcomponentes de Empty.",
+    },
+  ]}
+/>

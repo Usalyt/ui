@@ -136,4 +136,23 @@ describe("DropdownMenu Primitive Component", () => {
     await screen.findByRole("menu");
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
   });
+
+  it("uses Base UI starting/ending style transitions on DropdownMenuContent", async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button>Animated Menu</Button>} />
+        <DropdownMenuContent>
+          <DropdownMenuItem>Action</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /animated menu/i }));
+    const menu = await screen.findByRole("menu");
+    expect(menu.className).toContain("data-starting-style:opacity-0");
+    expect(menu.className).toContain("data-ending-style:opacity-0");
+    expect(menu.className).toContain("motion-reduce:transition-none");
+    expect(menu.className).not.toContain("animate-overlay-in");
+  });
 });

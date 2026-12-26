@@ -1,0 +1,91 @@
+---
+title: Tag Input
+description: Campo de múltiples etiquetas orientado a teclado con delimitadores personalizados, validación, deduplicación y límite máximo.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { TagInputDemo } from "../../../../components/demos/TagInputDemo";
+
+Campo de etiquetas accesible por teclado con soporte para delimitadores personalizados (`Enter`, coma, etc.), eliminación con Retroceso, prevención de duplicados, validación personalizada y límite `maxTags`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add tag-input" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add tag-input" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add tag-input" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="tag-input" title="Tag Input">
+  <TagInputDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { TagInput } from "@usalyt/ui";
+
+export function TagSelector() {
+  return (
+    <TagInput
+      defaultValue={["base-ui", "tailwind-v4"]}
+      placeholder="Añade una etiqueta y pulsa Enter..."
+      maxTags={6}
+      aria-label="Etiquetas del componente"
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "Lista controlada o inicial de etiquetas.",
+    },
+    {
+      name: "onValueChange",
+      type: "(tags: string[]) => void",
+      defaultValue: "undefined",
+      description: "Callback invocado al añadir o eliminar etiquetas.",
+    },
+    {
+      name: "maxTags",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Número máximo de etiquetas permitidas.",
+    },
+    {
+      name: "allowDuplicates",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Permite etiquetas repetidas cuando es true.",
+    },
+    {
+      name: "delimiters",
+      type: "string[]",
+      defaultValue: "['Enter', ',']",
+      description: "Teclas o caracteres que confirman el borrador actual como etiqueta.",
+    },
+    {
+      name: "validate",
+      type: "(tag: string) => boolean",
+      defaultValue: "undefined",
+      description: "Predicado opcional que valida cada etiqueta antes de añadirla.",
+    },
+  ]}
+/>

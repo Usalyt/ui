@@ -3,47 +3,90 @@ title: Instalación
 description: Inicializa Usalyt con @usalyt/cli, aplica presets de tema, añade componentes y conecta @usalyt/mcp-server.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 
-Configura Usalyt en cualquier proyecto Next.js, Vite o Astro con React 18/19 y Tailwind CSS v4.
+Configura Usalyt en cualquier proyecto Next.js, Vite, Astro o Remix con React 18/19, Node.js 20+ y Tailwind CSS v4.
 
 ## 1. Inicializa tu proyecto
 
-Ejecuta `init` en la raíz del proyecto para crear `usalyt.json`, el helper `cn()` y los tokens de `theme.css`.
-
-<Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli init ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli init ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli init ```</TabItem>
-</Tabs>
-
-## 2. Añade primitivos y bloques
-
-Instala primitivos o bloques completos. El CLI resuelve dependencias internas y reescribe las rutas relativas automáticamente:
+Ejecuta `init` en la raíz del proyecto. El CLI detecta automáticamente tu framework (`next-app`, `next-pages`, `vite`, `astro` o `remix`) y el modo `rsc`, alinea alias con `tsconfig.json`, escribe `usalyt.json` (con `$schema`), copia `lib/utils.ts` (`cn()`), genera `usalyt-theme.css` e inserta `@import "./usalyt-theme.css";` en tu hoja de entrada de Tailwind CSS.
 
 <Tabs syncKey="package-manager">
   <TabItem label="pnpm">
-    ```bash pnpm dlx @usalyt/cli add button dialog alert schedule-timeline-board ```
+    <Code code="pnpm dlx @usalyt/cli init" lang="bash" />
   </TabItem>
   <TabItem label="npx">
-    ```bash npx @usalyt/cli add button dialog alert schedule-timeline-board ```
+    <Code code="npx @usalyt/cli init" lang="bash" />
   </TabItem>
   <TabItem label="bunx">
-    ```bash bunx @usalyt/cli add button dialog alert schedule-timeline-board ```
+    <Code code="bunx @usalyt/cli init" lang="bash" />
   </TabItem>
 </Tabs>
 
-También puedes copiar el código fuente completo desde la pestaña **Code** de cualquier página de componente o pegar el prompt listo para usar desde la pestaña **AI Prompt** en tu agente.
+Para inicializar sin preguntas interactivas usando un preset integrado (`graphite` por defecto; también `nothing`, `linear`, `minimal-light`, `console-dense` y `editorial-stone`) o una URL de [Theme Studio](/es/themes/):
 
-## 3. Conecta tu agente IA por MCP
-
-```json
-{
-  "mcpServers": {
-    "usalyt": {
-      "command": "npx",
-      "args": ["-y", "@usalyt/mcp-server"]
-    }
-  }
-}
+```bash
+npx usalyt init --yes --preset nothing
 ```
+
+## 2. Añade primitivos y bloques
+
+Instala cualquier combinación de los 88 primitivos, 20 bloques operativos, utilidades o stylesheets opcionales. `add` resuelve `registryDependencies` transitivas, reescribe importaciones internas según tus alias e imprime el comando exacto de instalación para tu gestor de paquetes (`pnpm`, `npm`, `yarn` o `bun`) sin ejecutar instalaciones implícitas.
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code
+      code="pnpm dlx @usalyt/cli add button dialog input-group nothing-widget-dashboard"
+      lang="bash"
+    />
+  </TabItem>
+  <TabItem label="npx">
+    <Code
+      code="npx @usalyt/cli add button dialog input-group nothing-widget-dashboard"
+      lang="bash"
+    />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code
+      code="bunx @usalyt/cli add button dialog input-group nothing-widget-dashboard"
+      lang="bash"
+    />
+  </TabItem>
+</Tabs>
+
+Previsualiza los archivos planificados sin modificar el disco con `--dry-run`, o pasa `--install --yes` para ejecutar la instalación de dependencias automáticamente:
+
+```bash
+npx usalyt add button dialog --dry-run
+npx usalyt add button dialog --install --yes
+```
+
+También puedes copiar el código fuente completo desde la pestaña **Code** de cualquier página de componente o pegar el prompt listo para usar desde la pestaña **AI Prompt**.
+
+## 3. Cambia de tema en cualquier momento
+
+Actualiza superficies, acento, radios, densidad, tipografía de titulares, estilo de borde, textura o perfil de movimiento sin modificar el JSX de tus componentes:
+
+```bash
+npx usalyt theme apply --preset nothing
+npx usalyt theme apply --base graphite --accent signal-orange --display-font doto --border-style crisp --motion crisp
+npx usalyt theme apply --from-url "https://usalyt.dev/themes?preset=nothing"
+```
+
+## 4. Conecta tu agente IA por MCP
+
+Configura `@usalyt/mcp-server` automáticamente para Antigravity, Claude Code, Cursor, VS Code o Zed:
+
+```bash
+npx usalyt mcp init --client antigravity
+npx usalyt mcp init --client claude
+npx usalyt mcp init --client cursor
+npx usalyt mcp init --client vscode
+npx usalyt mcp init --client zed
+```
+
+## Siguientes pasos
+
+- Consulta la [Referencia del CLI](/es/getting-started/cli/) para `diff`, `search`, `view`, `doctor`, `theme` y `mcp init`.
+- Consulta la [Guía del servidor MCP](/es/getting-started/mcp/) para configuraciones manuales, las 10 herramientas, 5 recursos y 4 prompts.
+- Explora paletas en vivo y exporta presets desde [Theme Studio](/es/themes/).

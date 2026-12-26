@@ -95,7 +95,7 @@ function parseArgs(argv: string[]): CliOptions {
 }
 
 function assertRegistryMatchesSchema(registry: Registry): void {
-  const schema = fs.readJsonSync(SCHEMA_PATH);
+  const schema = fs.readJsonSync(SCHEMA_PATH) as Record<string, unknown>;
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   const validate = ajv.compile(schema);
 
@@ -159,8 +159,10 @@ async function main(): Promise<void> {
 
   await fs.outputFile(options.outPath, result.json);
   const { primitives, blocks, libraries, styles, items } = result.stats;
+  const libraryLabel = libraries === 1 ? "shared library" : "shared libraries";
+  const styleLabel = styles === 1 ? "style" : "styles";
   process.stdout.write(
-    `Registry written to ${options.outPath} (${primitives} primitives, ${blocks} blocks, ${libraries} shared library, ${styles} style, ${items} items).\n`,
+    `Registry written to ${options.outPath} (${primitives} primitives, ${blocks} blocks, ${libraries} ${libraryLabel}, ${styles} ${styleLabel}, ${items} items).\n`,
   );
 }
 

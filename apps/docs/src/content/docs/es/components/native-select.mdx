@@ -1,0 +1,80 @@
+---
+title: Native Select
+description: Control HTML select nativo estilizado con variantes de altura calibradas, indicador de flecha y estado inválido.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { NativeSelectDemo } from "../../../../components/demos/NativeSelectDemo";
+
+Envoltorio ligero sobre el elemento `<select>` nativo con estilos de campo Usalyt, variantes de tamaño, `NativeSelectOption` y `NativeSelectOptGroup`. Ideal cuando se desean selectores móviles nativos sin sobrecarga de portales.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add native-select" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add native-select" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add native-select" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="native-select" title="Native Select">
+  <NativeSelectDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@usalyt/ui";
+
+export function PresetSelect() {
+  return (
+    <NativeSelect defaultValue="nothing" aria-label="Preset de tema">
+      <NativeSelectOptGroup label="Presets integrados">
+        <NativeSelectOption value="graphite">Graphite</NativeSelectOption>
+        <NativeSelectOption value="nothing">Nothing</NativeSelectOption>
+        <NativeSelectOption value="linear">Linear Craft</NativeSelectOption>
+      </NativeSelectOptGroup>
+    </NativeSelect>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: "'md'",
+      description: "Altura visual y escala tipográfica del selector.",
+    },
+    {
+      name: "htmlSize",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Atributo nativo HTML size (cantidad de opciones visibles).",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Aplica estilos de error y establece aria-invalid='true'.",
+    },
+    {
+      name: "wrapperClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Clase opcional aplicada al contenedor externo relativo.",
+    },
+  ]}
+/>

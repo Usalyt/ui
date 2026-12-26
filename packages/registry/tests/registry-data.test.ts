@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { before, test } from "node:test";
 
+import { buildRegistry } from "../src/registry-builder.ts";
 import {
   RUNTIME_PEERS,
   externalPackageName,
   extractSpecifiers,
   listSourceItemNames,
   makeScratchDir,
+  packageRoot,
   readNoticeLicenses,
   readUiPackageJson,
   resolveRegistrySource,
@@ -121,14 +124,41 @@ test("registry declares local schema, version, license, and repository metadata"
   });
 });
 
-test("registry covers every primitive, block, the shared utils item, and theme style", () => {
+test("registry covers every primitive, block, shared lib module, and opt-in style", () => {
   const primitives = listSourceItemNames(path.join(uiSourceRoot, "components"));
   const blocks = listSourceItemNames(path.join(uiSourceRoot, "blocks"));
+  const libs = fs
+    .readdirSync(path.join(uiSourceRoot, "lib"), { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(".ts") &&
+        !entry.name.endsWith(".d.ts") &&
+        !entry.name.includes(".test.") &&
+        !entry.name.includes(".spec.") &&
+        !entry.name.includes(".stories."),
+    )
+    .map((entry) => entry.name.replace(/\.ts$/, ""))
+    .sort();
+  const stylesDir = path.resolve(uiSourceRoot, "..", "styles");
+  const styles = fs
+    .readdirSync(stylesDir, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(".css") &&
+        entry.name !== "compiled.css" &&
+        entry.name !== "globals.css",
+    )
+    .map((entry) => entry.name.replace(/\.css$/, ""))
+    .sort();
 
-  assert.equal(primitives.length, 60);
-  assert.equal(blocks.length, 16);
+  assert.ok(primitives.length >= 60);
+  assert.ok(blocks.length >= 16);
+  assert.ok(libs.includes("utils"));
+  assert.ok(styles.includes("theme"));
 
-  const expectedNames = [...primitives, ...blocks, "theme", "utils"].sort();
+  const expectedNames = [...primitives, ...blocks, ...libs, ...styles].sort();
   const itemNames = registry.items.map((item) => item.name);
 
   assert.deepEqual(itemNames, expectedNames);
@@ -140,10 +170,10 @@ test("registry covers every primitive, block, the shared utils item, and theme s
     } else if (blocks.includes(item.name)) {
       assert.equal(item.type, "registry:block");
       assert.ok(!item.title.endsWith("Block Block"), item.title);
-    } else if (item.name === "theme") {
+    } else if (styles.includes(item.name)) {
       assert.equal(item.type, "registry:style");
     } else {
-      assert.equal(item.name, "utils");
+      assert.ok(libs.includes(item.name), `unexpected item: ${item.name}`);
       assert.equal(item.type, "registry:lib");
     }
   }
@@ -317,4 +347,193 @@ test("two generations are byte-identical", () => {
   const rewritten = runGenerator(["--source", uiSourceRoot, "--out", generatedPath]);
   assert.equal(rewritten.status, 0, rewritten.stderr);
   assert.equal(fs.readFileSync(generatedPath, "utf8"), raw);
+});
+
+test("discovers multiple registry:lib modules and opt-in registry:style sheets in an isolated temp tree", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "usalyt-registry-multi-"));
+
+  try {
+    const srcDir = path.join(tmpDir, "src");
+    const stylesDir = path.join(tmpDir, "styles");
+    fs.mkdirSync(path.join(srcDir, "lib"), { recursive: true });
+    fs.mkdirSync(path.join(srcDir, "components", "kinetic-box"), { recursive: true });
+    fs.mkdirSync(path.join(srcDir, "blocks", "hero-deck"), { recursive: true });
+    fs.mkdirSync(stylesDir, { recursive: true });
+
+    fs.writeFileSync(
+      path.join(tmpDir, "package.json"),
+      JSON.stringify(
+        {
+          name: "@usalyt/ui",
+          dependencies: {
+            clsx: "^2.1.1",
+            "tailwind-merge": "^3.0.0",
+          },
+          peerDependencies: {
+            react: "^19.0.0",
+          },
+        },
+        null,
+        2,
+      ),
+    );
+
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "utils.ts"),
+      `import { clsx } from "clsx";\nimport { twMerge } from "tailwind-merge";\nexport function cn(...inputs: string[]) {\n  return twMerge(clsx(inputs));\n}\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "motion-utils.ts"),
+      `import { cn } from "./utils";\nexport function motionClass(active: boolean) {\n  return cn("transition-transform", active ? "scale-100" : "scale-95");\n}\n`,
+    );
+    // Excluded lib files: tests, specs, declaration files
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "motion-utils.test.ts"),
+      `export const ignoredTest = true;\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "motion-utils.spec.ts"),
+      `export const ignoredSpec = true;\n`,
+    );
+    fs.writeFileSync(path.join(srcDir, "lib", "ambient.d.ts"), `export type Ignored = string;\n`);
+
+    fs.writeFileSync(
+      path.join(srcDir, "components", "kinetic-box", "kinetic-box.tsx"),
+      `import { cn } from "../../lib/utils";\nimport { motionClass } from "../../lib/motion-utils";\nexport function KineticBox() {\n  return <div className={cn(motionClass(true))} />;\n}\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "components", "kinetic-box", "index.ts"),
+      `export { KineticBox } from "./kinetic-box";\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "blocks", "hero-deck", "hero-deck.tsx"),
+      `import { KineticBox } from "../../components/kinetic-box";\nimport { motionClass } from "../../lib/motion-utils";\nexport function HeroDeck() {\n  return <section className={motionClass(true)}><KineticBox /></section>;\n}\n`,
+    );
+
+    fs.writeFileSync(
+      path.join(stylesDir, "theme.css"),
+      `@theme {\n  --color-canvas: #f4f3ef;\n}\n`,
+    );
+    fs.writeFileSync(
+      path.join(stylesDir, "motion.css"),
+      `@keyframes dot-ripple {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n`,
+    );
+    // Excluded stylesheets
+    fs.writeFileSync(path.join(stylesDir, "compiled.css"), `/* compiled output */\n`);
+    fs.writeFileSync(path.join(stylesDir, "globals.css"), `@import "tailwindcss";\n`);
+
+    const result = await buildRegistry({
+      sourceRoot: srcDir,
+      packageRoot,
+    });
+
+    const { valid, errors } = validateRegistry(result.registry);
+    assert.deepEqual(errors, []);
+    assert.equal(valid, true);
+
+    assert.deepEqual(result.stats, {
+      primitives: 1,
+      blocks: 1,
+      libraries: 2,
+      styles: 2,
+      items: 6,
+    });
+
+    const byName = new Map(result.registry.items.map((item) => [item.name, item]));
+    assert.deepEqual(
+      [...byName.keys()],
+      ["hero-deck", "kinetic-box", "motion", "motion-utils", "theme", "utils"],
+    );
+
+    // Ensure excluded files never leak into the registry
+    const allFilePaths = result.registry.items.flatMap((item) =>
+      item.files.map((file) => file.path),
+    );
+    assert.ok(!allFilePaths.some((filePath) => filePath.includes(".test.")));
+    assert.ok(!allFilePaths.some((filePath) => filePath.includes(".spec.")));
+    assert.ok(!allFilePaths.some((filePath) => filePath.endsWith(".d.ts")));
+    assert.ok(!allFilePaths.includes("styles/compiled.css"));
+    assert.ok(!allFilePaths.includes("styles/globals.css"));
+
+    // Backward-compatible utils & theme metadata
+    const utilsItem = byName.get("utils");
+    assert.ok(utilsItem);
+    assert.equal(utilsItem.type, "registry:lib");
+    assert.equal(utilsItem.title, "Utils");
+    assert.equal(utilsItem.description, "Shared cn() class merge utility for Usalyt components.");
+
+    const themeItem = byName.get("theme");
+    assert.ok(themeItem);
+    assert.equal(themeItem.type, "registry:style");
+    assert.equal(themeItem.title, "Theme");
+    assert.equal(
+      themeItem.description,
+      "Usalyt Tailwind CSS v4 @theme tokens, dark/light surfaces, and motion primitives.",
+    );
+
+    // Auto-discovered extra lib & style
+    const motionUtilsItem = byName.get("motion-utils");
+    assert.ok(motionUtilsItem);
+    assert.equal(motionUtilsItem.type, "registry:lib");
+    assert.equal(motionUtilsItem.title, "Motion Utils");
+    assert.deepEqual(motionUtilsItem.registryDependencies, ["utils"]);
+    assert.deepEqual(
+      motionUtilsItem.files.map((file) => file.path),
+      ["lib/motion-utils.ts"],
+    );
+
+    const motionStyleItem = byName.get("motion");
+    assert.ok(motionStyleItem);
+    assert.equal(motionStyleItem.type, "registry:style");
+    assert.equal(motionStyleItem.title, "Motion");
+    assert.deepEqual(motionStyleItem.dependencies, []);
+    assert.deepEqual(motionStyleItem.registryDependencies, []);
+    assert.deepEqual(
+      motionStyleItem.files.map((file) => file.path),
+      ["styles/motion.css"],
+    );
+
+    // Components & blocks importing ../../lib/<name> automatically list <name>
+    const kineticBox = byName.get("kinetic-box");
+    assert.ok(kineticBox);
+    assert.deepEqual(kineticBox.registryDependencies, ["motion-utils", "utils"]);
+
+    const heroDeck = byName.get("hero-deck");
+    assert.ok(heroDeck);
+    assert.deepEqual(heroDeck.registryDependencies, ["kinetic-box", "motion-utils"]);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("rejects colliding item names across lib modules and opt-in styles", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "usalyt-registry-collision-"));
+
+  try {
+    const srcDir = path.join(tmpDir, "src");
+    const stylesDir = path.join(tmpDir, "styles");
+    fs.mkdirSync(path.join(srcDir, "lib"), { recursive: true });
+    fs.mkdirSync(path.join(srcDir, "components"), { recursive: true });
+    fs.mkdirSync(path.join(srcDir, "blocks"), { recursive: true });
+    fs.mkdirSync(stylesDir, { recursive: true });
+
+    fs.writeFileSync(
+      path.join(tmpDir, "package.json"),
+      JSON.stringify({ name: "@usalyt/ui", dependencies: { clsx: "^2.1.1" } }),
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "utils.ts"),
+      `import { clsx } from "clsx";\nexport const cn = (...a: string[]) => clsx(a);\n`,
+    );
+    fs.writeFileSync(path.join(srcDir, "lib", "motion.ts"), `export const x = 1;\n`);
+    fs.writeFileSync(path.join(stylesDir, "theme.css"), `:root {}\n`);
+    fs.writeFileSync(path.join(stylesDir, "motion.css"), `@keyframes a { to { opacity: 1; } }\n`);
+
+    await assert.rejects(
+      () => buildRegistry({ sourceRoot: srcDir, packageRoot }),
+      /Duplicate registry item name "motion"/,
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

@@ -1,0 +1,85 @@
+---
+title: Dot Matrix Display
+description: Pure inline-SVG 5x7 dot-matrix readout for digits, time strings, telemetry text, and built-in hardware mini-glyphs.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { DotMatrixDisplayDemo } from "../../../components/demos/DotMatrixDisplayDemo";
+
+Zero-dependency 5×7 inline-SVG dot-matrix renderer for digits, uppercase ASCII text, punctuation, and built-in hardware icons (`pulse`, `signal`, `arrow-up`, `arrow-down`, `battery`, `clock`) with optional CSS column-wave animation and full screen-reader readout support.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add dot-matrix-display" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add dot-matrix-display" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add dot-matrix-display" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="dot-matrix-display" title="Dot Matrix Display">
+  <DotMatrixDisplayDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DotMatrixDisplay } from "@usalyt/ui";
+
+export function ClockReadout() {
+  return <DotMatrixDisplay glyph="pulse" value="98%" tone="primary" dotShape="circle" wave />;
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "string | number",
+      defaultValue: "undefined",
+      description: "Text, digits, time, or telemetry string rendered in 5x7 dot-matrix glyphs.",
+    },
+    {
+      name: "glyph",
+      type: "'pulse' | 'signal' | 'arrow-up' | 'arrow-down' | 'battery' | 'clock'",
+      defaultValue: "undefined",
+      description: "Optional built-in 5x7 hardware icon rendered standalone or before value.",
+    },
+    {
+      name: "tone",
+      type: "'default' | 'primary' | 'success' | 'warning' | 'danger'",
+      defaultValue: "'default'",
+      description: "Semantic token color applied to active dots.",
+    },
+    {
+      name: "dotShape",
+      type: "'circle' | 'square'",
+      defaultValue: "'circle'",
+      description: "Geometry of each matrix dot.",
+    },
+    {
+      name: "wave",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "Enables subtle CSS column-wave animation (paused under prefers-reduced-motion).",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: "Derived from value/glyph",
+      description: "Accessible screen-reader readout override.",
+    },
+  ]}
+/>

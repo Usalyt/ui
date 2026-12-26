@@ -1,0 +1,84 @@
+---
+title: Input Group
+description: Contenedor componible para campos de entrada con complementos en línea o en bloque, prefijos/sufijos y botones integrados.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { InputGroupDemo } from "../../../../components/demos/InputGroupDemo";
+
+Contenedor componible que agrupa campos de texto o áreas de texto junto con iconos iniciales/finales, etiquetas estáticas y botones integrados dentro de un único anillo de foco.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add input-group" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add input-group" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add input-group" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="input-group" title="Input Group">
+  <InputGroupDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from "@usalyt/ui";
+
+export function DomainField() {
+  return (
+    <InputGroup>
+      <InputGroupAddon align="inline-start">
+        <InputGroupText>https://</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput placeholder="usalyt.dev" aria-label="Dominio" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton variant="secondary" size="xs">
+          Verificar
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "InputGroup.size",
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: "'md'",
+      description: "Altura y escala tipográfica del contenedor agrupado.",
+    },
+    {
+      name: "InputGroupAddon.align",
+      type: "'inline-start' | 'inline-end' | 'block-start' | 'block-end'",
+      defaultValue: "'inline-start'",
+      description: "Ubicación del complemento respecto al campo de entrada o textarea.",
+    },
+    {
+      name: "InputGroupButton.size",
+      type: "'xs' | 'icon-xs' | 'sm' | 'icon-sm'",
+      defaultValue: "'xs'",
+      description: "Tamaño compacto de botón calibrado para integrarse dentro del grupo.",
+    },
+  ]}
+/>

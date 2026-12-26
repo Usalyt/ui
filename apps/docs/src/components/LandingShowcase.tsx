@@ -16,6 +16,7 @@ import { LandingHero } from "./landing/LandingHero";
 import { HalftoneTextureBand } from "./landing/HeroGeometry";
 import {
   clearActiveDocsThemePreset,
+  getSurfacePatternBackgroundStyle,
   loadActiveDocsThemeConfig,
   saveActiveDocsThemePreset,
 } from "../lib/theme-preset-store";
@@ -169,7 +170,12 @@ export function LandingShowcase() {
     [activeConfig, previewMode],
   );
 
-  const cliCommand = `pnpm dlx @usalyt/cli init --yes --preset "${encodeThemePreset(activeConfig)}"`;
+  const surfacePatternStyle = React.useMemo(
+    () => getSurfacePatternBackgroundStyle(scopedVars),
+    [scopedVars],
+  );
+
+  const cliCommand = `npx usalyt init --yes --preset "${encodeThemePreset(activeConfig)}"`;
 
   const handleCopyCli = async () => {
     try {
@@ -288,7 +294,7 @@ export function LandingShowcase() {
 
           <div
             data-theme={previewMode}
-            style={scopedVars as React.CSSProperties}
+            style={{ ...(scopedVars as React.CSSProperties), ...surfacePatternStyle }}
             className={`${
               previewMode === "dark" ? "dark" : ""
             } rounded-2xl border border-border bg-background p-5 sm:p-8`}
@@ -354,7 +360,7 @@ export function LandingShowcase() {
             {[
               {
                 title: "Headless Base UI accessibility",
-                body: "Keyboard navigation, focus management, ARIA roles, and reduced-motion support engineered into 60 primitives and 16 operational blocks.",
+                body: "Keyboard navigation, focus management, ARIA roles, and reduced-motion support engineered into 88 primitives and 20 operational blocks.",
               },
               {
                 title: "Full semantic & surface customization",
@@ -362,7 +368,7 @@ export function LandingShowcase() {
               },
               {
                 title: "CLI presets & MCP server",
-                body: "Bootstrap Graphite or Linear themes with @usalyt/cli and expose every component contract to coding agents through @usalyt/mcp-server.",
+                body: "Bootstrap Graphite, Nothing, or Linear themes with @usalyt/cli and expose every component contract to coding agents through @usalyt/mcp-server.",
               },
             ].map((item) => (
               <div

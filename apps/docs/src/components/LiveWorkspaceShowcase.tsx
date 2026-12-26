@@ -54,7 +54,7 @@ const EVENTS: ScheduleEventItem[] = [
     startCol: 3,
     spanCols: 3,
     status: "completed",
-    verification: "Verified · 77 items aligned",
+    verification: "Verified · 112 items aligned",
   },
   {
     id: "b3",
@@ -288,10 +288,10 @@ export function LiveWorkspaceShowcase({
                 <div className="px-2.5 text-xs font-medium text-muted-foreground">Workspaces</div>
                 <div className="flex flex-col gap-1">
                   {[
-                    { name: "Core Primitives", count: 60 },
-                    { name: "UI Blocks", count: 15 },
+                    { name: "Core Primitives", count: 88 },
+                    { name: "UI Blocks", count: 20 },
                     { name: "Theme Tokens", count: 22 },
-                    { name: "CLI Presets", count: 5 },
+                    { name: "CLI Presets", count: 6 },
                   ].map((area) => (
                     <div
                       key={area.name}

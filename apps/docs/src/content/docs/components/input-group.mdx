@@ -1,0 +1,84 @@
+---
+title: Input Group
+description: Composable input container with inline or block addons, static prefixes/suffixes, and embedded action buttons.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { InputGroupDemo } from "../../../components/demos/InputGroupDemo";
+
+Composable input container that pairs text fields or textareas with leading/trailing icons, text prefixes, and embedded buttons inside one focus-ring boundary.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add input-group" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add input-group" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add input-group" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="input-group" title="Input Group">
+  <InputGroupDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from "@usalyt/ui";
+
+export function DomainField() {
+  return (
+    <InputGroup>
+      <InputGroupAddon align="inline-start">
+        <InputGroupText>https://</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput placeholder="usalyt.dev" aria-label="Domain" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton variant="secondary" size="xs">
+          Verify
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "InputGroup.size",
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: "'md'",
+      description: "Height and text scale of the grouped field container.",
+    },
+    {
+      name: "InputGroupAddon.align",
+      type: "'inline-start' | 'inline-end' | 'block-start' | 'block-end'",
+      defaultValue: "'inline-start'",
+      description: "Placement of the addon relative to the input or textarea.",
+    },
+    {
+      name: "InputGroupButton.size",
+      type: "'xs' | 'icon-xs' | 'sm' | 'icon-sm'",
+      defaultValue: "'xs'",
+      description: "Compact button size calibrated to sit flush inside an input group.",
+    },
+  ]}
+/>

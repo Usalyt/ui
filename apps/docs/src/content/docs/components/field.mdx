@@ -1,0 +1,83 @@
+---
+title: Field
+description: Native Base UI v1.6 Field primitive uniting label, control, description, validation errors, and FieldValidity render state.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { FieldDemo } from "../../../components/demos/FieldDemo";
+
+Wraps `@base-ui/react/field` (`Field`, `FieldLabel`, `FieldControl`, `FieldDescription`, `FieldError`, `FieldValidity`) to automatically associate accessible labels, descriptions, native/custom validation errors, and live validity state.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add field" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add field" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add field" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="field" title="Field">
+  <FieldDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "@usalyt/ui";
+
+export function WorkspaceSlugField() {
+  return (
+    <Field
+      name="workspace"
+      validationMode="onBlur"
+      validate={(value) => (String(value ?? "").length < 3 ? "Minimum 3 characters." : null)}
+    >
+      <FieldLabel>Workspace slug</FieldLabel>
+      <FieldControl placeholder="usalyt-core" />
+      <FieldDescription>Lowercase identifier used in CLI config.</FieldDescription>
+      <FieldError />
+    </Field>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "name",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Field name forwarded to the nested form control.",
+    },
+    {
+      name: "validationMode",
+      type: "'onSubmit' | 'onBlur' | 'onChange'",
+      defaultValue: "'onSubmit'",
+      description: "Timing trigger for running field validation.",
+    },
+    {
+      name: "validate",
+      type: "(value: unknown) => string | string[] | null | Promise<...>",
+      defaultValue: "undefined",
+      description: "Custom synchronous or asynchronous validation handler.",
+    },
+    {
+      name: "invalid / disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Externally controlled invalid or disabled state propagated across subparts.",
+    },
+  ]}
+/>

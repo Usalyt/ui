@@ -3,7 +3,7 @@ title: Inspector Split View
 description: Resizable split view pairing a DOM hierarchy tree with the inspected element details. Selection re-resolves against the current nodes so renamed or replaced node objects never leave stale details behind.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { InspectorSplitViewDemo } from "../../../components/demos/InspectorSplitViewDemo";
@@ -13,9 +13,15 @@ Resizable split view pairing a DOM hierarchy tree with the inspected element det
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add inspector-split-view ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add inspector-split-view ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add inspector-split-view ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add inspector-split-view" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add inspector-split-view" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add inspector-split-view" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview

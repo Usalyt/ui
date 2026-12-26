@@ -1,0 +1,92 @@
+---
+title: Dock
+description: Tactile magnification dock rail with pointer proximity scaling, active LED indicator, keyboard focus support, and tooltips.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { DockDemo } from "../../../components/demos/DockDemo";
+
+Zero-dependency magnification dock (`Dock`, `DockItem`, `DockSeparator`) supporting horizontal or vertical rails, pointer proximity scaling, floating hover/focus labels, active signal indicator dots, and reduced-motion safety.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add dock" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add dock" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add dock" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="dock" title="Dock">
+  <DockDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Activity, Settings, Terminal } from "lucide-react";
+import { Dock, DockItem, DockSeparator } from "@usalyt/ui";
+
+export function ToolDock() {
+  return (
+    <Dock aria-label="Workspace dock">
+      <DockItem label="Terminal" showTooltip active>
+        <Terminal className="h-4 w-4" />
+      </DockItem>
+      <DockItem label="Telemetry" showTooltip>
+        <Activity className="h-4 w-4" />
+      </DockItem>
+      <DockSeparator />
+      <DockItem label="Settings" showTooltip>
+        <Settings className="h-4 w-4" />
+      </DockItem>
+    </Dock>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "Dock.orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Layout axis of the dock rail.",
+    },
+    {
+      name: "Dock.variant",
+      type: "'default' | 'floating' | 'minimal'",
+      defaultValue: "'default'",
+      description: "Surface and shadow elevation profile.",
+    },
+    {
+      name: "Dock.magnification / distance",
+      type: "number",
+      defaultValue: "1.35 / 120",
+      description: "Peak scale factor under the pointer and influence radius in pixels.",
+    },
+    {
+      name: "DockItem.label / showTooltip",
+      type: "string / boolean",
+      defaultValue: "undefined / false",
+      description: "Accessible item name and optional floating label shown on hover/focus.",
+    },
+    {
+      name: "DockItem.active / size",
+      type: "boolean / 'sm' | 'md' | 'lg'",
+      defaultValue: "false / 'md'",
+      description: "Active indicator dot toggle and button footprint.",
+    },
+  ]}
+/>

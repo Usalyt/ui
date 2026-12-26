@@ -1,0 +1,110 @@
+---
+title: Autocomplete
+description: Primitivo nativo Autocomplete de Base UI v1.6 con filtrado en vivo, navegación por teclado, botón de limpieza, grupos y transiciones interrumpibles.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { AutocompleteDemo } from "../../../../components/demos/AutocompleteDemo";
+
+Envuelve `@base-ui/react/autocomplete` (`Autocomplete`, `AutocompleteInput`, `AutocompleteTrigger`, `AutocompleteClear`, `AutocompletePortal`, `AutocompletePositioner`, `AutocompletePopup`, `AutocompleteList`, `AutocompleteItem`, `AutocompleteEmpty`, `AutocompleteGroup`, `AutocompleteGroupLabel`, `AutocompleteSeparator`) con filtrado integrado y animaciones `data-starting-style` / `data-ending-style`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add autocomplete" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add autocomplete" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add autocomplete" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="autocomplete" title="Autocomplete">
+  <AutocompleteDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteClear,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+  AutocompletePopup,
+  AutocompletePortal,
+  AutocompletePositioner,
+  AutocompleteTrigger,
+} from "@usalyt/ui";
+
+const PRESETS = ["Graphite", "Nothing", "Linear Craft", "Editorial Stone"];
+
+export function PresetAutocomplete() {
+  return (
+    <Autocomplete items={PRESETS}>
+      <div className="relative flex items-center gap-1">
+        <AutocompleteInput
+          placeholder="Buscar preset de tema..."
+          aria-label="Buscar preset de tema"
+        />
+        <AutocompleteClear />
+        <AutocompleteTrigger />
+      </div>
+      <AutocompletePortal>
+        <AutocompletePositioner>
+          <AutocompletePopup>
+            <AutocompleteEmpty>Sin coincidencias.</AutocompleteEmpty>
+            <AutocompleteList>
+              {(item: string) => (
+                <AutocompleteItem key={item} value={item}>
+                  {item}
+                </AutocompleteItem>
+              )}
+            </AutocompleteList>
+          </AutocompletePopup>
+        </AutocompletePositioner>
+      </AutocompletePortal>
+    </Autocomplete>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "readonly Item[]",
+      defaultValue: "undefined",
+      description: "Colección de sugerencias filtrables renderizadas por AutocompleteList.",
+    },
+    {
+      name: "value / defaultValue",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Valor de texto controlado o inicial.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, details: unknown) => void",
+      defaultValue: "undefined",
+      description: "Se dispara al escribir o seleccionar una sugerencia.",
+    },
+    {
+      name: "AutocompletePositioner.sideOffset",
+      type: "number",
+      defaultValue: "4",
+      description: "Separación en píxeles entre el campo y el popup de sugerencias.",
+    },
+  ]}
+/>

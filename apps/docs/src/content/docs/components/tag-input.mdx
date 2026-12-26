@@ -1,0 +1,91 @@
+---
+title: Tag Input
+description: Keyboard-first multi-tag token input with custom delimiters, validation, deduplication, and maximum tag limits.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { TagInputDemo } from "../../../components/demos/TagInputDemo";
+
+Keyboard-accessible token input supporting Enter/comma/custom delimiters, Backspace deletion, duplicate prevention, custom tag validation, and `maxTags` enforcement.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add tag-input" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add tag-input" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add tag-input" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="tag-input" title="Tag Input">
+  <TagInputDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TagInput } from "@usalyt/ui";
+
+export function TagSelector() {
+  return (
+    <TagInput
+      defaultValue={["base-ui", "tailwind-v4"]}
+      placeholder="Add tag and press Enter..."
+      maxTags={6}
+      aria-label="Component tags"
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "Controlled or initial list of tags.",
+    },
+    {
+      name: "onValueChange",
+      type: "(tags: string[]) => void",
+      defaultValue: "undefined",
+      description: "Called whenever tags are added or removed.",
+    },
+    {
+      name: "maxTags",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Maximum number of tags accepted by the input.",
+    },
+    {
+      name: "allowDuplicates",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Permit duplicate tag strings when true.",
+    },
+    {
+      name: "delimiters",
+      type: "string[]",
+      defaultValue: "['Enter', ',']",
+      description: "Keys or characters that commit the current draft as a tag.",
+    },
+    {
+      name: "validate",
+      type: "(tag: string) => boolean",
+      defaultValue: "undefined",
+      description: "Optional predicate returning true if a draft tag is valid.",
+    },
+  ]}
+/>

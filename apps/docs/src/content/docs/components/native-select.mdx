@@ -1,0 +1,80 @@
+---
+title: Native Select
+description: Accessible styled native HTML select control with calibrated height variants, chevron indicator, and invalid state.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { NativeSelectDemo } from "../../../components/demos/NativeSelectDemo";
+
+Lightweight wrapper around the native `<select>` element with Usalyt field styling, size variants, `NativeSelectOption`, and `NativeSelectOptGroup`. Ideal when native mobile pickers and zero portal overhead are preferred.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add native-select" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add native-select" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add native-select" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="native-select" title="Native Select">
+  <NativeSelectDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@usalyt/ui";
+
+export function PresetSelect() {
+  return (
+    <NativeSelect defaultValue="nothing" aria-label="Theme preset">
+      <NativeSelectOptGroup label="Built-in presets">
+        <NativeSelectOption value="graphite">Graphite</NativeSelectOption>
+        <NativeSelectOption value="nothing">Nothing</NativeSelectOption>
+        <NativeSelectOption value="linear">Linear Craft</NativeSelectOption>
+      </NativeSelectOptGroup>
+    </NativeSelect>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: "'md'",
+      description: "Visual height and typography scale of the select control.",
+    },
+    {
+      name: "htmlSize",
+      type: "number",
+      defaultValue: "undefined",
+      description: "Native HTML size attribute (number of visible rows).",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Applies destructive border styling and sets aria-invalid='true'.",
+    },
+    {
+      name: "wrapperClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Optional class name applied to the outer relative wrapper.",
+    },
+  ]}
+/>

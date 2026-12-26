@@ -1,0 +1,83 @@
+---
+title: Field
+description: Primitivo nativo Field de Base UI v1.6 que integra etiqueta, control, descripción, errores de validación y estado FieldValidity.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { FieldDemo } from "../../../../components/demos/FieldDemo";
+
+Envuelve `@base-ui/react/field` (`Field`, `FieldLabel`, `FieldControl`, `FieldDescription`, `FieldError`, `FieldValidity`) para asociar automáticamente etiquetas accesibles, descripciones, mensajes de error y estado de validez en vivo.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add field" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add field" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add field" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="field" title="Field">
+  <FieldDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "@usalyt/ui";
+
+export function WorkspaceSlugField() {
+  return (
+    <Field
+      name="workspace"
+      validationMode="onBlur"
+      validate={(value) => (String(value ?? "").length < 3 ? "Mínimo 3 caracteres." : null)}
+    >
+      <FieldLabel>Slug del espacio</FieldLabel>
+      <FieldControl placeholder="usalyt-core" />
+      <FieldDescription>Identificador en minúsculas usado por el CLI.</FieldDescription>
+      <FieldError />
+    </Field>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "name",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Nombre del campo reenviado al control de formulario anidado.",
+    },
+    {
+      name: "validationMode",
+      type: "'onSubmit' | 'onBlur' | 'onChange'",
+      defaultValue: "'onSubmit'",
+      description: "Evento que dispara la validación del campo.",
+    },
+    {
+      name: "validate",
+      type: "(value: unknown) => string | string[] | null | Promise<...>",
+      defaultValue: "undefined",
+      description: "Función de validación síncrona o asíncrona personalizada.",
+    },
+    {
+      name: "invalid / disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Estado inválido o deshabilitado propagado a todas las subpartes.",
+    },
+  ]}
+/>

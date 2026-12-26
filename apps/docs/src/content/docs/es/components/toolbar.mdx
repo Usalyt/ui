@@ -1,0 +1,83 @@
+---
+title: Toolbar
+description: Barra de herramientas accesible de Base UI v1.6 con foco itinerante por teclado, grupos, botones, enlaces, entradas y separadores.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { ToolbarDemo } from "../../../../components/demos/ToolbarDemo";
+
+Envuelve `@base-ui/react/toolbar` (`Toolbar`, `ToolbarGroup`, `ToolbarButton`, `ToolbarLink`, `ToolbarSeparator`, `ToolbarInput`) con navegación por flechas y un único tab stop para acciones agrupadas.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add toolbar" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add toolbar" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add toolbar" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="toolbar" title="Toolbar">
+  <ToolbarDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarSeparator,
+} from "@usalyt/ui";
+
+export function FormattingToolbar() {
+  return (
+    <Toolbar aria-label="Formato del editor">
+      <ToolbarGroup aria-label="Estilos de texto">
+        <ToolbarButton>Negrita</ToolbarButton>
+        <ToolbarButton>Cursiva</ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarInput aria-label="Tamaño de fuente" defaultValue="14px" />
+      <ToolbarLink href="#uso">Docs</ToolbarLink>
+    </Toolbar>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Eje de diseño y dirección de navegación con teclas de flecha.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Deshabilita los elementos interactivos en Toolbar o ToolbarGroup.",
+    },
+    {
+      name: "loopFocus",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Permite que el foco vuelva al primer elemento después del último.",
+    },
+  ]}
+/>

@@ -12,19 +12,25 @@ not run the generator.
 
 ## Installed imports
 
-The package exposes the registry, its schema, and package metadata as data
-files:
+The package exposes the registry, its schema, package metadata, and the compiled
+`@usalyt/registry/theme-presets` ESM module (zero runtime dependencies):
 
 ```ts
 import registry from "@usalyt/registry/registry.json" with { type: "json" };
 import schema from "@usalyt/registry/schema/registry.schema.json" with { type: "json" };
 import packageMetadata from "@usalyt/registry/package.json" with { type: "json" };
+import {
+  DEFAULT_THEME_PRESET,
+  NAMED_THEME_PRESETS,
+  applyThemePresetToCss,
+  contrastRatio,
+  resolveThemePreset,
+} from "@usalyt/registry/theme-presets";
 ```
 
-Synchronous CommonJS consumers can load the same files with `require`. The
-registry is data only; the package has no runtime dependencies and no executable
-entry point. JSON import attributes require Node.js 20.10 or newer; the declared
-engine range lives in `package.json`.
+Synchronous CommonJS consumers can load the JSON files with `require`. The
+package has no runtime dependencies. JSON import attributes require Node.js
+20.10 or newer; the declared engine range lives in `package.json`.
 
 ## Registry shape
 
@@ -40,16 +46,19 @@ Root fields:
 | `dependencyLicenses` | audited license for every direct `@usalyt/ui` dependency    |
 | `items`              | sorted registry items                                       |
 
-Every item declares `name`, `type` (`registry:ui`, `registry:block`, or
-`registry:lib`), `title`, `description`, `license`, `dependencies`,
-`devDependencies`, `registryDependencies`, `dependencyVersions`, and `files`.
-Every file entry declares a source-root-relative `path`, a `type`, and the
-embedded file `content`.
+Every item declares `name`, `type` (`registry:ui`, `registry:block`,
+`registry:lib`, or `registry:style`), `title`, `description`, `license`,
+`dependencies`, `devDependencies`, `registryDependencies`, `dependencyVersions`,
+and `files`. Every file entry declares a source-root-relative `path`, a `type`,
+and the embedded file `content`.
 
-The generated data covers 60 primitive components, 13 blocks, and the shared
-`utils` item. `registry.json` is sorted deterministically: items by name,
-dependency lists alphabetically, and files by path. The file is 2-space JSON
-with a trailing newline and contains no timestamps or absolute paths.
+The generator automatically discovers every primitive under `src/components/`,
+every block under `src/blocks/`, every shared library module under `src/lib/*.ts`
+(excluding `*.test.*`, `*.spec.*`, `*.stories.*`, and `*.d.ts`), and every opt-in
+stylesheet under `styles/*.css` (excluding `compiled.css` and `globals.css`).
+`registry.json` is sorted deterministically: items by name, dependency lists
+alphabetically, and files by path. The file is 2-space JSON with a trailing
+newline and contains no timestamps or absolute paths.
 
 ## Schema
 
@@ -146,7 +155,7 @@ The package uses the Node.js built-in test runner with the repository's `tsx`
 loader. No additional test framework is required:
 
 ```bash
-node --import tsx --test tests/registry-data.test.ts tests/registry-cli.test.ts
+node --import tsx --test tests/registry-data.test.ts tests/registry-cli.test.ts tests/theme-presets.test.ts
 ```
 
 The suite covers schema validation, source embedding, source/dependency
@@ -166,10 +175,14 @@ compatibility guarantee.
 
 ```
 packages/registry/
+├── dist/                         # Compiled ESM + .d.ts theme-presets export
 ├── schema/registry.schema.json   # Draft 2020-12 schema
 ├── scripts/build-registry.ts     # Generator CLI (build and --check)
 ├── src/registry-builder.ts       # Deterministic generation logic
+├── src/theme-presets.ts          # Theme presets, Nothing aesthetic, WCAG helpers
 ├── tests/                        # node --test suites
+├── tsconfig.json                 # Package typecheck configuration
+├── tsconfig.build.json           # Build emit configuration for dist/
 ├── registry.json                 # Generated registry data
 ├── LICENSE
 ├── NOTICE

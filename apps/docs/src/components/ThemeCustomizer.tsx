@@ -19,22 +19,32 @@ import {
   renderThemeOverrideCss,
   THEME_ACCENTS,
   THEME_BASES,
+  THEME_BORDER_STYLES,
   THEME_DENSITIES,
+  THEME_DISPLAY_FONTS,
   THEME_FONTS,
+  THEME_MOTIONS,
   THEME_RADII,
+  THEME_SURFACE_PATTERNS,
   type ThemeAccentId,
   type ThemeBaseId,
+  type ThemeBorderStyleId,
   type ThemeDensityId,
+  type ThemeDisplayFontId,
   type ThemeFontId,
+  type ThemeMotionId,
   type ThemePolarity,
   type ThemePresetConfig,
   type ThemeRadiusId,
   type ThemeSemanticKey,
+  type ThemeSurfacePatternId,
 } from "../../../../packages/registry/src/theme-presets";
 import { LiveWorkspaceShowcase } from "./LiveWorkspaceShowcase";
 import { PaletteSpecSheet } from "./PaletteSpecSheet";
 import {
+  buildThemeApplyCliCommand,
   clearActiveDocsThemePreset,
+  getSurfacePatternBackgroundStyle,
   loadActiveDocsThemeConfig,
   saveActiveDocsThemePreset,
 } from "../lib/theme-preset-store";
@@ -119,12 +129,24 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
   );
   const [customHexInput, setCustomHexInput] = React.useState("#c83e0b");
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
+  const [shareOrigin, setShareOrigin] = React.useState("https://usalyt.dev");
   const userToggledModeRef = React.useRef(false);
   const hydratedRef = React.useRef(false);
 
   // Read URL preset on mount, else restore 1-hour cached docs preset, else sync Graphite to site polarity.
   React.useEffect(() => {
     if (typeof window === "undefined") return;
+    try {
+      const parsedOrigin = new URL(window.location.origin);
+      if (
+        (parsedOrigin.protocol === "https:" || parsedOrigin.protocol === "http:") &&
+        /^[a-zA-Z0-9.:/-]+$/.test(parsedOrigin.origin)
+      ) {
+        setShareOrigin(parsedOrigin.origin);
+      }
+    } catch {
+      // Keep default canonical origin when window.location.origin is opaque/invalid.
+    }
 
     const readSiteTheme = (): ThemePolarity =>
       document.documentElement.dataset.theme === "dark" ||
@@ -207,11 +229,76 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     [config, previewMode],
   );
 
+  const surfacePatternStyle = React.useMemo(
+    () => getSurfacePatternBackgroundStyle(scopedVars),
+    [scopedVars],
+  );
+
   const presetCode = React.useMemo(() => encodeThemePreset(config), [config]);
   const generatedCss = React.useMemo(() => renderThemeOverrideCss(config), [config]);
 
-  const cliInitCommand = `pnpm dlx @usalyt/cli init --yes --preset "${presetCode}"`;
-  const cliApplyCommand = `pnpm dlx @usalyt/cli theme apply --preset "${presetCode}"`;
+  const canonicalThemesPath = lang === "es" ? "/es/themes/" : "/themes/";
+  const shareSearch =
+    presetCode === "graphite"
+      ? ""
+      : presetCode.includes("=")
+        ? `?${presetCode}`
+        : `?preset=${encodeURIComponent(presetCode)}`;
+  const fromUrlQuery = shareSearch || "?preset=graphite";
+  const safeFromUrl = `${shareOrigin}${canonicalThemesPath}${fromUrlQuery}`.replace(
+    /["'`$\\;\r\n]/g,
+    "",
+  );
+  const safePresetCode = presetCode.replace(/["'`$\\;\r\n]/g, "");
+
+  const cliApplyCommand = React.useMemo(() => buildThemeApplyCliCommand(config), [config]);
+  const cliFromUrlCommand = `npx usalyt theme apply --from-url "${safeFromUrl}"`;
+  const cliInitCommand = `npx usalyt init --yes --preset "${safePresetCode}"`;
+
+  const activeDisplayFont: ThemeDisplayFontId = config.displayFont ?? "inherit";
+  const activeBorderStyle: ThemeBorderStyleId = config.borderStyle ?? "hairline";
+  const activeSurfacePattern: ThemeSurfacePatternId = config.surfacePattern ?? "none";
+  const activeMotion: ThemeMotionId = config.motion ?? "tactile";
+
+  const updateDisplayFont = (displayFont: ThemeDisplayFontId) => {
+    setConfig((prev) => {
+      if (displayFont === "inherit") {
+        const { displayFont: _removed, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, displayFont };
+    });
+  };
+
+  const updateBorderStyle = (borderStyle: ThemeBorderStyleId) => {
+    setConfig((prev) => {
+      if (borderStyle === "hairline") {
+        const { borderStyle: _removed, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, borderStyle };
+    });
+  };
+
+  const updateSurfacePattern = (surfacePattern: ThemeSurfacePatternId) => {
+    setConfig((prev) => {
+      if (surfacePattern === "none") {
+        const { surfacePattern: _removed, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, surfacePattern };
+    });
+  };
+
+  const updateMotion = (motion: ThemeMotionId) => {
+    setConfig((prev) => {
+      if (motion === "tactile") {
+        const { motion: _removed, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, motion };
+    });
+  };
 
   const applyPreset = (presetId: string, presetConfig: ThemePresetConfig) => {
     if (presetId === "graphite" && typeof document !== "undefined") {
@@ -272,7 +359,11 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
     config.accent === "signal-orange" &&
     config.radius === "md" &&
     config.density === "default" &&
-    config.font === "inter"
+    config.font === "inter" &&
+    activeDisplayFont === "inherit" &&
+    activeBorderStyle === "hairline" &&
+    activeSurfacePattern === "none" &&
+    activeMotion === "tactile"
       ? "graphite"
       : NAMED_THEME_PRESETS.find((p) => encodeThemePreset(p.config) === presetCode)?.id;
 
@@ -289,8 +380,8 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             </h1>
             <p className="m-0 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               {lang === "es"
-                ? "Ajusta superficies, acento principal, colores semánticos, radio y densidad en vivo sobre componentes reales y exporta con @usalyt/cli."
-                : "Tune surfaces, primary accent, semantic telemetry colors, radius, and spacing density live across real workspaces, then apply in one command."}
+                ? "Ajusta superficies, acento principal, tipografía de titulares, estilo de borde, textura, movimiento y paleta semántica en vivo, y exporta con @usalyt/cli."
+                : "Tune surfaces, primary accent, display font, border style, surface pattern, motion profile, and semantic telemetry colors live across real workspaces, then apply in one command."}
             </p>
           </div>
 
@@ -531,7 +622,113 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
             </label>
           </div>
 
-          {/* Row 3: Semantic Telemetry Color Editor (Success, Warning, Danger, Info) */}
+          {/* Row 3: Orthogonal Aesthetic & Motion Axes (Display Font, Border Style, Surface Pattern, Motion) */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border/60 pt-5 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground">Display font</span>
+              <div className="inline-flex rounded-md border border-border bg-secondary p-0.5">
+                {(Object.keys(THEME_DISPLAY_FONTS) as ThemeDisplayFontId[]).map((displayFontId) => {
+                  const spec = THEME_DISPLAY_FONTS[displayFontId];
+                  const active = activeDisplayFont === displayFontId;
+                  return (
+                    <button
+                      key={displayFontId}
+                      type="button"
+                      onClick={() => updateDisplayFont(displayFontId)}
+                      aria-pressed={active}
+                      className={`rounded-sm px-2.5 py-1 text-[11px] transition-colors duration-150 cursor-pointer ${
+                        active
+                          ? "bg-card font-semibold text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {spec.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground">Border style</span>
+              <div className="inline-flex rounded-md border border-border bg-secondary p-0.5">
+                {(Object.keys(THEME_BORDER_STYLES) as ThemeBorderStyleId[]).map((borderId) => {
+                  const spec = THEME_BORDER_STYLES[borderId];
+                  const active = activeBorderStyle === borderId;
+                  return (
+                    <button
+                      key={borderId}
+                      type="button"
+                      title={spec.description}
+                      onClick={() => updateBorderStyle(borderId)}
+                      aria-pressed={active}
+                      className={`rounded-sm px-2.5 py-1 text-[11px] transition-colors duration-150 cursor-pointer ${
+                        active
+                          ? "bg-card font-semibold text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {spec.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground">Surface pattern</span>
+              <div className="inline-flex rounded-md border border-border bg-secondary p-0.5">
+                {(Object.keys(THEME_SURFACE_PATTERNS) as ThemeSurfacePatternId[]).map(
+                  (patternId) => {
+                    const spec = THEME_SURFACE_PATTERNS[patternId];
+                    const active = activeSurfacePattern === patternId;
+                    return (
+                      <button
+                        key={patternId}
+                        type="button"
+                        onClick={() => updateSurfacePattern(patternId)}
+                        aria-pressed={active}
+                        className={`rounded-sm px-2.5 py-1 text-[11px] transition-colors duration-150 cursor-pointer ${
+                          active
+                            ? "bg-card font-semibold text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {spec.label}
+                      </button>
+                    );
+                  },
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground">Motion</span>
+              <div className="inline-flex rounded-md border border-border bg-secondary p-0.5">
+                {(Object.keys(THEME_MOTIONS) as ThemeMotionId[]).map((motionId) => {
+                  const spec = THEME_MOTIONS[motionId];
+                  const active = activeMotion === motionId;
+                  return (
+                    <button
+                      key={motionId}
+                      type="button"
+                      onClick={() => updateMotion(motionId)}
+                      aria-pressed={active}
+                      className={`rounded-sm px-2.5 py-1 text-[11px] transition-colors duration-150 cursor-pointer ${
+                        active
+                          ? "bg-card font-semibold text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {motionId === "tactile" ? "Tactile" : spec.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Row 4: Semantic Telemetry Color Editor (Success, Warning, Danger, Info) */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-5 text-xs">
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
               <span className="font-medium text-muted-foreground">Semantic palette</span>
@@ -594,11 +791,29 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
       {/* Live Scoped Industrial Telemetry Instruments */}
       <div
         data-theme={previewMode}
-        style={scopedVars as React.CSSProperties}
+        style={{ ...(scopedVars as React.CSSProperties), ...surfacePatternStyle }}
         className={`${
           previewMode === "dark" ? "dark" : ""
-        } rounded-2xl border border-border bg-background p-5 sm:p-8`}
+        } flex flex-col gap-5 rounded-2xl border border-border bg-background p-5 sm:p-8`}
       >
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border/80 pb-4">
+          <div className="flex flex-col gap-1">
+            <span
+              className="text-lg font-semibold tracking-tight text-foreground sm:text-xl"
+              style={{ fontFamily: scopedVars["--font-display"] ?? "var(--font-sans)" }}
+            >
+              {activeDisplayFont === "doto"
+                ? "HARDWARE TELEMETRY · 00:42"
+                : "Industrial telemetry instruments"}
+            </span>
+            <span className="font-mono text-[11px] text-muted-foreground">
+              border: {activeBorderStyle} · pattern: {activeSurfacePattern} · motion: {activeMotion}
+            </span>
+          </div>
+          <span className="rounded-sm border border-border bg-card px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+            {THEME_DISPLAY_FONTS[activeDisplayFont].label}
+          </span>
+        </div>
         <InstrumentMetricsGrid />
       </div>
 
@@ -631,42 +846,76 @@ export function ThemeCustomizer({ lang = "en" }: ThemeCustomizerProps) {
           </TabsList>
 
           <TabsContent value="cli" className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
-              <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
-                {cliInitCommand}
-              </code>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => handleCopy("cli-init", cliInitCommand)}
-                className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
-              >
-                {copiedKey === "cli-init" ? (
-                  <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-                <span>{copiedKey === "cli-init" ? "Copied" : "Copy"}</span>
-              </Button>
+            <div className="flex flex-col gap-1.5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Apply theme flags
+              </span>
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
+                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
+                  {cliApplyCommand}
+                </code>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleCopy("cli-apply", cliApplyCommand)}
+                  className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
+                >
+                  {copiedKey === "cli-apply" ? (
+                    <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copiedKey === "cli-apply" ? "Copied" : "Copy"}</span>
+                </Button>
+              </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
-              <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
-                {cliApplyCommand}
-              </code>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => handleCopy("cli-apply", cliApplyCommand)}
-                className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
-              >
-                {copiedKey === "cli-apply" ? (
-                  <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-                <span>{copiedKey === "cli-apply" ? "Copied" : "Copy"}</span>
-              </Button>
+            <div className="flex flex-col gap-1.5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Apply directly from Theme Studio URL
+              </span>
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
+                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
+                  {cliFromUrlCommand}
+                </code>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleCopy("cli-from-url", cliFromUrlCommand)}
+                  className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
+                >
+                  {copiedKey === "cli-from-url" ? (
+                    <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copiedKey === "cli-from-url" ? "Copied" : "Copy"}</span>
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Initialize new project
+              </span>
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs">
+                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground">
+                  {cliInitCommand}
+                </code>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleCopy("cli-init", cliInitCommand)}
+                  className="h-7 shrink-0 gap-1.5 px-2.5 text-xs"
+                >
+                  {copiedKey === "cli-init" ? (
+                    <Check className="h-3.5 w-3.5 text-pulse-green-foreground" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copiedKey === "cli-init" ? "Copied" : "Copy"}</span>
+                </Button>
+              </div>
             </div>
           </TabsContent>
 

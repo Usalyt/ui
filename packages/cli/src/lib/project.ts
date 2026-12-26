@@ -1,8 +1,16 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { assertWithinRoot } from "./paths";
+import { assertSafeWritableFile } from "./paths";
 
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
+
+export type FrameworkId = "next-app" | "next-pages" | "vite" | "astro" | "remix" | "unknown";
+
+export interface FrameworkInfo {
+  framework: FrameworkId;
+  rsc: boolean;
+  defaultCssEntry: string;
+}
 
 export interface TsconfigPathMapping {
   prefix: string;
@@ -14,8 +22,28 @@ const CSS_CANDIDATES = [
   "src/app/globals.css",
   "app/globals.css",
   "src/styles/globals.css",
+  "src/styles/global.css",
+  "styles/globals.css",
+  "app/tailwind.css",
+  "app/app.css",
   "src/globals.css",
 ];
+
+const SAFE_VERSION_RANGE = /^[0-9A-Za-z.^~>=<|*+-]+$/;
+
+function hasAnyFile(root: string, candidates: string[]): boolean {
+  return candidates.some((candidate) => existsSync(path.join(root, candidate)));
+}
+
+function hasDirectory(root: string, relPath: string): boolean {
+  const full = path.join(root, relPath);
+  if (!existsSync(full)) return false;
+  try {
+    return statSync(full).isDirectory();
+  } catch {
+    return false;
+  }
+}
 
 /** Detect the consumer's package manager from lockfiles (defaults to pnpm). */
 export function detectPackageManager(root: string): PackageManager {
@@ -41,36 +69,197 @@ export function formatInstallArgs(pm: PackageManager, dependencies: string[]): s
   return ["add", ...dependencies];
 }
 
-/** Read dependency names already declared in the consumer's package.json. */
-export function readInstalledDependencies(root: string): Set<string> {
+/** Build the shell command to add devDependencies with the detected package manager. */
+export function formatDevInstallCommand(pm: PackageManager, devDependencies: string[]): string {
+  const args = formatDevInstallArgs(pm, devDependencies);
+  return `${pm} ${args.join(" ")}`;
+}
+
+export function formatDevInstallArgs(pm: PackageManager, devDependencies: string[]): string[] {
+  if (pm === "npm") {
+    return ["install", "--save-dev", ...devDependencies];
+  }
+  if (pm === "bun") {
+    return ["add", "-d", ...devDependencies];
+  }
+  return ["add", "-D", ...devDependencies];
+}
+
+/** Format a package install spec honoring `dependencyVersions` when valid. */
+export function formatVersionedSpec(pkg: string, versions?: Record<string, string>): string {
+  const raw = versions && Object.hasOwn(versions, pkg) ? versions[pkg] : undefined;
+  const range = typeof raw === "string" ? raw.trim() : "";
+  if (!range || range.startsWith("-") || !SAFE_VERSION_RANGE.test(range)) {
+    return pkg;
+  }
+  return `${pkg}@${range}`;
+}
+
+/** Format human-readable version hints for packages that declare recommended ranges. */
+export function formatVersionHints(
+  packages: string[],
+  versions?: Record<string, string>,
+): string[] {
+  if (!versions) return [];
+  const hints: string[] = [];
+  for (const pkg of packages) {
+    const spec = formatVersionedSpec(pkg, versions);
+    if (spec !== pkg) {
+      hints.push(spec);
+    }
+  }
+  return hints;
+}
+
+/** Read dependency map (name -> version specifier) declared in package.json. */
+export function readDeclaredDependencies(root: string): {
+  exists: boolean;
+  dependencies: Map<string, string>;
+} {
   const pkgPath = path.join(root, "package.json");
   if (!existsSync(pkgPath)) {
-    return new Set();
+    return { exists: false, dependencies: new Map() };
   }
   try {
     const parsed = JSON.parse(readFileSync(pkgPath, "utf8")) as Record<string, unknown>;
-    const installed = new Set<string>();
+    const declared = new Map<string, string>();
     for (const field of ["dependencies", "devDependencies", "peerDependencies"]) {
       const group = parsed[field];
       if (group && typeof group === "object" && !Array.isArray(group)) {
-        for (const name of Object.keys(group as Record<string, unknown>)) {
-          installed.add(name);
+        for (const [name, version] of Object.entries(group as Record<string, unknown>)) {
+          if (!declared.has(name)) {
+            declared.set(name, typeof version === "string" ? version : "");
+          }
         }
       }
     }
-    return installed;
+    return { exists: true, dependencies: declared };
   } catch {
-    return new Set();
+    return { exists: true, dependencies: new Map() };
   }
 }
 
-function stripJsonCommentsAndTrailingCommas(raw: string): string {
-  let out = "";
+/** Read dependency names already declared in the consumer's package.json. */
+export function readInstalledDependencies(root: string): Set<string> {
+  return new Set(readDeclaredDependencies(root).dependencies.keys());
+}
+
+/**
+ * Detect the consumer framework from package.json dependencies, config files,
+ * and directory layout, and infer sensible defaults for `rsc` and CSS entry.
+ */
+export function detectFramework(root: string): FrameworkInfo {
+  const deps = readInstalledDependencies(root);
+
+  const isNext =
+    deps.has("next") ||
+    hasAnyFile(root, ["next.config.js", "next.config.mjs", "next.config.ts", "next.config.cjs"]);
+  if (isNext) {
+    if (hasDirectory(root, "src/app")) {
+      return { framework: "next-app", rsc: true, defaultCssEntry: "src/app/globals.css" };
+    }
+    if (hasDirectory(root, "app")) {
+      return { framework: "next-app", rsc: true, defaultCssEntry: "app/globals.css" };
+    }
+    if (hasDirectory(root, "src/pages")) {
+      return { framework: "next-pages", rsc: false, defaultCssEntry: "src/styles/globals.css" };
+    }
+    if (hasDirectory(root, "pages")) {
+      return { framework: "next-pages", rsc: false, defaultCssEntry: "styles/globals.css" };
+    }
+    return {
+      framework: "next-app",
+      rsc: true,
+      defaultCssEntry: hasDirectory(root, "src") ? "src/app/globals.css" : "app/globals.css",
+    };
+  }
+
+  const isAstro =
+    deps.has("astro") ||
+    hasAnyFile(root, [
+      "astro.config.mjs",
+      "astro.config.ts",
+      "astro.config.js",
+      "astro.config.cjs",
+    ]);
+  if (isAstro) {
+    return { framework: "astro", rsc: false, defaultCssEntry: "src/styles/global.css" };
+  }
+
+  const isRemix =
+    deps.has("@remix-run/react") ||
+    deps.has("@remix-run/node") ||
+    deps.has("@remix-run/cloudflare") ||
+    deps.has("@remix-run/serve") ||
+    deps.has("remix") ||
+    hasAnyFile(root, ["remix.config.js", "remix.config.mjs", "remix.config.ts"]);
+  if (isRemix) {
+    return {
+      framework: "remix",
+      rsc: false,
+      defaultCssEntry: hasDirectory(root, "app") ? "app/tailwind.css" : "src/styles/globals.css",
+    };
+  }
+
+  const isVite =
+    deps.has("vite") ||
+    hasAnyFile(root, [
+      "vite.config.ts",
+      "vite.config.js",
+      "vite.config.mjs",
+      "vite.config.mts",
+      "vite.config.cjs",
+    ]);
+  if (isVite) {
+    return { framework: "vite", rsc: false, defaultCssEntry: "src/index.css" };
+  }
+
+  // Keep rsc: true when unknown for backward compatibility with minimal consumers.
+  return { framework: "unknown", rsc: true, defaultCssEntry: "src/styles/globals.css" };
+}
+
+export function stripJsonCommentsAndTrailingCommas(raw: string): string {
+  let noComments = "";
   let inString = false;
   let escaped = false;
   for (let i = 0; i < raw.length; i += 1) {
     const ch = raw[i];
     const next = raw[i + 1];
+    if (inString) {
+      noComments += ch;
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      noComments += ch;
+      continue;
+    }
+    if (ch === "/" && next === "/") {
+      while (i < raw.length && raw[i] !== "\n") i += 1;
+      noComments += "\n";
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      i += 2;
+      while (i < raw.length && !(raw[i] === "*" && raw[i + 1] === "/")) i += 1;
+      i += 1;
+      continue;
+    }
+    noComments += ch;
+  }
+
+  let out = "";
+  inString = false;
+  escaped = false;
+  for (let i = 0; i < noComments.length; i += 1) {
+    const ch = noComments[i];
     if (inString) {
       out += ch;
       if (escaped) {
@@ -87,20 +276,18 @@ function stripJsonCommentsAndTrailingCommas(raw: string): string {
       out += ch;
       continue;
     }
-    if (ch === "/" && next === "/") {
-      while (i < raw.length && raw[i] !== "\n") i += 1;
-      out += "\n";
-      continue;
-    }
-    if (ch === "/" && next === "*") {
-      i += 2;
-      while (i < raw.length && !(raw[i] === "*" && raw[i + 1] === "/")) i += 1;
-      i += 1;
-      continue;
+    if (ch === ",") {
+      let j = i + 1;
+      while (j < noComments.length && /\s/.test(noComments[j]!)) {
+        j += 1;
+      }
+      if (noComments[j] === "}" || noComments[j] === "]") {
+        continue;
+      }
     }
     out += ch;
   }
-  return out.replace(/,\s*([}\]])/g, "$1");
+  return out;
 }
 
 /**
@@ -147,14 +334,14 @@ export function detectTsconfigPathMapping(root: string): TsconfigPathMapping | n
   return null;
 }
 
-/** Detect an existing Tailwind CSS entry point, or return the default path. */
-export function detectCssEntry(root: string): string {
+/** Detect an existing Tailwind CSS entry point, or return the framework default path. */
+export function detectCssEntry(root: string, frameworkInfo?: FrameworkInfo): string {
   for (const candidate of CSS_CANDIDATES) {
     if (existsSync(path.join(root, candidate))) {
       return candidate;
     }
   }
-  return "src/styles/globals.css";
+  return frameworkInfo?.defaultCssEntry ?? "src/styles/globals.css";
 }
 
 export interface ThemeInjectionResult {
@@ -177,10 +364,10 @@ export function injectThemeStylesheet(options: {
   const { root, cssEntryRelative, themeCss, overwriteTheme = false } = options;
   const normalizedEntry = cssEntryRelative.replace(/\\/g, "/").replace(/^\.?\//, "");
   const cssEntryAbs = path.resolve(root, normalizedEntry);
-  assertWithinRoot(root, cssEntryAbs, "tailwind.css");
+  assertSafeWritableFile(root, cssEntryAbs, "tailwind.css");
 
   const themeFileAbs = path.join(path.dirname(cssEntryAbs), "usalyt-theme.css");
-  assertWithinRoot(root, themeFileAbs, "theme stylesheet");
+  assertSafeWritableFile(root, themeFileAbs, "theme stylesheet");
 
   mkdirSync(path.dirname(themeFileAbs), { recursive: true });
   if (overwriteTheme || !existsSync(themeFileAbs)) {

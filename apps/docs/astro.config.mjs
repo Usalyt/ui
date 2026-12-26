@@ -96,6 +96,28 @@ export default defineConfig({
           },
         },
         {
+          tag: "link",
+          attrs: {
+            rel: "preconnect",
+            href: "https://fonts.googleapis.com",
+          },
+        },
+        {
+          tag: "link",
+          attrs: {
+            rel: "preconnect",
+            href: "https://fonts.gstatic.com",
+            crossorigin: "",
+          },
+        },
+        {
+          tag: "link",
+          attrs: {
+            rel: "stylesheet",
+            href: "https://fonts.googleapis.com/css2?family=Doto:wght,ROND@400..800,0..100&display=swap",
+          },
+        },
+        {
           // Synchronize Starlight theme (starlight-theme) with Tailwind v4 (.dark class)
           // and apply any cached docs theme preset (auto-expiring after 1 hour).
           tag: "script",
@@ -193,6 +215,8 @@ export default defineConfig({
           items: [
             { slug: "getting-started/introduction" },
             { slug: "getting-started/installation" },
+            { slug: "getting-started/cli" },
+            { slug: "getting-started/mcp" },
             { slug: "themes", label: "Theme Studio", translations: { es: "Theme Studio" } },
             { slug: "getting-started/design-references" },
             { slug: "getting-started/figma-kit" },

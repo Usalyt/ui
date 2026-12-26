@@ -8,7 +8,7 @@ import {
   serializeConfig,
 } from "../lib/config";
 import { printError } from "../lib/output";
-import { UnsafePathError } from "../lib/paths";
+import { assertSafeWritableFile, resolveCwd, UnsafePathError } from "../lib/paths";
 import { detectCssEntry, injectThemeStylesheet } from "../lib/project";
 import { loadRegistry } from "../lib/registry";
 import {
@@ -17,6 +17,7 @@ import {
   encodeThemePreset,
   hasThemeFlags,
   NAMED_THEME_PRESETS,
+  resolveConfigTheme,
   resolveThemeFromFlags,
   ThemeOptionError,
   toUsalytThemeConfig,
@@ -26,22 +27,30 @@ import {
 const applyThemeCommand = defineCommand({
   meta: {
     name: "apply",
-    description: "Apply a theme preset or token overrides to usalyt-theme.css",
+    description: "Apply a theme preset, Theme Studio URL, or token overrides to usalyt-theme.css",
   },
   args: {
     preset: {
       type: "string",
       description:
-        "Named theme preset (e.g. linear, console-dense, minimal-light) or Theme Studio URL/query",
+        "Named theme preset (e.g. graphite, nothing, linear, console-dense, minimal-light, editorial-stone) or Theme Studio URL/query",
+    },
+    "from-url": {
+      type: "string",
+      description: "Theme Studio URL or query string to decode and apply",
+    },
+    cwd: {
+      type: "string",
+      description: "Target project directory (defaults to current working directory)",
     },
     base: {
       type: "string",
-      description: "Surface base palette (linear, zinc, slate, stone)",
+      description: "Surface base palette (graphite, nothing, linear, zinc, slate, stone)",
     },
     accent: {
       type: "string",
       description:
-        "Primary accent (lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
+        "Primary accent (signal-orange, nothing-red, lavender, cobalt, emerald, amber, crimson, monochrome, or #RRGGBB)",
     },
     radius: {
       type: "string",
@@ -59,9 +68,31 @@ const applyThemeCommand = defineCommand({
       type: "string",
       description: "Default theme polarity (dark, light)",
     },
+    "display-font": {
+      type: "string",
+      description: "Display font override (inherit, doto)",
+    },
+    "border-style": {
+      type: "string",
+      description: "Border and elevation style (hairline, crisp, stark)",
+    },
+    "surface-pattern": {
+      type: "string",
+      description: "Background surface texture pattern (none, dots, hatch, grid)",
+    },
+    motion: {
+      type: "string",
+      description: "Motion curve and duration profile (tactile, crisp, minimal, none)",
+    },
   },
   async run({ args }) {
-    const root = process.cwd();
+    let root: string;
+    try {
+      root = resolveCwd(args.cwd);
+    } catch (error) {
+      printError((error as Error).message);
+      return;
+    }
 
     let config;
     try {
@@ -81,24 +112,27 @@ const applyThemeCommand = defineCommand({
 
     const flags = {
       preset: args.preset,
+      fromUrl: args["from-url"],
       base: args.base,
       accent: args.accent,
       radius: args.radius,
       density: args.density,
       font: args.font,
       mode: args.mode,
+      displayFont: args["display-font"],
+      borderStyle: args["border-style"],
+      surfacePattern: args["surface-pattern"],
+      motion: args.motion,
     };
 
     if (!hasThemeFlags(flags)) {
       printError(
-        "Pass --preset <name|query|url> or at least one token flag (--base, --accent, --radius, --density, --font, --mode).",
+        "Pass --preset <name|query|url>, --from-url <url>, or at least one token flag (--base, --accent, --radius, --density, --font, --mode, --display-font, --border-style, --surface-pattern, --motion).",
       );
       return;
     }
 
-    const currentStart: ThemePresetConfig = config.theme?.preset
-      ? resolveThemeFromFlags({ preset: config.theme.preset }, DEFAULT_THEME_CONFIG)
-      : DEFAULT_THEME_CONFIG;
+    const currentStart: ThemePresetConfig = resolveConfigTheme(config) ?? DEFAULT_THEME_CONFIG;
 
     let resolvedTheme: ThemePresetConfig;
     try {
@@ -121,6 +155,9 @@ const applyThemeCommand = defineCommand({
         return;
       }
 
+      const configTarget = configPathFor(root);
+      assertSafeWritableFile(root, configTarget, CONFIG_FILE);
+
       const finalThemeCss = applyThemePresetToCss(themeContent, resolvedTheme);
       const result = injectThemeStylesheet({
         root,
@@ -138,7 +175,7 @@ const applyThemeCommand = defineCommand({
         },
         theme: toUsalytThemeConfig(resolvedTheme),
       };
-      writeFileSync(configPathFor(root), serializeConfig(updatedConfig), "utf8");
+      writeFileSync(configTarget, serializeConfig(updatedConfig), "utf8");
 
       const presetCode = encodeThemePreset(resolvedTheme);
       console.log(`Applied theme preset "${presetCode}"`);

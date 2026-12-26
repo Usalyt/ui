@@ -25,9 +25,10 @@ describe("Combobox Primitive Component", () => {
     render(<Combobox options={options} onChange={onChange} />);
 
     await user.click(screen.getByRole("combobox"));
-    expect(screen.getByPlaceholderText("Search options...")).toBeInTheDocument();
+    const search = await screen.findByPlaceholderText("Search options...");
+    expect(search).toBeInTheDocument();
 
-    await user.type(screen.getByPlaceholderText("Search options..."), "vue");
+    await user.type(search, "vue");
     expect(screen.getByText("Vue")).toBeInTheDocument();
     expect(screen.queryByText("React")).not.toBeInTheDocument();
 
@@ -41,7 +42,7 @@ describe("Combobox Primitive Component", () => {
     render(<Combobox options={options} onChange={onChange} />);
 
     await user.click(screen.getByRole("combobox"));
-    const disabledOpt = screen.getByText("Angular");
+    const disabledOpt = await screen.findByText("Angular");
     expect(disabledOpt.parentElement).toHaveAttribute("aria-disabled", "true");
 
     await user.click(disabledOpt);
@@ -80,7 +81,7 @@ describe("Combobox keyboard operation", () => {
     render(<Combobox options={options} {...props} />);
     const trigger = screen.getByRole("combobox");
     await user.click(trigger);
-    const search = screen.getByPlaceholderText("Search options...");
+    const search = await screen.findByPlaceholderText("Search options...");
     await user.click(search);
     return { user, trigger, search };
   };
@@ -98,8 +99,9 @@ describe("Combobox keyboard operation", () => {
     expect(search).toHaveAttribute("aria-activedescendant", first.id);
   });
 
-  it("ArrowDown/ArrowUp/Home/End move the highlight, skipping disabled options", async () => {
-    const { user, search } = await openCombobox();
+  it("ArrowDown/ArrowUp/Home/End move the highlight and disabled items cannot be selected via Enter", async () => {
+    const onChange = vi.fn();
+    const { user, search } = await openCombobox({ onChange });
     const activeId = () => search.getAttribute("aria-activedescendant");
 
     await user.keyboard("{ArrowDown}");
@@ -108,16 +110,25 @@ describe("Combobox keyboard operation", () => {
     expect(activeId()).toBe(optionId("Vue"));
     await user.keyboard("{ArrowDown}");
     expect(activeId()).toBe(optionId("Svelte"));
-    // Angular is disabled: wrapping forward must skip it.
+    // Base UI keeps disabled options discoverable via keyboard navigation, but blocks selection.
+    await user.keyboard("{ArrowDown}");
+    expect(activeId()).toBe(optionId("Angular"));
+    await user.keyboard("{Enter}");
+    expect(onChange).not.toHaveBeenCalled();
+    // Stepping past the last option returns virtual focus to the input, then wraps to the first.
+    await user.keyboard("{ArrowDown}");
+    expect(activeId()).toBeNull();
     await user.keyboard("{ArrowDown}");
     expect(activeId()).toBe(optionId("React"));
-    // Wrapping backwards from the first enabled option must skip it too.
+    // Stepping before the first option returns to the input, then wraps to the last.
     await user.keyboard("{ArrowUp}");
-    expect(activeId()).toBe(optionId("Svelte"));
+    expect(activeId()).toBeNull();
+    await user.keyboard("{ArrowUp}");
+    expect(activeId()).toBe(optionId("Angular"));
     await user.keyboard("{Home}");
     expect(activeId()).toBe(optionId("React"));
     await user.keyboard("{End}");
-    expect(activeId()).toBe(optionId("Svelte"));
+    expect(activeId()).toBe(optionId("Angular"));
   });
 
   it("Enter selects the highlighted option, closes the popup and restores focus to the trigger", async () => {
@@ -139,5 +150,35 @@ describe("Combobox keyboard operation", () => {
 
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("supports onValueChange, custom emptyMessage, and starting/ending style transitions", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+
+    render(
+      <Combobox
+        options={options}
+        onValueChange={onValueChange}
+        emptyMessage="No frameworks matched."
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+    const search = await screen.findByPlaceholderText("Search options...");
+    const popup = document.querySelector('[data-slot="combobox-popup"]');
+    expect(popup).not.toBeNull();
+    expect(popup?.className).toContain("data-starting-style:opacity-0");
+    expect(popup?.className).toContain("data-ending-style:opacity-0");
+    expect(popup?.className).toContain("motion-reduce:transition-none");
+    expect(popup?.className).not.toContain("animate-overlay-in");
+
+    await user.type(search, "nonexistent");
+    expect(screen.getByText("No frameworks matched.")).toBeInTheDocument();
+
+    await user.clear(search);
+    await user.type(search, "react");
+    await user.click(screen.getByRole("option", { name: "React" }));
+    expect(onValueChange).toHaveBeenCalledWith("react");
   });
 });

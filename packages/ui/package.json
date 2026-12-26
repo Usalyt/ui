@@ -27,6 +27,26 @@
         "default": "./dist/components/accordion/index.cjs"
       }
     },
+    "./action-bar": {
+      "import": {
+        "types": "./dist/components/action-bar/index.d.mts",
+        "default": "./dist/components/action-bar/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/action-bar/index.d.cts",
+        "default": "./dist/components/action-bar/index.cjs"
+      }
+    },
+    "./agent-trace": {
+      "import": {
+        "types": "./dist/components/agent-trace/index.d.mts",
+        "default": "./dist/components/agent-trace/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/agent-trace/index.d.cts",
+        "default": "./dist/components/agent-trace/index.cjs"
+      }
+    },
     "./alert": {
       "import": {
         "types": "./dist/components/alert/index.d.mts",
@@ -47,6 +67,16 @@
         "default": "./dist/components/alert-dialog/index.cjs"
       }
     },
+    "./animated-number": {
+      "import": {
+        "types": "./dist/components/animated-number/index.d.mts",
+        "default": "./dist/components/animated-number/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/animated-number/index.d.cts",
+        "default": "./dist/components/animated-number/index.cjs"
+      }
+    },
     "./aspect-ratio": {
       "import": {
         "types": "./dist/components/aspect-ratio/index.d.mts",
@@ -55,6 +85,16 @@
       "require": {
         "types": "./dist/components/aspect-ratio/index.d.cts",
         "default": "./dist/components/aspect-ratio/index.cjs"
+      }
+    },
+    "./autocomplete": {
+      "import": {
+        "types": "./dist/components/autocomplete/index.d.mts",
+        "default": "./dist/components/autocomplete/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/autocomplete/index.d.cts",
+        "default": "./dist/components/autocomplete/index.cjs"
       }
     },
     "./avatar": {
@@ -95,6 +135,16 @@
       "require": {
         "types": "./dist/components/button/index.d.cts",
         "default": "./dist/components/button/index.cjs"
+      }
+    },
+    "./button-group": {
+      "import": {
+        "types": "./dist/components/button-group/index.d.mts",
+        "default": "./dist/components/button-group/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/button-group/index.d.cts",
+        "default": "./dist/components/button-group/index.cjs"
       }
     },
     "./calendar": {
@@ -147,6 +197,26 @@
         "default": "./dist/components/checkbox/index.cjs"
       }
     },
+    "./checkbox-group": {
+      "import": {
+        "types": "./dist/components/checkbox-group/index.d.mts",
+        "default": "./dist/components/checkbox-group/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/checkbox-group/index.d.cts",
+        "default": "./dist/components/checkbox-group/index.cjs"
+      }
+    },
+    "./code-block": {
+      "import": {
+        "types": "./dist/components/code-block/index.d.mts",
+        "default": "./dist/components/code-block/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/code-block/index.d.cts",
+        "default": "./dist/components/code-block/index.cjs"
+      }
+    },
     "./collapsible": {
       "import": {
         "types": "./dist/components/collapsible/index.d.mts",
@@ -155,6 +225,16 @@
       "require": {
         "types": "./dist/components/collapsible/index.d.cts",
         "default": "./dist/components/collapsible/index.cjs"
+      }
+    },
+    "./color-picker": {
+      "import": {
+        "types": "./dist/components/color-picker/index.d.mts",
+        "default": "./dist/components/color-picker/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/color-picker/index.d.cts",
+        "default": "./dist/components/color-picker/index.cjs"
       }
     },
     "./color-swatch": {
@@ -237,6 +317,36 @@
         "default": "./dist/components/dialog/index.cjs"
       }
     },
+    "./direction-provider": {
+      "import": {
+        "types": "./dist/components/direction-provider/index.d.mts",
+        "default": "./dist/components/direction-provider/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/direction-provider/index.d.cts",
+        "default": "./dist/components/direction-provider/index.cjs"
+      }
+    },
+    "./dock": {
+      "import": {
+        "types": "./dist/components/dock/index.d.mts",
+        "default": "./dist/components/dock/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/dock/index.d.cts",
+        "default": "./dist/components/dock/index.cjs"
+      }
+    },
+    "./dot-matrix-display": {
+      "import": {
+        "types": "./dist/components/dot-matrix-display/index.d.mts",
+        "default": "./dist/components/dot-matrix-display/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/dot-matrix-display/index.d.cts",
+        "default": "./dist/components/dot-matrix-display/index.cjs"
+      }
+    },
     "./drawer": {
       "import": {
         "types": "./dist/components/drawer/index.d.mts",
@@ -255,6 +365,36 @@
       "require": {
         "types": "./dist/components/dropdown-menu/index.d.cts",
         "default": "./dist/components/dropdown-menu/index.cjs"
+      }
+    },
+    "./empty": {
+      "import": {
+        "types": "./dist/components/empty/index.d.mts",
+        "default": "./dist/components/empty/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/empty/index.d.cts",
+        "default": "./dist/components/empty/index.cjs"
+      }
+    },
+    "./field": {
+      "import": {
+        "types": "./dist/components/field/index.d.mts",
+        "default": "./dist/components/field/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/field/index.d.cts",
+        "default": "./dist/components/field/index.cjs"
+      }
+    },
+    "./fieldset": {
+      "import": {
+        "types": "./dist/components/fieldset/index.d.mts",
+        "default": "./dist/components/fieldset/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/fieldset/index.d.cts",
+        "default": "./dist/components/fieldset/index.cjs"
       }
     },
     "./file-input": {
@@ -297,6 +437,16 @@
         "default": "./dist/components/input/index.cjs"
       }
     },
+    "./input-group": {
+      "import": {
+        "types": "./dist/components/input-group/index.d.mts",
+        "default": "./dist/components/input-group/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/input-group/index.d.cts",
+        "default": "./dist/components/input-group/index.cjs"
+      }
+    },
     "./input-otp": {
       "import": {
         "types": "./dist/components/input-otp/index.d.mts",
@@ -305,6 +455,16 @@
       "require": {
         "types": "./dist/components/input-otp/index.d.cts",
         "default": "./dist/components/input-otp/index.cjs"
+      }
+    },
+    "./item": {
+      "import": {
+        "types": "./dist/components/item/index.d.mts",
+        "default": "./dist/components/item/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/item/index.d.cts",
+        "default": "./dist/components/item/index.cjs"
       }
     },
     "./kbd": {
@@ -327,6 +487,26 @@
         "default": "./dist/components/label/index.cjs"
       }
     },
+    "./led-indicator": {
+      "import": {
+        "types": "./dist/components/led-indicator/index.d.mts",
+        "default": "./dist/components/led-indicator/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/led-indicator/index.d.cts",
+        "default": "./dist/components/led-indicator/index.cjs"
+      }
+    },
+    "./matrix-text": {
+      "import": {
+        "types": "./dist/components/matrix-text/index.d.mts",
+        "default": "./dist/components/matrix-text/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/matrix-text/index.d.cts",
+        "default": "./dist/components/matrix-text/index.cjs"
+      }
+    },
     "./menubar": {
       "import": {
         "types": "./dist/components/menubar/index.d.mts",
@@ -335,6 +515,26 @@
       "require": {
         "types": "./dist/components/menubar/index.d.cts",
         "default": "./dist/components/menubar/index.cjs"
+      }
+    },
+    "./meter": {
+      "import": {
+        "types": "./dist/components/meter/index.d.mts",
+        "default": "./dist/components/meter/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/meter/index.d.cts",
+        "default": "./dist/components/meter/index.cjs"
+      }
+    },
+    "./native-select": {
+      "import": {
+        "types": "./dist/components/native-select/index.d.mts",
+        "default": "./dist/components/native-select/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/native-select/index.d.cts",
+        "default": "./dist/components/native-select/index.cjs"
       }
     },
     "./navigation-menu": {
@@ -387,6 +587,16 @@
         "default": "./dist/components/progress/index.cjs"
       }
     },
+    "./prompt-input": {
+      "import": {
+        "types": "./dist/components/prompt-input/index.d.mts",
+        "default": "./dist/components/prompt-input/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/prompt-input/index.d.cts",
+        "default": "./dist/components/prompt-input/index.cjs"
+      }
+    },
     "./radio-group": {
       "import": {
         "types": "./dist/components/radio-group/index.d.mts",
@@ -417,6 +627,26 @@
         "default": "./dist/components/resizable/index.cjs"
       }
     },
+    "./reveal": {
+      "import": {
+        "types": "./dist/components/reveal/index.d.mts",
+        "default": "./dist/components/reveal/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/reveal/index.d.cts",
+        "default": "./dist/components/reveal/index.cjs"
+      }
+    },
+    "./rotary-dial": {
+      "import": {
+        "types": "./dist/components/rotary-dial/index.d.mts",
+        "default": "./dist/components/rotary-dial/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/rotary-dial/index.d.cts",
+        "default": "./dist/components/rotary-dial/index.cjs"
+      }
+    },
     "./scroll-area": {
       "import": {
         "types": "./dist/components/scroll-area/index.d.mts",
@@ -425,6 +655,16 @@
       "require": {
         "types": "./dist/components/scroll-area/index.d.cts",
         "default": "./dist/components/scroll-area/index.cjs"
+      }
+    },
+    "./segmented-meter": {
+      "import": {
+        "types": "./dist/components/segmented-meter/index.d.mts",
+        "default": "./dist/components/segmented-meter/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/segmented-meter/index.d.cts",
+        "default": "./dist/components/segmented-meter/index.cjs"
       }
     },
     "./select": {
@@ -547,6 +787,16 @@
         "default": "./dist/components/tabs/index.cjs"
       }
     },
+    "./tag-input": {
+      "import": {
+        "types": "./dist/components/tag-input/index.d.mts",
+        "default": "./dist/components/tag-input/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/tag-input/index.d.cts",
+        "default": "./dist/components/tag-input/index.cjs"
+      }
+    },
     "./textarea": {
       "import": {
         "types": "./dist/components/textarea/index.d.mts",
@@ -555,6 +805,16 @@
       "require": {
         "types": "./dist/components/textarea/index.d.cts",
         "default": "./dist/components/textarea/index.cjs"
+      }
+    },
+    "./ticker": {
+      "import": {
+        "types": "./dist/components/ticker/index.d.mts",
+        "default": "./dist/components/ticker/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/ticker/index.d.cts",
+        "default": "./dist/components/ticker/index.cjs"
       }
     },
     "./timeline": {
@@ -597,6 +857,16 @@
         "default": "./dist/components/toggle-group/index.cjs"
       }
     },
+    "./toolbar": {
+      "import": {
+        "types": "./dist/components/toolbar/index.d.mts",
+        "default": "./dist/components/toolbar/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/toolbar/index.d.cts",
+        "default": "./dist/components/toolbar/index.cjs"
+      }
+    },
     "./tooltip": {
       "import": {
         "types": "./dist/components/tooltip/index.d.mts",
@@ -615,6 +885,26 @@
       "require": {
         "types": "./dist/components/tree-view/index.d.cts",
         "default": "./dist/components/tree-view/index.cjs"
+      }
+    },
+    "./widget-frame": {
+      "import": {
+        "types": "./dist/components/widget-frame/index.d.mts",
+        "default": "./dist/components/widget-frame/index.mjs"
+      },
+      "require": {
+        "types": "./dist/components/widget-frame/index.d.cts",
+        "default": "./dist/components/widget-frame/index.cjs"
+      }
+    },
+    "./blocks/ai-chat-workspace": {
+      "import": {
+        "types": "./dist/blocks/ai-chat-workspace/index.d.mts",
+        "default": "./dist/blocks/ai-chat-workspace/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/ai-chat-workspace/index.d.cts",
+        "default": "./dist/blocks/ai-chat-workspace/index.cjs"
       }
     },
     "./blocks/app-shell-layout": {
@@ -737,6 +1027,26 @@
         "default": "./dist/blocks/instrument-metrics-grid/index.cjs"
       }
     },
+    "./blocks/nothing-widget-dashboard": {
+      "import": {
+        "types": "./dist/blocks/nothing-widget-dashboard/index.d.mts",
+        "default": "./dist/blocks/nothing-widget-dashboard/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/nothing-widget-dashboard/index.d.cts",
+        "default": "./dist/blocks/nothing-widget-dashboard/index.cjs"
+      }
+    },
+    "./blocks/onboarding-wizard": {
+      "import": {
+        "types": "./dist/blocks/onboarding-wizard/index.d.mts",
+        "default": "./dist/blocks/onboarding-wizard/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/onboarding-wizard/index.d.cts",
+        "default": "./dist/blocks/onboarding-wizard/index.cjs"
+      }
+    },
     "./blocks/project-kanban-board": {
       "import": {
         "types": "./dist/blocks/project-kanban-board/index.d.mts",
@@ -755,6 +1065,16 @@
       "require": {
         "types": "./dist/blocks/schedule-timeline-board/index.d.cts",
         "default": "./dist/blocks/schedule-timeline-board/index.cjs"
+      }
+    },
+    "./blocks/settings-shell": {
+      "import": {
+        "types": "./dist/blocks/settings-shell/index.d.mts",
+        "default": "./dist/blocks/settings-shell/index.mjs"
+      },
+      "require": {
+        "types": "./dist/blocks/settings-shell/index.d.cts",
+        "default": "./dist/blocks/settings-shell/index.cjs"
       }
     },
     "./blocks/stats-card-grid": {

@@ -1,0 +1,66 @@
+---
+title: Onboarding Wizard
+description: Multi-step workspace onboarding flow with stepper progression, validation, theme preset selection, and live summary confirmation.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { OnboardingWizardDemo } from "../../../components/demos/OnboardingWizardDemo";
+
+Guided multi-step setup wizard built with `Stepper`, `Progress`, `Card`, `Input`, `NativeSelect`, `Switch`, and `LedIndicator`. Captures workspace identity, theme preset choice (`Graphite`, `Nothing`, `Linear`), telemetry/MCP toggles, and final summary review.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add onboarding-wizard" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add onboarding-wizard" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add onboarding-wizard" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="onboarding-wizard" title="Onboarding Wizard" className="p-4 sm:p-6">
+  <OnboardingWizardDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { OnboardingWizard } from "@usalyt/ui";
+
+export function NewWorkspacePage() {
+  return (
+    <OnboardingWizard
+      initialData={{ preset: "nothing", enableMcp: true }}
+      onComplete={(data) => console.log("Workspace configured:", data)}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "initialData",
+      type: "Partial<OnboardingData>",
+      defaultValue: "undefined",
+      description:
+        "Optional initial workspace name, slug, team size, theme preset, and feature flags.",
+    },
+    {
+      name: "onComplete",
+      type: "(data: OnboardingData) => void",
+      defaultValue: "undefined",
+      description: "Callback invoked when the user submits the final onboarding step.",
+    },
+  ]}
+/>

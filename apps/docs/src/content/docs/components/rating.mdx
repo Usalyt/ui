@@ -3,7 +3,7 @@ title: Rating
 description: Star-rating input with hover preview, roving radio focus, arrow-key navigation, and read-only display mode.
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
 import ComponentPreview from "../../../components/ComponentPreview.astro";
 import { PropsTable } from "../../../components/PropsTable";
 import { RatingDemo } from "../../../components/demos/RatingDemo";
@@ -13,9 +13,15 @@ Star-rating input rendered as a `role="radiogroup"`. Exactly one star is in the 
 ## Installation
 
 <Tabs syncKey="package-manager">
-  <TabItem label="pnpm">```bash pnpm dlx @usalyt/cli add rating ```</TabItem>
-  <TabItem label="npx">```bash npx @usalyt/cli add rating ```</TabItem>
-  <TabItem label="bunx">```bash bunx @usalyt/cli add rating ```</TabItem>
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add rating" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add rating" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add rating" lang="bash" />
+  </TabItem>
 </Tabs>
 
 ## Preview

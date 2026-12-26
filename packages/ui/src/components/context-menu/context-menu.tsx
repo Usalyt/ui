@@ -1,61 +1,120 @@
+"use client";
+
 import * as React from "react";
-import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import { cn } from "../../lib/utils";
 
-export const ContextMenu = BaseMenu.Root;
-export const ContextMenuPortal = BaseMenu.Portal;
-export const ContextMenuPositioner = BaseMenu.Positioner;
+export const ContextMenu = BaseContextMenu.Root;
+export const ContextMenuPortal = BaseContextMenu.Portal;
+export const ContextMenuPositioner = BaseContextMenu.Positioner;
+export const ContextMenuGroup = BaseContextMenu.Group;
 
 export const ContextMenuTrigger = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
+  React.ComponentPropsWithoutRef<typeof BaseContextMenu.Trigger>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("cursor-context-menu", className)} {...props} />
+  <BaseContextMenu.Trigger
+    ref={ref}
+    data-slot="context-menu-trigger"
+    className={
+      typeof className === "function"
+        ? (state) => cn("cursor-context-menu", className(state))
+        : cn("cursor-context-menu", className)
+    }
+    {...props}
+  />
 ));
 ContextMenuTrigger.displayName = "ContextMenuTrigger";
 
 export const ContextMenuContent = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Popup>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof BaseContextMenu.Popup> & {
+    sideOffset?: number;
+  }
+>(({ className, sideOffset = 4, ...props }, ref) => (
   <ContextMenuPortal>
-    <BaseMenu.Positioner sideOffset={4}>
-      <BaseMenu.Popup
+    <BaseContextMenu.Positioner className="z-50" sideOffset={sideOffset}>
+      <BaseContextMenu.Popup
         ref={ref}
-        className={cn(
-          "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out",
-          className,
-        )}
+        data-slot="context-menu-content"
+        className={
+          typeof className === "function"
+            ? (state) =>
+                cn(
+                  "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none",
+                  className(state),
+                )
+            : cn(
+                "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-xl) outline-none transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none",
+                className,
+              )
+        }
         {...props}
       />
-    </BaseMenu.Positioner>
+    </BaseContextMenu.Positioner>
   </ContextMenuPortal>
 ));
 ContextMenuContent.displayName = "ContextMenuContent";
 
 export const ContextMenuItem = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Item> & {
+  React.ComponentPropsWithoutRef<typeof BaseContextMenu.Item> & {
     inset?: boolean;
   }
 >(({ className, inset, ...props }, ref) => (
-  <BaseMenu.Item
+  <BaseContextMenu.Item
     ref={ref}
-    className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-xs outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
-      inset && "pl-8",
-      className,
-    )}
+    data-slot="context-menu-item"
+    className={
+      typeof className === "function"
+        ? (state) =>
+            cn(
+              "relative flex cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-xs outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground motion-reduce:transition-none",
+              inset && "pl-8",
+              className(state),
+            )
+        : cn(
+            "relative flex cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-xs outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground motion-reduce:transition-none",
+            inset && "pl-8",
+            className,
+          )
+    }
     {...props}
   />
 ));
 ContextMenuItem.displayName = "ContextMenuItem";
 
+export const ContextMenuGroupLabel = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseContextMenu.GroupLabel>
+>(({ className, ...props }, ref) => (
+  <BaseContextMenu.GroupLabel
+    ref={ref}
+    data-slot="context-menu-group-label"
+    className={
+      typeof className === "function"
+        ? (state) => cn("px-3 py-1.5 text-xs font-medium text-muted-foreground", className(state))
+        : cn("px-3 py-1.5 text-xs font-medium text-muted-foreground", className)
+    }
+    {...props}
+  />
+));
+ContextMenuGroupLabel.displayName = "ContextMenuGroupLabel";
+
 export const ContextMenuSeparator = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof BaseMenu.Separator>
+  React.ComponentPropsWithoutRef<typeof BaseContextMenu.Separator>
 >(({ className, ...props }, ref) => (
-  <BaseMenu.Separator ref={ref} className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+  <BaseContextMenu.Separator
+    ref={ref}
+    data-slot="context-menu-separator"
+    className={
+      typeof className === "function"
+        ? (state) => cn("-mx-1 my-1 h-px bg-border", className(state))
+        : cn("-mx-1 my-1 h-px bg-border", className)
+    }
+    {...props}
+  />
 ));
 ContextMenuSeparator.displayName = "ContextMenuSeparator";
 
@@ -65,6 +124,7 @@ export const ContextMenuShortcut = ({
 }: React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span
+      data-slot="context-menu-shortcut"
       className={cn("ml-auto text-xs tracking-widest text-muted-foreground font-mono", className)}
       {...props}
     />

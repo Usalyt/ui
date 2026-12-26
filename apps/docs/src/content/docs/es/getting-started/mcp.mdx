@@ -1,0 +1,168 @@
+---
+title: Servidor MCP
+description: Conecta agentes de programación a @usalyt/mcp-server (MCP v2) — configuración para Antigravity, Claude Code, Cursor, VS Code y Zed, además de sus 10 herramientas, 5 recursos y 4 prompts.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+`@usalyt/mcp-server` (ejecutable: `usalyt-mcp`) es un servidor stdio sin conexión del [Model Context Protocol](https://modelcontextprotocol.io/) para el sistema de diseño y el registro de componentes de Usalyt. Proporciona a los agentes de programación descubrimiento compacto de componentes, recuperación de código fuente adaptada al proyecto, generación de temas Graphite y Nothing OS, auditoría de contraste WCAG 2.1, tokens de diseño, recursos y prompts de flujo de trabajo — sin acceso a red.
+
+- **Paquete:** `@usalyt/mcp-server` (Node.js `>= 20`)
+- **Anotaciones:** Todas las herramientas declaran `readOnlyHint: true` e `idempotentHint: true`.
+- **Eficiencia de contexto:** `list_components` omite `files[].content` para devolver únicamente metadatos compactos y evitar saturar la ventana de contexto del agente.
+
+## Configuración automática mediante CLI
+
+Configura tu cliente MCP automáticamente con `@usalyt/cli`:
+
+```bash
+npx usalyt mcp init --client antigravity
+npx usalyt mcp init --client claude
+npx usalyt mcp init --client cursor
+npx usalyt mcp init --client vscode
+npx usalyt mcp init --client zed
+```
+
+Añade `--dry-run` para previsualizar el JSON combinado antes de escribir en disco, o `--yes` para ejecutar sin confirmaciones interactivas.
+
+## Configuración manual por cliente
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Antigravity">
+    `npx usalyt mcp init --client antigravity` crea un archivo `mcp_config.json` local en la raíz de tu proyecto.
+
+    Para habilitarlo de forma global en Antigravity en todos tus espacios de trabajo, añade el mismo bloque a `~/.gemini/antigravity/mcp_config.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "usalyt": {
+          "command": "npx",
+          "args": ["-y", "@usalyt/mcp-server"]
+        }
+      }
+    }
+    ```
+
+  </TabItem>
+  <TabItem label="Claude Code">
+    Registra el servidor directamente con el CLI de Claude:
+
+    ```bash
+    claude mcp add usalyt -- npx -y @usalyt/mcp-server
+    ```
+
+    O añádelo a `.mcp.json` en la raíz de tu repositorio:
+
+    ```json
+    {
+      "mcpServers": {
+        "usalyt": {
+          "command": "npx",
+          "args": ["-y", "@usalyt/mcp-server"]
+        }
+      }
+    }
+    ```
+
+  </TabItem>
+  <TabItem label="Cursor">
+    Añádelo a `.cursor/mcp.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "usalyt": {
+          "command": "npx",
+          "args": ["-y", "@usalyt/mcp-server"]
+        }
+      }
+    }
+    ```
+
+  </TabItem>
+  <TabItem label="VS Code">
+    Añádelo a `.vscode/mcp.json`. Ten en cuenta que VS Code utiliza la clave raíz `"servers"` (en lugar de `"mcpServers"`) junto con `"type": "stdio"`:
+
+    ```json
+    {
+      "servers": {
+        "usalyt": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "@usalyt/mcp-server"]
+        }
+      }
+    }
+    ```
+
+  </TabItem>
+  <TabItem label="Zed">
+    Añádelo a `.zed/settings.json` (o al archivo global `settings.json` de Zed) bajo `"context_servers"`:
+
+    ```json
+    {
+      "context_servers": {
+        "usalyt": {
+          "command": {
+            "path": "npx",
+            "args": ["-y", "@usalyt/mcp-server"]
+          }
+        }
+      }
+    }
+    ```
+
+  </TabItem>
+</Tabs>
+
+Para ejecutar una instalación local en lugar de `npx`, instala `@usalyt/mcp-server` como dependencia de desarrollo (`pnpm add -D @usalyt/mcp-server`) y reemplaza `"command": "npx", "args": ["-y", "@usalyt/mcp-server"]` por `"command": "pnpm", "args": ["exec", "usalyt-mcp"]`.
+
+## Herramientas (10)
+
+Todas las herramientas son de solo lectura e idempotentes (`readOnlyHint: true`, `idempotentHint: true`).
+
+| Herramienta            | Argumentos                                                                                                                             | Descripción                                                                                                                                                                                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_components`      | `{ type?, category? }`                                                                                                                 | Devuelve un arreglo JSON compacto con metadatos (`name`, `type`, `title`, `description`, `license`, `dependencies`, `devDependencies`, `registryDependencies`, `filePaths`) omitiendo `files[].content` para ahorrar contexto.                                         |
+| `search_components`    | `{ query, type?, limit? }`                                                                                                             | Búsqueda ordenada por relevancia, dependencias y tolerancia a errores tipográficos con comandos `npx usalyt add <name>`.                                                                                                                                               |
+| `get_component`        | `{ name, includeDependencies?, cwd? }`                                                                                                 | Carga enriquecida con dependencias npm, versiones, `registryDependencies` transitivas (y sus archivos si `includeDependencies: true`), eliminación de `"use client"` (`rsc: false`), reescritura de alias según `usalyt.json` en `cwd` y comando CLI exacto.           |
+| `get_components_batch` | `{ names, includeDependencies? }`                                                                                                      | Obtiene múltiples componentes en una sola llamada con `registryDependencies` y dependencias npm deduplicadas y un único comando `npx usalyt add ...`.                                                                                                                  |
+| `get_component_code`   | `{ name }`                                                                                                                             | Arreglo JSON `item.files` retrocompatible para un componente individual, con sugerencias aproximadas si el nombre no existe.                                                                                                                                           |
+| `list_theme_presets`   | `{}`                                                                                                                                   | Lista los 6 presets curados (`graphite`, `nothing`, `linear`, `minimal-light`, `console-dense`, `editorial-stone`) y cada eje personalizable (`base`, `accent`, `radius`, `density`, `font`, `displayFont`, `borderStyle`, `surfacePattern`, `motion`, `defaultMode`). |
+| `generate_theme_css`   | `{ preset?, base?, accent?, radius?, density?, font?, displayFont?, borderStyle?, surfacePattern?, motion?, semantic?, defaultMode? }` | Resuelve un preset y sus overrides en `config` normalizado, bloque CSS independiente, auditoría de contraste WCAG claro/oscuro y comando exacto `npx usalyt theme apply ...`.                                                                                          |
+| `get_design_tokens`    | `{ category? }`                                                                                                                        | Analiza las propiedades CSS semánticas (`--*`) desde `styles/theme.css` (`all`, `color`, `type`, `spacing`, `radius`, `motion`, `surface`) con valores en modo claro y oscuro.                                                                                         |
+| `audit_contrast`       | `{ foreground, background }`                                                                                                           | Calcula la relación de contraste WCAG 2.1 exacta (`ratio`, `aaNormal`, `aaLarge`, `aaaNormal`, `aaaLarge`, `uiComponent`) entre dos colores hex de 3 o 6 dígitos.                                                                                                      |
+| `inspect_project`      | `{ cwd }`                                                                                                                              | Inspecciona de forma segura `usalyt.json`, `package.json` y los alias dentro de `cwd`, informando preset de tema, alias, `rsc`, componentes instalados detectados y dependencias faltantes.                                                                            |
+
+## Recursos y plantillas de recursos (5)
+
+### Recursos estáticos (3)
+
+| URI                                 | Tipo MIME          | Contenido                                                                                                                              |
+| ----------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `usalyt://catalog`                  | `application/json` | Catálogo compacto de metadatos de los 112 elementos del registro (sin el contenido incrustado de archivos).                            |
+| `usalyt://tokens/theme`             | `text/css`         | Tokens completos `@theme` de Tailwind CSS v4, escalas de superficie en polaridad dual y keyframes de movimiento de `styles/theme.css`. |
+| `usalyt://guidelines/design-system` | `text/markdown`    | Reglas de composición Braun/Graphite y Nothing OS, disciplina de tokens semánticos, mínimos de contraste WCAG y patrones Base UI.      |
+
+### Plantillas de recursos (2)
+
+| Plantilla URI                | Tipo MIME          | Contenido                                                                                                                                 |
+| ---------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `usalyt://components/{name}` | `application/json` | Elemento enriquecido de componente, utilidad u hoja de estilo con metadatos, dependencias transitivas, archivos y comando de instalación. |
+| `usalyt://blocks/{name}`     | `application/json` | Bloque de UI compuesto con metadatos, dependencias transitivas, archivos y comando de instalación.                                        |
+
+## Prompts (4)
+
+| Prompt                 | Argumentos                                       | Propósito                                                                                                                                                         |
+| ---------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `build-screen`         | `description` (obligatorio), `preset` (opcional) | Guía al agente para inspeccionar el proyecto, descubrir y obtener en lote primitivos/bloques de Usalyt y componer una pantalla accesible con tokens semánticos.   |
+| `apply-brand-theme`    | `brandColor` (opcional), `aesthetic` (opcional)  | Guía la selección de preset, verificación de contraste, generación de CSS y ejecución de `npx usalyt theme apply`.                                                |
+| `build-nothing-widget` | `metric` (obligatorio), `size` (opcional)        | Guía la construcción de un widget de telemetría de hardware estilo Nothing OS / Braun con contraste OLED, bordes marcados y respeto a `prefers-reduced-motion`.   |
+| `migrate-to-usalyt`    | `framework` (opcional)                           | Guía la auditoría de una base de código React para planificar una migración incremental a Usalyt (prop `render` de Base UI + tokens `@theme` de Tailwind CSS v4). |
+
+## Contrato de seguridad y errores
+
+- **Stdout limpio de protocolo:** `stdout` emite exclusivamente tramas JSON-RPC de MCP delimitadas por salto de línea; los registros de diagnóstico nunca contaminan `stdout`.
+- **Contención estricta de rutas:** `inspect_project` y `get_component({ cwd })` validan `cwd` y verifican `usalyt.json`, `package.json` y `aliases.*` mediante comprobaciones `realpath`, bloqueando saltos de ruta y escapes por enlaces simbólicos.
+- **Errores no fatales:** Nombres de componente desconocidos (con sugerencias aproximadas), colores hex inválidos y parámetros de tema rechazados devuelven `{ isError: true }` manteniendo vivo el proceso stdio.

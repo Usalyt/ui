@@ -4,6 +4,7 @@ import {
   DEFAULT_THEME_CONFIG,
   encodeThemePreset,
   isDefaultThemeConfig,
+  NAMED_THEME_PRESETS,
   type ThemePolarity,
   type ThemePresetConfig,
 } from "../../../../packages/registry/src/theme-presets";
@@ -136,4 +137,83 @@ export function clearActiveDocsThemePreset(): void {
 
 export function getDefaultDocsThemeConfig(): ThemePresetConfig {
   return { ...DEFAULT_THEME_CONFIG };
+}
+
+/**
+ * Extracts inline CSS background properties when the active theme config
+ * specifies a non-default surface pattern (`dots`, `hatch`, or `grid`).
+ */
+export function getSurfacePatternBackgroundStyle(
+  vars: Record<string, string>,
+): { backgroundImage: string; backgroundSize?: string } | undefined {
+  const backgroundImage = vars["--usalyt-surface-pattern-image"];
+  if (!backgroundImage || backgroundImage === "none") return undefined;
+  const backgroundSize = vars["--usalyt-surface-pattern-size"];
+  return backgroundSize ? { backgroundImage, backgroundSize } : { backgroundImage };
+}
+
+/**
+ * Builds the `npx usalyt theme apply` CLI command reflecting every active
+ * theme axis, including `--display-font`, `--border-style`,
+ * `--surface-pattern`, and `--motion`.
+ *
+ * Always emits `--preset <namedId>` for exact named presets, and prepends
+ * `--preset graphite` ahead of custom axis overrides so switching away from
+ * a preset like `nothing` deterministically resets omitted orthogonal axes.
+ */
+export function buildThemeApplyCliCommand(config: ThemePresetConfig): string {
+  const encoded = encodeThemePreset(config);
+  const matchedNamedPreset = NAMED_THEME_PRESETS.find((preset) => preset.id === encoded);
+  if (matchedNamedPreset) {
+    return `npx usalyt theme apply --preset ${matchedNamedPreset.id}`;
+  }
+
+  const hasCustomSemantics = Boolean(
+    config.semantic &&
+    (config.semantic.success ||
+      config.semantic.warning ||
+      config.semantic.danger ||
+      config.semantic.info),
+  );
+
+  if (hasCustomSemantics) {
+    const safeEncoded = encoded.replace(/["'`$\\;\r\n]/g, "");
+    return `npx usalyt theme apply --preset "${safeEncoded}"`;
+  }
+
+  const flags: string[] = ["--preset graphite"];
+  if (config.base !== DEFAULT_THEME_CONFIG.base) {
+    flags.push(`--base ${config.base}`);
+  }
+  if (config.accent !== DEFAULT_THEME_CONFIG.accent) {
+    const cleanAccent = config.accent.replace(/["'`$\\;\r\n]/g, "");
+    const accentArg = cleanAccent.startsWith("#") ? `"${cleanAccent}"` : cleanAccent;
+    flags.push(`--accent ${accentArg}`);
+  }
+  if (config.radius !== DEFAULT_THEME_CONFIG.radius) {
+    flags.push(`--radius ${config.radius}`);
+  }
+  if (config.density !== DEFAULT_THEME_CONFIG.density) {
+    flags.push(`--density ${config.density}`);
+  }
+  if (config.font !== DEFAULT_THEME_CONFIG.font) {
+    flags.push(`--font ${config.font}`);
+  }
+  if (config.defaultMode !== DEFAULT_THEME_CONFIG.defaultMode) {
+    flags.push(`--mode ${config.defaultMode}`);
+  }
+  if (config.displayFont && config.displayFont !== "inherit") {
+    flags.push(`--display-font ${config.displayFont}`);
+  }
+  if (config.borderStyle && config.borderStyle !== "hairline") {
+    flags.push(`--border-style ${config.borderStyle}`);
+  }
+  if (config.surfacePattern && config.surfacePattern !== "none") {
+    flags.push(`--surface-pattern ${config.surfacePattern}`);
+  }
+  if (config.motion && config.motion !== "tactile") {
+    flags.push(`--motion ${config.motion}`);
+  }
+
+  return `npx usalyt theme apply ${flags.join(" ")}`;
 }

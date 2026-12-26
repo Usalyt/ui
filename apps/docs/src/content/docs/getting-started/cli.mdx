@@ -1,0 +1,201 @@
+---
+title: CLI Reference
+description: Complete command reference for @usalyt/cli — init, add, diff, list, search, view, doctor, theme, and mcp init.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+
+`@usalyt/cli` (executable: `usalyt`) distributes Usalyt primitives, blocks, utility libraries, and opt-in stylesheets directly into your repository so you own every line of source code.
+
+- **Node.js requirement:** `>= 20`
+- **Registry source:** Resolved offline from `@usalyt/registry/registry.json` and `@usalyt/registry/theme-presets` (112 total items: 88 primitives, 20 blocks, 2 utility libraries, 2 stylesheets).
+- **Safety guarantees:** Every file write is confined to the target project root (rejecting path traversals, absolute aliases, and escaping or dangling symlinks). Existing files are never overwritten unless `--overwrite` is explicitly passed.
+- **Explicit dependency installation:** `add` prints the exact package-manager command (`pnpm`, `npm`, `yarn`, or `bun`) and only executes it when `--install` is passed with confirmed consent (`--yes` or an interactive TTY confirmation).
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli --help" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli --help" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli --help" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## `usalyt init`
+
+Initializes a project for Usalyt in five steps:
+
+1. Auto-detects the framework (`next-app`, `next-pages`, `vite`, `astro`, `remix`, or `unknown`), inferring `rsc` and the Tailwind CSS entry path.
+2. Aligns import aliases to wildcard mappings in `tsconfig.json` or `tsconfig.app.json` (for example `"@/*": ["./src/*"]`).
+3. Writes `usalyt.json` with `"$schema": "https://usalyt.dev/schema/usalyt.json"` and resolved `theme` metadata.
+4. Copies `lib/utils.ts` (`cn()`) into `aliases.utils` (skipped if it already exists unless `--overwrite` is passed).
+5. Writes `usalyt-theme.css` beside your Tailwind CSS entry and inserts `@import "./usalyt-theme.css";` (unless `--no-theme` is passed).
+
+```bash
+npx usalyt init                                # interactive prompts on a TTY
+npx usalyt init --yes                          # accept detected defaults without prompting
+npx usalyt init --yes --preset nothing         # initialize with the Nothing OS preset
+npx usalyt init --yes --base graphite --accent signal-orange --display-font doto --motion crisp
+npx usalyt init --no-theme                     # skip writing usalyt-theme.css and CSS import
+npx usalyt init --overwrite                    # replace existing usalyt.json, utils.ts, and theme CSS
+npx usalyt init --yes --cwd ./apps/web         # initialize another directory
+```
+
+| Flag                       | Description                                                                                                                       |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--yes`, `-y`              | Accept detected defaults without prompting.                                                                                       |
+| `--overwrite`, `-o`        | Replace existing `usalyt.json`, `utils.ts`, and `usalyt-theme.css`.                                                               |
+| `--cwd <dir>`              | Target project directory (defaults to current working directory).                                                                 |
+| `--no-theme`               | Skip writing `usalyt-theme.css` and updating the Tailwind CSS entry.                                                              |
+| `--preset <name\|url>`     | Named preset (`graphite`, `nothing`, `linear`, `minimal-light`, `console-dense`, `editorial-stone`) or Theme Studio URL.          |
+| `--base <palette>`         | Surface palette (`graphite`, `nothing`, `linear`, `zinc`, `slate`, `stone`).                                                      |
+| `--accent <accent>`        | Primary accent (`signal-orange`, `nothing-red`, `lavender`, `cobalt`, `emerald`, `amber`, `crimson`, `monochrome`, or `#RRGGBB`). |
+| `--radius <scale>`         | Corner radius scale (`none`, `sm`, `md`, `lg`, `xl`).                                                                             |
+| `--density <scale>`        | Spacing density (`compact`, `default`, `comfortable`).                                                                            |
+| `--font <stack>`           | Sans font stack (`inter`, `system`, `geist`, `jakarta`).                                                                          |
+| `--mode <polarity>`        | Default polarity (`light`, `dark`).                                                                                               |
+| `--display-font <font>`    | Display font override (`inherit`, `doto`).                                                                                        |
+| `--border-style <style>`   | Border and elevation treatment (`hairline`, `crisp`, `stark`).                                                                    |
+| `--surface-pattern <name>` | Background surface texture (`none`, `dots`, `hatch`, `grid`).                                                                     |
+| `--motion <profile>`       | Motion timing profile (`tactile`, `crisp`, `minimal`, `none`).                                                                    |
+
+## `usalyt add`
+
+Installs one or more registry items (`registry:ui`, `registry:block`, `registry:lib`, `registry:style`) along with every transitive `registryDependencies` item, rewriting imports to your aliases and stripping `"use client"` when `rsc: false`.
+
+```bash
+npx usalyt add button
+npx usalyt add button input-group badge dialog
+npx usalyt add nothing-widget-dashboard
+npx usalyt add motion                          # opt-in CSS motion stylesheet
+npx usalyt add button --dry-run                # preview writes and missing deps without touching disk
+npx usalyt add button --cwd ./apps/web
+npx usalyt add button --install --yes          # install missing npm deps & devDeps automatically
+npx usalyt add button --overwrite
+npx usalyt add --all
+```
+
+Running `usalyt add` with no item names opens an interactive picker on a TTY (and exits non-zero with an actionable error in non-interactive sessions).
+
+| Flag                | Behavior                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--all`, `-a`       | Install every item in the packaged registry.                                                                                                      |
+| `--dry-run`         | Print planned writes, skips, and missing dependencies/versions without modifying disk or running a package manager.                               |
+| `--cwd <dir>`       | Target project directory.                                                                                                                         |
+| `--overwrite`, `-o` | Overwrite existing destination files. Without it, existing transitive deps are skipped while conflicts on directly requested items abort cleanly. |
+| `--install`         | Execute the detected package manager (`pnpm`, `npm`, `yarn`, or `bun`) for missing `dependencies` and `devDependencies` after consent.            |
+| `--yes`, `-y`       | Confirm dependency installation without an interactive prompt.                                                                                    |
+
+## `usalyt diff`
+
+Compares locally installed registry files against the packaged registry using a unified Myers/LCS diff (with `@@ -a,b +c,d @@` hunk headers and context lines). Honors `tsconfig.json` import rewriting, `rsc`, and any persisted `theme` preset in `usalyt.json`.
+
+```bash
+npx usalyt diff                                # compare all locally installed registry files
+npx usalyt diff button                         # compare a single component
+npx usalyt diff button --full                  # print complete diff without 40-line truncation
+npx usalyt diff --exit-code                    # exit 1 if local edits or missing files exist
+npx usalyt diff --json --exit-code             # machine-readable JSON report for CI
+npx usalyt diff --cwd ./apps/web
+```
+
+| Flag          | Description                                                                       |
+| ------------- | --------------------------------------------------------------------------------- |
+| `--full`      | Output every diff line without the 40-line preview cap.                           |
+| `--exit-code` | Exit with status `1` when differences or missing files are found (`0` otherwise). |
+| `--json`      | Emit a structured JSON diff report (`checked`, `changed`, `files[].hunks`).       |
+| `--cwd <dir>` | Target project directory.                                                         |
+
+## `usalyt list`
+
+Lists all 112 items in the packaged registry.
+
+```bash
+npx usalyt list
+npx usalyt list --json
+```
+
+## `usalyt search`
+
+Performs ranked keyword search across `name`, `title`, `description`, and `dependencies`, with optional registry-type filtering.
+
+```bash
+npx usalyt search dialog
+npx usalyt search matrix --type registry:ui
+npx usalyt search --type registry:block
+npx usalyt search motion --type registry:style --json
+```
+
+| Flag            | Description                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| `--type <type>` | Filter by item type (`registry:ui`, `registry:block`, `registry:lib`, `registry:style`). |
+| `--json`        | Print ranked matches as JSON.                                                            |
+
+## `usalyt view`
+
+Displays metadata, npm dependencies (with recommended semver ranges), direct and transitive `registryDependencies`, file paths, and a source preview for a single item.
+
+```bash
+npx usalyt view rotary-dial
+npx usalyt view ai-chat-workspace --json
+```
+
+## `usalyt doctor`
+
+Runs a 6-point health diagnostic against a Usalyt project:
+
+1. `usalyt.json` presence, JSON/schema validity, and alias containment.
+2. `aliases.utils` (`cn()`) file existence.
+3. Tailwind CSS entry presence, `@import "./usalyt-theme.css";`, and sibling `usalyt-theme.css`.
+4. `tailwindcss` declaration in `package.json`.
+5. Local component drift count against the packaged registry.
+6. Detected MCP client configurations (`antigravity`, `claude`, `cursor`, `vscode`, `zed`).
+
+```bash
+npx usalyt doctor
+npx usalyt doctor --cwd ./apps/web
+npx usalyt doctor --json
+```
+
+Exits `0` when no checks report `fail` (warnings do not fail the exit code) and `1` when one or more checks fail.
+
+## `usalyt theme`
+
+Lists curated presets or applies preset and design-token overrides idempotently to `usalyt-theme.css` and `usalyt.json` without modifying installed component source files.
+
+```bash
+npx usalyt theme list
+npx usalyt theme list --json
+npx usalyt theme apply --preset nothing
+npx usalyt theme apply --base graphite --accent signal-orange --display-font doto --border-style crisp --surface-pattern dots --motion crisp
+npx usalyt theme apply --from-url "https://usalyt.dev/themes?base=nothing&accent=nothing-red&displayFont=doto&borderStyle=stark&surfacePattern=dots&motion=crisp&mode=dark"
+npx usalyt theme apply --preset nothing --cwd ./apps/web
+```
+
+`theme apply` accepts `--preset`, `--from-url <url>`, `--cwd`, and every token axis flag (`--base`, `--accent`, `--radius`, `--density`, `--font`, `--mode`, `--display-font`, `--border-style`, `--surface-pattern`, `--motion`).
+
+## `usalyt mcp init`
+
+Creates or cleanly merges the MCP client configuration file pointing to `npx -y @usalyt/mcp-server`, preserving existing settings and sibling servers while enforcing project-root path containment.
+
+```bash
+npx usalyt mcp init                            # interactive client picker on TTY (defaults to claude)
+npx usalyt mcp init --client antigravity --yes # writes/merges mcp_config.json
+npx usalyt mcp init --client claude --yes      # writes/merges .mcp.json
+npx usalyt mcp init --client cursor --yes      # writes/merges .cursor/mcp.json
+npx usalyt mcp init --client vscode --yes      # writes/merges .vscode/mcp.json ("servers")
+npx usalyt mcp init --client zed --yes         # writes/merges .zed/settings.json ("context_servers")
+npx usalyt mcp init --client cursor --dry-run  # preview merged JSON without writing to disk
+```
+
+| Flag                | Description                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| `--client <client>` | Target client: `antigravity`, `claude`, `cursor`, `vscode`, or `zed` (default: `claude`). |
+| `--yes`, `-y`       | Accept the default client without prompting.                                              |
+| `--dry-run`         | Print the merged configuration JSON without writing to disk.                              |
+| `--cwd <dir>`       | Target project directory.                                                                 |
+
+For manual MCP setup, global Antigravity configuration, and the full MCP v2 tool/resource/prompt catalog, see the [MCP Server Guide](/getting-started/mcp/).

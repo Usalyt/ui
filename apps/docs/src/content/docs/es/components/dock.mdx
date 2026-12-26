@@ -1,0 +1,93 @@
+---
+title: Dock
+description: Barra táctil con magnificación por proximidad del puntero, indicador LED activo, soporte de teclado y etiquetas flotantes.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { DockDemo } from "../../../../components/demos/DockDemo";
+
+Barra de acciones con magnificación sin dependencias externas (`Dock`, `DockItem`, `DockSeparator`) compatible con orientación horizontal o vertical, escalado por proximidad del puntero, etiquetas flotantes en hover/foco, indicador de elemento activo y respeto a `prefers-reduced-motion`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add dock" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add dock" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add dock" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="dock" title="Dock">
+  <DockDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Activity, Settings, Terminal } from "lucide-react";
+import { Dock, DockItem, DockSeparator } from "@usalyt/ui";
+
+export function ToolDock() {
+  return (
+    <Dock aria-label="Barra del espacio de trabajo">
+      <DockItem label="Terminal" showTooltip active>
+        <Terminal className="h-4 w-4" />
+      </DockItem>
+      <DockItem label="Telemetría" showTooltip>
+        <Activity className="h-4 w-4" />
+      </DockItem>
+      <DockSeparator />
+      <DockItem label="Ajustes" showTooltip>
+        <Settings className="h-4 w-4" />
+      </DockItem>
+    </Dock>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "Dock.orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Eje de disposición de la barra Dock.",
+    },
+    {
+      name: "Dock.variant",
+      type: "'default' | 'floating' | 'minimal'",
+      defaultValue: "'default'",
+      description: "Perfil visual de superficie y elevación.",
+    },
+    {
+      name: "Dock.magnification / distance",
+      type: "number",
+      defaultValue: "1.35 / 120",
+      description: "Factor máximo de escala bajo el puntero y radio de influencia en píxeles.",
+    },
+    {
+      name: "DockItem.label / showTooltip",
+      type: "string / boolean",
+      defaultValue: "undefined / false",
+      description:
+        "Nombre accesible del botón y visibilidad de la etiqueta flotante en hover/foco.",
+    },
+    {
+      name: "DockItem.active / size",
+      type: "boolean / 'sm' | 'md' | 'lg'",
+      defaultValue: "false / 'md'",
+      description: "Muestra el punto indicador activo y controla el tamaño del botón.",
+    },
+  ]}
+/>

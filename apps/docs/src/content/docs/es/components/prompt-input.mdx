@@ -1,0 +1,105 @@
+---
+title: Prompt Input
+description: Compositor de prompts IA con crecimiento automático, chips de archivos adjuntos, envío con Enter y estado de detención durante streaming.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { PromptInputDemo } from "../../../../components/demos/PromptInputDemo";
+
+Compositor de prompts componible (`PromptInput`, `PromptInputTextarea`, `PromptInputToolbar`, `PromptInputTools`, `PromptInputSubmit`, `PromptInputAttachment`) para interfaces de chat y agentes de código, con ajuste automático de altura, envío con `Enter` (`Shift+Enter` para salto de línea) y cancelación de streaming (`onStop`).
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add prompt-input" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add prompt-input" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add prompt-input" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="prompt-input" title="Prompt Input">
+  <PromptInputDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import {
+  PromptInput,
+  PromptInputAttachment,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputToolbar,
+  PromptInputTools,
+} from "@usalyt/ui";
+
+export function ChatComposer() {
+  return (
+    <PromptInput clearOnSubmit onSubmit={(value) => console.log(value)}>
+      <PromptInputTextarea
+        placeholder="Consulta al servidor MCP de Usalyt..."
+        aria-label="Mensaje del prompt"
+      />
+      <PromptInputToolbar>
+        <PromptInputTools>
+          <PromptInputAttachment name="usalyt.json" meta="1.1 KB" />
+        </PromptInputTools>
+        <PromptInputSubmit />
+      </PromptInputToolbar>
+    </PromptInput>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string",
+      defaultValue: "undefined / ''",
+      description: "Texto de prompt controlado o inicial.",
+    },
+    {
+      name: "onSubmit",
+      type: "(value: string, event: FormEvent) => void",
+      defaultValue: "undefined",
+      description: "Se dispara al enviar el formulario del prompt.",
+    },
+    {
+      name: "status",
+      type: "'ready' | 'streaming' | 'disabled'",
+      defaultValue: "'ready'",
+      description:
+        "Controla el estado del botón de envío (muestra acción de detener en 'streaming').",
+    },
+    {
+      name: "onStop",
+      type: "() => void",
+      defaultValue: "undefined",
+      description: "Callback ejecutado al pulsar detener mientras status es 'streaming'.",
+    },
+    {
+      name: "clearOnSubmit",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Limpia el contenido no controlado tras un envío exitoso.",
+    },
+    {
+      name: "PromptInputTextarea.submitOnEnter",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Envía el formulario padre al pulsar Enter sin Shift.",
+    },
+  ]}
+/>

@@ -1,0 +1,107 @@
+/* Usalyt Design System — Opt-in Motion Companion Stylesheet.
+ *
+ * Modular `registry:style` companion exposing tactile, industrial hardware
+ * motion utilities built on the semantic motion tokens in `styles/theme.css`.
+ * All utilities use theme tokens only (no hardcoded hex values) and degrade
+ * cleanly under `prefers-reduced-motion: reduce`.
+ */
+
+/* Mechanical detent press feedback for interactive surfaces */
+.usalyt-tactile-press {
+  transition-property: transform, background-color, border-color, opacity;
+  transition-duration: var(--duration-instant, 80ms);
+  transition-timing-function: var(--ease-mechanical, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.usalyt-tactile-press:active:not(:disabled):not([data-disabled]) {
+  transform: scale(0.975);
+}
+
+/* Monochrome linear skeleton scan sweep */
+.usalyt-shimmer-scan {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--color-foreground) 8%, transparent) 45%,
+    color-mix(in oklab, var(--color-foreground) 14%, transparent) 50%,
+    color-mix(in oklab, var(--color-foreground) 8%, transparent) 55%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer-scan, shimmer-scan 1.8s linear infinite);
+}
+
+/* Hardware status LED breathing pulse */
+.usalyt-led-pulse {
+  animation: var(
+    --animate-led-pulse,
+    led-pulse 2s var(--ease-mechanical, cubic-bezier(0.2, 0.8, 0.2, 1)) infinite
+  );
+}
+
+/* Outward concentric dot/ring telemetry ripple */
+.usalyt-dot-ripple {
+  animation: var(
+    --animate-dot-ripple,
+    dot-ripple 1.6s var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1)) infinite
+  );
+}
+
+/* Dot-matrix equalizer wave */
+.usalyt-dot-wave {
+  animation: var(
+    --animate-dot-wave,
+    dot-wave 1.2s var(--ease-mechanical, cubic-bezier(0.2, 0.8, 0.2, 1)) infinite
+  );
+}
+
+/* Directional Base UI sheet/drawer slide transition driven by starting/ending styles */
+.usalyt-sheet-slide {
+  transition-property: translate, opacity;
+  transition-duration: var(--transition-duration-enter, 160ms);
+  transition-timing-function: var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.usalyt-sheet-slide[data-closed] {
+  transition-duration: var(--transition-duration-exit, 120ms);
+}
+
+.usalyt-sheet-slide[data-side="right"][data-starting-style],
+.usalyt-sheet-slide[data-side="right"][data-ending-style],
+.usalyt-sheet-slide:not([data-side])[data-starting-style],
+.usalyt-sheet-slide:not([data-side])[data-ending-style] {
+  translate: 100% 0;
+}
+
+.usalyt-sheet-slide[data-side="left"][data-starting-style],
+.usalyt-sheet-slide[data-side="left"][data-ending-style] {
+  translate: -100% 0;
+}
+
+.usalyt-sheet-slide[data-side="top"][data-starting-style],
+.usalyt-sheet-slide[data-side="top"][data-ending-style] {
+  translate: 0 -100%;
+}
+
+.usalyt-sheet-slide[data-side="bottom"][data-starting-style],
+.usalyt-sheet-slide[data-side="bottom"][data-ending-style] {
+  translate: 0 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usalyt-tactile-press,
+  .usalyt-sheet-slide {
+    transition-duration: 0.01ms !important;
+  }
+
+  .usalyt-tactile-press:active:not(:disabled):not([data-disabled]) {
+    transform: none;
+  }
+
+  .usalyt-shimmer-scan,
+  .usalyt-led-pulse,
+  .usalyt-dot-ripple,
+  .usalyt-dot-wave {
+    animation: none !important;
+  }
+}

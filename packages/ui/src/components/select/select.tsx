@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
@@ -36,15 +38,16 @@ export const SelectContent = React.forwardRef<
   }
 >(({ className, align = "start", sideOffset = 4, ...props }, ref) => (
   <SelectPortal>
-    <BaseSelect.Positioner align={align} sideOffset={sideOffset}>
+    <BaseSelect.Positioner className="z-50" align={align} sideOffset={sideOffset}>
       <BaseSelect.Popup
         ref={ref}
+        data-slot="select-content"
         className={cn(
           // `w-[var(--anchor-width)]` tracks the trigger width exactly: the
           // Base UI v1.6.0 positioner writes `--anchor-width` inline on the
           // floating element (utils/useAnchorPositioning), and the popup
           // inherits it. Same mechanism Combobox uses.
-          "relative z-50 w-[var(--anchor-width)] min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-(--shadow-xl) outline-none data-open:animate-overlay-in data-closed:animate-overlay-out p-1.5",
+          "relative z-50 w-[var(--anchor-width)] min-w-[8rem] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-(--shadow-xl) outline-none transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none p-1.5",
           className,
         )}
         {...props}

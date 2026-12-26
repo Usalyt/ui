@@ -1,0 +1,88 @@
+---
+title: Segmented Meter
+description: Barra de telemetría discreta basada en Base UI Meter con variantes ticks, dots, blocks y hatched.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { SegmentedMeterDemo } from "../../../../components/demos/SegmentedMeterDemo";
+
+Medidor accesible de segmentos discretos construido sobre `@base-ui/react/meter` (`role="meter"`), con cuatro acabados de instrumentación Braun/Nothing: `ticks`, `dots`, `blocks` y `hatched`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add segmented-meter" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add segmented-meter" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add segmented-meter" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="segmented-meter" title="Segmented Meter">
+  <SegmentedMeterDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { SegmentedMeter } from "@usalyt/ui";
+
+export function CpuMeter() {
+  return (
+    <SegmentedMeter
+      value={74}
+      max={100}
+      segments={18}
+      variant="ticks"
+      tone="primary"
+      label="CARGA CPU"
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / max",
+      type: "number",
+      defaultValue: "— / 100",
+      description: "Valor actual del medidor y límite superior de escala.",
+    },
+    {
+      name: "segments",
+      type: "number",
+      defaultValue: "16",
+      description: "Cantidad de segmentos discretos dibujados a lo largo de la pista.",
+    },
+    {
+      name: "variant",
+      type: "'ticks' | 'dots' | 'blocks' | 'hatched'",
+      defaultValue: "'ticks'",
+      description: "Estilo geométrico de los segmentos.",
+    },
+    {
+      name: "tone",
+      type: "'default' | 'primary' | 'success' | 'warning' | 'danger'",
+      defaultValue: "'default'",
+      description: "Tono semántico de color para los segmentos activos.",
+    },
+    {
+      name: "label / showValue / formatValue",
+      type: "ReactNode / boolean / (value, max) => ReactNode",
+      defaultValue: "undefined / auto / porcentaje",
+      description:
+        "Etiqueta accesible Meter.Label, visibilidad de la lectura y formateador personalizado.",
+    },
+  ]}
+/>

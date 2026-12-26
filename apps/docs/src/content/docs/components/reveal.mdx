@@ -1,0 +1,90 @@
+---
+title: Reveal
+description: IntersectionObserver entrance transitions with RevealGroup staggered cascades and automatic prefers-reduced-motion bypass.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { RevealDemo } from "../../../components/demos/RevealDemo";
+
+Zero-dependency viewport reveal primitives (`Reveal` and `RevealGroup`) powered by `IntersectionObserver` and CSS transitions, supporting directional offsets, stagger choreography, and automatic instant display when `prefers-reduced-motion` is enabled.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add reveal" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add reveal" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add reveal" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="reveal" title="Reveal">
+  <RevealDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Reveal, RevealGroup } from "@usalyt/ui";
+
+export function FeatureRow() {
+  return (
+    <RevealGroup stagger={80} direction="up" className="grid grid-cols-3 gap-4">
+      <Reveal>
+        <div>Tokens</div>
+      </Reveal>
+      <Reveal>
+        <div>Primitives</div>
+      </Reveal>
+      <Reveal>
+        <div>Blocks</div>
+      </Reveal>
+    </RevealGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "direction",
+      type: "'up' | 'down' | 'left' | 'right' | 'none'",
+      defaultValue: "'up'",
+      description: "Axis along which content enters toward its resting position.",
+    },
+    {
+      name: "distance",
+      type: "number",
+      defaultValue: "16",
+      description: "Translation offset in pixels before visibility.",
+    },
+    {
+      name: "duration / delay",
+      type: "number",
+      defaultValue: "350 / 0",
+      description: "Transition duration and delay in milliseconds.",
+    },
+    {
+      name: "RevealGroup.stagger",
+      type: "number",
+      defaultValue: "70",
+      description: "Delay increment in milliseconds applied to each child Reveal.",
+    },
+    {
+      name: "once / threshold",
+      type: "boolean / number",
+      defaultValue: "true / 0.15",
+      description: "Stay visible after first entry and IntersectionObserver visibility ratio.",
+    },
+  ]}
+/>

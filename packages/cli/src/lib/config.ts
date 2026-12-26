@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export const CONFIG_FILE = "usalyt.json";
+export const CONFIG_SCHEMA_URL = "https://usalyt.dev/schema/usalyt.json";
 
 export interface UsalytThemeConfig {
   preset?: string;
@@ -11,9 +12,14 @@ export interface UsalytThemeConfig {
   density?: string;
   font?: string;
   defaultMode?: string;
+  displayFont?: string;
+  borderStyle?: string;
+  surfacePattern?: string;
+  motion?: string;
 }
 
 export interface UsalytConfig {
+  $schema?: string;
   style?: string;
   rsc?: boolean;
   tsx?: boolean;
@@ -44,6 +50,7 @@ export class ConfigError extends Error {
  */
 export function defaultConfig(): UsalytConfig {
   return {
+    $schema: CONFIG_SCHEMA_URL,
     style: "default",
     rsc: true,
     tsx: true,
@@ -107,10 +114,21 @@ export function readConfig(root: string): UsalytConfig | null {
         ...(typeof parsed.theme.defaultMode === "string"
           ? { defaultMode: parsed.theme.defaultMode }
           : {}),
+        ...(typeof parsed.theme.displayFont === "string"
+          ? { displayFont: parsed.theme.displayFont }
+          : {}),
+        ...(typeof parsed.theme.borderStyle === "string"
+          ? { borderStyle: parsed.theme.borderStyle }
+          : {}),
+        ...(typeof parsed.theme.surfacePattern === "string"
+          ? { surfacePattern: parsed.theme.surfacePattern }
+          : {}),
+        ...(typeof parsed.theme.motion === "string" ? { motion: parsed.theme.motion } : {}),
       }
     : undefined;
 
   return {
+    ...(typeof parsed.$schema === "string" ? { $schema: parsed.$schema } : {}),
     style: typeof parsed.style === "string" ? parsed.style : defaults.style,
     rsc: typeof parsed.rsc === "boolean" ? parsed.rsc : defaults.rsc,
     tsx: typeof parsed.tsx === "boolean" ? parsed.tsx : defaults.tsx,

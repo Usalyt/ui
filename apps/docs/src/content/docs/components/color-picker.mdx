@@ -1,0 +1,86 @@
+---
+title: Color Picker
+description: Popover-driven hex color picker with calibrated swatch grid, validated hex input, and optional copy button.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { ColorPickerDemo } from "../../../components/demos/ColorPickerDemo";
+
+Accessible popover color picker (`ColorPicker`, `ColorPickerTrigger`, `ColorPickerContent`, `ColorPickerSwatches`, `ColorPickerInput`) with normalized hex input validation, curated palette swatches, and clipboard copy support.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add color-picker" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add color-picker" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add color-picker" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="color-picker" title="Color Picker">
+  <ColorPickerDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerContent,
+  ColorPickerInput,
+  ColorPickerSwatches,
+  ColorPickerTrigger,
+} from "@usalyt/ui";
+
+export function BrandAccentPicker() {
+  return (
+    <ColorPicker defaultValue="#d71921">
+      <ColorPickerTrigger />
+      <ColorPickerContent>
+        <ColorPickerSwatches />
+        <ColorPickerInput showCopy />
+      </ColorPickerContent>
+    </ColorPicker>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value / defaultValue",
+      type: "string",
+      defaultValue: "undefined / DEFAULT_COLOR_SWATCHES[0]",
+      description: "Controlled or initial 6-digit hex color string.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      defaultValue: "undefined",
+      description: "Fired when a swatch is clicked or a valid hex color is entered.",
+    },
+    {
+      name: "ColorPickerSwatches.swatches",
+      type: "readonly string[]",
+      defaultValue: "DEFAULT_COLOR_SWATCHES",
+      description: "Array of hex colors rendered as selectable swatches.",
+    },
+    {
+      name: "ColorPickerInput.showCopy",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Renders an inline CopyButton next to the hex field.",
+    },
+  ]}
+/>

@@ -1,5 +1,5 @@
 import React, { createRef } from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -90,5 +90,24 @@ describe("ContextMenu Primitive Component", () => {
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(ref.current).toHaveClass("cursor-context-menu");
+  });
+
+  it("opens on right-click contextmenu event and uses starting/ending style transitions", async () => {
+    render(
+      <ContextMenu>
+        <ContextMenuTrigger>Canvas Area</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy Layer</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>,
+    );
+
+    fireEvent.contextMenu(screen.getByText("Canvas Area"));
+    const menu = await screen.findByRole("menu");
+    expect(screen.getByRole("menuitem", { name: "Copy Layer" })).toBeInTheDocument();
+    expect(menu.className).toContain("data-starting-style:opacity-0");
+    expect(menu.className).toContain("data-ending-style:opacity-0");
+    expect(menu.className).toContain("motion-reduce:transition-none");
+    expect(menu.className).not.toContain("animate-overlay-in");
   });
 });

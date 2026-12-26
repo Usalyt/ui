@@ -1,0 +1,78 @@
+---
+title: Settings Shell
+description: Multi-section workspace settings shell with Profile, Appearance, Notifications, and Danger Zone controls.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../components/PropsTable";
+import { SettingsShellDemo } from "../../../components/demos/SettingsShellDemo";
+
+Production-ready workspace settings layout built with `Tabs`, `Card`, `Item`, `Input`, `NativeSelect`, `Switch`, `LedIndicator`, and confirmation guards for destructive Danger Zone actions.
+
+## Installation
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add settings-shell" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add settings-shell" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add settings-shell" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Preview
+
+<ComponentPreview name="settings-shell" title="Settings Shell" className="p-4 sm:p-6">
+  <SettingsShellDemo client:load />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SettingsShell } from "@usalyt/ui";
+
+export function WorkspaceSettingsPage() {
+  return (
+    <SettingsShell
+      defaultSection="appearance"
+      onSave={(values) => console.log("Saved settings", values)}
+      onDeleteWorkspace={() => console.log("Workspace deleted")}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "defaultSection",
+      type: "'profile' | 'appearance' | 'notifications' | 'danger'",
+      defaultValue: "'profile'",
+      description: "Initial settings tab selected on mount.",
+    },
+    {
+      name: "initialValues",
+      type: "Partial<SettingsValues>",
+      defaultValue: "undefined",
+      description: "Pre-populated profile, theme preset, density, and notification settings.",
+    },
+    {
+      name: "onSave",
+      type: "(values: SettingsValues) => void",
+      defaultValue: "undefined",
+      description: "Callback invoked when a section save action completes.",
+    },
+    {
+      name: "onDeleteWorkspace",
+      type: "() => void",
+      defaultValue: "undefined",
+      description: "Callback invoked after confirming deletion inside the Danger Zone.",
+    },
+  ]}
+/>

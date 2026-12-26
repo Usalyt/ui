@@ -1,9 +1,201 @@
 "use client";
 
 import * as React from "react";
+import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { cn } from "../../lib/utils";
-import { Popover, PopoverContent, PopoverTrigger } from "../popover";
+
+export const ComboboxRoot = BaseCombobox.Root;
+export const ComboboxPortal = BaseCombobox.Portal;
+export const ComboboxValue = BaseCombobox.Value;
+export const ComboboxClear = BaseCombobox.Clear;
+export const ComboboxStatus = BaseCombobox.Status;
+export const ComboboxGroup = BaseCombobox.Group;
+export const ComboboxItemIndicator = BaseCombobox.ItemIndicator;
+
+export const ComboboxTrigger = React.forwardRef<
+  HTMLButtonElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Trigger>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.Trigger
+    ref={ref}
+    data-slot="combobox-trigger"
+    className={
+      typeof className === "function"
+        ? (state) =>
+            cn(
+              "flex h-9 w-full items-center justify-between rounded-md border border-input bg-field px-3 py-2 text-sm text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50",
+              className(state),
+            )
+        : cn(
+            "flex h-9 w-full items-center justify-between rounded-md border border-input bg-field px-3 py-2 text-sm text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50",
+            className,
+          )
+    }
+    {...props}
+  />
+));
+ComboboxTrigger.displayName = "ComboboxTrigger";
+
+export const ComboboxInput = React.forwardRef<
+  HTMLInputElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Input>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.Input
+    ref={ref}
+    data-slot="combobox-input"
+    className={
+      typeof className === "function"
+        ? (state) =>
+            cn(
+              "h-9 flex-1 bg-transparent text-caption text-foreground outline-none placeholder:text-fog",
+              className(state),
+            )
+        : cn(
+            "h-9 flex-1 bg-transparent text-caption text-foreground outline-none placeholder:text-fog",
+            className,
+          )
+    }
+    {...props}
+  />
+));
+ComboboxInput.displayName = "ComboboxInput";
+
+export const ComboboxPositioner = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Positioner>
+>(({ className, align = "start", sideOffset = 4, ...props }, ref) => (
+  <BaseCombobox.Positioner
+    ref={ref}
+    data-slot="combobox-positioner"
+    align={align}
+    sideOffset={sideOffset}
+    className={
+      typeof className === "function"
+        ? (state) => cn("z-50 outline-none", className(state))
+        : cn("z-50 outline-none", className)
+    }
+    {...props}
+  />
+));
+ComboboxPositioner.displayName = "ComboboxPositioner";
+
+export const ComboboxPopup = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Popup>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.Popup
+    ref={ref}
+    data-slot="combobox-popup"
+    className={
+      typeof className === "function"
+        ? (state) =>
+            cn(
+              "z-50 w-[var(--anchor-width)] min-w-[12rem] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-(--shadow-xl) outline-none transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none",
+              className(state),
+            )
+        : cn(
+            "z-50 w-[var(--anchor-width)] min-w-[12rem] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-(--shadow-xl) outline-none transition-[opacity,transform,scale] duration-enter ease-out-expo data-closed:duration-exit data-starting-style:opacity-0 data-starting-style:scale-[0.985] data-ending-style:opacity-0 data-ending-style:scale-[0.99] motion-reduce:transition-none",
+            className,
+          )
+    }
+    {...props}
+  />
+));
+ComboboxPopup.displayName = "ComboboxPopup";
+
+export const ComboboxList = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.List>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.List
+    ref={ref}
+    data-slot="combobox-list"
+    className={
+      typeof className === "function"
+        ? (state) => cn("max-h-64 overflow-y-auto p-1", className(state))
+        : cn("max-h-64 overflow-y-auto p-1", className)
+    }
+    {...props}
+  />
+));
+ComboboxList.displayName = "ComboboxList";
+
+export const ComboboxItem = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Item>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.Item
+    ref={ref}
+    data-slot="combobox-item"
+    className={
+      typeof className === "function"
+        ? (state) =>
+            cn(
+              "flex h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-caption text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[highlighted]:bg-accent data-[highlighted]:text-foreground data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 motion-reduce:transition-none",
+              className(state),
+            )
+        : cn(
+            "flex h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-caption text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[highlighted]:bg-accent data-[highlighted]:text-foreground data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 motion-reduce:transition-none",
+            className,
+          )
+    }
+    {...props}
+  />
+));
+ComboboxItem.displayName = "ComboboxItem";
+
+export const ComboboxEmpty = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Empty>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.Empty
+    ref={ref}
+    data-slot="combobox-empty"
+    className={
+      typeof className === "function"
+        ? (state) =>
+            cn("py-6 text-center text-caption text-muted-foreground empty:p-0", className(state))
+        : cn("py-6 text-center text-caption text-muted-foreground empty:p-0", className)
+    }
+    {...props}
+  />
+));
+ComboboxEmpty.displayName = "ComboboxEmpty";
+
+export const ComboboxGroupLabel = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.GroupLabel>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.GroupLabel
+    ref={ref}
+    data-slot="combobox-group-label"
+    className={
+      typeof className === "function"
+        ? (state) => cn("px-2.5 py-1.5 text-xs font-medium text-muted-foreground", className(state))
+        : cn("px-2.5 py-1.5 text-xs font-medium text-muted-foreground", className)
+    }
+    {...props}
+  />
+));
+ComboboxGroupLabel.displayName = "ComboboxGroupLabel";
+
+export const ComboboxSeparator = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseCombobox.Separator>
+>(({ className, ...props }, ref) => (
+  <BaseCombobox.Separator
+    ref={ref}
+    data-slot="combobox-separator"
+    className={
+      typeof className === "function"
+        ? (state) => cn("-mx-1 my-1 h-px bg-border", className(state))
+        : cn("-mx-1 my-1 h-px bg-border", className)
+    }
+    {...props}
+  />
+));
+ComboboxSeparator.displayName = "ComboboxSeparator";
 
 export interface ComboboxOption {
   value: string;
@@ -15,18 +207,19 @@ export interface ComboboxProps {
   options: ComboboxOption[];
   value?: string;
   onChange?: (value: string) => void;
+  onValueChange?: (value: string) => void;
   placeholder?: string;
   searchPlaceholder?: string;
+  emptyMessage?: string;
   disabled?: boolean;
   className?: string;
 }
 
 /**
- * Filterable single-select. The trigger stays the ARIA combobox
- * (DESIGN.md selector surface); the popup input owns a managed highlight —
- * ArrowDown/ArrowUp/Home/End move an active index while focus stays in the
- * input, `aria-activedescendant` always points at the highlighted option,
- * Enter commits and Escape dismisses with focus restored to the trigger.
+ * Filterable single-select backed by Base UI Combobox.
+ * The trigger stays the ARIA combobox; the popup input filters items and drives
+ * virtual focus (`aria-activedescendant`) with full ArrowDown/ArrowUp/Home/End
+ * navigation, Enter selection, and Escape dismissal restoring focus to trigger.
  */
 export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
   (
@@ -34,225 +227,93 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       options,
       value,
       onChange,
+      onValueChange,
       placeholder = "Select option...",
       searchPlaceholder = "Search options...",
+      emptyMessage = "No options found.",
       disabled = false,
       className,
     },
     ref,
   ) => {
-    const [open, setOpen] = React.useState(false);
-    const [search, setSearch] = React.useState("");
-    const [activeIndex, setActiveIndex] = React.useState(-1);
+    const selectedOption = React.useMemo(
+      () => options.find((option) => option.value === value) ?? null,
+      [options, value],
+    );
 
-    const triggerRef = React.useRef<HTMLButtonElement | null>(null);
-    const inputRef = React.useRef<HTMLInputElement | null>(null);
-    const listboxId = React.useId();
-    const optionId = (index: number) => `${listboxId}-option-${index}`;
-
-    const setTriggerRef = React.useCallback(
-      (node: HTMLButtonElement | null) => {
-        triggerRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
+    const handleValueChange = React.useCallback(
+      (nextOption: ComboboxOption | null) => {
+        if (!nextOption || nextOption.disabled) return;
+        onChange?.(nextOption.value);
+        onValueChange?.(nextOption.value);
       },
-      [ref],
+      [onChange, onValueChange],
     );
-
-    const filteredOptions = options.filter((o) =>
-      o.label.toLowerCase().includes(search.toLowerCase()),
-    );
-
-    const selectedOption = options.find((o) => o.value === value);
-
-    React.useEffect(() => {
-      if (open) inputRef.current?.focus();
-    }, [open]);
-
-    // Keep the highlighted row visible while arrowing through a long list.
-    React.useEffect(() => {
-      if (!open || activeIndex < 0) return;
-      const node = document.getElementById(optionId(activeIndex));
-      node?.scrollIntoView?.({ block: "nearest" });
-    }, [open, activeIndex]);
-
-    const closeCombobox = (restoreFocus: boolean) => {
-      setOpen(false);
-      setSearch("");
-      setActiveIndex(-1);
-      if (restoreFocus) triggerRef.current?.focus();
-    };
-
-    const moveActive = (delta: 1 | -1) => {
-      setActiveIndex((current) => {
-        const count = filteredOptions.length;
-        if (count === 0) return -1;
-        let next = current;
-        for (let step = 0; step < count; step++) {
-          next = (next + delta + count) % count;
-          if (!filteredOptions[next].disabled) return next;
-        }
-        return current;
-      });
-    };
-
-    const moveActiveToEdge = (edge: "first" | "last") => {
-      setActiveIndex(() => {
-        const enabled = filteredOptions
-          .map((option, index) => (option.disabled ? -1 : index))
-          .filter((index) => index >= 0);
-        if (enabled.length === 0) return -1;
-        return edge === "first" ? enabled[0] : enabled[enabled.length - 1];
-      });
-    };
-
-    const selectOption = (option: ComboboxOption) => {
-      if (option.disabled) return;
-      onChange?.(option.value);
-      closeCombobox(true);
-    };
-
-    const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-      switch (event.key) {
-        case "ArrowDown":
-          event.preventDefault();
-          moveActive(1);
-          break;
-        case "ArrowUp":
-          event.preventDefault();
-          moveActive(-1);
-          break;
-        case "Home":
-          event.preventDefault();
-          moveActiveToEdge("first");
-          break;
-        case "End":
-          event.preventDefault();
-          moveActiveToEdge("last");
-          break;
-        case "Enter": {
-          event.preventDefault();
-          const option = filteredOptions[activeIndex];
-          if (option) selectOption(option);
-          break;
-        }
-        case "Escape":
-          event.preventDefault();
-          closeCombobox(true);
-          break;
-        default:
-          break;
-      }
-    };
-
-    const activeOption = activeIndex >= 0 ? filteredOptions[activeIndex] : undefined;
 
     return (
-      <Popover
-        open={open}
-        onOpenChange={(next) => {
-          if (next) setOpen(true);
-          else closeCombobox(false);
-        }}
+      <BaseCombobox.Root<ComboboxOption>
+        items={options}
+        value={selectedOption}
+        onValueChange={handleValueChange}
+        itemToStringLabel={(option) => option.label}
+        itemToStringValue={(option) => option.value}
+        isItemEqualToValue={(item, selected) => item.value === selected.value}
+        disabled={disabled}
+        loopFocus
       >
-        <PopoverTrigger
-          render={
-            <button
-              ref={setTriggerRef}
-              type="button"
-              role="combobox"
-              disabled={disabled}
-              aria-expanded={open}
-              aria-haspopup="listbox"
-              aria-controls={open ? listboxId : undefined}
-              aria-label={selectedOption ? selectedOption.label : placeholder}
-              className={cn(
-                "flex h-9 w-full items-center justify-between rounded-md border border-input bg-field px-3 py-2 text-sm text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50",
-                className,
-              )}
-            >
-              <span className="line-clamp-1 text-left">
-                {selectedOption ? selectedOption.label : placeholder}
-              </span>
-              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 text-fog" />
-            </button>
-          }
-        />
-        <PopoverContent
-          align="start"
-          className="w-[var(--anchor-width)] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-(--shadow-xl) data-open:animate-overlay-in data-closed:animate-overlay-out"
+        <ComboboxTrigger
+          ref={ref}
+          disabled={disabled}
+          aria-label={selectedOption ? selectedOption.label : placeholder}
+          className={className}
         >
-          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-            {filteredOptions.length === 0
-              ? "No options found."
-              : `${filteredOptions.length} ${
-                  filteredOptions.length === 1 ? "option" : "options"
-                } available.`}
+          <span className="line-clamp-1 text-left">
+            {selectedOption ? selectedOption.label : placeholder}
           </span>
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 text-fog" aria-hidden="true" />
+        </ComboboxTrigger>
 
-          <div className="flex items-center gap-2 border-b border-border px-2.5">
-            <Search className="h-3.5 w-3.5 shrink-0 text-fog" aria-hidden="true" />
-            <input
-              ref={inputRef}
-              type="text"
-              role="combobox"
-              aria-expanded={open}
-              aria-controls={listboxId}
-              aria-autocomplete="list"
-              aria-activedescendant={activeOption ? optionId(activeIndex) : undefined}
-              placeholder={searchPlaceholder}
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setActiveIndex(-1);
-              }}
-              onKeyDown={handleInputKeyDown}
-              className="h-9 flex-1 bg-transparent text-caption text-foreground outline-none placeholder:text-fog"
-            />
-          </div>
-
-          <div
-            id={listboxId}
-            role="listbox"
-            aria-label={placeholder}
-            className="max-h-64 overflow-y-auto p-1"
-          >
-            {filteredOptions.length === 0 ? (
-              <div className="py-6 text-center text-caption text-muted-foreground">
-                No options found.
+        <ComboboxPortal>
+          <ComboboxPositioner align="start" sideOffset={4}>
+            <ComboboxPopup>
+              <div className="flex items-center gap-2 border-b border-border px-2.5">
+                <Search className="h-3.5 w-3.5 shrink-0 text-fog" aria-hidden="true" />
+                <ComboboxInput placeholder={searchPlaceholder} />
               </div>
-            ) : (
-              filteredOptions.map((option, index) => {
-                const isSelected = value === option.value;
-                const isHighlighted = index === activeIndex;
-                return (
-                  <div
+
+              <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
+
+              <ComboboxList aria-label={placeholder}>
+                {(option: ComboboxOption) => (
+                  <BaseCombobox.Item
                     key={option.value}
-                    id={optionId(index)}
-                    role="option"
-                    aria-selected={isSelected}
-                    aria-disabled={option.disabled}
-                    data-highlighted={isHighlighted ? "true" : undefined}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => selectOption(option)}
+                    value={option}
+                    disabled={option.disabled}
+                    data-slot="combobox-item"
+                    render={(itemProps, state) => (
+                      <div
+                        {...itemProps}
+                        data-highlighted={state.highlighted ? "true" : undefined}
+                      />
+                    )}
                     className={cn(
-                      "flex h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-caption text-muted-foreground transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-foreground",
+                      "flex h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-caption text-muted-foreground transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-foreground motion-reduce:transition-none",
                       option.disabled
                         ? "cursor-not-allowed opacity-50"
                         : "hover:bg-accent hover:text-foreground",
                     )}
                   >
                     <span className="flex-1 truncate">{option.label}</span>
-                    {isSelected && (
+                    <BaseCombobox.ItemIndicator>
                       <Check className="h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </PopoverContent>
-      </Popover>
+                    </BaseCombobox.ItemIndicator>
+                  </BaseCombobox.Item>
+                )}
+              </ComboboxList>
+            </ComboboxPopup>
+          </ComboboxPositioner>
+        </ComboboxPortal>
+      </BaseCombobox.Root>
     );
   },
 );

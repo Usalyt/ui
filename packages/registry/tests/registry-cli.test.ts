@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { before, test } from "node:test";
 
@@ -17,11 +18,14 @@ const runRoot = makeScratchDir("registry-cli");
 const explicitPath = path.join(runRoot, "explicit.json");
 
 let explicitRaw = "";
+let explicitItemCount = 0;
 
 before(() => {
   const result = runGenerator(["--source", uiSourceRoot, "--out", explicitPath]);
   assert.equal(result.status, 0, result.stderr);
   explicitRaw = fs.readFileSync(explicitPath, "utf8");
+  explicitItemCount = (JSON.parse(explicitRaw) as { items: unknown[] }).items.length;
+  assert.ok(explicitItemCount >= 78);
 });
 
 test("--check passes for the committed registry", () => {
@@ -36,7 +40,7 @@ test("the default build still writes the packaged registry", () => {
   const result = runGenerator([]);
 
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /78 items/);
+  assert.match(result.stdout, new RegExp(`\\b${explicitItemCount} items\\b`));
   assert.equal(fs.readFileSync(committedRegistryPath, "utf8"), before);
 });
 
@@ -128,7 +132,67 @@ test("a copied standalone source fixture generates the same valid registry", () 
 
   assert.deepEqual(errors, []);
   assert.equal(valid, true);
-  assert.equal(data.items.length, 78);
+  assert.equal(data.items.length, explicitItemCount);
   assert.ok(!fixtureRaw.includes(fixtureRoot));
   assert.equal(fixtureRaw, explicitRaw);
+});
+
+test("CLI writes valid registry and accurate counts for multi-lib and multi-style temp fixtures", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "usalyt-registry-cli-multi-"));
+
+  try {
+    const srcDir = path.join(tmpDir, "src");
+    const stylesDir = path.join(tmpDir, "styles");
+    fs.mkdirSync(path.join(srcDir, "lib"), { recursive: true });
+    fs.mkdirSync(path.join(srcDir, "components", "badge"), { recursive: true });
+    fs.mkdirSync(path.join(srcDir, "blocks", "panel"), { recursive: true });
+    fs.mkdirSync(stylesDir, { recursive: true });
+
+    fs.writeFileSync(
+      path.join(tmpDir, "package.json"),
+      JSON.stringify({
+        name: "@usalyt/ui",
+        dependencies: { clsx: "^2.1.1" },
+        peerDependencies: { react: "^19.0.0" },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "utils.ts"),
+      `import { clsx } from "clsx";\nexport const cn = (...args: string[]) => clsx(args);\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "lib", "motion-utils.ts"),
+      `export const EASE_MECHANICAL = "cubic-bezier(0.22, 1, 0.36, 1)";\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "components", "badge", "badge.tsx"),
+      `import { cn } from "../../lib/utils";\nimport { EASE_MECHANICAL } from "../../lib/motion-utils";\nexport const Badge = () => cn(EASE_MECHANICAL);\n`,
+    );
+    fs.writeFileSync(
+      path.join(srcDir, "blocks", "panel", "panel.tsx"),
+      `import { Badge } from "../../components/badge/badge";\nexport const Panel = () => Badge();\n`,
+    );
+    fs.writeFileSync(path.join(stylesDir, "theme.css"), `:root { --color-canvas: #ffffff; }\n`);
+    fs.writeFileSync(
+      path.join(stylesDir, "motion.css"),
+      `@keyframes pulse { to { opacity: 1; } }\n`,
+    );
+    fs.writeFileSync(path.join(stylesDir, "compiled.css"), `/* skip */\n`);
+    fs.writeFileSync(path.join(stylesDir, "globals.css"), `/* skip */\n`);
+
+    const outPath = path.join(tmpDir, "registry.json");
+    const result = runGenerator(["--source", srcDir, "--out", outPath]);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /2 shared libraries/);
+    assert.match(result.stdout, /2 styles/);
+    assert.match(result.stdout, /6 items/);
+
+    const data = JSON.parse(fs.readFileSync(outPath, "utf8"));
+    const { valid, errors } = validateRegistry(data);
+    assert.deepEqual(errors, []);
+    assert.equal(valid, true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

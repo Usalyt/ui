@@ -1,0 +1,78 @@
+---
+title: Settings Shell
+description: Estructura multisección de configuración de espacio de trabajo con Perfil, Apariencia, Notificaciones y Zona de peligro.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { SettingsShellDemo } from "../../../../components/demos/SettingsShellDemo";
+
+Diseño de configuración listo para producción construido con `Tabs`, `Card`, `Item`, `Input`, `NativeSelect`, `Switch`, `LedIndicator` y confirmaciones explícitas para acciones destructivas en la Zona de peligro.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add settings-shell" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add settings-shell" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add settings-shell" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="settings-shell" title="Settings Shell" className="p-4 sm:p-6">
+  <SettingsShellDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { SettingsShell } from "@usalyt/ui";
+
+export function WorkspaceSettingsPage() {
+  return (
+    <SettingsShell
+      defaultSection="appearance"
+      onSave={(values) => console.log("Configuración guardada", values)}
+      onDeleteWorkspace={() => console.log("Espacio de trabajo eliminado")}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "defaultSection",
+      type: "'profile' | 'appearance' | 'notifications' | 'danger'",
+      defaultValue: "'profile'",
+      description: "Sección de configuración seleccionada al montar el componente.",
+    },
+    {
+      name: "initialValues",
+      type: "Partial<SettingsValues>",
+      defaultValue: "undefined",
+      description: "Valores iniciales de perfil, preset de tema, densidad y notificaciones.",
+    },
+    {
+      name: "onSave",
+      type: "(values: SettingsValues) => void",
+      defaultValue: "undefined",
+      description: "Función invocada cuando se guarda una sección.",
+    },
+    {
+      name: "onDeleteWorkspace",
+      type: "() => void",
+      defaultValue: "undefined",
+      description: "Función invocada tras confirmar la eliminación en la Zona de peligro.",
+    },
+  ]}
+/>

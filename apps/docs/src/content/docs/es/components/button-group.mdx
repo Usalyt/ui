@@ -1,0 +1,71 @@
+---
+title: Button Group
+description: Grupo unido o espaciado de botones relacionados con etiquetas de texto y separadores opcionales.
+---
+
+import { Code, Tabs, TabItem } from "@astrojs/starlight/components";
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import { PropsTable } from "../../../../components/PropsTable";
+import { ButtonGroupDemo } from "../../../../components/demos/ButtonGroupDemo";
+
+Agrupa acciones `Button` relacionadas en una barra horizontal o vertical con bordes compartidos, etiquetas `ButtonGroupText` y divisores `ButtonGroupSeparator`.
+
+## Instalación
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    <Code code="pnpm dlx @usalyt/cli add button-group" lang="bash" />
+  </TabItem>
+  <TabItem label="npx">
+    <Code code="npx @usalyt/cli add button-group" lang="bash" />
+  </TabItem>
+  <TabItem label="bunx">
+    <Code code="bunx @usalyt/cli add button-group" lang="bash" />
+  </TabItem>
+</Tabs>
+
+## Vista previa
+
+<ComponentPreview name="button-group" title="Button Group">
+  <ButtonGroupDemo client:load />
+</ComponentPreview>
+
+## Uso
+
+```tsx
+import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@usalyt/ui";
+
+export function ReleaseControls() {
+  return (
+    <ButtonGroup aria-label="Acciones de despliegue">
+      <ButtonGroupText>v2.4</ButtonGroupText>
+      <ButtonGroupSeparator />
+      <Button variant="outline" size="sm">
+        Desplegar
+      </Button>
+      <Button variant="outline" size="sm">
+        Revertir
+      </Button>
+    </ButtonGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: "'horizontal' | 'vertical'",
+      defaultValue: "'horizontal'",
+      description: "Eje de disposición para los botones y sus bordes compartidos.",
+    },
+    {
+      name: "attached",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Colapsa los bordes adyacentes y radios interiores en un solo bloque continuo.",
+    },
+  ]}
+/>
